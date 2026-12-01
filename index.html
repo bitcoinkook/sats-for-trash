@@ -1276,7 +1276,7 @@ const URL_OUTERS  = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gvi
 // in the Zaps tab under the note's id; they count toward sats, zaps, zappers
 // and the zapper ranking, but not toward outings, streaks or loyalty.
 const URL_NONOTES = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=no_notes";
-const URL_TMB = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=tmb_notes";
+const URL_TMB = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&headers=1&sheet=tmb_notes";
 let EXTRA_NOTES = [];
 let NOTES = [];
 let ZAPPERS = {};
@@ -2115,12 +2115,18 @@ function renderTabla(lang) {
 // no_notes ids start at 9001 in the sheet; display them counting from 1
 // (9003 → 3, 9100 → 100). Trust Me Bro ids are "tmb1", "tmb2"… → 1, 2…
 // Anything else is shown as it is.
-function isTmbId(id) { return /^tmb\d+$/i.test(String(id).trim()); }
+// Trust Me Bro ids: numbers above 100000 (100001 → #1). "tmb1" also accepted.
+function isTmbId(id) {
+  const t = String(id).trim();
+  return /^tmb\d+$/i.test(t) || (/^\d+$/.test(t) && parseInt(t,10) > 100000);
+}
 function shortNoteId(id) {
   const t = String(id).trim();
-  if (isTmbId(t)) return t.slice(3);
+  if (/^tmb\d+$/i.test(t)) return t.slice(3);
   const n = parseInt(t, 10);
-  return (String(n) === t && n > 9000) ? String(n - 9000) : t;
+  if (String(n) !== t) return t;
+  if (n > 100000) return String(n - 100000);
+  return n > 9000 ? String(n - 9000) : t;
 }
 
 // Shared renderer for the Other Stuff Notes Log and the Trust Me Bro Zaps Log:
@@ -2149,10 +2155,12 @@ function renderNotesLog(lang, cfg) {
     const dateCell=n.eventId
       ? '<a class="kook-date" href="'+noteUrl(n.eventId)+'" target="_blank" rel="noopener">'+dateStr+' ↗</a>'
       : '<span class="kook-date">'+dateStr+'</span>';
+    const o=OUTERS[n.outerId];
+    const outerName=(o&&o.displayName)?' · '+escHtml(o.displayName):'';
     const tr=document.createElement("tr");
     tr.innerHTML=
       '<td class="kook-outing-cell">'+dateCell+
-      '<span class="kook-outing-id">#'+escHtml(shortNoteId(n.id))+'</span></td>'+
+      '<span class="kook-outing-id">#'+escHtml(shortNoteId(n.id))+outerName+'</span></td>'+
       '<td colspan="2" class="kook-zap-merged-cell"><div class="kook-zap-merged">'+rows+'</div></td>'+
       '<td class="kook-num kook-sats-total">'+fmtNum(totalSats(n))+'</td>';
     body.appendChild(tr);

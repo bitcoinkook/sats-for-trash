@@ -661,7 +661,7 @@ const URL_SPOTS   = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gvi
 // in the Zaps tab under the note's id and count toward the sats totals and
 // charts, but not toward outings, per-outing averages or records.
 const URL_NONOTES = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=no_notes";
-const URL_TMB = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=tmb_notes";
+const URL_TMB = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&headers=1&sheet=tmb_notes";
 let NOTES = [], ZAPPERS = {}, SPOTS = {};
 let EXTRA_NOTES = [];
 let ITEM_COLS = [];   // [{key,index}] — special-item columns detected in the Notes header
@@ -841,7 +841,7 @@ async function loadData() {
       if (!r[0]) return;
       const id=String(r[0]).trim(), npub=String(r[1]||"").trim();
       // Only Trust Me Bro payments (ids tmb1, tmb2…) may have an unknown sender
-      if (!npub && !/^tmb\d+$/i.test(id)) return;
+      if (!npub && !(/^tmb\d+$/i.test(id) || (/^\d+$/.test(id) && parseInt(id,10)>100000))) return;
       const sats=parseInt(String(r[2]).replace(/[^\d-]/g,""),10)||0;
       const zappedOuter=String(r[4]||"").trim();
       const zapDate=r[3] ? normalizaFecha(r[3]) : "";
