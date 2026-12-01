@@ -661,6 +661,7 @@ const URL_SPOTS   = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gvi
 // in the Zaps tab under the note's id and count toward the sats totals and
 // charts, but not toward outings, per-outing averages or records.
 const URL_NONOTES = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=no_notes";
+const URL_TMB = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=tmb_notes";
 let NOTES = [], ZAPPERS = {}, SPOTS = {};
 let EXTRA_NOTES = [];
 let ITEM_COLS = [];   // [{key,index}] — special-item columns detected in the Notes header
@@ -804,10 +805,10 @@ async function fetchCsv(url, label) {
 async function loadData() {
   const lang = getLang();
   document.getElementById("warningBox").style.display = "none";
-  const [notesR, zapsR, zappersR, spotsR, noNotesR] = await Promise.allSettled([
+  const [notesR, zapsR, zappersR, spotsR, noNotesR, tmbR] = await Promise.allSettled([
     fetchCsv(URL_NOTES,"Notes"), fetchCsv(URL_ZAPS,"Zaps"),
     fetchCsv(URL_ZAPPERS,"Zappers"), fetchCsv(URL_SPOTS,"Spots"),
-    fetchCsv(URL_NONOTES,"no_notes")
+    fetchCsv(URL_NONOTES,"no_notes"), fetchCsv(URL_TMB,"tmb_notes")
   ]);
   if (notesR.status==="rejected") { showError(notesR.reason&&notesR.reason.message); return; }
   const rowsN = notesR.value;
@@ -837,8 +838,10 @@ async function loadData() {
   const zapsById = {};
   if (zapsR.status==="fulfilled") {
     zapsR.value.slice(1).forEach(r => {
-      if (!r[0]||!r[1]) return;
-      const id=String(r[0]).trim(), npub=String(r[1]).trim();
+      if (!r[0]) return;
+      const id=String(r[0]).trim(), npub=String(r[1]||"").trim();
+      // Only Trust Me Bro payments (ids tmb1, tmb2…) may have an unknown sender
+      if (!npub && !/^tmb\d+$/i.test(id)) return;
       const sats=parseInt(String(r[2]).replace(/[^\d-]/g,""),10)||0;
       const zappedOuter=String(r[4]||"").trim();
       const zapDate=r[3] ? normalizaFecha(r[3]) : "";
@@ -849,9 +852,14 @@ async function loadData() {
 
   SPOTS = {};
   if (spotsR.status==="fulfilled") {
+    // Optional Spanish description: any column whose header ends in "_es"
+    // (e.g. note_es). Empty cells fall back to the English note.
+    const hS = (spotsR.value[0]||[]).map(x=>String(x||"").trim().toLowerCase());
+    const iNoteEs = hS.findIndex(x=>/_es$/.test(x));
     spotsR.value.slice(1).forEach(r => {
       if (!r[0]) return;
-      SPOTS[String(r[0]).trim()] = { name:String(r[1]||"").trim(), geohash:String(r[2]||"").trim().toLowerCase(), note:String(r[3]||"").trim(), imageUrl:String(r[4]||"").trim() };
+      SPOTS[String(r[0]).trim()] = { name:String(r[1]||"").trim(), geohash:String(r[2]||"").trim().toLowerCase(), note:String(r[3]||"").trim(), imageUrl:String(r[4]||"").trim(),
+        noteEs: iNoteEs!==-1 ? String(r[iNoteEs]||"").trim() : "" };
     });
   }
 
@@ -888,6 +896,22 @@ async function loadData() {
       if (!isoOk(date)) date = raw.map(z=>z.zapDate).filter(isoOk).sort()[0] || "";
       const zaps=raw.map(z=>({npub:z.npub,sats:z.sats,zappedOuter:z.zappedOuter,date:isoOk(z.zapDate)?z.zapDate:date}));
       EXTRA_NOTES.push({id,date,eventId,zaps});
+    });
+  }
+  // tmb_notes — Trust Me Bro payments. Same handling as no_notes, columns
+  // found by header name (id, date, event_id).
+  if (tmbR.status==="fulfilled") {
+    const isoOk = d => /^\d{4}-\d{2}-\d{2}$/.test(d);
+    const h=(tmbR.value[0]||[]).map(x=>String(x||"").trim().toLowerCase());
+    const iId=h.indexOf("id"), iDate=h.indexOf("date"), iEv=h.findIndex(x=>x.indexOf("event")!==-1);
+    tmbR.value.slice(1).forEach(r => {
+      const id = iId!==-1 ? String(r[iId]||"").trim() : "";
+      if (!id) return;
+      const raw=zapsById[id]||[];
+      let date = iDate!==-1 && r[iDate] ? normalizaFecha(r[iDate]) : "";
+      if (!isoOk(date)) date = raw.map(z=>z.zapDate).filter(isoOk).sort()[0] || "";
+      const zaps=raw.map(z=>({npub:z.npub,sats:z.sats,zappedOuter:z.zappedOuter,date:isoOk(z.zapDate)?z.zapDate:date}));
+      EXTRA_NOTES.push({id,date,eventId:iEv!==-1?String(r[iEv]||"").trim():"",zaps});
     });
   }
 
@@ -1112,7 +1136,7 @@ function renderStats(lang) {
   const totalZaps = ALL_ZAPPED.reduce((s,n)=>s+n.zaps.length,0);
   const totalMinutes = NOTES.reduce((s,n)=>s+(n.minutes||0),0);
   const totalHours = totalMinutes / 60;
-  const zappersUnicos = new Set(ALL_ZAPPED.flatMap(n=>n.zaps.map(z=>z.npub))).size;
+  const zappersUnicos = new Set(ALL_ZAPPED.flatMap(n=>n.zaps.map(z=>z.npub)).filter(Boolean)).size;
   const uniqueSpots = new Set(NOTES.map(n=>n.spotId).filter(Boolean)).size;
   const timedNotes = NOTES.filter(n=>n.minutes>0);
   const avgMinutes = timedNotes.length ? Math.round(timedNotes.reduce((s,n)=>s+n.minutes,0)/timedNotes.length) : 0;
@@ -1293,7 +1317,8 @@ function renderSpots(lang) {
       (timeStr?'<span class="kook-spot-stat">⏱️ <strong>'+timeStr+'</strong></span>':'')+
       '<span class="kook-spot-stat">⚡ <strong>'+fmtNum(s.sats)+'</strong> '+labels.sats+'</span>'+
       '<span class="kook-spot-stat">'+labels.last+': <a href="'+noteUrl(s.lastEventId)+'" target="_blank" rel="noopener">'+fmtFecha(s.lastDate,lang)+'</a></span>';
-    const note=spot.note?'<p class="kook-spot-note">'+escHtml(spot.note)+'</p>':'';
+    const noteTxt=(lang==="es" && spot.noteEs) ? spot.noteEs : spot.note;
+    const note=noteTxt?'<p class="kook-spot-note">'+escHtml(noteTxt)+'</p>':'';
     return '<div class="kook-spot">'+photo+'<div class="kook-spot-body"><div class="kook-spot-name">'+nameHtml+'</div><div class="kook-spot-stats">'+statsLine+'</div>'+note+'</div></div>';
   }).join("");
 }
