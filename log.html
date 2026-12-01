@@ -250,7 +250,7 @@ html, body {
 /* Records */
 .kook-trash .kook-log-best {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 8px;
   margin: 16px 0;
 }
@@ -514,7 +514,7 @@ html, body {
   .kook-trash .kook-headline-stats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .kook-trash .kook-headline-card { padding: 14px 8px; }
   .kook-trash .kook-headline-val { font-size: 1.4em; }
-  .kook-trash .kook-log-best { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .kook-trash .kook-log-best { grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .kook-trash .kook-log-best-card { padding: 10px 6px; }
   .kook-trash .kook-log-best-val { font-size: 1em; }
   .kook-trash .kook-charts { grid-template-columns: 1fr; gap: 20px; }
@@ -1218,12 +1218,14 @@ function renderStats(lang) {
 
   // ── RECORDS ──
   const bestSats = [...NOTES].sort((a,b)=>totalSats(b)-totalSats(a))[0];
+  // Most individual zaps; ties go to the outing with more sats
+  const bestZaps = [...NOTES].sort((a,b)=>b.zaps.length-a.zaps.length || totalSats(b)-totalSats(a))[0];
   const bestBags = [...NOTES].sort((a,b)=>b.bags-a.bags)[0];
   const bestTime = [...NOTES].filter(n=>n.minutes>0).sort((a,b)=>b.minutes-a.minutes)[0] || null;
 
   const R = lang==="es"
-    ? { sats:"Más zapeada", bags:"Más bolsas", time:"Sesión más larga" }
-    : { sats:"Most zapped", bags:"Most bags", time:"Longest session" };
+    ? { sats:"Más sats", zaps:"Más zaps", bags:"Más bolsas", time:"Sesión más larga" }
+    : { sats:"Most sats", zaps:"Most zaps", bags:"Most bags", time:"Longest session" };
 
   const bestCard = (label, val, note) =>
     '<div class="kook-log-best-card">'+
@@ -1234,6 +1236,7 @@ function renderStats(lang) {
 
   document.getElementById("bestGrid").innerHTML =
     bestCard(R.sats, fmtNum(totalSats(bestSats))+' ⚡', bestSats) +
+    bestCard(R.zaps, fmtNum(bestZaps.zaps.length)+' 🧡', bestZaps) +
     bestCard(R.bags, fmtBolsasNum(bestBags.bags)+' 💰', bestBags) +
     (bestTime ? bestCard(R.time, bestTime.minutes+'min ⏱️', bestTime) : '');
 }
