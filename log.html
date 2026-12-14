@@ -630,6 +630,13 @@ html, body {
     <h2 data-lang-en="">🌀 Sacred Spots</h2>
     <p data-lang-es="">Los lugares que se están limpiando. El nombre del spot enlaza al mapa cuando hay coordenadas.</p>
     <p data-lang-en="">The places being cleaned up. Spot names link to the map when coordinates are available.</p>
+    <div class="kook-controls">
+      <label class="kook-control">
+        <span class="kook-control-label" data-lang-es="">Orden</span>
+        <span class="kook-control-label" data-lang-en="">Sort</span>
+        <select id="spotSortSelect" onchange="onSpotSortChange()"></select>
+      </label>
+    </div>
     <div class="kook-spots" id="spotsList"></div>
 
     <!-- SPECIAL FINDS -->
@@ -1283,6 +1290,11 @@ function onSortChange() {
 }
 
 // ── Sacred Spots cards ────────────────────────────────────────────────────
+let activeSpotSort = "outings";
+function onSpotSortChange() {
+  activeSpotSort = document.getElementById("spotSortSelect").value;
+  renderSpots(currentLang);
+}
 function renderSpots(lang) {
   const container = document.getElementById("spotsList");
   if (!container) return;
@@ -1299,7 +1311,16 @@ function renderSpots(lang) {
     s.sats+=totalSats(n);
     if (!s.lastDate||n.date.localeCompare(s.lastDate)>0){ s.lastDate=n.date; s.lastEventId=n.eventId; }
   });
-  const sortedIds=ids.sort((a,b)=>stats[b].outings-stats[a].outings||(SPOTS[a].name||"").localeCompare(SPOTS[b].name||""));
+  // Sort: most outings (default), most sats, most bags
+  const sortSel=document.getElementById("spotSortSelect");
+  if (sortSel) {
+    const opts=lang==="es"
+      ? [["outings","Más salidas"],["sats","Más sats"],["bags","Más bolsas"]]
+      : [["outings","Most outings"],["sats","Most sats"],["bags","Most bags"]];
+    sortSel.innerHTML=opts.map(([v,l])=>'<option value="'+v+'"'+(activeSpotSort===v?' selected':'')+'>'+l+'</option>').join("");
+  }
+  const k=["outings","sats","bags"].indexOf(activeSpotSort)!==-1?activeSpotSort:"outings";
+  const sortedIds=ids.sort((a,b)=>stats[b][k]-stats[a][k]||stats[b].outings-stats[a].outings||(SPOTS[a].name||"").localeCompare(SPOTS[b].name||""));
   const labels=lang==="es"
     ?{outings:"salidas",bags:"bolsas",sats:"sats",last:"última salida",none:"aún sin salidas"}
     :{outings:"outings",bags:"bags",sats:"sats",last:"latest outing",none:"no outings yet"};

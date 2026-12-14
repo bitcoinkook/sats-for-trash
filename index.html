@@ -1059,6 +1059,13 @@ html, body {
     <h2 data-lang-en="">⛏️ Top Trash Miners</h2>
     <p data-lang-es="">Las personas que salen a limpiar y publican notas sobre ello en Nostr.</p>
     <p data-lang-en="">The people who go out, clean up and post notes about it on Nostr.</p>
+    <div class="kook-controls">
+      <label class="kook-control">
+        <span class="kook-control-label" data-lang-es="">Orden</span>
+        <span class="kook-control-label" data-lang-en="">Sort</span>
+        <select id="outerSortSelect" onchange="onOuterSortChange()"></select>
+      </label>
+    </div>
     <div class="kook-ranking" id="outersList"></div>
     <div class="kook-become-outer">
       <button class="kook-manifesto-toggle" data-lang-es="" id="toggleBecomeEs" onclick="toggleBecome('es')">► Cómo convertirse en Minero de Basura</button>
@@ -1135,6 +1142,18 @@ html, body {
     <h2 data-lang-en="">📸 Photos</h2>
     <p data-lang-es="">Cada foto corresponde a una salida, la más reciente al principio. Pulsa cualquier foto para verla en grande. Desde ahí puedes abrir la nota original en Nostr y zapearla.</p>
     <p data-lang-en="">One photo per outing, newest first. Tap any photo to view it larger. From there you can open the original note on Nostr and zap it.</p>
+    <div class="kook-controls">
+      <label class="kook-control">
+        <span class="kook-control-label" data-lang-es="">Spot</span>
+        <span class="kook-control-label" data-lang-en="">Spot</span>
+        <select id="gallerySpotSelect" onchange="onGalleryFilterChange()"></select>
+      </label>
+      <label class="kook-control">
+        <span class="kook-control-label" data-lang-es="">Minero de Basura</span>
+        <span class="kook-control-label" data-lang-en="">Trash Miner</span>
+        <select id="galleryOuterSelect" onchange="onGalleryFilterChange()"></select>
+      </label>
+    </div>
     <div class="kook-gallery" id="gallery"></div>
     <div class="kook-pagination" id="paginationGallery"></div>
 
@@ -1252,8 +1271,8 @@ html, body {
     <div class="kook-support">
       <p data-lang-es="">Si esto te resulta útil, hay varias formas de ayudar — cualquiera vale:</p>
       <p data-lang-en="">If this is useful to you, there are a few ways to help — any of them counts:</p>
-      <p data-lang-es="">Envía cualquier cantidad de sats · Zapea una nota en Nostr · Comparte esta página con alguien · O considera apoyar el desarrollo de Bitcoin en <a href="https://opensats.org" target="_blank" rel="noopener">opensats.org</a></p>
-      <p data-lang-en="">Send any amount of sats · Zap a note on Nostr · Share this site with someone · Or consider supporting Bitcoin development at <a href="https://opensats.org" target="_blank" rel="noopener">opensats.org</a></p>
+      <p data-lang-es="">Envía cualquier cantidad de sats · Zapea una nota en Nostr · Comparte esta página con alguien</p>
+      <p data-lang-en="">Send any amount of sats · Zap a note on Nostr · Share this site with someone</p>
       <p class="kook-support-address"><a href="lightning:bitcoinkook@primal.net">bitcoinkook@primal.net</a></p>
       <div class="kook-support-qr"><img alt="Lightning address QR code" src="https://api.qrserver.com/v1/create-qr-code/?data=lightning:bitcoinkook@primal.net&size=400x400&margin=10" /></div>
     </div>
@@ -1276,6 +1295,8 @@ const URL_OUTERS  = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gvi
 // in the Zaps tab under the note's id; they count toward sats, zaps, zappers
 // and the zapper ranking, but not toward outings, streaks or loyalty.
 const URL_NONOTES = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=no_notes";
+const URL_SPOTS = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&sheet=Spots";
+let SPOT_NAMES = {};   // id_spot → spot name (for the photos filter)
 const URL_TMB = "https://docs.google.com/spreadsheets/d/" + SHEET_ID + "/gviz/tq?tqx=out:csv&headers=1&sheet=tmb_notes";
 let EXTRA_NOTES = [];
 let NOTES = [];
@@ -1299,6 +1320,7 @@ const HITOS = {
   zappers: [21,69,210,420,690,999],
   zaps:    [21,69,210,420,690,999],
   hours:   [21,69,210,420,690,999],
+  miners:  [21,69,210,420,690,999],
   // Litres = bags x 10, so the bag pattern scaled by 10 keeps both bars in step.
   liters:  [210,690,2100,4200,6900,9990]
 };
@@ -1738,14 +1760,19 @@ async function loadData() {
   document.getElementById("warningBox").style.display = "none";
 
   // Fetch all four independently — Notes is critical, others are optional
-  const [notesResult, zapsResult, zappersResult, outersResult, noNotesResult, tmbResult] = await Promise.allSettled([
+  const [notesResult, zapsResult, zappersResult, outersResult, noNotesResult, tmbResult, spotsResult] = await Promise.allSettled([
     fetchCsv(URL_NOTES, "Notes"),
     fetchCsv(URL_ZAPS, "Zaps"),
     fetchCsv(URL_ZAPPERS, "Zappers"),
     fetchCsv(URL_OUTERS, "outers"),
     fetchCsv(URL_NONOTES, "no_notes"),
-    fetchCsv(URL_TMB, "tmb_notes")
+    fetchCsv(URL_TMB, "tmb_notes"),
+    fetchCsv(URL_SPOTS, "Spots")
   ]);
+  SPOT_NAMES = {};
+  if (spotsResult.status === "fulfilled") {
+    spotsResult.value.slice(1).forEach(r => { if (r[0]) SPOT_NAMES[String(r[0]).trim()] = String(r[1]||"").trim(); });
+  }
 
   // Notes is critical — fail fully if it's missing
   if (notesResult.status === "rejected") {
@@ -1933,6 +1960,11 @@ function toggleBecome(lang) {
     : (lang === "es" ? "▼ Cerrar" : "▼ Close");
 }
 
+let activeOuterSort = "sats";
+function onOuterSortChange() {
+  activeOuterSort = document.getElementById("outerSortSelect").value;
+  renderOuters(currentLang);
+}
 function renderOuters(lang) {
   const el = document.getElementById("outersList");
   if (!el) return;
@@ -1962,11 +1994,23 @@ function renderOuters(lang) {
     zaps[n.outerId] = (zaps[n.outerId] || 0) + n.zaps.length;
   });
 
-  // Sort by sats desc, fall back to outings
-  const sorted = Object.keys(OUTERS).sort((a, b) => {
-    const sd = (sats[b] || 0) - (sats[a] || 0);
-    return sd !== 0 ? sd : (outings[b] || 0) - (outings[a] || 0);
-  });
+  // Sort: most sats (default), most bags, or best sats per bag
+  const sortSel = document.getElementById("outerSortSelect");
+  if (sortSel) {
+    const opts = lang==="es"
+      ? [["sats","Más sats"],["bags","Más bolsas"],["ratio","Mejor sats/bolsa"]]
+      : [["sats","Most sats"],["bags","Most bags"],["ratio","Best sats/bag"]];
+    sortSel.innerHTML = opts.map(([v,l]) =>
+      '<option value="'+v+'"'+(activeOuterSort===v?' selected':'')+'>'+l+'</option>').join("");
+  }
+  const ratio = id => (bags[id] || 0) > 0 ? (sats[id] || 0) / bags[id] : 0;
+  const key = {
+    sats:  id => sats[id] || 0,
+    bags:  id => bags[id] || 0,
+    ratio: ratio
+  }[activeOuterSort] || (id => sats[id] || 0);
+  const sorted = Object.keys(OUTERS).sort((a, b) =>
+    key(b) - key(a) || (sats[b] || 0) - (sats[a] || 0) || (outings[b] || 0) - (outings[a] || 0));
 
   const outingsWord = lang === "es" ? "salida"  : "outing";
   const outingsWordP= lang === "es" ? "salidas" : "outings";
@@ -2006,7 +2050,8 @@ function renderOuters(lang) {
     const detail =
       fmtNum(nOut)  + ' ' + (nOut  === 1 ? outingsWord : outingsWordP) + ' · ' +
       fmtNum(nSats) + ' ' + satsWord + ' · ' +
-      fmtNum(nBags) + ' ' + (nBags === 1 ? bagsWord    : bagsWordP);
+      fmtNum(nBags) + ' ' + (nBags === 1 ? bagsWord    : bagsWordP) +
+      (activeOuterSort === "ratio" ? ' · ' + fmtNum(Math.round(ratio(id))) + ' sats/' + bagsWord : '');
 
     return '<li class="kook-rank-entry">'+
       prefix+
@@ -2182,10 +2227,35 @@ function renderTmbTabla(lang) {
     footZappers:"footTmbZappers", footZaps:"footTmbZapCount", footSats:"footTmbSats" });
 }
 
+// Photos filters: spot and Trash Miner (null = all)
+let gallerySpot = null, galleryOuter = null;
+function onGalleryFilterChange() {
+  gallerySpot  = document.getElementById("gallerySpotSelect").value || null;
+  galleryOuter = document.getElementById("galleryOuterSelect").value || null;
+  pageGallery = 0;
+  renderGallery(currentLang);
+}
+function populateGalleryControls(lang) {
+  const photos = NOTES.filter(n => n.imageUrl);
+  const fill = (elId, key, nameOf, allLabel) => {
+    const sel = document.getElementById(elId);
+    if (!sel) return;
+    const counts = {};
+    photos.forEach(n => { if (n[key]) counts[n[key]] = (counts[n[key]]||0)+1; });
+    const active = key === "spotId" ? gallerySpot : galleryOuter;
+    const ids = Object.keys(counts).sort((a,b)=>counts[b]-counts[a] || nameOf(a).localeCompare(nameOf(b)));
+    sel.innerHTML = '<option value="">'+allLabel+' ('+photos.length+')</option>' +
+      ids.map(id => '<option value="'+escHtml(id)+'"'+(active===id?' selected':'')+'>'+escHtml(nameOf(id))+' ('+counts[id]+')</option>').join("");
+  };
+  fill("gallerySpotSelect", "spotId", id => SPOT_NAMES[id] || id, lang==="es" ? "Todos los spots" : "All spots");
+  fill("galleryOuterSelect", "outerId", id => (OUTERS[id] && OUTERS[id].displayName) || ("#"+id),
+       lang==="es" ? "Todos los Mineros de Basura" : "All Trash Miners");
+}
 function renderGallery(lang) {
-  // All notes with imageUrl, newest first
+  populateGalleryControls(lang);
+  // Notes with imageUrl matching the filters, newest first
   const withImages = NOTES
-    .filter(n => n.imageUrl)
+    .filter(n => n.imageUrl && (!gallerySpot || n.spotId === gallerySpot) && (!galleryOuter || n.outerId === galleryOuter))
     .sort((a, b) => {
       const cmp = b.date.localeCompare(a.date);
       return cmp !== 0 ? cmp : parseInt(b.id) - parseInt(a.id);
@@ -2296,6 +2366,8 @@ function render(lang) {
   const totalZapsAll=NOTES.concat(EXTRA_NOTES).reduce((s,n)=>s+n.zaps.length,0);
   const fullRanking=computeRanking();
   const zappersUnicos=fullRanking.length;
+  // Trash Miners: people with at least one logged outing
+  const trashMiners=new Set(NOTES.map(n=>n.outerId).filter(Boolean)).size;
   TOTAL_SATS_ALL=totalSatsAll;
   renderBtcValue(lang);
 
@@ -2405,6 +2477,7 @@ function render(lang) {
     renderMilestone("⚡","Sats recibidos","Sats received",totalSatsAll,HITOS.sats,function(v){return fmtCompact(v,lang);},lang)+
     renderMilestone("🧡","Zaps recibidos","Zaps received",totalZapsAll,HITOS.zaps,fmtNum,lang)+
     renderMilestone("👤","Zappers únicos","Unique zappers",zappersUnicos,HITOS.zappers,fmtNum,lang)+
+    renderMilestone("⛏️","Mineros de Basura","Trash Miners",trashMiners,HITOS.miners,fmtNum,lang)+
     renderMilestone("💰","Bolsas de basura","Bags of trash",totalBags,HITOS.bags,function(v){return fmtBolsasNum(v);},lang)+
     renderMilestone("🪣","Litros de basura","Litres of trash",totalLiters,HITOS.liters,function(v){return fmtLitros(v,lang);},lang)+
     renderMilestone("⏱️","Tiempo limpiando","Time cleaning",totalHours,HITOS.hours,function(v){return fmtHoras(v);},lang);
