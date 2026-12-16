@@ -541,6 +541,23 @@ html, body {
   margin-top: 2px;
 }
 .kook-trash table.kook-data tfoot .kook-outing-id { color: #fff; opacity: 0.85; }
+/* Outings log: outing number beside the date, Trash Miner's name below
+   (wraps instead of widening the column) */
+.kook-trash table.kook-data .kook-outing-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: #999;
+}
+.kook-trash table.kook-data .kook-outing-name {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: #999;
+  margin-top: 2px;
+  white-space: normal;
+  max-width: 9em;
+  overflow-wrap: anywhere;
+}
 /* Outings log filter + sort controls — same as the log page */
 .kook-trash .kook-controls {
   display: flex;
@@ -1195,7 +1212,6 @@ html, body {
       <table class="kook-data">
         <thead><tr>
           <th><span data-lang-es="">Salida</span><span data-lang-en="">Outing</span></th>
-          <th class="kook-num"><span data-lang-es="">Bolsas</span><span data-lang-en="">Bags</span></th>
           <th class="kook-num"><span data-lang-es="">Zappers</span><span data-lang-en="">Zappers</span></th>
           <th class="kook-num"><span data-lang-es="">Zaps</span><span data-lang-en="">Zaps</span></th>
           <th class="kook-num"><span data-lang-es="">Sats</span><span data-lang-en="">Sats</span></th>
@@ -1203,7 +1219,6 @@ html, body {
         <tbody id="dataBody"></tbody>
         <tfoot><tr>
           <td><span data-lang-es="">TOTAL</span><span data-lang-en="">TOTAL</span></td>
-          <td class="kook-num" id="footBags">—</td>
           <td class="kook-num" id="footZappers">—</td>
           <td class="kook-num" id="footZapCount">—</td>
           <td class="kook-num" id="footSats">—</td>
@@ -2085,9 +2100,9 @@ function populateTablaControls(lang) {
   if (sortSel) {
     const opts = lang==="es"
       ? [["newest","Más recientes"],["oldest","Más antiguas"],
-         ["sats","Más sats"],["zaps","Más zaps"],["bags","Más bolsas"],["time","Más tiempo"]]
+         ["sats","Más sats"],["zaps","Más zaps"],["time","Más tiempo"]]
       : [["newest","Newest first"],["oldest","Oldest first"],
-         ["sats","Most sats"],["zaps","Most zaps"],["bags","Most bags"],["time","Longest"]];
+         ["sats","Most sats"],["zaps","Most zaps"],["time","Longest"]];
     sortSel.innerHTML = opts.map(([v,l]) =>
       '<option value="'+v+'"'+(activeSort===v?' selected':'')+'>'+l+'</option>').join("");
   }
@@ -2139,19 +2154,18 @@ function renderTabla(lang) {
       zapMergedCell = '<td colspan="2" class="kook-zap-merged-cell"><div class="kook-zap-merged">'+rows+'</div></td>';
     }
     const o=OUTERS[n.outerId];
-    const outerName=(o&&o.displayName)?' · '+escHtml(o.displayName):'';
+    // Date ↗ and outing number on the first line, Trash Miner's name below
+    const outerName=(o&&o.displayName)?'<span class="kook-outing-name">'+escHtml(o.displayName)+'</span>':'';
     const tr=document.createElement("tr");
     tr.innerHTML=
       '<td class="kook-outing-cell"><a class="kook-date" href="'+noteUrl(n.eventId)+'" target="_blank" rel="noopener">'+fmtFecha(n.date,lang)+' ↗</a>'+
-      '<span class="kook-outing-id">#'+n.id+outerName+'</span></td>'+
-      '<td class="kook-num">'+fmtBolsas2(n.bags,lang)+'</td>'+
+      ' <span class="kook-outing-num">#'+n.id+'</span>'+outerName+'</td>'+
       zapMergedCell+
       '<td class="kook-num kook-sats-total">'+fmtNum(sats)+'</td>';
     body.appendChild(tr);
   });
   renderPagination("paginationNotas",pageNotas,ordenadas.length,"prevNotas","nextNotas",lang,PAGE_SIZE_TABLE);
   // Footer follows the contributor filter (outings only)
-  document.getElementById("footBags").textContent=fmtBolsasNum(source.reduce((t,n)=>t+n.bags,0));
   document.getElementById("footSats").textContent=fmtNum(source.reduce((t,n)=>t+totalSats(n),0));
   document.getElementById("footZappers").textContent=new Set(source.flatMap(n=>n.zaps.map(z=>z.npub))).size;
   document.getElementById("footZapCount").textContent=source.reduce((t,n)=>t+n.zaps.length,0);
