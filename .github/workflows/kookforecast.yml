@@ -1,0 +1,62 @@
+name: Kook Forecast data
+
+on:
+  schedule:
+    - cron: "23 */3 * * *"   # every 3 hours (UTC); GitHub may start it a few minutes late
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kookforecast
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install --quiet netCDF4 numpy requests
+
+      # The data lives on its own branch (kook-data), so the site's main branch is never touched.
+      - name: Get previous data
+        run: |
+          mkdir -p data
+          rc=0; git ls-remote --exit-code --heads origin kook-data >/dev/null || rc=$?
+          if [ "$rc" = 0 ]; then
+            git fetch --quiet --depth 1 origin kook-data
+            git --work-tree=data checkout origin/kook-data -- .
+            git reset --quiet
+            test -f data/forecast.json   # stop rather than overwrite the logs with nothing
+          elif [ "$rc" != 2 ]; then
+            echo "Could not reach the kook-data branch"; exit 1
+          fi
+
+      - name: Fetch forecasts and live data
+        env:
+          KOOK_DATA_DIR: ${{ github.workspace }}/data
+          AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+          KOOK_SPOTS_CSV: ${{ vars.KOOK_SPOTS_CSV }}
+          KOOK_SESSIONS_CSV: ${{ vars.KOOK_SESSIONS_CSV }}
+        run: python kookforecast/fetch.py
+
+      # One fresh commit each time (no history): the logs carry their own history inside the files,
+      # and the repo doesn't grow with every run.
+      - name: Publish to kook-data branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd data
+          git init --quiet -b kook-data
+          git add -A
+          git -c user.name="kookforecast-bot" -c user.email="actions@users.noreply.github.com" \
+            commit --quiet -m "Kook Forecast data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --quiet --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" kook-data
