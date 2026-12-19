@@ -110,6 +110,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash tr.sep td { height: 26px; color: var(--brand-blue); font-weight: 700; font-size: 11px; letter-spacing: var(--letter-label); text-transform: uppercase; }
 .kook-trash tr.comb td { border-top: 2px solid var(--brand-blue); }
 .kook-trash tr.comb .lab { color: var(--brand-blue); }
+.kook-trash .kf-age { font-weight: 500; color: #b26a00; font-size: 10px; }
 .kook-trash .d0 { border-left: 2px solid #e6e6e6; }
 .kook-trash .c { color: #10212b; }
 .kook-trash .c b { display: block; font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
@@ -278,6 +279,11 @@ function render() {
   if (!S) { $('meta').textContent = t(msg) + msgExtra; return; }
   if (spot >= S.spots.length) spot = 0;
   const L = S.labels || {};
+  // Data kept from an earlier run (a source failed this time): show how old it is
+  const age = m => {
+    const a = S.asof && S.asof[m];
+    return a && S.generated - a > 3.5 * 3600e3 ? ' <small class="kf-age">· ' + ago(a) + '</small>' : '';
+  };
   $('meta').textContent = t('updated') + ' ' + ago(S.generated) + (t('ago') ? ' ' + t('ago') : '') + ' · ' +
     S.windModels.length + ' ' + t('wm') + ' · ' + S.waveModels.length + ' ' + t('vm');
   const errs = (S.errors || []).concat(X && X.errors ? X.errors : []);
@@ -342,7 +348,7 @@ function render() {
   h += '<tr class="sep"><td class="lab">' + t('wind') + '</td><td colspan="' + span + '"></td></tr>';
   S.windModels.forEach(m => {
     const a = S.wind[m][spot];
-    h += '<tr><td class="lab">' + esc(L[m] || m) + '</td>' + cols.map(k => {
+    h += '<tr><td class="lab">' + esc(L[m] || m) + age(m) + '</td>' + cols.map(k => {
       const v = a[0][k], g = a[1][k];
       return '<td class="v' + dc(k) + '" style="background:' + col(WS, v) + '"><div class="c" style="color:' + ink(v, 28) + '">' +
         arrow(a[2][k]) + '<b>' + (v == null ? '' : v) + '</b><small>' + (g == null ? '' : g) + '</small></div></td>';
@@ -368,7 +374,7 @@ function render() {
   }
 
   h += '<tr class="sep"><td class="lab">' + t('swell') + '</td><td colspan="' + span + '"></td></tr>';
-  const waveRows = S.waveModels.map(m => ({ label: L[m] || m, a: S.wave[m][spot] }));
+  const waveRows = S.waveModels.map(m => ({ label: L[m] || m, tag: age(m), a: S.wave[m][spot] }));
   const xi = X && X.wave && X.spotNames ? X.spotNames.indexOf(sp.name) : -1;
   if (xi >= 0) {
     const pos = new Map(X.wave.times.map((x, i) => [x, i])), src = X.wave.spots[xi];
@@ -377,7 +383,7 @@ function render() {
   }
   waveRows.forEach(row => {
     const a = row.a;
-    h += '<tr><td class="lab">' + esc(row.label) + '</td>' + cols.map(k => {
+    h += '<tr><td class="lab">' + esc(row.label) + (row.tag || '') + '</td>' + cols.map(k => {
       const v = a[0][k], p = a[1][k];
       return '<td class="v' + dc(k) + '" style="background:' + col(SW, v) + '"><div class="c" style="color:' + ink(v, 2.5) + '">' +
         arrow(a[2][k]) + '<b>' + (v == null ? '' : v.toFixed(1)) + '</b><small>' + (p == null ? '' : p + 's') + '</small></div></td>';
@@ -449,8 +455,97 @@ $('tog').addEventListener('click', e => {
 render();
 fetch(DATA_URL + '?' + Date.now())
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-  .then(j => { D = j; X = j.extra || null; if (!j.snap) msg = 'nodata'; render(); })
+  .then(j => { D = j; X = j.extra || null; if (!j.snap) msg = 'nodata'; render(); if (j.snap) liveModels(j.snap); })
   .catch(e => { msg = 'fail'; msgExtra = e.message; render(); });
+
+// ---- Models straight from Open-Meteo, from this browser (its own address, its own daily limit).
+// Same models and rules as kookforecast/fetch.py. Whatever fails keeps the Action's copy.
+const WIND_M = ['ecmwf_ifs025', 'ecmwf_aifs025_single', 'gfs_seamless', 'icon_seamless', 'meteofrance_seamless', 'ukmo_seamless'];
+const WAVE_M = ['ecmwf_wam025', 'meteofrance_wave', 'ncep_gfswave016'];
+const WAVE_V = ['swell_wave_height', 'swell_wave_period', 'swell_wave_direction', 'wave_height', 'wave_period', 'wave_direction', 'wind_wave_height'];
+function seaPoint(s) {   // ~4 km out to sea along the spot's facing
+  if (s.facing == null) return [s.lat, s.lon];
+  const a = s.facing * Math.PI / 180, d = 0.035;
+  return [s.lat + d * Math.cos(a), s.lon + d * Math.sin(a) / Math.cos(s.lat * Math.PI / 180)];
+}
+function omURL(base, pts, extra) {
+  return base + '?latitude=' + pts.map(p => p[0].toFixed(4)).join(',') + '&longitude=' + pts.map(p => p[1].toFixed(4)).join(',') +
+    '&timeformat=unixtime&forecast_days=8&' + extra;
+}
+async function omGet(url) {
+  const r = await fetch(url);
+  const j = await r.json();
+  if (!r.ok || j.error) throw new Error(j.reason || 'HTTP ' + r.status);
+  return Array.isArray(j) ? j : [j];
+}
+function seriesOf(h, name, times) {
+  if (!h || !h.time) return times.map(() => null);
+  let s = h[name];
+  if (!s) { const k = Object.keys(h).find(k => k.indexOf(name + '_') === 0); s = k ? h[k] : null; }
+  if (!s) return times.map(() => null);
+  const idx = new Map(h.time.map((t, i) => [t, i]));
+  return times.map(t => idx.has(t) && s[idx.get(t)] != null ? s[idx.get(t)] : null);
+}
+const rnd = (v, n) => v == null ? null : Math.round(v * 10 ** n) / 10 ** n;
+const anyData = a => a.some(x => Array.isArray(x) ? anyData(x) : x != null);
+function realignTo(seq, oldT, newT) {
+  const idx = new Map(oldT.map((t, i) => [t, i]));
+  return newT.map(t => idx.has(t) ? seq[idx.get(t)] : null);
+}
+async function liveModels(S0) {
+  const spots = S0.spots, nowH = Math.floor(Date.now() / 3600e3) * 3600, start = nowH - 3 * 3600;
+  const times = []; for (let t = start; t < start + 7 * 24 * 3600; t += 3600) times.push(t);
+  const windPts = spots.map(s => [s.lat, s.lon]), wavePts = spots.map(seaPoint);
+  const F = 'https://api.open-meteo.com/v1/forecast', M = 'https://marine-api.open-meteo.com/v1/marine';
+  const jobs = WIND_M.map(m => omGet(omURL(F, windPts, 'models=' + m + '&wind_speed_unit=kn&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m')))
+    .concat(WAVE_M.map(m => omGet(omURL(M, wavePts, 'models=' + m + '&hourly=' + WAVE_V.join(',')))))
+    .concat([omGet(omURL(M, wavePts, 'hourly=sea_level_height_msl'))]);
+  const res = await Promise.allSettled(jobs);
+  if (!res.some(r => r.status === 'fulfilled')) return;   // Open-Meteo unreachable: keep the Action's copy
+  const now = Date.now(), S = Object.assign({}, S0, { times: times, asof: {}, labels: Object.assign({}, S0.labels),
+    wind: {}, wave: {}, windModels: [], waveModels: [], tide: null });
+  const keep = (kind, m) => {   // this model failed here: keep the Action's copy, moved onto the new hours
+    if (!S0[kind] || !S0[kind][m]) return;
+    S[kind][m] = S0[kind][m].map(a => a.map(sr => realignTo(sr, S0.times, times)));
+    S.asof[m] = (S0.asof || {})[m] || S0.generated;
+  };
+  WIND_M.forEach((m, i) => {
+    const r = res[i];
+    if (r.status === 'fulfilled') {
+      const per = r.value.map(p => ['wind_speed_10m', 'wind_gusts_10m', 'wind_direction_10m'].map(v => seriesOf(p.hourly, v, times).map(x => rnd(x, 0))));
+      if (anyData(per)) { S.wind[m] = per; S.asof[m] = now; return; }
+    }
+    keep('wind', m);
+  });
+  WAVE_M.forEach((m, j) => {
+    const r = res[WIND_M.length + j];
+    if (r.status === 'fulfilled') {
+      const per = r.value.map(p => WAVE_V.map(v => seriesOf(p.hourly, v, times)));
+      if (anyData(per)) {
+        let total = false;   // ECMWF has no swell split: use total sea and say so
+        per.forEach(a => { if (!anyData(a[0]) && anyData(a[3])) { a[0] = a[3]; a[1] = a[4]; a[2] = a[5]; total = true; } });
+        if (total) S.labels[m] = (S0.labels[m] || m).replace(/ \(total\)$/, '') + ' (total)';
+        S.wave[m] = per.map(a => a.map((sr, k) => sr.map(x => rnd(x, [1, 2, 4, 5].includes(k) ? 0 : 1))));
+        S.asof[m] = now; return;
+      }
+    }
+    keep('wave', m);
+  });
+  const tr = res[res.length - 1];
+  if (tr.status === 'fulfilled' && anyData(tr.value.map(p => seriesOf(p.hourly, 'sea_level_height_msl', times)))) {
+    S.tide = tr.value.map(p => seriesOf(p.hourly, 'sea_level_height_msl', times).map(x => rnd(x, 2)));
+    S.asof.tide = now;
+  } else if (S0.tide) {
+    S.tide = S0.tide.map(sr => realignTo(sr, S0.times, times));
+  }
+  S.windModels = WIND_M.filter(m => S.wind[m]);
+  S.waveModels = WAVE_M.filter(m => S.wave[m]);
+  // Open-Meteo errors from the Action no longer apply when the browser got the models itself
+  S.errors = (S0.errors || []).filter(e => !/^(wind|wave|tide model|Open-Meteo)/.test(e));
+  S.generated = now; S.live = true;
+  D = Object.assign({}, D, { snap: S });
+  render();
+}
 }
 </script>
 </body>
