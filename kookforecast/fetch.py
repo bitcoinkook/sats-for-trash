@@ -61,7 +61,7 @@ WAVE_MODELS = {
 AEMET_EXTRA_IDS = ["C249I"]                 # Fuerteventura airport, always included
 OBS_BOX = (28.55, -14.20, 29.00, -13.40)    # AEMET stations in this box: south, west, north, east
 METAR_IDS = "GCFV,GCRR"                     # Fuerteventura and Lanzarote airports
-LOG_RUN_HOURS_UTC = (6, 18)                 # runs that save model forecasts at the stations
+LOG_RUN_HOURS_UTC = (8, 14, 20)             # when model forecasts at the stations are saved (models published ~5-7 h after 00/06/12 UTC)
 LOG_MAX_LEAD, LOG_STEP = 48, 3
 
 WAVE_HOURS = 72
@@ -292,11 +292,29 @@ def om_points(pts):
     return {"latitude": ",".join(f"{p[0]:.4f}" for p in pts), "longitude": ",".join(f"{p[1]:.4f}" for p in pts)}
 
 
+def short(e):
+    """One readable line per error for the page."""
+    if isinstance(e, (requests.ConnectionError, requests.Timeout)):
+        host = getattr(getattr(e, "request", None), "url", "") or ""
+        host = urllib.parse.urlparse(host).hostname or "server"
+        return f"{host} did not answer"
+    if isinstance(e, requests.HTTPError) and e.response is not None:
+        return f"HTTP {e.response.status_code}"
+    return str(e)[:160]
+
+
+class OMLimit(Exception):
+    pass
+
+
 def om_get(url, params):
     resp = requests.get(url, params=params, headers=UA, timeout=90)
     j = resp.json()
     if resp.status_code != 200 or (isinstance(j, dict) and j.get("error")):
-        raise RuntimeError(j.get("reason") if isinstance(j, dict) else f"HTTP {resp.status_code}")
+        reason = j.get("reason") if isinstance(j, dict) else f"HTTP {resp.status_code}"
+        if "limit" in str(reason).lower() or resp.status_code == 429:
+            raise OMLimit(reason)
+        raise RuntimeError(reason)
     return j if isinstance(j, list) else [j]
 
 
@@ -318,11 +336,20 @@ def has_data(per):
 
 
 def open_meteo(spots, stations, times):
+    """Returns whatever it got before Open-Meteo's daily limit (shared by GitHub's servers) cut it off."""
+    out, at_stations = {}, {}
+    try:
+        _open_meteo(spots, stations, times, out, at_stations)
+    except OMLimit:
+        errors.append("Open-Meteo: daily limit reached on GitHub's shared address, rest kept from earlier runs")
+    return out, at_stations
+
+
+def _open_meteo(spots, stations, times, out, at_stations):
     wind_pts = [(s["lat"], s["lon"]) for s in spots] + [(s["lat"], s["lon"]) for s in stations]
     wave_pts = [sea_point(s) for s in spots]
     common = {"timeformat": "unixtime", "forecast_days": FORECAST_DAYS + 1}
-    out = {"windModels": [], "waveModels": [], "wind": {}, "wave": {}, "tide": None}
-    at_stations = {}
+    out.update({"windModels": [], "waveModels": [], "wind": {}, "wave": {}, "tide": None})
     for m in WIND_MODELS:
         try:
             arr = om_get("https://api.open-meteo.com/v1/forecast", dict(common, **om_points(wind_pts), models=m,
@@ -333,8 +360,10 @@ def open_meteo(spots, stations, times):
             out["windModels"].append(m)
             out["wind"][m] = [[[r0(v) for v in s] for s in a] for a in per[:len(spots)]]
             at_stations[m] = per[len(spots):]
+        except OMLimit:
+            raise
         except Exception as e:
-            errors.append(f"wind {m}: {e}")
+            errors.append(f"wind {m}: {short(e)}")
     wave_vars = ["swell_wave_height", "swell_wave_period", "swell_wave_direction",
                  "wave_height", "wave_period", "wave_direction", "wind_wave_height"]
     for m in WAVE_MODELS:
@@ -354,26 +383,48 @@ def open_meteo(spots, stations, times):
                 out.setdefault("labels", {})[m] = WAVE_MODELS[m] + " (total)"
             out["waveModels"].append(m)
             out["wave"][m] = [[[r0(v) if k in (1, 2, 4, 5) else r(v) for v in s] for k, s in enumerate(a)] for a in per]
+        except OMLimit:
+            raise
         except Exception as e:
-            errors.append(f"wave {m}: {e}")
+            errors.append(f"wave {m}: {short(e)}")
     try:
         arr = om_get("https://marine-api.open-meteo.com/v1/marine", dict(common, **om_points(wave_pts), hourly="sea_level_height_msl"))
         out["tide"] = [[r(v, 2) for v in series(p.get("hourly"), "sea_level_height_msl", times)] for p in arr]
+    except OMLimit:
+        raise
     except Exception as e:
-        errors.append(f"tide model: {e}")
+        errors.append(f"tide model: {short(e)}")
     return out, at_stations
 
 
+def log_due(now):
+    """The log time (08/14/20 UTC) this run should cover, or None. A run that GitHub starts late still counts."""
+    for h in LOG_RUN_HOURS_UTC:
+        t = now.replace(hour=h, minute=0, second=0, microsecond=0)
+        if t <= now < t + dt.timedelta(hours=3):
+            return t
+    return None
+
+
+def last_logged_run():
+    path = os.path.join(DATA, "log", "forecasts.csv")
+    if not os.path.exists(path) or os.path.getsize(path) < 10:
+        return 0
+    with open(path, "rb") as f:
+        f.seek(max(0, os.path.getsize(path) - 4096))
+        last = f.read().decode("utf-8", "ignore").strip().split("\n")[-1].split(",")[0]
+    try:
+        return from_iso(last)
+    except ValueError:
+        return 0
+
+
 def log_forecasts(at_stations, stations, times, now):
-    if now.hour not in LOG_RUN_HOURS_UTC:
+    due = log_due(now)
+    if not due or last_logged_run() >= due.timestamp():
         return
     base = int(now.replace(minute=0, second=0, microsecond=0).timestamp())
     path = os.path.join(DATA, "log", "forecasts.csv")
-    if os.path.exists(path):
-        with open(path, "rb") as f:   # already logged this hour (e.g. a manual run)?
-            f.seek(max(0, os.path.getsize(path) - 4096))
-            if iso(base).encode() in f.read().split(b"\n")[-2]:
-                return
     rows = []
     for m, per in at_stations.items():
         for st, a in zip(stations, per):
@@ -487,8 +538,7 @@ def wave_name(valid, base):
     return f"HW-{valid:%Y%m%d%H}-B{base:%Y%m%d%H}-FC.nc"
 
 
-def puertos_waves(spots, now):
-    base = latest_wave_base(now)
+def puertos_waves(spots, now, base):
     log("Puertos wave run", base)
     pts = [sea_point(s) for s in spots]
     times, rows = [], [[[], [], []] for _ in spots]
@@ -626,7 +676,7 @@ def portus_reading(sid):
     return t, vals
 
 
-def buoys():
+def fetch_buoys():
     resp = requests.get(f"{PORTUS_API}/estaciones/rt/WAVE", params={"locale": "en"},
                         headers=dict(UA, Accept="application/json"), timeout=30)
     resp.raise_for_status()
@@ -663,9 +713,13 @@ def buoys():
     new = [row for row in rows if (row[1], row[0]) not in seen]
     append_csv(path, BUOY_COLS, new)
     log("buoys: +", len(new))
+
+
+def buoy_series():
+    """Last 24 h of every buoy, from the log (so it still shows when Portus is down)."""
     cut = dt.datetime.now(UTC).timestamp() - 24 * 3600
     out = {}
-    for o in old + [dict(zip(BUOY_COLS, map(str, row))) for row in new]:
+    for o in read_csv(os.path.join(DATA, "log", "buoys.csv")):
         t = from_iso(o["time_utc"])
         if t < cut:
             continue
@@ -687,16 +741,89 @@ def run(label, fn, *a):
         return fn(*a)
     except Exception as e:  # keep going: each source is independent
         log(label, "failed:", repr(e))
-        errors.append(f"{label}: {e}")
+        errors.append(f"{label}: {short(e)}")
         return None
+
+
+KEEP_HOURS = 24   # how long data from an earlier run may stand in for a failed source
+
+
+def load_previous():
+    try:
+        with open(os.path.join(DATA, "forecast.json"), encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def realign(seq, old_times, new_times):
+    """Move an hourly series from the previous run's time axis onto this run's."""
+    idx = {t: i for i, t in enumerate(old_times)}
+    return [seq[idx[t]] if t in idx else None for t in new_times]
+
+
+def carry_models(snap, prev_snap, now_ms, spot_names):
+    """Models that failed this run keep their previous values (up to KEEP_HOURS old)."""
+    if not prev_snap or [s["name"] for s in prev_snap.get("spots", [])] != spot_names:
+        return
+    old_t, asof_prev = prev_snap.get("times", []), prev_snap.get("asof", {})
+    kept = []
+    for kind, models in (("wind", WIND_MODELS), ("wave", WAVE_MODELS)):
+        have = snap[kind + "Models"]
+        for m in models:
+            if m in have or m not in prev_snap.get(kind + "Models", []):
+                continue
+            asof = asof_prev.get(m, prev_snap.get("generated", 0))
+            if now_ms - asof > KEEP_HOURS * 3600e3:
+                continue
+            snap[kind][m] = [[realign(sr, old_t, snap["times"]) for sr in a] for a in prev_snap[kind][m]]
+            snap["asof"][m] = asof
+            if m in prev_snap.get("labels", {}):
+                snap["labels"][m] = prev_snap["labels"][m]
+            kept.append(m)
+        snap[kind + "Models"] = [m for m in models if m in snap[kind]]
+    if snap.get("tide") is None and prev_snap.get("tide"):
+        asof = asof_prev.get("tide", prev_snap.get("generated", 0))
+        if now_ms - asof <= KEEP_HOURS * 3600e3:
+            snap["tide"] = [realign(sr, old_t, snap["times"]) for sr in prev_snap["tide"]]
+            snap["asof"]["tide"] = asof
+    if kept:
+        log("kept from earlier runs:", kept)
+
+
+def puertos_cached(spots, now, prev_extra):
+    """The Puertos wave model only changes twice a day: download it only when there is a new run."""
+    prev = (prev_extra or {}).get("wave")
+    same_spots = (prev_extra or {}).get("spotNames") == [s["name"] for s in spots]
+    usable = prev if prev and same_spots and now.timestamp() - prev.get("run", 0) < 36 * 3600 else None
+    try:
+        base = latest_wave_base(now)
+    except Exception as e:
+        if usable:
+            errors.append(f"Puertos waves: {short(e)} (showing the earlier run)")
+            return usable
+        raise
+    if usable and usable.get("run") == int(base.timestamp()):
+        log("Puertos wave run unchanged: reusing it")
+        return usable
+    try:
+        return puertos_waves(spots, now, base)
+    except Exception as e:
+        if usable:
+            errors.append(f"Puertos waves: {short(e)} (showing the earlier run)")
+            return usable
+        raise
 
 
 def main():
     now = dt.datetime.now(UTC)
+    now_ms = int(now.timestamp() * 1000)
     os.makedirs(os.path.join(DATA, "log"), exist_ok=True)
+    prev = load_previous()
 
     spots = run("spots", load_spots) or [{"name": n, "lat": la, "lon": lo, "facing": f, "notes": "default position"}
                                          for n, la, lo, f in DEFAULT_SPOTS]
+    names = [s["name"] for s in spots]
     run("sessions", copy_sessions)
 
     obs = (run("AEMET", aemet) or []) + (run("METAR", metar) or [])
@@ -705,20 +832,40 @@ def main():
 
     start = int(now.timestamp()) // 3600 * 3600 - 3 * 3600
     times = list(range(start, start + FORECAST_DAYS * 24 * 3600, 3600))
-    om, at_stations = run("Open-Meteo", open_meteo, spots, stations, times) or ({}, {})
-    run("forecast log", log_forecasts, at_stations, stations, times, now)
+    # The page asks Open-Meteo itself (each visitor's own address). Here it is only needed for the
+    # calibration log 3 times a day, plus a fallback copy for the page; GitHub's shared address often
+    # hits Open-Meteo's daily limit, so ask as little as possible.
+    due = log_due(now)
+    have_prev = bool((prev.get("snap") or {}).get("windModels"))
+    if (due and last_logged_run() < due.timestamp()) or not have_prev:
+        om, at_stations = open_meteo(spots, stations, times)
+        run("forecast log", log_forecasts, at_stations, stations, times, now)
+    else:
+        om, at_stations = {}, {}
+        log("Open-Meteo: not a log time, keeping the previous copy")
 
-    extra = {"spotNames": [s["name"] for s in spots]}
-    extra["wave"] = run("Puertos waves", puertos_waves, spots, now)
-    extra["tide"] = run("tide gauge", tide_gauge, now)
-    extra["buoys"] = run("buoys", buoys) or []
+    extra = {"spotNames": names}
+    extra["wave"] = run("Puertos waves", puertos_cached, spots, now, prev.get("extra"))
+    tide = run("tide gauge", tide_gauge, now)
+    if tide is None:
+        old = (prev.get("extra") or {}).get("tide")
+        if old and old.get("series") and now.timestamp() - old["series"][-1][0] < KEEP_HOURS * 3600:
+            tide = old
+    extra["tide"] = tide
+    run("buoys", fetch_buoys)
+    extra["buoys"] = buoy_series()
 
-    snap = {"generated": int(now.timestamp() * 1000), "times": times, "spots": spots,
+    snap = {"generated": now_ms, "times": times, "spots": spots,
             "labels": dict(WIND_MODELS, **WAVE_MODELS),
-            "windModels": [], "waveModels": [], "wind": {}, "wave": {}, "tide": None}
-    labels = om.pop("labels", {}) if om else {}
+            "windModels": [], "waveModels": [], "wind": {}, "wave": {}, "tide": None, "asof": {}}
+    labels = om.pop("labels", {})
     snap.update(om)
     snap["labels"].update(labels)
+    for m in snap["windModels"] + snap["waveModels"]:
+        snap["asof"][m] = now_ms
+    if snap["tide"] is not None:
+        snap["asof"]["tide"] = now_ms
+    carry_models(snap, prev.get("snap"), now_ms, names)
     snap["errors"] = errors
     with open(os.path.join(DATA, "forecast.json"), "w", encoding="utf-8") as f:
         json.dump({"snap": snap, "obs": recent_obs(all_obs), "extra": extra}, f, separators=(",", ":"), allow_nan=False)
