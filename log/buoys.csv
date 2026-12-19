@@ -1,0 +1,3 @@
+time_utc,station_id,station,lat,lon,hs_m,hmax_m,tp_s,dir,wind_kn,wind_dir
+2026-12-19T16:00Z,1414,Las Palmas Este Buoy,28.05,-15.39,0.76,1.48,12.9,34,,
+2026-12-19T16:00Z,2442,Gran Canaria Buoy,28.2,-15.8,1.99,,13.5,355,5.5,48
