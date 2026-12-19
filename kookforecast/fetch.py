@@ -64,6 +64,7 @@ LOG_RUN_HOURS_UTC = (6, 18)                 # runs that save model forecasts at 
 LOG_MAX_LEAD, LOG_STEP = 48, 3
 
 WAVE_HOURS = 72
+PUERTOS_MAX_MINUTES = 8     # time budget for the Puertos wave files
 BUOY_BOX = (27.5, -16.0, 29.8, -12.5)
 TIDE_FILE = "tidegauge_fue2/{Y}/{m}/MIR2Z_Fuerteventura_Fue2_3469_{Y}{m}{d}.nc4"
 TIDE_NAME = "Fuerteventura (Puerto del Rosario)"
@@ -388,8 +389,8 @@ def log_forecasts(at_stations, stations, times, now):
 
 # ---------------------------------------------------------------- netCDF helpers
 
-def download(path_or_url, timeout=120, tries=3):
-    """Puertos' server sometimes answers 502/503/504: retry a few times before giving up."""
+def download(path_or_url, timeout=40, tries=2):
+    """Puertos' server sometimes answers 502/503/504 or hangs: retry once, with a short timeout."""
     import time
     url = path_or_url if path_or_url.startswith("http") else THREDDS + "/" + path_or_url
     for attempt in range(tries):
@@ -403,7 +404,8 @@ def download(path_or_url, timeout=120, tries=3):
             err = RuntimeError(f"HTTP {resp.status_code}")
         except requests.RequestException as e:
             err = e
-        time.sleep(5 * (attempt + 1))
+        if attempt + 1 < tries:
+            time.sleep(5)
     raise err
 
 
@@ -474,7 +476,7 @@ def latest_wave_base(now):
     base = base.replace(hour=12 if base.hour >= 12 else 0)
     for _ in range(6):
         name = wave_name(base + dt.timedelta(hours=1), base)
-        r_ = requests.head(f"{THREDDS}/wave_regional_can/HOURLY/{name}", headers=UA, timeout=30)
+        r_ = requests.head(f"{THREDDS}/wave_regional_can/HOURLY/{name}", headers=UA, timeout=20)
         if r_.status_code == 200:
             return base
         base -= dt.timedelta(hours=12)
@@ -493,16 +495,24 @@ def puertos_waves(spots, now):
     cells = None
     start = max(base, now.replace(minute=0, second=0, microsecond=0) - dt.timedelta(hours=3))
     t = start
-    skipped = 0
+    skipped, in_a_row = 0, 0
+    deadline = dt.datetime.now(UTC) + dt.timedelta(minutes=PUERTOS_MAX_MINUTES)
     while t <= base + dt.timedelta(hours=WAVE_HOURS):
+        # A slow or failing server must not hold up the whole run: keep what we have and stop.
+        if dt.datetime.now(UTC) > deadline or in_a_row >= 4:
+            log("Puertos waves: stopping early (slow server); hours kept:", len(times))
+            if not times:
+                raise RuntimeError("Puertos server too slow or down")
+            break
         try:
             content = download(f"wave_regional_can/HOURLY/{wave_name(t, base)}")
         except Exception as e:     # one bad hour shouldn't lose the whole run
             log("Puertos wave file skipped:", wave_name(t, base), repr(e))
-            content, skipped = None, skipped + 1
+            content, skipped, in_a_row = None, skipped + 1, in_a_row + 1
         if content is None:
             t += dt.timedelta(hours=1)
             continue
+        in_a_row = 0
         ds = open_nc(content)
         try:
             # Checked against the file header: primary swell is VHM0_SW1 / VSMC_SW1 / VMDR_SW1
@@ -546,6 +556,7 @@ def tide_gauge(now):
         content = download(path)
         if content is None:
             continue
+        in_a_row = 0
         ds = open_nc(content)
         try:
             # Checked against the file header: SLEV in metres (harbour local datum), 2 Hz,
@@ -590,7 +601,7 @@ def erddap_csv(dataset, box):
     r_ = None
     for host in ("data-erddap.emodnet-physics.eu", "erddap.emodnet-physics.eu"):
         try:
-            r_ = requests.get(f"https://{host}/erddap/tabledap/{dataset}.csv?&{q}", headers=UA, timeout=120)
+            r_ = requests.get(f"https://{host}/erddap/tabledap/{dataset}.csv?&{q}", headers=UA, timeout=45)
             if r_.status_code in (200, 404):
                 break
         except requests.RequestException as e:
