@@ -343,6 +343,14 @@ def open_meteo(spots, stations, times):
             per = [[series(p.get("hourly"), v, times) for v in wave_vars] for p in arr]
             if not has_data(per):
                 raise RuntimeError("no data for this area")
+            # ECMWF's open wave data has no swell split, only total sea: use that, and say so in the label.
+            total = False
+            for a in per:
+                if not any(v is not None for v in a[0]) and any(v is not None for v in a[3]):
+                    a[0], a[1], a[2] = a[3], a[4], a[5]
+                    total = True
+            if total:
+                out.setdefault("labels", {})[m] = WAVE_MODELS[m] + " (total)"
             out["waveModels"].append(m)
             out["wave"][m] = [[[r0(v) if k in (1, 2, 4, 5) else r(v) for v in s] for k, s in enumerate(a)] for a in per]
         except Exception as e:
@@ -380,13 +388,23 @@ def log_forecasts(at_stations, stations, times, now):
 
 # ---------------------------------------------------------------- netCDF helpers
 
-def download(path_or_url, timeout=120):
+def download(path_or_url, timeout=120, tries=3):
+    """Puertos' server sometimes answers 502/503/504: retry a few times before giving up."""
+    import time
     url = path_or_url if path_or_url.startswith("http") else THREDDS + "/" + path_or_url
-    r = requests.get(url, headers=UA, timeout=timeout)
-    if r.status_code == 404:
-        return None
-    r.raise_for_status()
-    return r.content
+    for attempt in range(tries):
+        try:
+            resp = requests.get(url, headers=UA, timeout=timeout)
+            if resp.status_code == 404:
+                return None
+            if resp.status_code < 500:
+                resp.raise_for_status()
+                return resp.content
+            err = RuntimeError(f"HTTP {resp.status_code}")
+        except requests.RequestException as e:
+            err = e
+        time.sleep(5 * (attempt + 1))
+    raise err
 
 
 _nc_paths = {}   # temp file of each open dataset (an attribute on the dataset would be written into the file)
@@ -475,8 +493,13 @@ def puertos_waves(spots, now):
     cells = None
     start = max(base, now.replace(minute=0, second=0, microsecond=0) - dt.timedelta(hours=3))
     t = start
+    skipped = 0
     while t <= base + dt.timedelta(hours=WAVE_HOURS):
-        content = download(f"wave_regional_can/HOURLY/{wave_name(t, base)}")
+        try:
+            content = download(f"wave_regional_can/HOURLY/{wave_name(t, base)}")
+        except Exception as e:     # one bad hour shouldn't lose the whole run
+            log("Puertos wave file skipped:", wave_name(t, base), repr(e))
+            content, skipped = None, skipped + 1
         if content is None:
             t += dt.timedelta(hours=1)
             continue
@@ -509,6 +532,8 @@ def puertos_waves(spots, now):
         t += dt.timedelta(hours=1)
     if not times:
         raise RuntimeError("Puertos wave files not readable")
+    if skipped:
+        log("Puertos wave hours skipped:", skipped)
     return {"model": "Puertos del Estado", "run": int(base.timestamp()), "times": times, "spots": rows}
 
 
@@ -648,7 +673,9 @@ def main():
     snap = {"generated": int(now.timestamp() * 1000), "times": times, "spots": spots,
             "labels": dict(WIND_MODELS, **WAVE_MODELS),
             "windModels": [], "waveModels": [], "wind": {}, "wave": {}, "tide": None}
+    labels = om.pop("labels", {}) if om else {}
     snap.update(om)
+    snap["labels"].update(labels)
     snap["errors"] = errors
     with open(os.path.join(DATA, "forecast.json"), "w", encoding="utf-8") as f:
         json.dump({"snap": snap, "obs": recent_obs(all_obs), "extra": extra}, f, separators=(",", ":"), allow_nan=False)
