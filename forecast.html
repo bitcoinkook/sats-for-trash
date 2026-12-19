@@ -211,11 +211,11 @@ const TXT = {
   en: { loading: 'Loading…', nodata: 'No data yet: run the Kook Forecast workflow in the Actions tab.',
         fail: 'Could not load data: ', updated: 'Updated', ago: 'ago', wm: 'wind models', vm: 'wave models', skipped: 'Skipped: ',
         nearest: 'nearest to', gusts: 'gusts', modelsNow: 'Models at {s} now:', noLive: 'No live readings yet. Add your AEMET key as a repo secret; airport METARs arrive with the next run.',
-        hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Swell · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', rising: 'rising', falling: 'falling', buoy: 'Buoy', waves: 'waves', locale: 'en-GB' },
+        hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Swell · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', vsMid: 'vs mid-tide', rising: 'rising', falling: 'falling', buoy: 'Buoy', waves: 'waves', locale: 'en-GB' },
   es: { loading: 'Cargando…', nodata: 'Aún no hay datos: ejecuta el workflow Kook Forecast en la pestaña Actions.',
         fail: 'No se pudieron cargar los datos: ', updated: 'Actualizado hace', ago: '', wm: 'modelos de viento', vm: 'modelos de olas', skipped: 'Omitidos: ',
         nearest: 'más cercanas a', gusts: 'rachas', modelsNow: 'Modelos en {s} ahora:', noLive: 'Aún no hay lecturas en directo. Añade tu clave de AEMET como secreto del repo; los METAR llegan en la próxima ejecución.',
-        hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Swell · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', rising: 'subiendo', falling: 'bajando', buoy: 'Boya', waves: 'olas', locale: 'es-ES' }
+        hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Swell · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', vsMid: 'sobre marea media', rising: 'subiendo', falling: 'bajando', buoy: 'Boya', waves: 'olas', locale: 'es-ES' }
 };
 const t = k => TXT[currentLang][k];
 
@@ -411,9 +411,11 @@ function extraLive(sp, nowS) {
     const sl = tg.series.filter((p, i) => i % 6 === 0).slice(-24);
     const lo = Math.min(...sl.map(p => p[1])), hi = Math.max(...sl.map(p => p[1]));
     const bars = sl.map(p => '<i style="background:rgba(11,92,158,' + (0.15 + 0.6 * (p[1] - lo) / ((hi - lo) || 1)).toFixed(2) + ')"></i>').join('');
+    // The gauge measures from the harbour's own zero: show it against its 24 h mean (≈ mid-tide)
+    const mid = tg.series.reduce((a, p) => a + p[1], 0) / tg.series.length, rel = last[1] - mid;
     out += '<div class="kf-st"><div class="top"><span>' + esc(t('tideGauge')) + ' · ' + esc(tg.name) + '</span><span>' +
       dist(sp, tg).toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
-      '<div class="now"><b>' + last[1].toFixed(2) + '</b><span>m · ' + trend + '</span></div><div class="kf-spark">' + bars + '</div></div>';
+      '<div class="now"><b>' + (rel >= 0 ? '+' : '−') + Math.abs(rel).toFixed(2) + '</b><span>m ' + esc(t('vsMid')) + ' · ' + trend + '</span></div><div class="kf-spark">' + bars + '</div></div>';
   }
   (X.buoys || []).filter(b => b.series && b.series.length)
     .map(b => Object.assign({ km: dist(sp, b) }, b)).sort((a, b) => a.km - b.km).slice(0, 2).forEach(b => {
