@@ -9,13 +9,14 @@ Fetches:
   - Open-Meteo wind models, wave models and modelled tide, per spot
   - Live wind: AEMET stations (env AEMET_API_KEY) and airport METARs
   - Puertos del Estado Canary Islands wave model, Fuerteventura tide gauge
-  - Wave buoys near the eastern Canaries (EMODnet Physics)
+  - Wave buoys near the eastern Canaries (Puertos del Estado, Portus)
 
 Writes into the data folder (published to the kook-data branch by the workflow):
   forecast.json            everything the page shows
   log/observations.csv     every station reading, appended
   log/forecasts.csv        model forecasts at the stations, twice a day (for calibration)
   log/sessions.csv         copy of the Sessions tab
+  log/buoys.csv            every buoy reading, appended
 Each source is independent: if one fails, the rest is still written and the error is listed.
 """
 import csv
@@ -65,7 +66,6 @@ LOG_MAX_LEAD, LOG_STEP = 48, 3
 
 WAVE_HOURS = 72
 PUERTOS_MAX_MINUTES = 8     # time budget for the Puertos wave files
-BUOY_BOX = (27.5, -16.0, 29.8, -12.5)
 TIDE_FILE = "tidegauge_fue2/{Y}/{m}/MIR2Z_Fuerteventura_Fue2_3469_{Y}{m}{d}.nc4"
 TIDE_NAME = "Fuerteventura (Puerto del Rosario)"
 TIDE_POS = (28.49, -13.86)
@@ -592,57 +592,89 @@ def tide_gauge(now):
     return {"name": TIDE_NAME, "lat": TIDE_POS[0], "lon": TIDE_POS[1], "src": "Puertos del Estado", "series": out}
 
 
-# ---------------------------------------------------------------- buoys (EMODnet Physics ERDDAP)
+# ---------------------------------------------------------------- buoys (Puertos del Estado, Portus)
+# Portus' own web-app API: not documented, so it may change without notice. Format checked against
+# the code and test data of an open-source project that reads it (github.com/michaelnisi/patrol).
 
-def erddap_csv(dataset, box):
-    s, w, n, e = box
-    q = "&".join(urllib.parse.quote(c, safe="=&") for c in [
-        f"latitude>={s}", f"latitude<={n}", f"longitude>={w}", f"longitude<={e}", "time>=now-1day"])
-    r_ = None
-    for host in ("data-erddap.emodnet-physics.eu", "erddap.emodnet-physics.eu"):
+PORTUS_API = "https://portus.puertos.es/portussvr/api"
+BUOY_CENTRE = (28.72, -13.90)        # north Fuerteventura
+BUOY_MAX_KM = 200
+BUOY_MAX = 6
+BUOY_COLS = ["time_utc", "station_id", "station", "lat", "lon", "hs_m", "hmax_m", "tp_s", "dir", "wind_kn", "wind_dir"]
+
+
+def km(a, b):
+    la1, lo1, la2, lo2 = map(math.radians, (a[0], a[1], b[0], b[1]))
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 12742 * math.asin(math.sqrt(h))
+
+
+def portus_reading(sid):
+    resp = requests.post(f"{PORTUS_API}/lastData/station/{sid}", params={"locale": "en"}, json=["WAVE", "WIND"],
+                         headers=dict(UA, Accept="application/json"), timeout=30)
+    resp.raise_for_status()
+    j = resp.json()
+    vals = {}
+    for d in j.get("datos", []):
+        if d.get("valor") is None or d.get("averia") or not d.get("factor"):
+            continue
         try:
-            r_ = requests.get(f"https://{host}/erddap/tabledap/{dataset}.csv?&{q}", headers=UA, timeout=45)
-            if r_.status_code in (200, 404):
-                break
-        except requests.RequestException as e:
-            log("buoys:", host, repr(e))
-    if r_ is None:
-        raise RuntimeError("EMODnet ERDDAP unreachable")
-    if r_.status_code == 404 or "no matching results" in r_.text:
-        return []
-    r_.raise_for_status()
-    lines = r_.text.splitlines()
-    if len(lines) < 3:
-        return []
-    import csv
-    head = next(csv.reader([lines[0]]))
-    return [dict(zip(head, row)) for row in csv.reader(lines[2:])]
+            vals[d["nombreColumna"]] = float(d["valor"]) / float(d["factor"])
+        except (TypeError, ValueError, KeyError):
+            pass
+    t = dt.datetime.strptime(j["fecha"][:19], "%Y-%m-%d %H:%M:%S").replace(tzinfo=UTC).timestamp()
+    return t, vals
 
 
 def buoys():
-    rows = erddap_csv("ERD_EP_TS_VGHS_NRT", BUOY_BOX)
-    if not rows:
-        return []
-    keys = rows[0].keys()
-    pk = next((k for k in keys if k.lower() in ("platformcode", "platform_code", "platform_id")), None)
-    vk = next((k for k in keys if k.upper() == "VGHS"), None) or \
-        next((k for k in keys if k.upper().startswith("VGHS") and not k.upper().endswith("QC")), None)
-    qk = next((k for k in keys if k.upper() in ("VGHS_QC", "VGHS_QC_FLAG")), None)
-    log("buoy columns:", list(keys))
-    if not pk or not vk:
-        raise RuntimeError("unexpected buoy columns: " + ", ".join(keys))
-    out = {}
-    for row in rows:
+    resp = requests.get(f"{PORTUS_API}/estaciones/rt/WAVE", params={"locale": "en"},
+                        headers=dict(UA, Accept="application/json"), timeout=30)
+    resp.raise_for_status()
+    near = []
+    for st in resp.json():
         try:
-            t = dt.datetime.fromisoformat(row["time"].replace("Z", "+00:00")).timestamp()
-            v = float(row[vk])
-        except (ValueError, KeyError):
+            d = km(BUOY_CENTRE, (st["latitud"], st["longitud"]))
+        except (KeyError, TypeError):
             continue
-        if not np.isfinite(v) or (qk and row.get(qk) not in ("1", "1.0", "")):
+        if st.get("disponible") and d <= BUOY_MAX_KM:
+            near.append((d, st))
+    near.sort(key=lambda x: x[0])
+    log("Portus buoys within", BUOY_MAX_KM, "km:", [(st["nombre"], round(d)) for d, st in near])
+    rows, failed = [], 0
+    for d, st in near[:BUOY_MAX]:
+        try:
+            t, v = portus_reading(st["id"])
+        except Exception as e:
+            log("buoy", st["id"], "failed:", repr(e))
+            failed += 1
             continue
-        b = out.setdefault(row[pk], {"id": row[pk], "lat": float(row["latitude"]), "lon": float(row["longitude"]),
-                                     "src": "EMODnet", "series": []})
-        b["series"].append([int(t), round(v, 2)])
+        if "hm0" not in v:
+            continue
+        rows.append([iso(t), str(st["id"]), st["nombre"], st["latitud"], st["longitud"], r(v["hm0"], 2),
+                     r(v["hmax"], 2) if "hmax" in v else "", r(v["tp"]) if "tp" in v else "",
+                     r0(v["dmd"]) if "dmd" in v else "",
+                     r(v["vv_md"] * KN_PER_MS) if "vv_md" in v else "", r0(v["dv_md"]) if "dv_md" in v else ""])
+    if near and not rows and failed:
+        raise RuntimeError("no buoy reading could be fetched")
+    # Each run gets only the latest reading, so keep them all in the log and show the last 24 h from there.
+    path = os.path.join(DATA, "log", "buoys.csv")
+    old = read_csv(path)
+    seen = {(o["station_id"], o["time_utc"]) for o in old}
+    new = [row for row in rows if (row[1], row[0]) not in seen]
+    append_csv(path, BUOY_COLS, new)
+    log("buoys: +", len(new))
+    cut = dt.datetime.now(UTC).timestamp() - 24 * 3600
+    out = {}
+    for o in old + [dict(zip(BUOY_COLS, map(str, row))) for row in new]:
+        t = from_iso(o["time_utc"])
+        if t < cut:
+            continue
+        b = out.setdefault(o["station_id"], {"id": o["station"], "lat": num(o["lat"]), "lon": num(o["lon"]),
+                                             "src": "Puertos del Estado", "series": []})
+        def n(k):
+            v = num(o[k]) if o.get(k) else float("nan")
+            return v if np.isfinite(v) else None
+        b["series"].append([int(t), n("hs_m"), n("tp_s"), n("dir"), n("wind_kn"), n("wind_dir")])
     for b in out.values():
         b["series"].sort()
     return list(out.values())
