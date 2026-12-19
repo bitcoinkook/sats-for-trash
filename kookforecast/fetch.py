@@ -1,0 +1,655 @@
+"""
+Kook Forecast: data fetcher, run by GitHub Actions every 3 hours.
+
+Reads (only things Bob types by hand live in Google Sheets):
+  - Spots tab    (published CSV, env KOOK_SPOTS_CSV)     name, lat, lon, facing, notes
+  - Sessions tab (published CSV, env KOOK_SESSIONS_CSV)  copied into the log as-is
+
+Fetches:
+  - Open-Meteo wind models, wave models and modelled tide, per spot
+  - Live wind: AEMET stations (env AEMET_API_KEY) and airport METARs
+  - Puertos del Estado Canary Islands wave model, Fuerteventura tide gauge
+  - Wave buoys near the eastern Canaries (EMODnet Physics)
+
+Writes into the data folder (published to the kook-data branch by the workflow):
+  forecast.json            everything the page shows
+  log/observations.csv     every station reading, appended
+  log/forecasts.csv        model forecasts at the stations, twice a day (for calibration)
+  log/sessions.csv         copy of the Sessions tab
+Each source is independent: if one fails, the rest is still written and the error is listed.
+"""
+import csv
+import datetime as dt
+import io
+import json
+import math
+import os
+import sys
+import tempfile
+import urllib.parse
+
+import numpy as np
+import requests
+
+DATA = os.environ.get("KOOK_DATA_DIR") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
+UA = {"User-Agent": "KookForecast (satsfortrash.com)"}
+UTC = dt.timezone.utc
+THREDDS = "https://opendap.puertos.es/thredds/fileServer"
+
+FORECAST_DAYS = 7
+KN_PER_MS = 1.943844
+
+# Open-Meteo ids, checked against Open-Meteo's source code.
+# DWD EWAM is left out: its grid starts at 30°N, north of the Canaries.
+WIND_MODELS = {
+    "ecmwf_ifs025": "ECMWF",
+    "ecmwf_aifs025_single": "ECMWF AI",
+    "gfs_seamless": "GFS",
+    "icon_seamless": "ICON",
+    "meteofrance_seamless": "Météo-France",
+    "ukmo_seamless": "UK Met",
+}
+WAVE_MODELS = {
+    "best_match": "Best match",
+    "ecmwf_wam01": "ECMWF WAM",
+    "meteofrance_wave": "MF wave",
+    "ncep_gfswave016": "GFS wave",
+}
+
+AEMET_EXTRA_IDS = ["C249I"]                 # Fuerteventura airport, always included
+OBS_BOX = (28.55, -14.20, 29.00, -13.40)    # AEMET stations in this box: south, west, north, east
+METAR_IDS = "GCFV,GCRR"                     # Fuerteventura and Lanzarote airports
+LOG_RUN_HOURS_UTC = (6, 18)                 # runs that save model forecasts at the stations
+LOG_MAX_LEAD, LOG_STEP = 48, 3
+
+WAVE_HOURS = 72
+BUOY_BOX = (27.5, -16.0, 29.8, -12.5)
+TIDE_FILE = "tidegauge_fue2/{Y}/{m}/MIR2Z_Fuerteventura_Fue2_3469_{Y}{m}{d}.nc4"
+TIDE_NAME = "Fuerteventura (Puerto del Rosario)"
+TIDE_POS = (28.49, -13.86)
+
+# Used until the Spots tab is published. Positions are approximate.
+DEFAULT_SPOTS = [
+    ("El Burro", 28.7060, -13.8365, 80), ("Bunker", 28.7290, -13.8520, 30),
+    ("Muelle", 28.7395, -13.8645, 20), ("Bristol", 28.7440, -13.8790, 350),
+    ("Mejillones", 28.7520, -13.9030, 0), ("Caleta outside", 28.7480, -13.9180, 0),
+    ("Majanicho", 28.7445, -13.9370, 0), ("El Hierro", 28.7440, -13.9580, 345),
+    ("Esquinzo", 28.7250, -14.0000, 300), ("Cotillo playa", 28.6800, -14.0130, 270),
+]
+
+OBS_COLS = ["time_utc", "source", "station_id", "station", "lat", "lon", "wind_kn", "gust_kn", "dir"]
+FC_COLS = ["run_utc", "model", "source", "station_id", "valid_utc", "lead_h", "wind_kn", "gust_kn", "dir"]
+
+errors = []
+
+
+def log(*a):
+    print(*a, file=sys.stderr, flush=True)
+
+
+def num(v):
+    try:
+        return float(str(v).strip().replace(",", "."))
+    except ValueError:
+        return float("nan")
+
+
+def iso(ts):
+    return dt.datetime.fromtimestamp(ts, UTC).strftime("%Y-%m-%dT%H:%MZ")
+
+
+def from_iso(s):
+    return dt.datetime.strptime(s, "%Y-%m-%dT%H:%MZ").replace(tzinfo=UTC).timestamp()
+
+
+def r0(x):
+    return None if x is None or not np.isfinite(x) else int(round(float(x)))
+
+
+def r(x, n=1):
+    return None if x is None or not np.isfinite(x) else round(float(x), n)
+
+
+# ---------------------------------------------------------------- Google Sheet (hand-filled)
+
+def sheet_csv(url):
+    resp = requests.get(url, headers=UA, timeout=60)
+    resp.raise_for_status()
+    resp.encoding = "utf-8"
+    text = resp.text
+    if text.lstrip().startswith("<"):
+        raise RuntimeError("the link returned a web page, not CSV: publish the tab as CSV")
+    return list(csv.reader(io.StringIO(text)))
+
+
+def load_spots():
+    url = os.environ.get("KOOK_SPOTS_CSV", "").strip()
+    if not url:
+        log("KOOK_SPOTS_CSV not set: using default spots")
+        return [{"name": n, "lat": la, "lon": lo, "facing": f, "notes": "default position"} for n, la, lo, f in DEFAULT_SPOTS]
+    rows = sheet_csv(url)
+    head = [h.strip().lower() for h in rows[0]]
+
+    def col(*names):
+        for n in names:
+            for i, h in enumerate(head):
+                if h.startswith(n):
+                    return i
+        return None
+    iN, iLa, iLo, iF, iNo = col("name", "spot", "nombre"), col("lat"), col("lon"), col("facing", "orient"), col("notes", "notas")
+    if None in (iN, iLa, iLo):
+        raise RuntimeError("Spots tab needs Name, Lat, Lon columns; found: " + ", ".join(rows[0]))
+    spots = []
+    for row in rows[1:]:
+        row += [""] * (len(head) - len(row))
+        la, lo = num(row[iLa]), num(row[iLo])
+        if not row[iN].strip() or not (np.isfinite(la) and np.isfinite(lo)):
+            continue
+        f = num(row[iF]) if iF is not None else float("nan")
+        spots.append({"name": row[iN].strip(), "lat": la, "lon": lo,
+                      "facing": f if np.isfinite(f) else None,
+                      "notes": row[iNo].strip() if iNo is not None else ""})
+    if not spots:
+        raise RuntimeError("no valid rows in the Spots tab")
+    return spots
+
+
+def copy_sessions():
+    url = os.environ.get("KOOK_SESSIONS_CSV", "").strip()
+    if not url:
+        return
+    rows = sheet_csv(url)
+    os.makedirs(os.path.join(DATA, "log"), exist_ok=True)
+    with open(os.path.join(DATA, "log", "sessions.csv"), "w", newline="", encoding="utf-8") as f:
+        csv.writer(f).writerows(rows)
+    log("sessions copied:", max(0, len(rows) - 1))
+
+
+def sea_point(s):
+    """~4 km out to sea along the spot's facing: wave models need open water."""
+    if s.get("facing") is None:
+        return s["lat"], s["lon"]
+    a = math.radians(s["facing"])
+    d = 0.035
+    return s["lat"] + d * math.cos(a), s["lon"] + d * math.sin(a) / math.cos(math.radians(s["lat"]))
+
+
+# ---------------------------------------------------------------- live observations
+
+def aemet():
+    key = os.environ.get("AEMET_API_KEY", "").strip()
+    if not key:
+        log("AEMET_API_KEY not set: skipping AEMET stations")
+        return []
+    r1 = requests.get("https://opendata.aemet.es/opendata/api/observacion/convencional/todas",
+                      params={"api_key": key}, headers=UA, timeout=60)
+    j1 = r1.json()
+    if not j1.get("datos"):
+        raise RuntimeError(f"{j1.get('descripcion', 'no data')} (HTTP {r1.status_code})")
+    r2 = requests.get(j1["datos"], headers=UA, timeout=120)
+    data = json.loads(r2.content.decode("iso-8859-15"))
+    s, w, n, e = OBS_BOX
+    out = []
+    for o in data:
+        inbox = s <= o.get("lat", 0) <= n and w <= o.get("lon", 0) <= e
+        if not (inbox or o.get("idema") in AEMET_EXTRA_IDS) or o.get("vv") is None:
+            continue
+        t = str(o["fint"])
+        if len(t) >= 5 and t[-5] in "+-" and t[-4:].isdigit():
+            t = t[:-2] + ":" + t[-2:]
+        elif not t.endswith("Z") and "+" not in t[10:]:
+            t += "+00:00"
+        out.append({"t": dt.datetime.fromisoformat(t.replace("Z", "+00:00")).timestamp(), "src": "AEMET",
+                    "id": o["idema"], "name": o.get("ubi", o["idema"]), "lat": o["lat"], "lon": o["lon"],
+                    "kn": o["vv"] * KN_PER_MS,              # AEMET vv / vmax are m/s
+                    "gust": o["vmax"] * KN_PER_MS if o.get("vmax") is not None else None,
+                    "dir": o.get("dv")})
+    return out
+
+
+def metar():
+    resp = None
+    for url in (f"https://aviationweather.gov/api/data/metar?format=json&hours=6&ids={METAR_IDS}",
+                f"https://aviationweather.gov/api/site/metar?format=json&ids={METAR_IDS}"):
+        resp = requests.get(url, headers=UA, timeout=60)
+        if resp.status_code in (200, 204):
+            break
+    if resp.status_code == 204 or not resp.text.strip():
+        return []
+    resp.raise_for_status()
+    return [{"t": float(o["obsTime"]), "src": "METAR", "id": o["icaoId"], "name": o.get("name") or o["icaoId"],
+             "lat": o["lat"], "lon": o["lon"], "kn": o["wspd"], "gust": o.get("wgst"),
+             "dir": o["wdir"] if isinstance(o.get("wdir"), (int, float)) else None}
+            for o in resp.json() if o.get("wspd") is not None]
+
+
+def read_csv(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+
+def append_csv(path, cols, rows):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    new = not os.path.exists(path)
+    with open(path, "a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(cols)
+        w.writerows(rows)
+
+
+def save_observations(obs):
+    path = os.path.join(DATA, "log", "observations.csv")
+    old = read_csv(path)
+    seen = {(o["source"], o["station_id"], o["time_utc"]) for o in old}
+    rows = []
+    for o in sorted(obs, key=lambda o: o["t"]):
+        k = (o["src"], o["id"], iso(o["t"]))
+        if k in seen or not np.isfinite(o["kn"]):
+            continue
+        seen.add(k)
+        rows.append([k[2], o["src"], o["id"], o["name"], o["lat"], o["lon"], r(o["kn"]),
+                     "" if o["gust"] is None else r(o["gust"]), "" if o["dir"] is None else o["dir"]])
+    append_csv(path, OBS_COLS, rows)
+    log("observations: +", len(rows))
+    return old + [dict(zip(OBS_COLS, map(str, row))) for row in rows]
+
+
+def recent_obs(all_rows, hours=36):
+    cut = dt.datetime.now(UTC).timestamp() - hours * 3600
+    groups = {}
+    for o in all_rows:
+        t = from_iso(o["time_utc"])
+        if t < cut:
+            continue
+        g = groups.setdefault((o["source"], o["station_id"]), {
+            "src": o["source"], "id": o["station_id"], "name": o["station"],
+            "lat": num(o["lat"]), "lon": num(o["lon"]), "series": []})
+        g["series"].append([int(t), num(o["wind_kn"]),
+                            num(o["gust_kn"]) if o["gust_kn"] else None, num(o["dir"]) if o["dir"] else None])
+    for g in groups.values():
+        g["series"].sort()
+    return list(groups.values())
+
+
+def stations_from(all_rows, days=7):
+    cut = dt.datetime.now(UTC).timestamp() - days * 86400
+    st = {}
+    for o in all_rows:
+        if from_iso(o["time_utc"]) >= cut:
+            st[(o["source"], o["station_id"])] = {"src": o["source"], "id": o["station_id"],
+                                                  "lat": num(o["lat"]), "lon": num(o["lon"])}
+    return [s for s in st.values() if np.isfinite(s["lat"]) and np.isfinite(s["lon"])]
+
+
+# ---------------------------------------------------------------- Open-Meteo
+
+def om_points(pts):
+    return {"latitude": ",".join(f"{p[0]:.4f}" for p in pts), "longitude": ",".join(f"{p[1]:.4f}" for p in pts)}
+
+
+def om_get(url, params):
+    resp = requests.get(url, params=params, headers=UA, timeout=90)
+    j = resp.json()
+    if resp.status_code != 200 or (isinstance(j, dict) and j.get("error")):
+        raise RuntimeError(j.get("reason") if isinstance(j, dict) else f"HTTP {resp.status_code}")
+    return j if isinstance(j, list) else [j]
+
+
+def series(hourly, name, times):
+    if not hourly or "time" not in hourly:
+        return [None] * len(times)
+    s = hourly.get(name)
+    if s is None:
+        k = next((k for k in hourly if k.startswith(name + "_")), None)
+        s = hourly.get(k) if k else None
+    if s is None:
+        return [None] * len(times)
+    idx = {t: i for i, t in enumerate(hourly["time"])}
+    return [s[idx[t]] if t in idx else None for t in times]
+
+
+def has_data(per):
+    return any(v is not None for a in per for s in a for v in s)
+
+
+def open_meteo(spots, stations, times):
+    wind_pts = [(s["lat"], s["lon"]) for s in spots] + [(s["lat"], s["lon"]) for s in stations]
+    wave_pts = [sea_point(s) for s in spots]
+    common = {"timeformat": "unixtime", "forecast_days": FORECAST_DAYS + 1}
+    out = {"windModels": [], "waveModels": [], "wind": {}, "wave": {}, "tide": None}
+    at_stations = {}
+    for m in WIND_MODELS:
+        try:
+            arr = om_get("https://api.open-meteo.com/v1/forecast", dict(common, **om_points(wind_pts), models=m,
+                         hourly="wind_speed_10m,wind_gusts_10m,wind_direction_10m", wind_speed_unit="kn"))
+            per = [[series(p.get("hourly"), v, times) for v in ("wind_speed_10m", "wind_gusts_10m", "wind_direction_10m")] for p in arr]
+            if not has_data(per[:len(spots)]):
+                raise RuntimeError("no data for this area")
+            out["windModels"].append(m)
+            out["wind"][m] = [[[r0(v) for v in s] for s in a] for a in per[:len(spots)]]
+            at_stations[m] = per[len(spots):]
+        except Exception as e:
+            errors.append(f"wind {m}: {e}")
+    wave_vars = ["swell_wave_height", "swell_wave_period", "swell_wave_direction",
+                 "wave_height", "wave_period", "wave_direction", "wind_wave_height"]
+    for m in WAVE_MODELS:
+        try:
+            arr = om_get("https://marine-api.open-meteo.com/v1/marine", dict(common, **om_points(wave_pts), models=m,
+                         hourly=",".join(wave_vars)))
+            per = [[series(p.get("hourly"), v, times) for v in wave_vars] for p in arr]
+            if not has_data(per):
+                raise RuntimeError("no data for this area")
+            out["waveModels"].append(m)
+            out["wave"][m] = [[[r0(v) if k in (1, 2, 4, 5) else r(v) for v in s] for k, s in enumerate(a)] for a in per]
+        except Exception as e:
+            errors.append(f"wave {m}: {e}")
+    try:
+        arr = om_get("https://marine-api.open-meteo.com/v1/marine", dict(common, **om_points(wave_pts), hourly="sea_level_height_msl"))
+        out["tide"] = [[r(v, 2) for v in series(p.get("hourly"), "sea_level_height_msl", times)] for p in arr]
+    except Exception as e:
+        errors.append(f"tide model: {e}")
+    return out, at_stations
+
+
+def log_forecasts(at_stations, stations, times, now):
+    if now.hour not in LOG_RUN_HOURS_UTC:
+        return
+    base = int(now.replace(minute=0, second=0, microsecond=0).timestamp())
+    path = os.path.join(DATA, "log", "forecasts.csv")
+    if os.path.exists(path):
+        with open(path, "rb") as f:   # already logged this hour (e.g. a manual run)?
+            f.seek(max(0, os.path.getsize(path) - 4096))
+            if iso(base).encode() in f.read().split(b"\n")[-2]:
+                return
+    rows = []
+    for m, per in at_stations.items():
+        for st, a in zip(stations, per):
+            for k, t in enumerate(times):
+                lead = (t - base) // 3600
+                if lead < 0 or lead > LOG_MAX_LEAD or lead % LOG_STEP or a[0][k] is None:
+                    continue
+                rows.append([iso(base), m, st["src"], st["id"], iso(t), lead, r(a[0][k]),
+                             "" if a[1][k] is None else r(a[1][k]), "" if a[2][k] is None else r0(a[2][k])])
+    append_csv(path, FC_COLS, rows)
+    log("forecast log: +", len(rows))
+
+
+# ---------------------------------------------------------------- netCDF helpers
+
+def download(path_or_url, timeout=120):
+    url = path_or_url if path_or_url.startswith("http") else THREDDS + "/" + path_or_url
+    r = requests.get(url, headers=UA, timeout=timeout)
+    if r.status_code == 404:
+        return None
+    r.raise_for_status()
+    return r.content
+
+
+def open_nc(content):
+    from netCDF4 import Dataset
+    f = tempfile.NamedTemporaryFile(suffix=".nc", delete=False)
+    f.write(content)
+    f.close()
+    ds = Dataset(f.name)
+    ds._kf_path = f.name
+    return ds
+
+
+def close_nc(ds):
+    path = getattr(ds, "_kf_path", None)
+    ds.close()
+    if path:
+        os.unlink(path)
+
+
+def find_var(ds, standard_names=(), names=()):
+    for v in ds.variables.values():
+        if getattr(v, "standard_name", None) in standard_names:
+            return v
+    low = {k.lower(): v for k, v in ds.variables.items()}
+    for n in names:
+        if n.lower() in low:
+            return low[n.lower()]
+    return None
+
+
+def coords(ds):
+    lat = find_var(ds, ("latitude",), ("latitude", "lat", "nav_lat"))
+    lon = find_var(ds, ("longitude",), ("longitude", "lon", "nav_lon"))
+    if lat is None or lon is None:
+        raise RuntimeError("no lat/lon in file; variables: " + ", ".join(ds.variables))
+    la, lo = np.asarray(lat[:], float), np.asarray(lon[:], float)
+    if la.ndim == 1 and lo.ndim == 1:
+        lo, la = np.meshgrid(lo, la)
+    return la, lo
+
+
+def field(v):
+    """2-D (lat, lon) array of the first time step, NaN where masked."""
+    a = np.ma.filled(np.ma.asarray(v[:], dtype=float), np.nan)
+    while a.ndim > 2:
+        a = a[0]
+    return a
+
+
+def nearest_valid(la, lo, valid, lat, lon):
+    d = (la - lat) ** 2 + ((lo - lon) * math.cos(math.radians(lat))) ** 2
+    d = np.where(valid, d, np.inf)
+    i = int(np.argmin(d))
+    if not np.isfinite(d.flat[i]):
+        return None
+    return np.unravel_index(i, la.shape)
+
+
+# ---------------------------------------------------------------- Puertos regional wave model
+
+def latest_wave_base(now):
+    """Newest run (00 or 12 UTC) whose first forecast hour is already on the server."""
+    base = now.replace(minute=0, second=0, microsecond=0)
+    base = base.replace(hour=12 if base.hour >= 12 else 0)
+    for _ in range(6):
+        name = wave_name(base + dt.timedelta(hours=1), base)
+        r_ = requests.head(f"{THREDDS}/wave_regional_can/HOURLY/{name}", headers=UA, timeout=30)
+        if r_.status_code == 200:
+            return base
+        base -= dt.timedelta(hours=12)
+    raise RuntimeError("no recent Puertos wave run found")
+
+
+def wave_name(valid, base):
+    return f"HW-{valid:%Y%m%d%H}-B{base:%Y%m%d%H}-FC.nc"
+
+
+def puertos_waves(spots, now):
+    base = latest_wave_base(now)
+    log("Puertos wave run", base)
+    pts = [sea_point(s) for s in spots]
+    times, rows = [], [[[], [], []] for _ in spots]
+    cells = None
+    start = max(base, now.replace(minute=0, second=0, microsecond=0) - dt.timedelta(hours=3))
+    t = start
+    while t <= base + dt.timedelta(hours=WAVE_HOURS):
+        content = download(f"wave_regional_can/HOURLY/{wave_name(t, base)}")
+        if content is None:
+            t += dt.timedelta(hours=1)
+            continue
+        ds = open_nc(content)
+        try:
+            # Checked against the file header: primary swell is VHM0_SW1 / VSMC_SW1 / VMDR_SW1
+            # (same meaning as the other swell rows); fall back to total sea if a file lacks it.
+            hs = find_var(ds, ("sea_surface_primary_swell_significant_wave_height",), ("VHM0_SW1",)) \
+                or find_var(ds, ("sea_surface_spectral_significant_wave_height",), ("VHM0",))
+            tp = find_var(ds, ("sea_surface_primary_swell_mean_period_spectral_second_frequency_moment",), ("VSMC_SW1",)) \
+                or find_var(ds, ("sea_surface_wave_period_at_spectral_density_maximum",), ("VTPK",))
+            di = find_var(ds, ("sea_surface_primary_swell_from_mean_direction",), ("VMDR_SW1",)) \
+                or find_var(ds, ("sea_surface_wave_from_mean_direction",), ("VMDR",))
+            if hs is None:
+                raise RuntimeError("no wave height variable; variables: " + ", ".join(ds.variables))
+            H = field(hs)
+            if cells is None:
+                la, lo = coords(ds)
+                cells = [nearest_valid(la, lo, np.isfinite(H), p[0], p[1]) for p in pts]
+                log("wave variables:", [v.name for v in (hs, tp, di) if v is not None])
+            P = field(tp) if tp is not None else None
+            D = field(di) if di is not None else None
+            times.append(int(t.timestamp()))
+            for i, c in enumerate(cells):
+                rows[i][0].append(r(H[c]) if c else None)
+                rows[i][1].append(r(P[c], 0) if c and P is not None else None)
+                rows[i][2].append(r(D[c], 0) if c and D is not None else None)
+        finally:
+            close_nc(ds)
+        t += dt.timedelta(hours=1)
+    if not times:
+        raise RuntimeError("Puertos wave files not readable")
+    return {"model": "Puertos del Estado", "run": int(base.timestamp()), "times": times, "spots": rows}
+
+
+# ---------------------------------------------------------------- tide gauge
+
+def tide_gauge(now):
+    series = []
+    for day in (now - dt.timedelta(days=1), now):
+        path = TIDE_FILE.format(Y=f"{day:%Y}", m=f"{day:%m}", d=f"{day:%d}")
+        content = download(path)
+        if content is None:
+            continue
+        ds = open_nc(content)
+        try:
+            # Checked against the file header: SLEV in metres (harbour local datum), 2 Hz,
+            # TIME in days since 1950, SLEV_QC = 1 for good data.
+            lvl = find_var(ds, ("sea_surface_height_above_sea_level",), ("SLEV",))
+            tv = find_var(ds, ("time",), ("TIME", "time"))
+            qc = ds.variables.get("SLEV_QC")
+            if lvl is None or tv is None:
+                raise RuntimeError("tide file variables: " + ", ".join(ds.variables))
+            from netCDF4 import num2date
+            ts = num2date(tv[:], tv.units, getattr(tv, "calendar", "standard"),
+                          only_use_cftime_datetimes=False, only_use_python_datetimes=True)
+            vals = np.ma.filled(np.ma.asarray(lvl[:], dtype=float), np.nan).reshape(len(ts), -1)[:, 0]
+            if qc is not None:
+                good = np.ma.filled(np.ma.asarray(qc[:]), 0).reshape(len(ts), -1)[:, 0] == 1
+                vals = np.where(good, vals, np.nan)
+            units = getattr(lvl, "units", "m")
+            scale = 0.01 if units.lower() in ("cm", "centimeters") else (0.001 if units.lower() in ("mm",) else 1.0)
+            for when, v in zip(ts, vals):
+                if np.isfinite(v):
+                    series.append((when.replace(tzinfo=UTC).timestamp(), v * scale))
+        finally:
+            close_nc(ds)
+    if not series:
+        raise RuntimeError("no tide gauge data")
+    # 10-minute means over the last 24 h
+    cut = now.timestamp() - 24 * 3600
+    buckets = {}
+    for ts_, v in series:
+        if cut <= ts_ <= now.timestamp():
+            buckets.setdefault(int(ts_ // 600) * 600, []).append(v)
+    out = [[k, round(float(np.mean(v)), 3)] for k, v in sorted(buckets.items())]
+    return {"name": TIDE_NAME, "lat": TIDE_POS[0], "lon": TIDE_POS[1], "src": "Puertos del Estado", "series": out}
+
+
+# ---------------------------------------------------------------- buoys (EMODnet Physics ERDDAP)
+
+def erddap_csv(dataset, box):
+    s, w, n, e = box
+    q = "&".join(urllib.parse.quote(c, safe="=&") for c in [
+        f"latitude>={s}", f"latitude<={n}", f"longitude>={w}", f"longitude<={e}", "time>=now-1day"])
+    r_ = None
+    for host in ("data-erddap.emodnet-physics.eu", "erddap.emodnet-physics.eu"):
+        try:
+            r_ = requests.get(f"https://{host}/erddap/tabledap/{dataset}.csv?&{q}", headers=UA, timeout=120)
+            if r_.status_code in (200, 404):
+                break
+        except requests.RequestException as e:
+            log("buoys:", host, repr(e))
+    if r_ is None:
+        raise RuntimeError("EMODnet ERDDAP unreachable")
+    if r_.status_code == 404 or "no matching results" in r_.text:
+        return []
+    r_.raise_for_status()
+    lines = r_.text.splitlines()
+    if len(lines) < 3:
+        return []
+    import csv
+    head = next(csv.reader([lines[0]]))
+    return [dict(zip(head, row)) for row in csv.reader(lines[2:])]
+
+
+def buoys():
+    rows = erddap_csv("ERD_EP_TS_VGHS_NRT", BUOY_BOX)
+    if not rows:
+        return []
+    keys = rows[0].keys()
+    pk = next((k for k in keys if k.lower() in ("platformcode", "platform_code", "platform_id")), None)
+    vk = next((k for k in keys if k.upper() == "VGHS"), None) or \
+        next((k for k in keys if k.upper().startswith("VGHS") and not k.upper().endswith("QC")), None)
+    qk = next((k for k in keys if k.upper() in ("VGHS_QC", "VGHS_QC_FLAG")), None)
+    log("buoy columns:", list(keys))
+    if not pk or not vk:
+        raise RuntimeError("unexpected buoy columns: " + ", ".join(keys))
+    out = {}
+    for row in rows:
+        try:
+            t = dt.datetime.fromisoformat(row["time"].replace("Z", "+00:00")).timestamp()
+            v = float(row[vk])
+        except (ValueError, KeyError):
+            continue
+        if not np.isfinite(v) or (qk and row.get(qk) not in ("1", "1.0", "")):
+            continue
+        b = out.setdefault(row[pk], {"id": row[pk], "lat": float(row["latitude"]), "lon": float(row["longitude"]),
+                                     "src": "EMODnet", "series": []})
+        b["series"].append([int(t), round(v, 2)])
+    for b in out.values():
+        b["series"].sort()
+    return list(out.values())
+
+
+# ---------------------------------------------------------------- main
+
+def run(label, fn, *a):
+    try:
+        return fn(*a)
+    except Exception as e:  # keep going: each source is independent
+        log(label, "failed:", repr(e))
+        errors.append(f"{label}: {e}")
+        return None
+
+
+def main():
+    now = dt.datetime.now(UTC)
+    os.makedirs(os.path.join(DATA, "log"), exist_ok=True)
+
+    spots = run("spots", load_spots) or [{"name": n, "lat": la, "lon": lo, "facing": f, "notes": "default position"}
+                                         for n, la, lo, f in DEFAULT_SPOTS]
+    run("sessions", copy_sessions)
+
+    obs = (run("AEMET", aemet) or []) + (run("METAR", metar) or [])
+    all_obs = run("observations log", save_observations, obs) or []
+    stations = stations_from(all_obs)
+
+    start = int(now.timestamp()) // 3600 * 3600 - 3 * 3600
+    times = list(range(start, start + FORECAST_DAYS * 24 * 3600, 3600))
+    om, at_stations = run("Open-Meteo", open_meteo, spots, stations, times) or ({}, {})
+    run("forecast log", log_forecasts, at_stations, stations, times, now)
+
+    extra = {"spotNames": [s["name"] for s in spots]}
+    extra["wave"] = run("Puertos waves", puertos_waves, spots, now)
+    extra["tide"] = run("tide gauge", tide_gauge, now)
+    extra["buoys"] = run("buoys", buoys) or []
+
+    snap = {"generated": int(now.timestamp() * 1000), "times": times, "spots": spots,
+            "labels": dict(WIND_MODELS, **WAVE_MODELS),
+            "windModels": [], "waveModels": [], "wind": {}, "wave": {}, "tide": None}
+    snap.update(om)
+    snap["errors"] = errors
+    with open(os.path.join(DATA, "forecast.json"), "w", encoding="utf-8") as f:
+        json.dump({"snap": snap, "obs": recent_obs(all_obs), "extra": extra}, f, separators=(",", ":"), allow_nan=False)
+    log("wrote forecast.json; errors:", errors)
+
+
+if __name__ == "__main__":
+    main()
