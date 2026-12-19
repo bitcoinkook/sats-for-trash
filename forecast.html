@@ -130,6 +130,10 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 @media (max-width: 600px) {
   .kook-trash { --text-h1: 1.8em; --text-h2: 1.2em; --text-lead: 1em; --text-meta: 0.8em; --text-label: 0.7em; }
 }
+@media (max-width: 480px) {
+  .kook-trash .kook-header { gap: 10px; }
+  .kook-trash .kook-nav { column-gap: 12px; letter-spacing: 0.04em; }
+}
 </style>
 </head>
 <body>
@@ -139,7 +143,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
     <nav class="kook-nav">
       <a href="index.html"><span data-lang-es="">Inicio</span><span data-lang-en="">Home</span></a>
       <a href="log.html"><span data-lang-es="">Registro</span><span data-lang-en="">Log</span></a>
-      <a href="about.html"><span data-lang-es="">Acerca de</span><span data-lang-en="">About</span></a>
+      <a href="about.html"><span data-lang-es="">Sobre</span><span data-lang-en="">About</span></a>
       <a href="forecast.html" class="active" aria-current="page"><span data-lang-es="">Previsión</span><span data-lang-en="">Forecast</span></a>
     </nav>
     <div class="kook-lang">
