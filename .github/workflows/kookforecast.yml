@@ -2,7 +2,7 @@ name: Kook Forecast data
 
 on:
   schedule:
-    - cron: "23 */3 * * *"   # every 3 hours (UTC); GitHub may start it a few minutes late
+    - cron: "23 2-23/3 * * *"   # every 3 hours from 02:23 UTC (includes 08, 14, 20 for the forecast log); may start late
   workflow_dispatch:          # "Run workflow" button in the Actions tab
 
 permissions:
