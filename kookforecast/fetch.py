@@ -49,9 +49,10 @@ WIND_MODELS = {
     "meteofrance_seamless": "Météo-France",
     "ukmo_seamless": "UK Met",
 }
+# Best match is left out: here it just repeats MF wave (and would count twice in Combined).
+# ECMWF WAM 0.1 returned no data for this area, so the 0.25 version is used.
 WAVE_MODELS = {
-    "best_match": "Best match",
-    "ecmwf_wam01": "ECMWF WAM",
+    "ecmwf_wam025": "ECMWF WAM",
     "meteofrance_wave": "MF wave",
     "ncep_gfswave016": "GFS wave",
 }
@@ -388,18 +389,21 @@ def download(path_or_url, timeout=120):
     return r.content
 
 
+_nc_paths = {}   # temp file of each open dataset (an attribute on the dataset would be written into the file)
+
+
 def open_nc(content):
     from netCDF4 import Dataset
     f = tempfile.NamedTemporaryFile(suffix=".nc", delete=False)
     f.write(content)
     f.close()
-    ds = Dataset(f.name)
-    ds._kf_path = f.name
+    ds = Dataset(f.name, "r")
+    _nc_paths[id(ds)] = f.name
     return ds
 
 
 def close_nc(ds):
-    path = getattr(ds, "_kf_path", None)
+    path = _nc_paths.pop(id(ds), None)
     ds.close()
     if path:
         os.unlink(path)
