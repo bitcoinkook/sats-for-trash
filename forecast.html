@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light">
+<title>Kook Forecast — Sats for Trash</title>
+<meta name="description" content="Wind, swell and live station readings for surf and kite spots in the north of Fuerteventura.">
+<meta property="og:title" content="Kook Forecast — Sats for Trash">
+<meta property="og:description" content="Wind, swell and live station readings for surf and kite spots in the north of Fuerteventura.">
+<meta property="og:image" content="https://satsfortrash.com/og_image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; }
+html, body { background: #ffffff; color: #222; margin: 0; }
+.kook-trash {
+  --font-serif: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+  --brand-blue: #0b5c9e;
+  --brand-blue-soft: #f1f7fc;
+  --text-h1: 2.2em;
+  --text-h2: 1.4em;
+  --text-lead: 1.1em;
+  --text-meta: 0.85em;
+  --text-label: 0.75em;
+  --letter-label: 0.06em;
+  font-family: var(--font-serif);
+  color: #222;
+  max-width: 820px;
+  line-height: 1.7;
+  margin: 0 auto;
+  padding: 16px 16px 0;
+}
+.kook-trash *, .kook-trash *::before, .kook-trash *::after { box-sizing: border-box; min-width: 0; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Header row — nav left, language right (same as the rest of the site) */
+.kook-trash .kook-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  margin-bottom: 28px; padding-bottom: 10px; border-bottom: 1px solid #f0f0f0;
+}
+.kook-trash .kook-nav {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 20px;
+  font-family: var(--font-sans); font-size: var(--text-label); font-weight: 600;
+  letter-spacing: var(--letter-label); text-transform: uppercase;
+}
+.kook-trash .kook-nav a { color: #888; text-decoration: none; }
+.kook-trash .kook-nav a:hover, .kook-trash .kook-nav a.active { color: var(--brand-blue); }
+.kook-trash .kook-lang { display: flex; gap: 6px; flex: none; }
+.kook-trash .kook-lang button {
+  font-family: var(--font-sans); font-size: var(--text-label); letter-spacing: var(--letter-label);
+  text-transform: uppercase; padding: 3px 8px; border: 1px solid #ddd; background: #fff; color: #888;
+  cursor: pointer; border-radius: 3px; font-weight: 500;
+}
+.kook-trash .kook-lang button.active { background: var(--brand-blue); color: #fff; border-color: var(--brand-blue); }
+
+.kook-trash h1 { font-size: var(--text-h1); font-weight: 700; margin: 0 0 0.2em; color: #111; line-height: 1.15; letter-spacing: -0.01em; }
+.kook-trash .kook-title-accent { color: var(--brand-blue); }
+.kook-trash h2 {
+  font-size: var(--text-h2); font-weight: 600; margin: 1.8em 0 0.6em; color: #111;
+  border-bottom: 1px solid #f0f0f0; padding-bottom: 6px; line-height: 1.25;
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
+}
+.kook-trash .kook-positioning { font-size: var(--text-lead); font-style: italic; color: #555; margin: 0 0 4px; line-height: 1.5; }
+.kook-trash .kook-meta { font-family: var(--font-sans); font-size: var(--text-meta); color: #888; margin: 0; line-height: 1.5; }
+
+/* Language visibility */
+.kook-trash [data-lang-en] { display: none; }
+.kook-trash.lang-en [data-lang-es] { display: none; }
+.kook-trash.lang-en [data-lang-en] { display: inline; }
+.kook-trash p[data-lang-es], .kook-trash.lang-en p[data-lang-en] { display: block; }
+.kook-trash.lang-en p[data-lang-es] { display: none; }
+
+/* Spot chips and step toggle */
+.kook-trash .kf-chips { display: flex; gap: 8px; overflow-x: auto; padding: 14px 0 4px; scrollbar-width: none; }
+.kook-trash .kf-chips button, .kook-trash .kf-tog button {
+  flex: none; white-space: nowrap; font-family: var(--font-sans); font-size: 0.85rem; font-weight: 500;
+  border: 1px solid #ddd; background: #fff; color: #444; border-radius: 999px; padding: 8px 14px; min-height: 40px; cursor: pointer;
+}
+.kook-trash .kf-tog button { min-height: 32px; padding: 4px 12px; font-size: 0.8rem; }
+.kook-trash .kf-chips button[aria-pressed=true], .kook-trash .kf-tog button[aria-pressed=true] {
+  background: var(--brand-blue); border-color: var(--brand-blue); color: #fff;
+}
+.kook-trash button:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+
+/* Live stations */
+.kook-trash .kf-live { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); }
+.kook-trash .kf-st { background: var(--brand-blue-soft); border-left: 4px solid var(--brand-blue); border-radius: 0 4px 4px 0; padding: 10px 14px; }
+.kook-trash .kf-st .top { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-sans); font-size: 0.75rem; color: #777; line-height: 1.4; }
+.kook-trash .kf-st .now { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 8px; font-family: var(--font-sans); font-size: 0.85rem; color: #555; }
+.kook-trash .kf-st .now b { font-family: var(--font-mono); font-size: 1.9rem; color: #111; line-height: 1.1; }
+.kook-trash .kf-spark { display: flex; gap: 2px; }
+.kook-trash .kf-spark i { flex: 1; height: 22px; border-radius: 3px; font-style: normal; font-family: var(--font-mono); font-size: 10px; display: flex; align-items: center; justify-content: center; }
+.kook-trash .kf-cmp { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-family: var(--font-sans); font-size: 0.75rem; color: #555; line-height: 1.4; }
+.kook-trash .kf-cmp span { background: #fff; border: 1px solid #e3ecf3; border-radius: 4px; padding: 2px 7px; }
+.kook-trash .kf-cmp b { font-family: var(--font-mono); color: #111; }
+
+/* Forecast table */
+.kook-trash .kf-wrap { overflow-x: auto; border: 1px solid #eee; border-radius: 4px; }
+.kook-trash table { border-collapse: collapse; font-family: var(--font-sans); font-size: 12px; line-height: 1.2; }
+.kook-trash th, .kook-trash td { padding: 0; text-align: center; min-width: 38px; height: 28px; font-weight: 500; }
+.kook-trash td.v { height: 48px; }
+.kook-trash .lab { position: sticky; left: 0; z-index: 1; background: #fff; text-align: left; padding: 0 8px; min-width: 92px; white-space: nowrap; font-weight: 600; color: #333; border-right: 1px solid #eee; }
+.kook-trash tr.day th { text-align: left; padding-left: 6px; font-weight: 700; color: #111; border-bottom: 1px solid #eee; text-transform: capitalize; }
+.kook-trash tr.hr th { color: #888; font-family: var(--font-mono); font-size: 11px; }
+.kook-trash tr.sep td { height: 26px; color: var(--brand-blue); font-weight: 700; font-size: 11px; letter-spacing: var(--letter-label); text-transform: uppercase; }
+.kook-trash tr.comb td { border-top: 2px solid var(--brand-blue); }
+.kook-trash tr.comb .lab { color: var(--brand-blue); }
+.kook-trash .d0 { border-left: 2px solid #e6e6e6; }
+.kook-trash .c { color: #10212b; }
+.kook-trash .c b { display: block; font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
+.kook-trash .c small { font-family: var(--font-mono); font-size: 10px; opacity: .75; }
+.kook-trash .ar { display: inline-block; font-size: 11px; line-height: 1; }
+.kook-trash .ang { font-size: 10px; font-weight: 700; color: #10212b; }
+.kook-trash .kf-note { font-size: 0.95em; color: #555; margin: 12px 0 0; line-height: 1.55; }
+.kook-trash .kf-err { font-family: var(--font-sans); font-size: 0.75rem; color: #a33; margin: 8px 0 0; }
+
+.kook-trash .kook-footer {
+  margin-top: 40px; padding: 20px 16px 28px; border-top: 1px solid #eee; text-align: center;
+  font-family: var(--font-sans); font-size: var(--text-meta); color: #888; line-height: 1.6;
+}
+.kook-trash .kook-footer p { margin: 0; }
+.kook-trash .kook-footer a { color: #888; text-decoration: none; border-bottom: 1px dotted #ccc; }
+.kook-trash .kook-footer a:hover { color: var(--brand-blue); border-bottom-color: var(--brand-blue); }
+
+@media (max-width: 600px) {
+  .kook-trash { --text-h1: 1.8em; --text-h2: 1.2em; --text-lead: 1em; --text-meta: 0.8em; --text-label: 0.7em; }
+}
+</style>
+</head>
+<body>
+<div class="kook-trash lang-en" id="kookTrash">
+
+  <div class="kook-header">
+    <nav class="kook-nav">
+      <a href="index.html"><span data-lang-es="">Inicio</span><span data-lang-en="">Home</span></a>
+      <a href="log.html"><span data-lang-es="">Registro</span><span data-lang-en="">Log</span></a>
+      <a href="about.html"><span data-lang-es="">Acerca de</span><span data-lang-en="">About</span></a>
+      <a href="forecast.html" class="active" aria-current="page"><span data-lang-es="">Previsión</span><span data-lang-en="">Forecast</span></a>
+    </nav>
+    <div class="kook-lang">
+      <button class="active" id="btnEn" onclick="setLang('en')">EN</button>
+      <button id="btnEs" onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+
+  <h1><span class="kook-title-accent">Kook</span> Forecast</h1>
+  <p class="kook-positioning" data-lang-es="">Viento, swell y estaciones en directo para el norte de Fuerteventura.</p>
+  <p class="kook-positioning" data-lang-en="">Wind, swell and live stations for the north of Fuerteventura.</p>
+  <p class="kook-meta" id="meta">Loading…</p>
+
+  <div class="kf-chips" id="chips"></div>
+
+  <h2><span><span data-lang-es="">En directo</span><span data-lang-en="">Live now</span></span><span class="kook-meta" id="liveMeta"></span></h2>
+  <div class="kf-live" id="live"></div>
+
+  <h2><span><span data-lang-es="">Previsión</span><span data-lang-en="">Forecast</span></span>
+    <span class="kf-tog" id="tog"><button data-s="1" aria-pressed="false">1h</button> <button data-s="3" aria-pressed="true">3h</button></span>
+  </h2>
+  <div class="kf-wrap"><table id="tbl"></table></div>
+
+  <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Swell en metros con periodo. Las flechas indican hacia dónde van el viento y el swell. Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite). Modelos: Open-Meteo y Puertos del Estado. En directo: estaciones de AEMET, METAR de aeropuertos, mareógrafo de Puertos del Estado y boyas de EMODnet.</p>
+  <p class="kf-note" data-lang-en="">Wind in knots (big) with gusts (small). Swell in metres with period. Arrows show where wind and swell are going. Angle: on = onshore, cross = cross-shore, off = offshore (clean for surf, unsafe for kiting). Models: Open-Meteo and Puertos del Estado. Live: AEMET stations, airport METARs, Puertos del Estado tide gauge and EMODnet buoys.</p>
+  <p class="kf-err" id="err"></p>
+
+  <footer class="kook-footer">
+    <p data-lang-es="">Hecho por <a href="https://njump.me/npub15r3rm0jjkqyaqf8e5yrxuu5y0z2xmrypnt6nqtgerdqmahcz29js0xdaeh" target="_blank" rel="noopener">bitcoinkook</a> · Código abierto bajo <a href="https://github.com/bitcoinkook/sats-for-trash/blob/main/LICENSE" target="_blank" rel="noopener">licencia MIT</a> · <a href="https://github.com/bitcoinkook/sats-for-trash" target="_blank" rel="noopener">GitHub</a></p>
+    <p data-lang-en="">Made by <a href="https://njump.me/npub15r3rm0jjkqyaqf8e5yrxuu5y0z2xmrypnt6nqtgerdqmahcz29js0xdaeh" target="_blank" rel="noopener">bitcoinkook</a> · Open source under the <a href="https://github.com/bitcoinkook/sats-for-trash/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · <a href="https://github.com/bitcoinkook/sats-for-trash" target="_blank" rel="noopener">GitHub</a></p>
+  </footer>
+</div>
+
+<script>
+let currentLang = "en";
+function setLang(lang) {
+  const root = document.getElementById("kookTrash");
+  root.classList.toggle("lang-en", lang === "en");
+  document.documentElement.lang = lang;
+  document.getElementById("btnEs").classList.toggle("active", lang === "es");
+  document.getElementById("btnEn").classList.toggle("active", lang === "en");
+  currentLang = lang;
+  try { localStorage.setItem("sats4trash-lang", lang); } catch (e) {}
+  if (window.kfRender) window.kfRender();
+}
+(function () {
+  let saved = null;
+  try { saved = localStorage.getItem("sats4trash-lang"); } catch (e) {}
+  let lang = saved === "es" || saved === "en" ? saved : null;
+  if (!lang) {
+    const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+    lang = "en";
+    for (const p of prefs) { const c = String(p).toLowerCase(); if (c.startsWith("es")) { lang = "es"; break; } if (c.startsWith("en")) break; }
+  }
+  currentLang = lang;
+  const root = document.getElementById("kookTrash");
+  root.classList.toggle("lang-en", lang === "en");
+  document.documentElement.lang = lang;
+  document.getElementById("btnEs").classList.toggle("active", lang === "es");
+  document.getElementById("btnEn").classList.toggle("active", lang === "en");
+})();
+
+{
+// Data written every 3 hours by the GitHub Action to the kook-data branch of this repo.
+const DATA_URL = 'https://raw.githubusercontent.com/bitcoinkook/sats-for-trash/kook-data/forecast.json';
+const TZ = 'Atlantic/Canary';
+
+const TXT = {
+  en: { loading: 'Loading…', nodata: 'No data yet: run the Kook Forecast workflow in the Actions tab.',
+        fail: 'Could not load data: ', updated: 'Updated', ago: 'ago', wm: 'wind models', vm: 'wave models', skipped: 'Skipped: ',
+        nearest: 'nearest to', gusts: 'gusts', modelsNow: 'Models at {s} now:', noLive: 'No live readings yet. Add your AEMET key as a repo secret; airport METARs arrive with the next run.',
+        hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Swell · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', rising: 'rising', falling: 'falling', buoy: 'Buoy', waves: 'waves', locale: 'en-GB' },
+  es: { loading: 'Cargando…', nodata: 'Aún no hay datos: ejecuta el workflow Kook Forecast en la pestaña Actions.',
+        fail: 'No se pudieron cargar los datos: ', updated: 'Actualizado hace', ago: '', wm: 'modelos de viento', vm: 'modelos de olas', skipped: 'Omitidos: ',
+        nearest: 'más cercanas a', gusts: 'rachas', modelsNow: 'Modelos en {s} ahora:', noLive: 'Aún no hay lecturas en directo. Añade tu clave de AEMET como secreto del repo; los METAR llegan en la próxima ejecución.',
+        hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Swell · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', rising: 'subiendo', falling: 'bajando', buoy: 'Boya', waves: 'olas', locale: 'es-ES' }
+};
+const t = k => TXT[currentLang][k];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let D = null, X = null, spot = 0, step = 3, msg = 'loading', msgExtra = '';
+try { spot = +localStorage.getItem('kf_spot') || 0; step = +localStorage.getItem('kf_step') || 3; } catch (e) {}
+
+const WS = [[0,'#f4f8fb'],[6,'#cfe8ff'],[10,'#9ee6c8'],[14,'#5fd35f'],[18,'#ecec3c'],[22,'#ffb43a'],[26,'#ff6a3d'],[32,'#e2307f'],[40,'#9b2fd1']];
+const SW = [[0,'#f4f8fb'],[0.5,'#d6ebff'],[1,'#a8d0ff'],[1.5,'#78b0ff'],[2,'#5a8cff'],[3,'#8a5cff'],[4,'#c945d6']];
+const hex = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
+function col(stops, v) {
+  if (v == null) return 'transparent';
+  if (v <= stops[0][0]) return stops[0][1];
+  for (let i = 1; i < stops.length; i++) {
+    if (v <= stops[i][0]) {
+      const a = stops[i - 1], b = stops[i], f = (v - a[0]) / (b[0] - a[0]);
+      const x = hex(a[1]), y = hex(b[1]);
+      return 'rgb(' + x.map((q, j) => Math.round(q + (y[j] - q) * f)).join(',') + ')';
+    }
+  }
+  return stops[stops.length - 1][1];
+}
+const ink = (v, lim) => v != null && v >= lim ? '#fff' : '#10212b';
+const arrow = d => d == null ? '' : '<span class="ar" style="transform:rotate(' + ((d + 180) % 360) + 'deg)">↑</span>';
+
+const fH = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hour12: false });
+const fDK = new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' });
+const fDay = ts => new Intl.DateTimeFormat(t('locale'), { timeZone: TZ, weekday: 'short', day: 'numeric' }).format(new Date(ts * 1000));
+const hourOf = ts => +fH.format(new Date(ts * 1000)) % 24;
+const ago = ms => { const m = Math.max(0, Math.round((Date.now() - ms) / 60000)); return m < 60 ? m + ' min' : Math.round(m / 60) + ' h'; };
+const nice = s => String(s).toLowerCase().replace(/(^|[\s,(\/-])\S/g, c => c.toUpperCase());
+
+function dist(a, b) {
+  const r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r;
+  const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2;
+  return 12742 * Math.asin(Math.sqrt(h));
+}
+function angle(facing, dir) {
+  if (facing == null || dir == null) return null;
+  const d = Math.abs(((dir - facing) % 360 + 540) % 360 - 180);
+  if (d <= 35) return ['on', '#f4c2bb'];
+  if (d <= 70) return ['x-on', '#f8dcb0'];
+  if (d <= 110) return ['cross', '#dcefd0'];
+  if (d <= 145) return ['x-off', '#bfe6b6'];
+  return ['off', '#93d38c'];
+}
+function meanDir(ds) {
+  let x = 0, y = 0, n = 0;
+  ds.forEach(d => { if (d != null) { x += Math.cos(d * Math.PI / 180); y += Math.sin(d * Math.PI / 180); n++; } });
+  return n ? (Math.atan2(y, x) * 180 / Math.PI + 360) % 360 : null;
+}
+
+function render() {
+  const S = D && D.snap;
+  if (!S) { $('meta').textContent = t(msg) + msgExtra; return; }
+  if (spot >= S.spots.length) spot = 0;
+  const L = S.labels || {};
+  $('meta').textContent = t('updated') + ' ' + ago(S.generated) + (t('ago') ? ' ' + t('ago') : '') + ' · ' +
+    S.windModels.length + ' ' + t('wm') + ' · ' + S.waveModels.length + ' ' + t('vm');
+  const errs = (S.errors || []).concat(X && X.errors ? X.errors : []);
+  $('err').textContent = errs.length ? t('skipped') + errs.join(' · ') : '';
+
+  $('chips').innerHTML = S.spots.map((s, i) =>
+    '<button data-i="' + i + '" aria-pressed="' + (i === spot) + '">' + esc(s.name) + '</button>').join('');
+  [...$('tog').querySelectorAll('button')].forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === step));
+
+  const sp = S.spots[spot];
+  const nowS = Date.now() / 1000;
+  const k0 = S.times.findIndex(x => x <= nowS && nowS < x + 3600);
+
+  // Live: the 3 stations nearest to the spot
+  const st = (D.obs || []).filter(o => o.series.length && isFinite(o.lat))
+    .map(o => Object.assign({ km: dist(sp, o) }, o)).sort((a, b) => a.km - b.km).slice(0, 3);
+  const nowModels = k0 < 0 ? '' : S.windModels.map(m => {
+    const v = S.wind[m][spot][0][k0];
+    return v == null ? '' : '<span>' + esc(L[m] || m) + ' <b>' + v + '</b></span>';
+  }).join('');
+  $('liveMeta').textContent = st.length ? t('nearest') + ' ' + sp.name : '';
+  const base = Math.floor(nowS / 3600) * 3600;
+  $('live').innerHTML = st.length ? st.map((o, i) => {
+    const last = o.series[o.series.length - 1];
+    let cells = '';
+    for (let h = 11; h >= 0; h--) {
+      const t0 = base - h * 3600;
+      const hit = o.series.filter(p => p[0] >= t0 && p[0] < t0 + 3600).pop();
+      const v = hit ? Math.round(hit[1]) : null;
+      cells += '<i title="' + fH.format(new Date(t0 * 1000)) + 'h" style="background:' + (v == null ? '#fff' : col(WS, v)) +
+        ';color:' + ink(v, 28) + '">' + (v == null ? '' : v) + '</i>';
+    }
+    return '<div class="kf-st"><div class="top"><span>' + esc(nice(o.name)) + ' · ' + esc(o.src) + '</span><span>' +
+      o.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
+      '<div class="now">' + arrow(last[3]) + '<b>' + Math.round(last[1]) + '</b><span>kn' +
+      (last[2] != null ? ' · ' + t('gusts') + ' ' + Math.round(last[2]) : '') + '</span></div>' +
+      '<div class="kf-spark">' + cells + '</div>' +
+      (i === 0 && nowModels ? '<div class="kf-cmp"><span>' + esc(t('modelsNow').replace('{s}', sp.name)) + '</span>' + nowModels + '</div>' : '') +
+      '</div>';
+  }).join('') : '<div class="kf-st"><div class="top"><span>' + esc(t('noLive')) + '</span></div></div>';
+  if (X) $('live').innerHTML += extraLive(sp, nowS);
+
+  // Forecast table
+  const startT = k0 < 0 ? nowS - 3600 : S.times[k0];
+  const cols = [];
+  S.times.forEach((x, k) => { if (x >= startT && hourOf(x) % step === 0) cols.push(k); });
+  const days = [];
+  cols.forEach(k => {
+    const d = fDK.format(new Date(S.times[k] * 1000));
+    if (!days.length || days[days.length - 1].d !== d) days.push({ d: d, k: k, n: 0 });
+    days[days.length - 1].n++;
+  });
+  const first = new Set(days.map(d => d.k));
+  const dc = k => first.has(k) ? ' d0' : '';
+  const span = cols.length;
+
+  let h = '<tr class="day"><th class="lab"></th>' + days.map(d =>
+    '<th colspan="' + d.n + '" class="d0">' + esc(fDay(S.times[d.k])) + '</th>').join('') + '</tr>';
+  h += '<tr class="hr"><th class="lab">' + t('hour') + '</th>' + cols.map(k =>
+    '<th class="' + dc(k) + '">' + fH.format(new Date(S.times[k] * 1000)) + '</th>').join('') + '</tr>';
+
+  h += '<tr class="sep"><td class="lab">' + t('wind') + '</td><td colspan="' + span + '"></td></tr>';
+  S.windModels.forEach(m => {
+    const a = S.wind[m][spot];
+    h += '<tr><td class="lab">' + esc(L[m] || m) + '</td>' + cols.map(k => {
+      const v = a[0][k], g = a[1][k];
+      return '<td class="v' + dc(k) + '" style="background:' + col(WS, v) + '"><div class="c" style="color:' + ink(v, 28) + '">' +
+        arrow(a[2][k]) + '<b>' + (v == null ? '' : v) + '</b><small>' + (g == null ? '' : g) + '</small></div></td>';
+    }).join('') + '</tr>';
+  });
+  // Combined: average of the models; small number = how far apart they are (± half the range)
+  if (S.windModels.length > 1) {
+    h += '<tr class="comb"><td class="lab">' + t('combined') + '</td>' + cols.map(k => {
+      const vs = S.windModels.map(m => S.wind[m][spot][0][k]).filter(v => v != null);
+      if (!vs.length) return '<td class="v' + dc(k) + '"></td>';
+      const avg = Math.round(vs.reduce((a, b) => a + b, 0) / vs.length);
+      const spr = Math.round((Math.max(...vs) - Math.min(...vs)) / 2);
+      const dir = meanDir(S.windModels.map(m => S.wind[m][spot][2][k]));
+      return '<td class="v' + dc(k) + '" style="background:' + col(WS, avg) + '"><div class="c" style="color:' + ink(avg, 28) + '">' +
+        arrow(dir) + '<b>' + avg + '</b><small>±' + spr + '</small></div></td>';
+    }).join('') + '</tr>';
+  }
+  if (sp.facing != null) {
+    h += '<tr><td class="lab">' + t('angle') + '</td>' + cols.map(k => {
+      const g = angle(sp.facing, meanDir(S.windModels.map(m => S.wind[m][spot][2][k])));
+      return '<td class="' + dc(k) + '"' + (g ? ' style="background:' + g[1] + '"><span class="ang">' + g[0] + '</span>' : '>') + '</td>';
+    }).join('') + '</tr>';
+  }
+
+  h += '<tr class="sep"><td class="lab">' + t('swell') + '</td><td colspan="' + span + '"></td></tr>';
+  const waveRows = S.waveModels.map(m => ({ label: L[m] || m, a: S.wave[m][spot] }));
+  const xi = X && X.wave && X.spotNames ? X.spotNames.indexOf(sp.name) : -1;
+  if (xi >= 0) {
+    const pos = new Map(X.wave.times.map((x, i) => [x, i])), src = X.wave.spots[xi];
+    const al = j => S.times.map(x => pos.has(x) ? src[j][pos.get(x)] : null);
+    waveRows.push({ label: 'Puertos', a: [al(0), al(1), al(2)] });
+  }
+  waveRows.forEach(row => {
+    const a = row.a;
+    h += '<tr><td class="lab">' + esc(row.label) + '</td>' + cols.map(k => {
+      const v = a[0][k], p = a[1][k];
+      return '<td class="v' + dc(k) + '" style="background:' + col(SW, v) + '"><div class="c" style="color:' + ink(v, 2.5) + '">' +
+        arrow(a[2][k]) + '<b>' + (v == null ? '' : v.toFixed(1)) + '</b><small>' + (p == null ? '' : p + 's') + '</small></div></td>';
+    }).join('') + '</tr>';
+  });
+  if (waveRows.length > 1) {
+    h += '<tr class="comb"><td class="lab">' + t('combined') + '</td>' + cols.map(k => {
+      const hs = waveRows.map(w => w.a[0][k]).filter(v => v != null);
+      const ps = waveRows.map(w => w.a[1][k]).filter(v => v != null);
+      if (!hs.length) return '<td class="v' + dc(k) + '"></td>';
+      const avg = hs.reduce((a, b) => a + b, 0) / hs.length;
+      const per = ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null;
+      const dir = meanDir(waveRows.map(w => w.a[2][k]));
+      return '<td class="v' + dc(k) + '" style="background:' + col(SW, avg) + '"><div class="c" style="color:' + ink(avg, 2.5) + '">' +
+        arrow(dir) + '<b>' + avg.toFixed(1) + '</b><small>' + (per == null ? '' : per + 's') + '</small></div></td>';
+    }).join('') + '</tr>';
+  }
+  if (S.tide && S.tide[spot]) {
+    const tv = S.tide[spot];
+    h += '<tr><td class="lab">' + t('tide') + '</td>' + cols.map(k => {
+      const v = tv[k];
+      const bg = v == null ? 'transparent' : 'rgba(11,92,158,' + (0.08 + Math.max(0, Math.min(1, (v + 1.5) / 3)) * 0.45).toFixed(2) + ')';
+      return '<td class="' + dc(k) + '" style="background:' + bg + ';font-family:var(--font-mono)">' + (v == null ? '' : v.toFixed(1)) + '</td>';
+    }).join('') + '</tr>';
+  }
+  $('tbl').innerHTML = h;
+}
+function extraLive(sp, nowS) {
+  let out = '';
+  const tg = X.tide;
+  if (tg && tg.series && tg.series.length) {
+    const last = tg.series[tg.series.length - 1];
+    const prev = tg.series.filter(p => p[0] <= last[0] - 3600).pop();
+    const trend = prev ? (last[1] > prev[1] ? '↑ ' + t('rising') : '↓ ' + t('falling')) : '';
+    const sl = tg.series.filter((p, i) => i % 6 === 0).slice(-24);
+    const lo = Math.min(...sl.map(p => p[1])), hi = Math.max(...sl.map(p => p[1]));
+    const bars = sl.map(p => '<i style="background:rgba(11,92,158,' + (0.15 + 0.6 * (p[1] - lo) / ((hi - lo) || 1)).toFixed(2) + ')"></i>').join('');
+    out += '<div class="kf-st"><div class="top"><span>' + esc(t('tideGauge')) + ' · ' + esc(tg.name) + '</span><span>' +
+      dist(sp, tg).toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
+      '<div class="now"><b>' + last[1].toFixed(2) + '</b><span>m · ' + trend + '</span></div><div class="kf-spark">' + bars + '</div></div>';
+  }
+  (X.buoys || []).filter(b => b.series && b.series.length)
+    .map(b => Object.assign({ km: dist(sp, b) }, b)).sort((a, b) => a.km - b.km).slice(0, 2).forEach(b => {
+      const last = b.series[b.series.length - 1];
+      const bars = b.series.slice(-12).map(p => '<i style="background:' + col(SW, p[1]) + ';color:' + ink(p[1], 2.5) + '">' + p[1].toFixed(1) + '</i>').join('');
+      out += '<div class="kf-st"><div class="top"><span>' + esc(t('buoy')) + ' ' + esc(b.id) + ' · ' + esc(b.src) + '</span><span>' +
+        b.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
+        '<div class="now"><b>' + last[1].toFixed(1) + '</b><span>m ' + esc(t('waves')) + '</span></div><div class="kf-spark">' + bars + '</div></div>';
+    });
+  return out;
+}
+window.kfRender = render;
+
+$('chips').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  spot = +b.dataset.i; try { localStorage.setItem('kf_spot', spot); } catch (x) {}
+  render();
+});
+$('tog').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  step = +b.dataset.s; try { localStorage.setItem('kf_step', step); } catch (x) {}
+  render();
+});
+
+render();
+fetch(DATA_URL + '?' + Date.now())
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(j => { D = j; X = j.extra || null; if (!j.snap) msg = 'nodata'; render(); })
+  .catch(e => { msg = 'fail'; msgExtra = e.message; render(); });
+}
+</script>
+</body>
+</html>
