@@ -1,5 +1,5 @@
 """
-Kook Forecast: data fetcher, run by GitHub Actions every 3 hours.
+Kook Forecast: data fetcher, run by GitHub Actions every hour.
 
 Reads (only things Bob types by hand live in Google Sheets):
   - Spots tab    (published CSV, env KOOK_SPOTS_CSV)     name, lat, lon, facing, notes
