@@ -95,6 +95,11 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-st .now b { font-family: var(--font-mono); font-size: 1.9rem; color: #111; line-height: 1.1; }
 .kook-trash .kf-spark { display: flex; gap: 2px; }
 .kook-trash .kf-spark i { flex: 1; height: 22px; border-radius: 3px; font-style: normal; font-family: var(--font-mono); font-size: 10px; display: flex; align-items: center; justify-content: center; }
+.kook-trash .kf-spark i.gap { background: transparent; color: #b8c2c9; }
+.kook-trash .kf-hrs { display: flex; gap: 2px; margin-top: 2px; }
+.kook-trash .kf-hrs span { flex: 1; text-align: center; font-family: var(--font-mono); font-size: 9px; color: #8a959c; }
+.kook-trash .kf-gauge { margin-top: 2px; }
+.kook-trash .kf-gauge svg { display: block; width: 100%; height: 56px; background: #fff; border-radius: 3px; }
 .kook-trash .kf-cmp { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-family: var(--font-sans); font-size: 0.75rem; color: #555; line-height: 1.4; }
 .kook-trash .kf-cmp span { background: #fff; border: 1px solid #e3ecf3; border-radius: 4px; padding: 2px 7px; }
 .kook-trash .kf-cmp b { font-family: var(--font-mono); color: #111; }
@@ -662,18 +667,24 @@ function renderOverview(S, i, k0, nowS) {
       '</table></div>';
 }
 
+// 12 hourly boxes ending at the hour of the newest reading, with the hour under each box; '–' = no reading that hour
+function hourStrip(series, pick, colour, inkMax, fmt) {
+  const end = Math.floor(series[series.length - 1][0] / 3600) * 3600;
+  let cells = '', hrs = '';
+  for (let h = 11; h >= 0; h--) {
+    const t0 = end - h * 3600;
+    const hit = series.filter(p => p[0] >= t0 && p[0] < t0 + 3600 && pick(p) != null).pop();
+    const v = hit ? pick(hit) : null;
+    cells += v == null ? '<i class="gap">–</i>' : '<i style="background:' + colour(v) + ';color:' + ink(v, inkMax) + '">' + fmt(v) + '</i>';
+    hrs += '<span>' + fH.format(new Date(t0 * 1000)) + '</span>';
+  }
+  return '<div class="kf-spark">' + cells + '</div><div class="kf-hrs">' + hrs + '</div>';
+}
+
 function renderLive(S, i, k0, nowS, L) {
   const sp = S.spots[i];
-  const base = Math.floor(nowS / 3600) * 3600;
   const windCard = (o, withModels) => {
     const last = o.series[o.series.length - 1];
-    let cells = '';
-    for (let h = 11; h >= 0; h--) {
-      const t0 = base - h * 3600;
-      const hit = o.series.filter(p => p[0] >= t0 && p[0] < t0 + 3600).pop();
-      const v = hit ? Math.round(hit[1]) : null;
-      cells += '<i title="' + fH.format(new Date(t0 * 1000)) + 'h" style="background:' + (v == null ? '#fff' : col(WS, v)) + ';color:' + ink(v, 28) + '">' + (v == null ? '' : v) + '</i>';
-    }
     const models = withModels && k0 >= 0 ? S.windModels.map(m => {
       const v = S.wind[m][i][0][k0];
       return v == null ? '' : '<span>' + esc(L[m] || m) + ' <b>' + v + '</b></span>';
@@ -682,29 +693,36 @@ function renderLive(S, i, k0, nowS, L) {
       o.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
       '<div class="now">' + arrow(last[3]) + '<b>' + Math.round(last[1]) + '</b><span>kn' +
       (last[2] != null ? ' · ' + t('gusts') + ' ' + Math.round(last[2]) : '') + '</span></div>' +
-      '<div class="kf-spark">' + cells + '</div>' +
+      hourStrip(o.series, p => p[1] == null ? null : Math.round(p[1]), v => col(WS, v), 28, v => v) +
       (models ? '<div class="kf-cmp"><span>' + esc(t('modelsNow').replace('{s}', t('northShore'))) + '</span>' + models + '</div>' : '') + '</div>';
   };
   const buoyCard = b => {
     const last = b.series[b.series.length - 1];
-    const bars = b.series.filter(p => p[1] != null).slice(-12).map(p => '<i style="background:' + col(SW, p[1]) + ';color:' + ink(p[1], 2.5) + '">' + p[1].toFixed(1) + '</i>').join('');
     return '<div class="kf-st"><div class="top"><span>🌊 ' + (/boya|buoy/i.test(b.id) ? '' : esc(t('buoy')) + ' ') + esc(b.id) + ' · ' + esc(b.src) + '</span><span>' +
       b.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
       '<div class="now">' + arrow(last[3]) + '<b>' + last[1].toFixed(1) + '</b><span>m' + (last[2] != null ? ' · ' + Math.round(last[2]) + 's' : '') +
       (last[2] != null && last[1] != null ? ' · ' + energy(last[1], last[2]) + ' kJ' : '') +
-      (last[4] != null ? ' · ' + t('windWord') + ' ' + Math.round(last[4]) + ' kn' : '') + '</span></div><div class="kf-spark">' + bars + '</div></div>';
+      (last[4] != null ? ' · ' + t('windWord') + ' ' + Math.round(last[4]) + ' kn' : '') + '</span></div>' + hourStrip(b.series, p => p[1], v => col(SW, v), 2.5, v => v.toFixed(1)) + '</div>';
   };
   const tideCard = tg => {
     const last = tg.series[tg.series.length - 1];
     const prev = tg.series.filter(p => p[0] <= last[0] - 3600).pop();
     const trend = prev ? (last[1] > prev[1] ? '↑ ' + t('rising') : '↓ ' + t('falling')) : '';
-    const sl = tg.series.filter((p, i) => i % 6 === 0).slice(-24);
-    const lo = Math.min(...sl.map(p => p[1])), hi = Math.max(...sl.map(p => p[1]));
-    const bars = sl.map(p => '<i style="background:rgba(11,92,158,' + (0.15 + 0.6 * (p[1] - lo) / ((hi - lo) || 1)).toFixed(2) + ')"></i>').join('');
     const mid = tg.series.reduce((a, p) => a + p[1], 0) / tg.series.length, rel = last[1] - mid;   // harbour's own zero → vs 24 h mean
+    const t1 = last[0], t0 = t1 - 24 * 3600, pts = tg.series.filter(p => p[0] >= t0);
+    const lo = Math.min(...pts.map(p => p[1])), hi = Math.max(...pts.map(p => p[1]));
+    const W = 300, H = 56, X_ = x => (x - t0) / (t1 - t0) * W, Y_ = y => H - 5 - (y - lo) / ((hi - lo) || 1) * (H - 12);
+    const line = pts.map((p, k) => (k ? 'L' : 'M') + X_(p[0]).toFixed(1) + ' ' + Y_(p[1]).toFixed(1)).join(' ');
+    let ticks = '';
+    for (let h = 0; h <= 24; h += 6) ticks += '<span style="left:' + (h / 24 * 100).toFixed(2) + '%">' + fH.format(new Date((t0 + h * 3600) * 1000)) + '</span>';
+    const chart = '<div class="kf-gauge"><div class="kf-tidebox"><span class="kf-tidedot" style="left:100%;top:' + (Y_(last[1]) / H * 100).toFixed(2) + '%"></span>' +
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
+      '<line x1="0" y1="' + Y_(mid).toFixed(1) + '" x2="' + W + '" y2="' + Y_(mid).toFixed(1) + '" stroke="#c9d3da" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
+      '<path d="' + line + ' L' + W + ' ' + H + ' L0 ' + H + ' Z" fill="#9fd0a8" fill-opacity=".6"/><path d="' + line + '" fill="none" stroke="#2f8a43" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>' +
+      '<div class="kf-ticks">' + ticks + '</div></div>';
     return '<div class="kf-st"><div class="top"><span>↕️ ' + esc(t('tideGauge')) + ' · ' + esc(tg.name) + '</span><span>' +
       dist(sp, tg).toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
-      '<div class="now"><b>' + (rel >= 0 ? '+' : '−') + Math.abs(rel).toFixed(2) + '</b><span>m ' + esc(t('vsMid')) + ' · ' + trend + '</span></div><div class="kf-spark">' + bars + '</div></div>';
+      '<div class="now"><b>' + (rel >= 0 ? '+' : '−') + Math.abs(rel).toFixed(2) + '</b><span>m ' + esc(t('vsMid')) + ' · ' + trend + '</span></div>' + chart + '</div>';
   };
   const stations = (D.obs || []).filter(o => o.series.length && isFinite(o.lat)).map(o => Object.assign({ km: dist(sp, o) }, o)).sort((a, b) => a.km - b.km);
   const buoys = (X && X.buoys || []).filter(b => b.series && b.series.length && b.series[b.series.length - 1][1] != null)
