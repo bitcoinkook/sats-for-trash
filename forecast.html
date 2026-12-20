@@ -181,7 +181,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-cams { flex-wrap: nowrap; }
 .kook-trash .kf-cams a { flex: 1 1 0; justify-content: center; white-space: nowrap; padding: 9px 8px; }
 .kook-trash .kf-mini tr.past td { color: #9aa5ad; }
-.kook-trash .kf-mini tr.now td { color: #e8590c; font-weight: 700; }
+.kook-trash .kf-mini tr.now td { color: #0b5c9e; font-weight: 700; }
 .kook-trash .kf-tidesvg { height: 70px; }
 .kook-trash .kf-tidebox { position: relative; line-height: 0; }
 .kook-trash .kf-tidedot { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: #e8590c; border: 2px solid #fff; box-sizing: border-box; z-index: 1; }
@@ -208,8 +208,8 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   </div>
 
   <h1><span class="kook-title-accent">Kook</span>forecast.com</h1>
-  <p class="kook-positioning" data-lang-es="">Viento, swell, estaciones en directo y boyas para la costa norte.</p>
-  <p class="kook-positioning" data-lang-en="">Wind, swell, live stations and buoys for the north shore.</p>
+  <p class="kook-positioning" data-lang-es="">Previsión de viento y olas, estaciones meteorológicas en directo y boyas para la costa norte.<br>Sé siempre amable, disfruta de las olas y respeta a los locales.</p>
+  <p class="kook-positioning" data-lang-en="">Wind and wave forecasts, live weather stations and buoys for the north shore.<br>Always be kind, enjoy the waves and respect the locals.</p>
   <p class="kook-meta" id="meta">Loading…</p>
 
   <h2><span>🧭 <span data-lang-es="">Visión general</span><span data-lang-en="">Overview</span></span><span class="kook-meta" id="ovMeta"></span></h2>
@@ -667,13 +667,16 @@ function renderOverview(S, i, k0, nowS) {
       '</table></div>';
 }
 
-// 12 hourly boxes ending at the hour of the newest reading, with the hour under each box; '–' = no reading that hour
-function hourStrip(series, pick, colour, inkMax, fmt) {
-  const end = Math.floor(series[series.length - 1][0] / 3600) * 3600;
+// 12 boxes ending at the newest reading, with the hour under each box; '–' = no reading in that slot.
+// step 1 = one box per hour (wind); step 2 = one box per 2 hours on even hours (buoys)
+function hourStrip(series, pick, colour, inkMax, fmt, step) {
+  step = step || 1;
+  let end = Math.floor(series[series.length - 1][0] / 3600) * 3600;
+  if (step === 2 && +fH.format(new Date(end * 1000)) % 2) end -= 3600;
   let cells = '', hrs = '';
   for (let h = 11; h >= 0; h--) {
-    const t0 = end - h * 3600;
-    const hit = series.filter(p => p[0] >= t0 && p[0] < t0 + 3600 && pick(p) != null).pop();
+    const t0 = end - h * step * 3600;
+    const hit = series.filter(p => p[0] >= t0 && p[0] < t0 + step * 3600 && pick(p) != null).pop();
     const v = hit ? pick(hit) : null;
     cells += v == null ? '<i class="gap">–</i>' : '<i style="background:' + colour(v) + ';color:' + ink(v, inkMax) + '">' + fmt(v) + '</i>';
     hrs += '<span>' + fH.format(new Date(t0 * 1000)) + '</span>';
@@ -702,7 +705,7 @@ function renderLive(S, i, k0, nowS, L) {
       b.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
       '<div class="now">' + arrow(last[3]) + '<b>' + last[1].toFixed(1) + '</b><span>m' + (last[2] != null ? ' · ' + Math.round(last[2]) + 's' : '') +
       (last[2] != null && last[1] != null ? ' · ' + energy(last[1], last[2]) + ' kJ' : '') +
-      (last[4] != null ? ' · ' + t('windWord') + ' ' + Math.round(last[4]) + ' kn' : '') + '</span></div>' + hourStrip(b.series, p => p[1], v => col(SW, v), 2.5, v => v.toFixed(1)) + '</div>';
+      (last[4] != null ? ' · ' + t('windWord') + ' ' + Math.round(last[4]) + ' kn' : '') + '</span></div>' + hourStrip(b.series, p => p[1], v => col(SW, v), 2.5, v => v.toFixed(1), 2) + '</div>';
   };
   const tideCard = tg => {
     const last = tg.series[tg.series.length - 1];
@@ -731,11 +734,14 @@ function renderLive(S, i, k0, nowS, L) {
   const mainSt = stations.find(o => /corralejo/i.test(o.name)) || stations[0];
   const mainBuoy = buoys.find(b => /gran canaria/i.test(b.id) && !/palmas/i.test(b.id)) || buoys[0];
   const tg = X && X.tide && X.tide.series && X.tide.series.length ? X.tide : null;
-  const rest = stations.filter(o => o !== mainSt).map(o => windCard(o, false))
-    .concat(buoys.filter(b => b !== mainBuoy).map(buoyCard)).concat(tg ? [tideCard(tg)] : []);
-  let html = (mainSt ? windCard(mainSt, true) : '<div class="kf-st"><div class="top"><span>' + esc(t('noLive')) + '</span></div></div>') +
-    (mainBuoy ? buoyCard(mainBuoy) : '');
-  if (liveAll) html += rest.join('');
+  // Default: main station, main buoy, tide gauge. Show all: every station, then every buoy, then the tide gauge.
+  const otherSt = stations.filter(o => o !== mainSt), otherBuoys = buoys.filter(b => b !== mainBuoy);
+  const rest = otherSt.concat(otherBuoys);
+  let html = mainSt ? windCard(mainSt, true) : '<div class="kf-st"><div class="top"><span>' + esc(t('noLive')) + '</span></div></div>';
+  if (liveAll) html += otherSt.map(o => windCard(o, false)).join('');
+  if (mainBuoy) html += buoyCard(mainBuoy);
+  if (liveAll) html += otherBuoys.map(buoyCard).join('');
+  if (tg) html += tideCard(tg);
   $('live').innerHTML = html;
   const btn = $('liveAll');
   btn.hidden = !rest.length;
