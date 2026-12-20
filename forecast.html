@@ -98,8 +98,6 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-spark i.gap { background: transparent; color: #b8c2c9; }
 .kook-trash .kf-hrs { display: flex; gap: 2px; margin-top: 2px; }
 .kook-trash .kf-hrs span { flex: 1; text-align: center; font-family: var(--font-mono); font-size: 9px; color: #8a959c; }
-.kook-trash .kf-gauge { margin-top: 2px; }
-.kook-trash .kf-gauge svg { display: block; width: 100%; height: 56px; background: #fff; border-radius: 3px; }
 .kook-trash .kf-cmp { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-family: var(--font-sans); font-size: 0.75rem; color: #555; line-height: 1.4; }
 .kook-trash .kf-cmp span { background: #fff; border: 1px solid #e3ecf3; border-radius: 4px; padding: 2px 7px; }
 .kook-trash .kf-cmp b { font-family: var(--font-mono); color: #111; }
@@ -189,6 +187,10 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-support .qr svg { display: block; width: 200px; height: 200px; max-width: 100%; }
 .kf-advice { display: inline-block; margin-top: 6px; font-style: italic; font-weight: 600; color: var(--brand-blue); }
 .kook-trash .kf-mini tr.now td { color: #0b5c9e; font-weight: 700; }
+.kook-trash .kf-gtab { margin-top: 6px; font-size: 0.85rem; width: auto; }
+.kook-trash .kf-gtab td { white-space: nowrap; padding-right: 14px; vertical-align: baseline; }
+.kook-trash .kf-gtab tr.cur td { color: #0b5c9e; font-weight: 700; }
+.kook-trash .kf-gtab tr.hd td { font-size: 0.7rem; color: #8a959c; }
 .kook-trash .kf-tidesvg { height: 70px; }
 .kook-trash .kf-tidebox { position: relative; line-height: 0; }
 .kook-trash .kf-tidedot { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: #e8590c; border: 2px solid #fff; box-sizing: border-box; z-index: 1; }
@@ -303,7 +305,7 @@ const TXT = {
   en: { loading: 'Loading…', nodata: 'No data yet: run the Kook Forecast workflow in the Actions tab.',
         fail: 'Could not load data: ', updated: 'Updated', ago: 'ago', wm: 'wind models', vm: 'wave models', skipped: 'Skipped: ',
         gusts: 'gusts', modelsNow: 'Models at {s} now:', noLive: 'No live readings yet.',
-        hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Swell · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', vsMid: 'vs mid-tide', rising: 'rising', falling: 'falling', buoy: 'Buoy', waves: 'waves', windWord: 'wind', locale: 'en-GB',
+        hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Swell · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', vsMid: 'vs mid-tide', rising: 'rising', falling: 'falling', measured: 'Measured', expected: 'Forecast', gaugeLast: 'Last reading', buoy: 'Buoy', waves: 'waves', windWord: 'wind', locale: 'en-GB',
         showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', nowWord: 'Now', waveWord: 'Waves', swellWord: 'Primary swell', energy: 'Energy',
         air: 'Air', sea: 'Sea', firstLight: 'First light', sunrise: 'Sunrise', sunset: 'Sunset', lastLight: 'Last light', high: 'High', low: 'Low', nextTides: 'Next tides',
         rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Wave (m)', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
@@ -313,7 +315,7 @@ const TXT = {
   es: { loading: 'Cargando…', nodata: 'Aún no hay datos: ejecuta el workflow Kook Forecast en la pestaña Actions.',
         fail: 'No se pudieron cargar los datos: ', updated: 'Actualizado hace', ago: '', wm: 'modelos de viento', vm: 'modelos de olas', skipped: 'Omitidos: ',
         gusts: 'rachas', modelsNow: 'Modelos en {s} ahora:', noLive: 'Aún no hay lecturas en directo.',
-        hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Swell · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', vsMid: 'sobre marea media', rising: 'subiendo', falling: 'bajando', buoy: 'Boya', waves: 'olas', windWord: 'viento', locale: 'es-ES',
+        hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Swell · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', vsMid: 'sobre marea media', rising: 'subiendo', falling: 'bajando', measured: 'Medido', expected: 'Previsto', gaugeLast: 'Último dato', buoy: 'Boya', waves: 'olas', windWord: 'viento', locale: 'es-ES',
         showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', nowWord: 'Ahora', waveWord: 'Olas', swellWord: 'Swell principal', energy: 'Energía',
         air: 'Aire', sea: 'Agua', firstLight: 'Primera luz', sunrise: 'Amanecer', sunset: 'Atardecer', lastLight: 'Última luz', high: 'Pleamar', low: 'Bajamar', nextTides: 'Próximas mareas',
         rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Ola (m)', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
@@ -728,20 +730,18 @@ function renderLive(S, i, k0, nowS, L) {
     const prev = tg.series.filter(p => p[0] <= last[0] - 3600).pop();
     const trend = prev ? (last[1] > prev[1] ? '↑ ' + t('rising') : '↓ ' + t('falling')) : '';
     const mid = tg.series.reduce((a, p) => a + p[1], 0) / tg.series.length, rel = last[1] - mid;   // harbour's own zero → vs 24 h mean
-    const t1 = last[0], t0 = t1 - 24 * 3600, pts = tg.series.filter(p => p[0] >= t0);
-    const lo = Math.min(...pts.map(p => p[1])), hi = Math.max(...pts.map(p => p[1]));
-    const W = 300, H = 56, X_ = x => (x - t0) / (t1 - t0) * W, Y_ = y => H - 5 - (y - lo) / ((hi - lo) || 1) * (H - 12);
-    const line = pts.map((p, k) => (k ? 'L' : 'M') + X_(p[0]).toFixed(1) + ' ' + Y_(p[1]).toFixed(1)).join(' ');
-    let ticks = '';
-    for (let h = 0; h <= 24; h += 6) ticks += '<span style="left:' + (h / 24 * 100).toFixed(2) + '%">' + fH.format(new Date((t0 + h * 3600) * 1000)) + '</span>';
-    const chart = '<div class="kf-gauge"><div class="kf-tidebox"><span class="kf-tidedot" style="left:100%;top:' + (Y_(last[1]) / H * 100).toFixed(2) + '%"></span>' +
-      '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">' +
-      '<line x1="0" y1="' + Y_(mid).toFixed(1) + '" x2="' + W + '" y2="' + Y_(mid).toFixed(1) + '" stroke="#c9d3da" stroke-dasharray="4 4" vector-effect="non-scaling-stroke"/>' +
-      '<path d="' + line + ' L' + W + ' ' + H + ' L0 ' + H + ' Z" fill="#9fd0a8" fill-opacity=".6"/><path d="' + line + '" fill="none" stroke="#2f8a43" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>' +
-      '<div class="kf-ticks">' + ticks + '</div></div>';
+    // No chart: the forecast tide now, and the gauge's last reading next to the forecast for that same moment
+    const tf = S.tideFull && S.tideFull.v && S.tideFull.v[i] ? { t: S.tideFull.times, v: S.tideFull.v[i] } : (S.tide && S.tide[i] ? { t: S.times, v: S.tide[i] } : null);
+    const fc = x => tf ? tideNow(tf.t, tf.v, x) : null;
+    const m = v => v == null ? '–' : (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(2) + ' m';
+    const nowFc = fc(nowS), gaugeFc = fc(last[0]);
+    const nowTrend = nowFc != null && fc(nowS + 600) != null ? (fc(nowS + 600) > nowFc ? ' ↑' : ' ↓') : '';
     return '<div class="kf-st"><div class="top"><span>↕️ ' + esc(t('tideGauge')) + ' · ' + esc(tg.name) + '</span><span>' +
       dist(sp, tg).toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
-      '<div class="now"><b>' + (rel >= 0 ? '+' : '−') + Math.abs(rel).toFixed(2) + '</b><span>m ' + esc(t('vsMid')) + ' · ' + trend + '</span></div>' + chart + '</div>';
+      '<table class="kf-mini kf-gtab"><tr class="hd"><td></td><td></td><td>' + esc(t('measured')) + '</td><td>' + esc(t('expected')) + '</td></tr>' +
+      '<tr class="cur"><td>' + t('nowWord') + '</td><td class="m">' + hm(nowS * 1000) + '</td><td class="m">–</td><td class="m">' + m(nowFc) + nowTrend + '</td></tr>' +
+      '<tr><td>' + esc(t('gaugeLast')) + '</td><td class="m">' + hm(last[0] * 1000) + '</td><td class="m"><b>' + m(rel) + '</b></td><td class="m">' + m(gaugeFc) + '</td></tr>' +
+      '</table></div>';
   };
   const stations = (D.obs || []).filter(o => o.series.length && isFinite(o.lat)).map(o => Object.assign({ km: dist(sp, o) }, o)).sort((a, b) => a.km - b.km);
   const buoys = (X && X.buoys || []).filter(b => b.series && b.series.length && b.series[b.series.length - 1][1] != null)
@@ -768,7 +768,9 @@ window.kfRender = render;
 setInterval(() => {
   const S = D && D.snap; if (!S) return;
   const nowS = Date.now() / 1000;
-  renderOverview(S, Math.max(0, S.spots.findIndex(x => isMaja(x.name))), S.times.findIndex(x => x <= nowS && nowS < x + 3600), nowS);
+  const ovI = Math.max(0, S.spots.findIndex(x => isMaja(x.name))), k0 = S.times.findIndex(x => x <= nowS && nowS < x + 3600);
+  renderOverview(S, ovI, k0, nowS);
+  renderLive(S, ovI, k0, nowS, S.labels || {});
 }, 60000);
 
 $('spotSel').addEventListener('change', e => {
