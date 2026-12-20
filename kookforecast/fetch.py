@@ -68,6 +68,10 @@ WAVE_HOURS = 72
 PUERTOS_MAX_MINUTES = 8     # time budget for the Puertos wave files
 TIDE_FILE = "tidegauge_fue2/{Y}/{m}/MIR2Z_Fuerteventura_Fue2_3469_{Y}{m}{d}.nc4"
 TIDE_NAME = "Fuerteventura (Puerto del Rosario)"
+# This gauge's SLEV goes DOWN when the water goes up (it behaves like the sensor-to-water distance):
+# checked on 19-20 Dec 2026 against the official IHM tide table for Corralejo (AEMET beach forecast).
+# Highs and lows matched within ~15 min, but swapped. So the sign is flipped.
+TIDE_INVERT = True
 TIDE_POS = (28.49, -13.86)
 
 # Used until the Spots tab is published. Positions are approximate.
@@ -627,7 +631,7 @@ def tide_gauge(now):
             scale = 0.01 if units.lower() in ("cm", "centimeters") else (0.001 if units.lower() in ("mm",) else 1.0)
             for when, v in zip(ts, vals):
                 if np.isfinite(v):
-                    series.append((when.replace(tzinfo=UTC).timestamp(), v * scale))
+                    series.append((when.replace(tzinfo=UTC).timestamp(), (-v if TIDE_INVERT else v) * scale))
         finally:
             close_nc(ds)
     if not series:
