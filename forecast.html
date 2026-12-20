@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
-<title>Kook Forecast — Sats for Trash</title>
+<title>Kookforecast.com — Sats for Trash</title>
 <meta name="description" content="Wind, swell and live station readings for surf and kite spots in the north of Fuerteventura.">
-<meta property="og:title" content="Kook Forecast — Sats for Trash">
+<meta property="og:title" content="Kookforecast.com — Sats for Trash">
 <meta property="og:description" content="Wind, swell and live station readings for surf and kite spots in the north of Fuerteventura.">
 <meta property="og:image" content="https://satsfortrash.com/og_image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -146,7 +146,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-small { font-size: 0.75rem; color: #777; margin-bottom: 4px; }
 .kook-trash .kf-row b { font-family: var(--font-mono); color: #111; }
 .kook-trash .kf-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
-.kook-trash .kf-dot.sw { background: #0b5c9e; } .kook-trash .kf-dot.wi { background: #10212b; }
+.kook-trash .kf-dot.sw { background: #0b5c9e; } .kook-trash .kf-dot.wi { background: #e8590c; }
 .kook-trash .kf-tidehead { font-size: 0.75rem; color: #777; }
 .kook-trash .kf-tidesvg { width: 100%; height: 60px; display: block; }
 .kook-trash .kf-mini { border-collapse: collapse; font-size: 0.8rem; width: 100%; }
@@ -164,6 +164,12 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-labtog { font: 700 16px/1 var(--font-sans); border: 1px solid #ddd; background: #fff; color: var(--brand-blue); border-radius: 4px; width: 24px; height: 24px; cursor: pointer; padding: 0; }
 .kook-trash .kf-collapsed .lab { min-width: 30px; width: 30px; padding: 0 3px; }
 .kook-trash .kf-collapsed .lab .lt { display: none; }
+.kook-trash .kf-pick { padding: 10px 0 4px; }
+.kook-trash .kf-pick select { font: 600 1rem var(--font-sans); color: #fff; background: var(--brand-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; border: 0; border-radius: 999px; padding: 10px 40px 10px 18px; min-height: 44px; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.kook-trash .kf-pick select:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }
+.kook-trash td.w { height: 62px; }
+.kook-trash .c small.en { display: block; font-size: 9.5px; opacity: .8; }
+.kook-trash tr.sep td { text-align: left; padding-left: 6px; }
 </style>
 </head>
 <body>
@@ -182,7 +188,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
     </div>
   </div>
 
-  <h1><span class="kook-title-accent">Kook</span> Forecast</h1>
+  <h1><span class="kook-title-accent">Kook</span>forecast.com</h1>
   <p class="kook-positioning" data-lang-es="">Viento, swell, estaciones en directo y boyas para la costa norte.</p>
   <p class="kook-positioning" data-lang-en="">Wind, swell, live stations and buoys for the north shore.</p>
   <p class="kook-meta" id="meta">Loading…</p>
@@ -198,17 +204,17 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <h2><span><span data-lang-es="">Previsión</span><span data-lang-en="">Forecast</span></span>
     <span class="kf-tog" id="tog"><button data-s="1" aria-pressed="false">1h</button> <button data-s="3" aria-pressed="true">3h</button></span>
   </h2>
-  <div class="kf-chips" id="chips"></div>
+  <div class="kf-pick"><select id="spotSel" aria-label="Spot"></select></div>
   <h3 class="kf-sub" id="mainTitle"></h3>
   <div class="kf-wrap kf-main" id="mainWrap"><table id="tblMain"></table></div>
   <p class="kf-note" data-lang-es="">Energía: energía de la ola por metro de frente, calculada a partir de la altura y el periodo (ρg²H²T²/64π). Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite).</p>
   <p class="kf-note" data-lang-en="">Energy: wave energy per metre of crest, calculated from height and period (ρg²H²T²/64π). Angle: on = onshore, cross = cross-shore, off = offshore (clean for surf, unsafe for kiting).</p>
 
   <h3 class="kf-sub"><span data-lang-es="">Todos los modelos</span><span data-lang-en="">All models</span></h3>
-  <div class="kf-wrap"><table id="tbl"></table></div>
+  <div class="kf-wrap" id="allWrap"><table id="tbl"></table></div>
 
-  <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Swell en metros con periodo. Las flechas indican hacia dónde van el viento y el swell. Modelos: Open-Meteo y Puertos del Estado. En directo: estaciones de AEMET, METAR de aeropuertos, mareógrafo y boyas de Puertos del Estado.</p>
-  <p class="kf-note" data-lang-en="">Wind in knots (big) with gusts (small). Swell in metres with period. Arrows show where wind and swell are going. Models: Open-Meteo and Puertos del Estado. Live: AEMET stations, airport METARs, Puertos del Estado tide gauge and buoys.</p>
+  <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Swell en metros con periodo y energía (kJ). Las flechas indican hacia dónde van el viento y el swell. Modelos: Open-Meteo y Puertos del Estado. En directo: estaciones de AEMET, METAR de aeropuertos, mareógrafo y boyas de Puertos del Estado.</p>
+  <p class="kf-note" data-lang-en="">Wind in knots (big) with gusts (small). Swell in metres with period and energy (kJ). Arrows show where wind and swell are going. Models: Open-Meteo and Puertos del Estado. Live: AEMET stations, airport METARs, Puertos del Estado tide gauge and buoys.</p>
   <p class="kf-err" id="err"></p>
 
   <footer class="kook-footer">
@@ -256,7 +262,7 @@ const TXT = {
         fail: 'Could not load data: ', updated: 'Updated', ago: 'ago', wm: 'wind models', vm: 'wave models', skipped: 'Skipped: ',
         gusts: 'gusts', modelsNow: 'Models at {s} now:', noLive: 'No live readings yet.',
         hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Swell · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', vsMid: 'vs mid-tide', rising: 'rising', falling: 'falling', buoy: 'Buoy', waves: 'waves', windWord: 'wind', locale: 'en-GB',
-        showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', waveWord: 'Waves', swellWord: 'Primary swell', energy: 'Energy',
+        showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', waveWord: 'Waves', swellWord: 'Primary swell', energy: 'Energy',
         air: 'Air', sea: 'Sea', firstLight: 'First light', sunrise: 'Sunrise', sunset: 'Sunset', lastLight: 'Last light', high: 'High', low: 'Low', nextTides: 'Next tides',
         rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Wave (m)', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
         mainTitle: 'GFS · wind GFS 13 km · waves GFS-Wave 16 km', noGfs: 'GFS not available right now.', fromModel: 'GFS',
@@ -266,7 +272,7 @@ const TXT = {
         fail: 'No se pudieron cargar los datos: ', updated: 'Actualizado hace', ago: '', wm: 'modelos de viento', vm: 'modelos de olas', skipped: 'Omitidos: ',
         gusts: 'rachas', modelsNow: 'Modelos en {s} ahora:', noLive: 'Aún no hay lecturas en directo.',
         hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Swell · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', vsMid: 'sobre marea media', rising: 'subiendo', falling: 'bajando', buoy: 'Boya', waves: 'olas', windWord: 'viento', locale: 'es-ES',
-        showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', waveWord: 'Olas', swellWord: 'Swell principal', energy: 'Energía',
+        showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'North Shore', waveWord: 'Olas', swellWord: 'Swell principal', energy: 'Energía',
         air: 'Aire', sea: 'Agua', firstLight: 'Primera luz', sunrise: 'Amanecer', sunset: 'Atardecer', lastLight: 'Última luz', high: 'Pleamar', low: 'Bajamar', nextTides: 'Próximas mareas',
         rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Ola (m)', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
         mainTitle: 'GFS · viento GFS 13 km · olas GFS-Wave 16 km', noGfs: 'GFS no disponible ahora mismo.', fromModel: 'GFS',
@@ -277,8 +283,9 @@ const t = k => TXT[currentLang][k];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let D = null, X = null, spot = 0, spotName = 'Majanicho', step = 3, msg = 'loading', msgExtra = '', liveAll = false, labelsOpen = false;
-try { spotName = localStorage.getItem('kf_spotname') || 'Majanicho'; step = +localStorage.getItem('kf_step') || 3; labelsOpen = localStorage.getItem('kf_labels') === '1'; } catch (e) {}
+let D = null, X = null, spot = 0, spotName = 'Majanicho', step = 3, msg = 'loading', msgExtra = '', liveAll = false, labelsOpen = false, labelsOpen2 = false;
+try { spotName = localStorage.getItem('kf_spotname') || 'Majanicho'; step = +localStorage.getItem('kf_step') || 3;
+      labelsOpen = localStorage.getItem('kf_labels') === '1'; labelsOpen2 = localStorage.getItem('kf_labels2') === '1'; } catch (e) {}
 
 const WS = [[0,'#f4f8fb'],[6,'#cfe8ff'],[10,'#9ee6c8'],[14,'#5fd35f'],[18,'#ecec3c'],[22,'#ffb43a'],[26,'#ff6a3d'],[32,'#e2307f'],[40,'#9b2fd1']];
 const SW = [[0,'#f4f8fb'],[0.5,'#d6ebff'],[1,'#a8d0ff'],[1.5,'#78b0ff'],[2,'#5a8cff'],[3,'#8a5cff'],[4,'#c945d6']];
@@ -326,6 +333,8 @@ function meanDir(ds) {
 }
 
 // ---------- small helpers
+const isMaja = n => /^maja(nicho)?$/i.test(String(n).trim());
+const showName = n => isMaja(n) ? 'Maja' : n;
 const PS = [[5,'#fdf3f3'],[9,'#fbdcdc'],[12,'#f7c0c0'],[15,'#ef8f8f'],[18,'#e65c5c'],[21,'#cc2e2e']];
 const ES = [[0,'#f4f8fb'],[150,'#d6ebff'],[400,'#a8d0ff'],[800,'#78b0ff'],[1500,'#5a8cff'],[3000,'#8a5cff'],[6000,'#c945d6']];
 const TS = [[10,'#fff3d6'],[16,'#ffd98a'],[20,'#ffbf4d'],[24,'#ffa31a'],[30,'#ff7a00']];
@@ -390,7 +399,7 @@ function compassSVG(facing, swellDir, windDir) {
     return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + color + '" stroke-width="' + w + '" stroke-linecap="round"/>' +
       '<polygon points="' + x2 + ',' + y2 + ' ' + hl.join(',') + ' ' + hr.join(',') + '" fill="' + color + '"/>';
   };
-  g += arr(swellDir, '#0b5c9e', 5) + arr(windDir, '#10212b', 2.5);
+  g += arr(swellDir, '#0b5c9e', 5) + arr(windDir, '#e8590c', 3);
   return g + '</svg>';
 }
 
@@ -412,7 +421,10 @@ function tideSVG(times, v, nowS) {
 function render() {
   const S = D && D.snap;
   if (!S) { $('meta').textContent = t(msg) + msgExtra; return; }
-  spot = Math.max(0, S.spots.findIndex(x => x.name === spotName));
+  // Overview and Live are for the North Shore (Majanicho's data); the spot picker drives the forecast tables
+  const ovI = Math.max(0, S.spots.findIndex(x => isMaja(x.name)));
+  spot = S.spots.findIndex(x => x.name === spotName);
+  if (spot < 0) spot = ovI;
   const L = S.labels || {};
   const age = m => {   // data kept from an earlier run: show how old it is
     const a = S.asof && S.asof[m];
@@ -422,8 +434,8 @@ function render() {
     S.windModels.length + ' ' + t('wm') + ' · ' + S.waveModels.length + ' ' + t('vm');
   const errs = (S.errors || []).concat(X && X.errors ? X.errors : []);
   $('err').textContent = errs.length ? t('skipped') + errs.join(' · ') : '';
-  $('chips').innerHTML = S.spots.map((x, i) =>
-    '<button data-i="' + i + '" aria-pressed="' + (i === spot) + '">' + esc(x.name) + '</button>').join('');
+  const order = S.spots.map((x, i) => i).sort((a, b) => (isMaja(S.spots[b].name) - isMaja(S.spots[a].name)));
+  $('spotSel').innerHTML = order.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(showName(S.spots[i].name)) + '</option>').join('');
   [...$('tog').querySelectorAll('button')].forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === step));
 
   const sp = S.spots[spot], nowS = Date.now() / 1000;
@@ -433,8 +445,8 @@ function render() {
   // GFS-Wave "Wave" as on Windguru: total sea (fall back to swell if missing)
   const wv = gV ? (gV[3] && gV[3].some(v => v != null) ? [gV[3], gV[4], gV[5]] : [gV[0], gV[1], gV[2]]) : null;
 
-  renderOverview(S, sp, k0, nowS, gW, gV, wv);
-  renderLive(S, sp, k0, nowS, L);
+  renderOverview(S, ovI, k0, nowS);
+  renderLive(S, ovI, k0, nowS, L);
 
   // columns
   const startT = k0 < 0 ? nowS - 3600 : S.times[k0];
@@ -485,8 +497,8 @@ function render() {
   $('mainWrap').classList.toggle('kf-collapsed', !labelsOpen);
 
   // ---- all models
-  let h = head('');
-  h += '<tr class="sep"><td class="lab"><span class="lt">' + t('wind') + '</span></td><td colspan="' + cols.length + '"></td></tr>';
+  let h = head('<button type="button" class="kf-labtog" id="labBtn2" aria-expanded="' + labelsOpen2 + '" aria-label="labels">' + (labelsOpen2 ? '‹' : '›') + '</button>');
+  h += '<tr class="sep"><td class="lab"></td><td colspan="' + cols.length + '">' + t('wind') + '</td></tr>';
   S.windModels.forEach(mm => {
     const a = S.wind[mm][spot];
     h += '<tr>' + lab(esc(L[mm] || mm) + age(mm)) + cols.map(k => {
@@ -511,7 +523,7 @@ function render() {
       return '<td class="' + dc(k).trim() + '"' + (g ? ' style="background:' + g[1] + '"><span class="ang">' + g[0] + '</span>' : '>') + '</td>';
     }).join('') + '</tr>';
   }
-  h += '<tr class="sep"><td class="lab"><span class="lt">' + t('swell') + '</span></td><td colspan="' + cols.length + '"></td></tr>';
+  h += '<tr class="sep"><td class="lab"></td><td colspan="' + cols.length + '">' + t('swell') + ' · kJ</td></tr>';
   const waveRows = S.waveModels.map(mm => ({ label: L[mm] || mm, tag: age(mm), a: S.wave[mm][spot] }));
   const xi = X && X.wave && X.spotNames ? X.spotNames.indexOf(sp.name) : -1;
   if (xi >= 0) {
@@ -523,8 +535,9 @@ function render() {
     const a = row.a;
     h += '<tr>' + lab(esc(row.label) + (row.tag || '')) + cols.map(k => {
       const v = a[0][k], p = a[1][k];
-      return '<td class="v' + dc(k) + '" style="background:' + col(SW, v) + '"><div class="c" style="color:' + ink(v, 2.5) + '">' +
-        arrow(a[2][k]) + '<b>' + (v == null ? '' : v.toFixed(1)) + '</b><small>' + (p == null ? '' : p + 's') + '</small></div></td>';
+      const en = energy(v, p);
+      return '<td class="v w' + dc(k) + '" style="background:' + col(SW, v) + '"><div class="c" style="color:' + ink(v, 2.5) + '">' +
+        arrow(a[2][k]) + '<b>' + (v == null ? '' : v.toFixed(1)) + '</b><small>' + (p == null ? '' : p + 's') + '</small><small class="en">' + (en == null ? '' : en) + '</small></div></td>';
     }).join('') + '</tr>';
   });
   if (waveRows.length > 1) {
@@ -533,8 +546,9 @@ function render() {
       if (!hs.length) return '<td class="v' + dc(k) + '"></td>';
       const avg = hs.reduce((a, b) => a + b, 0) / hs.length, per = ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null;
       const dir = meanDir(waveRows.map(w => w.a[2][k]));
-      return '<td class="v' + dc(k) + '" style="background:' + col(SW, avg) + '"><div class="c" style="color:' + ink(avg, 2.5) + '">' +
-        arrow(dir) + '<b>' + avg.toFixed(1) + '</b><small>' + (per == null ? '' : per + 's') + '</small></div></td>';
+      const en = energy(avg, per);
+      return '<td class="v w' + dc(k) + '" style="background:' + col(SW, avg) + '"><div class="c" style="color:' + ink(avg, 2.5) + '">' +
+        arrow(dir) + '<b>' + avg.toFixed(1) + '</b><small>' + (per == null ? '' : per + 's') + '</small><small class="en">' + (en == null ? '' : en) + '</small></div></td>';
     }).join('') + '</tr>';
   }
   if (S.tide && S.tide[spot]) {
@@ -546,22 +560,27 @@ function render() {
     }).join('') + '</tr>';
   }
   $('tbl').innerHTML = h;
+  $('allWrap').classList.toggle('kf-collapsed', !labelsOpen2);
 }
 
-function renderOverview(S, sp, k0, nowS, gW, gV, wv) {
-  $('ovMeta').textContent = t('ovFor').replace('{s}', sp.name) + ' · ' + t('fromModel');
+function renderOverview(S, i, k0, nowS) {
+  const sp = S.spots[i];
+  const gW = S.wind.gfs_seamless ? S.wind.gfs_seamless[i] : null;
+  const gV = S.wave.ncep_gfswave016 ? S.wave.ncep_gfswave016[i] : null;
+  const wv = gV ? (gV[3] && gV[3].some(v => v != null) ? [gV[3], gV[4], gV[5]] : [gV[0], gV[1], gV[2]]) : null;
+  $('ovMeta').textContent = t('ovFor').replace('{s}', t('northShore')) + ' · ' + t('fromModel');
   if (k0 < 0) { $('ov').innerHTML = ''; return; }
   const at = (arr, i) => arr && arr[i] ? arr[i][k0] : null;
   const ws = at(gW, 0), wg = at(gW, 1), wd = at(gW, 2), air = at(gW, 3);
   const sh = at(gV, 0), sper = at(gV, 1), sdir = at(gV, 2);
   const th = wv ? wv[0][k0] : null, tp = wv ? wv[1][k0] : null;
-  const sst = S.sst && S.sst[spot] ? S.sst[spot][k0] : null;
+  const sst = S.sst && S.sst[i] ? S.sst[i][k0] : null;
   const rel = angle(sp.facing, wd), en = energy(th, tp);
   const sun = sunTimes(new Date(), sp.lat, sp.lng != null ? sp.lng : sp.lon);
   let tides = '', curve = '';
-  if (S.tide && S.tide[spot]) {
-    curve = tideSVG(S.times, S.tide[spot], nowS);
-    tides = tideTurns(S.times, S.tide[spot], nowS, nowS + 26 * 3600).slice(0, 4).map(x =>
+  if (S.tide && S.tide[i]) {
+    curve = tideSVG(S.times, S.tide[i], nowS);
+    tides = tideTurns(S.times, S.tide[i], nowS, nowS + 26 * 3600).slice(0, 4).map(x =>
       '<tr><td>' + (x.high ? t('high') : t('low')) + '</td><td class="m">' + hm(x.t * 1000) + '</td><td class="m">' + (x.v >= 0 ? '+' : '−') + Math.abs(x.v).toFixed(1) + ' m</td></tr>').join('');
   }
   const line = (k, v) => v ? '<div class="kf-kv"><span>' + k + '</span><b>' + v + '</b></div>' : '';
@@ -574,7 +593,7 @@ function renderOverview(S, sp, k0, nowS, gW, gV, wv) {
         '<div class="kf-row kf-temps">' + (air != null ? t('air') + ' <b>' + Math.round(air) + '°C</b>' : '') + (sst != null ? (air != null ? ' · ' : '') + t('sea') + ' <b>' + sst.toFixed(0) + '°C</b>' : '') + '</div>' +
       '</div></div>' +
     '<div class="kf-ovcard kf-ovtide">' +
-      '<div class="kf-tidehead">' + t('nextTides') + '</div>' + curve +
+      curve +
       (tides ? '<table class="kf-mini">' + tides + '</table>' : '') +
       '<table class="kf-mini kf-sun">' +
         '<tr><td>' + t('firstLight') + '</td><td class="m">' + hm(sun.dawn) + '</td><td>' + t('sunrise') + '</td><td class="m">' + hm(sun.rise) + '</td></tr>' +
@@ -582,7 +601,8 @@ function renderOverview(S, sp, k0, nowS, gW, gV, wv) {
       '</table></div>';
 }
 
-function renderLive(S, sp, k0, nowS, L) {
+function renderLive(S, i, k0, nowS, L) {
+  const sp = S.spots[i];
   const base = Math.floor(nowS / 3600) * 3600;
   const windCard = (o, withModels) => {
     const last = o.series[o.series.length - 1];
@@ -594,7 +614,7 @@ function renderLive(S, sp, k0, nowS, L) {
       cells += '<i title="' + fH.format(new Date(t0 * 1000)) + 'h" style="background:' + (v == null ? '#fff' : col(WS, v)) + ';color:' + ink(v, 28) + '">' + (v == null ? '' : v) + '</i>';
     }
     const models = withModels && k0 >= 0 ? S.windModels.map(m => {
-      const v = S.wind[m][spot][0][k0];
+      const v = S.wind[m][i][0][k0];
       return v == null ? '' : '<span>' + esc(L[m] || m) + ' <b>' + v + '</b></span>';
     }).join('') : '';
     return '<div class="kf-st"><div class="top"><span>' + esc(nice(o.name)) + ' · ' + esc(o.src) + '</span><span>' +
@@ -602,7 +622,7 @@ function renderLive(S, sp, k0, nowS, L) {
       '<div class="now">' + arrow(last[3]) + '<b>' + Math.round(last[1]) + '</b><span>kn' +
       (last[2] != null ? ' · ' + t('gusts') + ' ' + Math.round(last[2]) : '') + '</span></div>' +
       '<div class="kf-spark">' + cells + '</div>' +
-      (models ? '<div class="kf-cmp"><span>' + esc(t('modelsNow').replace('{s}', sp.name)) + '</span>' + models + '</div>' : '') + '</div>';
+      (models ? '<div class="kf-cmp"><span>' + esc(t('modelsNow').replace('{s}', t('northShore'))) + '</span>' + models + '</div>' : '') + '</div>';
   };
   const buoyCard = b => {
     const last = b.series[b.series.length - 1];
@@ -645,9 +665,9 @@ function renderLive(S, sp, k0, nowS, L) {
 }
 window.kfRender = render;
 
-$('chips').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b || !D || !D.snap) return;
-  spotName = D.snap.spots[+b.dataset.i].name; try { localStorage.setItem('kf_spotname', spotName); } catch (x) {}
+$('spotSel').addEventListener('change', e => {
+  if (!D || !D.snap) return;
+  spotName = D.snap.spots[+e.target.value].name; try { localStorage.setItem('kf_spotname', spotName); } catch (x) {}
   render();
 });
 $('tog').addEventListener('click', e => {
@@ -656,6 +676,11 @@ $('tog').addEventListener('click', e => {
   render();
 });
 $('liveAll').addEventListener('click', () => { liveAll = !liveAll; render(); });
+$('allWrap').addEventListener('click', e => {
+  if (!e.target.closest('#labBtn2')) return;
+  labelsOpen2 = !labelsOpen2; try { localStorage.setItem('kf_labels2', labelsOpen2 ? '1' : '0'); } catch (x) {}
+  render();
+});
 $('mainWrap').addEventListener('click', e => {
   if (!e.target.closest('#labBtn')) return;
   labelsOpen = !labelsOpen; try { localStorage.setItem('kf_labels', labelsOpen ? '1' : '0'); } catch (x) {}
