@@ -170,6 +170,9 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash td.w { height: 62px; }
 .kook-trash .c small.en { display: block; font-size: 9.5px; opacity: .8; }
 .kook-trash tr.sep td { text-align: left; padding-left: 6px; }
+.kook-trash .kf-cams { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.kook-trash .kf-cams a { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500; color: var(--brand-blue); text-decoration: none; border: 1px solid #cfe0ee; background: var(--brand-blue-soft); border-radius: 999px; padding: 9px 14px; min-height: 40px; display: inline-flex; align-items: center; }
+.kook-trash .kf-cams a:hover { border-color: var(--brand-blue); }
 </style>
 </head>
 <body>
@@ -193,15 +196,22 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <p class="kook-positioning" data-lang-en="">Wind, swell, live stations and buoys for the north shore.</p>
   <p class="kook-meta" id="meta">Loading…</p>
 
-  <h2><span><span data-lang-es="">Visión general</span><span data-lang-en="">Overview</span></span><span class="kook-meta" id="ovMeta"></span></h2>
+  <h2><span>🧭 <span data-lang-es="">Visión general</span><span data-lang-en="">Overview</span></span><span class="kook-meta" id="ovMeta"></span></h2>
   <div class="kf-ov" id="ov"></div>
 
-  <h2><span><span data-lang-es="">En directo</span><span data-lang-en="">Live now</span></span>
+  <h2><span>📡 <span data-lang-es="">En directo</span><span data-lang-en="">Live now</span></span>
     <button class="kf-more" id="liveAll" type="button"></button>
   </h2>
   <div class="kf-live" id="live"></div>
+  <h3 class="kf-sub">📹 Webcams</h3>
+  <div class="kf-cams">
+    <a href="https://www.fuerteventuraplayas.com/en/webcams/hierro/" target="_blank" rel="noopener">📹 El Hierro</a>
+    <a href="https://www.fuerteventuraplayas.com/en/webcams/el-cotillo-piedra-playa/" target="_blank" rel="noopener">📹 El Cotillo</a>
+    <a href="https://www.fuerteventuraplayas.com/en/webcams/corralejo-rocky-point/" target="_blank" rel="noopener">📹 Punta Helena</a>
+  </div>
+  <p class="kook-meta"><span data-lang-es="">Cámaras de</span><span data-lang-en="">Cameras by</span> FuerteventuraPlayas</p>
 
-  <h2><span><span data-lang-es="">Previsión</span><span data-lang-en="">Forecast</span></span>
+  <h2><span>📈 <span data-lang-es="">Previsión</span><span data-lang-en="">Forecast</span></span>
     <span class="kf-tog" id="tog"><button data-s="1" aria-pressed="false">1h</button> <button data-s="3" aria-pressed="true">3h</button></span>
   </h2>
   <div class="kf-pick"><select id="spotSel" aria-label="Spot"></select></div>
@@ -210,7 +220,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <p class="kf-note" data-lang-es="">Energía: energía de la ola por metro de frente, calculada a partir de la altura y el periodo (ρg²H²T²/64π). Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite).</p>
   <p class="kf-note" data-lang-en="">Energy: wave energy per metre of crest, calculated from height and period (ρg²H²T²/64π). Angle: on = onshore, cross = cross-shore, off = offshore (clean for surf, unsafe for kiting).</p>
 
-  <h3 class="kf-sub"><span data-lang-es="">Todos los modelos</span><span data-lang-en="">All models</span></h3>
+  <h3 class="kf-sub">🗂️ <span data-lang-es="">Todos los modelos</span><span data-lang-en="">All models</span></h3>
   <div class="kf-wrap" id="allWrap"><table id="tbl"></table></div>
 
   <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Swell en metros con periodo y energía (kJ). Las flechas indican hacia dónde van el viento y el swell. Modelos: Open-Meteo y Puertos del Estado. En directo: estaciones de AEMET, METAR de aeropuertos, mareógrafo y boyas de Puertos del Estado.</p>
@@ -272,7 +282,7 @@ const TXT = {
         fail: 'No se pudieron cargar los datos: ', updated: 'Actualizado hace', ago: '', wm: 'modelos de viento', vm: 'modelos de olas', skipped: 'Omitidos: ',
         gusts: 'rachas', modelsNow: 'Modelos en {s} ahora:', noLive: 'Aún no hay lecturas en directo.',
         hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Swell · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', vsMid: 'sobre marea media', rising: 'subiendo', falling: 'bajando', buoy: 'Boya', waves: 'olas', windWord: 'viento', locale: 'es-ES',
-        showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'North Shore', waveWord: 'Olas', swellWord: 'Swell principal', energy: 'Energía',
+        showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', waveWord: 'Olas', swellWord: 'Swell principal', energy: 'Energía',
         air: 'Aire', sea: 'Agua', firstLight: 'Primera luz', sunrise: 'Amanecer', sunset: 'Atardecer', lastLight: 'Última luz', high: 'Pleamar', low: 'Bajamar', nextTides: 'Próximas mareas',
         rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Ola (m)', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
         mainTitle: 'GFS · viento GFS 13 km · olas GFS-Wave 16 km', noGfs: 'GFS no disponible ahora mismo.', fromModel: 'GFS',
@@ -588,16 +598,16 @@ function renderOverview(S, i, k0, nowS) {
     '<div class="kf-ovcard">' + compassSVG(sp.facing, sdir != null ? sdir : (wv ? wv[2][k0] : null), wd) +
       '<div class="kf-ovtext">' +
         (th != null ? '<div class="kf-big">' + th.toFixed(1) + '<span> m</span>' + (tp != null ? '<span> · ' + Math.round(tp) + ' s</span>' : '') + '</div><div class="kf-small">' + t('waveWord') + (en != null ? ' · ' + t('energy') + ' ' + en + ' kJ' : '') + '</div>' : '') +
-        (sh != null ? '<div class="kf-row"><span class="kf-dot sw"></span>' + t('swellWord') + ' <b>' + sh.toFixed(1) + ' m</b>' + (sper != null ? ' @ <b>' + Math.round(sper) + ' s</b>' : '') + ' ' + compass(sdir) + '</div>' : '') +
-        (ws != null ? '<div class="kf-row"><span class="kf-dot wi"></span><b>' + ws + ' kn</b>' + (wg != null ? ' · ' + t('gusts') + ' ' + wg : '') + ' ' + compass(wd) + ' · ' + speedWord(ws) + (rel ? ', ' + t('rel')[rel[0]] : '') + '</div>' : '') +
+        (sh != null ? '<div class="kf-row"><span class="kf-dot sw"></span>🌊 ' + t('swellWord') + ' <b>' + sh.toFixed(1) + ' m</b>' + (sper != null ? ' @ <b>' + Math.round(sper) + ' s</b>' : '') + ' ' + compass(sdir) + '</div>' : '') +
+        (ws != null ? '<div class="kf-row"><span class="kf-dot wi"></span>💨 <b>' + ws + ' kn</b>' + (wg != null ? ' · ' + t('gusts') + ' ' + wg : '') + ' ' + compass(wd) + ' · ' + speedWord(ws) + (rel ? ', ' + t('rel')[rel[0]] : '') + '</div>' : '') +
         '<div class="kf-row kf-temps">' + (air != null ? t('air') + ' <b>' + Math.round(air) + '°C</b>' : '') + (sst != null ? (air != null ? ' · ' : '') + t('sea') + ' <b>' + sst.toFixed(0) + '°C</b>' : '') + '</div>' +
       '</div></div>' +
     '<div class="kf-ovcard kf-ovtide">' +
       curve +
       (tides ? '<table class="kf-mini">' + tides + '</table>' : '') +
       '<table class="kf-mini kf-sun">' +
-        '<tr><td>' + t('firstLight') + '</td><td class="m">' + hm(sun.dawn) + '</td><td>' + t('sunrise') + '</td><td class="m">' + hm(sun.rise) + '</td></tr>' +
-        '<tr><td>' + t('sunset') + '</td><td class="m">' + hm(sun.set) + '</td><td>' + t('lastLight') + '</td><td class="m">' + hm(sun.dusk) + '</td></tr>' +
+        '<tr><td>🌅 ' + t('firstLight') + '</td><td class="m">' + hm(sun.dawn) + '</td><td>☀️ ' + t('sunrise') + '</td><td class="m">' + hm(sun.rise) + '</td></tr>' +
+        '<tr><td>🌇 ' + t('sunset') + '</td><td class="m">' + hm(sun.set) + '</td><td>🌙 ' + t('lastLight') + '</td><td class="m">' + hm(sun.dusk) + '</td></tr>' +
       '</table></div>';
 }
 
@@ -617,7 +627,7 @@ function renderLive(S, i, k0, nowS, L) {
       const v = S.wind[m][i][0][k0];
       return v == null ? '' : '<span>' + esc(L[m] || m) + ' <b>' + v + '</b></span>';
     }).join('') : '';
-    return '<div class="kf-st"><div class="top"><span>' + esc(nice(o.name)) + ' · ' + esc(o.src) + '</span><span>' +
+    return '<div class="kf-st"><div class="top"><span>💨 ' + esc(nice(o.name)) + ' · ' + esc(o.src) + '</span><span>' +
       o.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
       '<div class="now">' + arrow(last[3]) + '<b>' + Math.round(last[1]) + '</b><span>kn' +
       (last[2] != null ? ' · ' + t('gusts') + ' ' + Math.round(last[2]) : '') + '</span></div>' +
@@ -627,7 +637,7 @@ function renderLive(S, i, k0, nowS, L) {
   const buoyCard = b => {
     const last = b.series[b.series.length - 1];
     const bars = b.series.filter(p => p[1] != null).slice(-12).map(p => '<i style="background:' + col(SW, p[1]) + ';color:' + ink(p[1], 2.5) + '">' + p[1].toFixed(1) + '</i>').join('');
-    return '<div class="kf-st"><div class="top"><span>' + (/boya|buoy/i.test(b.id) ? '' : esc(t('buoy')) + ' ') + esc(b.id) + ' · ' + esc(b.src) + '</span><span>' +
+    return '<div class="kf-st"><div class="top"><span>🌊 ' + (/boya|buoy/i.test(b.id) ? '' : esc(t('buoy')) + ' ') + esc(b.id) + ' · ' + esc(b.src) + '</span><span>' +
       b.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
       '<div class="now">' + arrow(last[3]) + '<b>' + last[1].toFixed(1) + '</b><span>m' + (last[2] != null ? ' · ' + Math.round(last[2]) + 's' : '') +
       (last[2] != null && last[1] != null ? ' · ' + energy(last[1], last[2]) + ' kJ' : '') +
@@ -641,7 +651,7 @@ function renderLive(S, i, k0, nowS, L) {
     const lo = Math.min(...sl.map(p => p[1])), hi = Math.max(...sl.map(p => p[1]));
     const bars = sl.map(p => '<i style="background:rgba(11,92,158,' + (0.15 + 0.6 * (p[1] - lo) / ((hi - lo) || 1)).toFixed(2) + ')"></i>').join('');
     const mid = tg.series.reduce((a, p) => a + p[1], 0) / tg.series.length, rel = last[1] - mid;   // harbour's own zero → vs 24 h mean
-    return '<div class="kf-st"><div class="top"><span>' + esc(t('tideGauge')) + ' · ' + esc(tg.name) + '</span><span>' +
+    return '<div class="kf-st"><div class="top"><span>↕️ ' + esc(t('tideGauge')) + ' · ' + esc(tg.name) + '</span><span>' +
       dist(sp, tg).toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
       '<div class="now"><b>' + (rel >= 0 ? '+' : '−') + Math.abs(rel).toFixed(2) + '</b><span>m ' + esc(t('vsMid')) + ' · ' + trend + '</span></div><div class="kf-spark">' + bars + '</div></div>';
   };
