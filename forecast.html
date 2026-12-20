@@ -173,6 +173,17 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-cams { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
 .kook-trash .kf-cams a { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500; color: var(--brand-blue); text-decoration: none; border: 1px solid #cfe0ee; background: var(--brand-blue-soft); border-radius: 999px; padding: 9px 14px; min-height: 40px; display: inline-flex; align-items: center; }
 .kook-trash .kf-cams a:hover { border-color: var(--brand-blue); }
+.kook-trash .kf-cams { flex-wrap: nowrap; }
+.kook-trash .kf-cams a { flex: 1 1 0; justify-content: center; white-space: nowrap; padding: 9px 8px; }
+.kook-trash .kf-mini tr.past td { color: #9aa5ad; }
+.kook-trash .kf-mini tr.now td { color: #e8590c; font-weight: 700; }
+.kook-trash .kf-tidesvg { height: 70px; }
+.kook-trash .kf-tidebox { position: relative; line-height: 0; }
+.kook-trash .kf-tidedot { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: #e8590c; border: 2px solid #fff; box-sizing: border-box; z-index: 1; }
+.kook-trash .kf-ticks { position: relative; height: 16px; font-family: var(--font-mono); font-size: 10px; color: #8a959c; }
+.kook-trash .kf-ticks span { position: absolute; transform: translateX(-50%); top: 2px; }
+.kook-trash .kf-ticks span:first-child { transform: none; } .kook-trash .kf-ticks span:last-child { transform: translateX(-100%); }
+.kook-trash .kf-tidedot { background: #0b5c9e; }
 </style>
 </head>
 <body>
@@ -205,9 +216,9 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <div class="kf-live" id="live"></div>
   <h3 class="kf-sub">📹 Webcams</h3>
   <div class="kf-cams">
-    <a href="https://www.fuerteventuraplayas.com/en/webcams/hierro/" target="_blank" rel="noopener">📹 El Hierro</a>
-    <a href="https://www.fuerteventuraplayas.com/en/webcams/el-cotillo-piedra-playa/" target="_blank" rel="noopener">📹 El Cotillo</a>
-    <a href="https://www.fuerteventuraplayas.com/en/webcams/corralejo-rocky-point/" target="_blank" rel="noopener">📹 Punta Helena</a>
+    <a href="https://www.fuerteventuraplayas.com/en/webcams/hierro/" target="_blank" rel="noopener">📹 Hierro</a>
+    <a href="https://www.fuerteventuraplayas.com/en/webcams/el-cotillo-piedra-playa/" target="_blank" rel="noopener">📹 Coti</a>
+    <a href="https://www.fuerteventuraplayas.com/en/webcams/corralejo-rocky-point/" target="_blank" rel="noopener">📹 Corra</a>
   </div>
   <p class="kook-meta"><span data-lang-es="">Cámaras de</span><span data-lang-en="">Cameras by</span> FuerteventuraPlayas</p>
 
@@ -272,7 +283,7 @@ const TXT = {
         fail: 'Could not load data: ', updated: 'Updated', ago: 'ago', wm: 'wind models', vm: 'wave models', skipped: 'Skipped: ',
         gusts: 'gusts', modelsNow: 'Models at {s} now:', noLive: 'No live readings yet.',
         hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Swell · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', vsMid: 'vs mid-tide', rising: 'rising', falling: 'falling', buoy: 'Buoy', waves: 'waves', windWord: 'wind', locale: 'en-GB',
-        showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', waveWord: 'Waves', swellWord: 'Primary swell', energy: 'Energy',
+        showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', nowWord: 'Now', waveWord: 'Waves', swellWord: 'Primary swell', energy: 'Energy',
         air: 'Air', sea: 'Sea', firstLight: 'First light', sunrise: 'Sunrise', sunset: 'Sunset', lastLight: 'Last light', high: 'High', low: 'Low', nextTides: 'Next tides',
         rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Wave (m)', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
         mainTitle: 'GFS · wind GFS 13 km · waves GFS-Wave 16 km', noGfs: 'GFS not available right now.', fromModel: 'GFS',
@@ -282,7 +293,7 @@ const TXT = {
         fail: 'No se pudieron cargar los datos: ', updated: 'Actualizado hace', ago: '', wm: 'modelos de viento', vm: 'modelos de olas', skipped: 'Omitidos: ',
         gusts: 'rachas', modelsNow: 'Modelos en {s} ahora:', noLive: 'Aún no hay lecturas en directo.',
         hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Swell · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', vsMid: 'sobre marea media', rising: 'subiendo', falling: 'bajando', buoy: 'Boya', waves: 'olas', windWord: 'viento', locale: 'es-ES',
-        showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', waveWord: 'Olas', swellWord: 'Swell principal', energy: 'Energía',
+        showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', nowWord: 'Ahora', waveWord: 'Olas', swellWord: 'Swell principal', energy: 'Energía',
         air: 'Aire', sea: 'Agua', firstLight: 'Primera luz', sunrise: 'Amanecer', sunset: 'Atardecer', lastLight: 'Última luz', high: 'Pleamar', low: 'Bajamar', nextTides: 'Próximas mareas',
         rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Ola (m)', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
         mainTitle: 'GFS · viento GFS 13 km · olas GFS-Wave 16 km', noGfs: 'GFS no disponible ahora mismo.', fromModel: 'GFS',
@@ -413,18 +424,53 @@ function compassSVG(facing, swellDir, windDir) {
   return g + '</svg>';
 }
 
-function tideSVG(times, v, nowS) {
+function tideNow(times, v, nowS) {   // level now, interpolated between the hours
+  for (let k = 0; k < times.length - 1; k++) {
+    if (times[k] <= nowS && nowS < times[k + 1] && v[k] != null && v[k + 1] != null)
+      return v[k] + (v[k + 1] - v[k]) * (nowS - times[k]) / (times[k + 1] - times[k]);
+  }
+  return null;
+}
+// Local midnight in the Canaries (handles summer time)
+function localMidnight(ms) {
+  const [y, m, d] = fDK.format(new Date(ms)).split('-').map(Number);
+  const guess = Date.UTC(y, m - 1, d);
+  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' })
+    .formatToParts(new Date(guess)).map(x => [x.type, x.value]));
+  const wall = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute);
+  return guess - (wall - guess);
+}
+// Tide chart for the whole day (like MSW): the dashed line and the dot move with the clock
+function tideDay(times, v, nowS, sun) {
+  const d0 = localMidnight(nowS * 1000) / 1000, d1 = d0 + 24 * 3600;
   const pts = [];
-  times.forEach((x, k) => { if (v[k] != null && x >= nowS - 3 * 3600 && x <= nowS + 24 * 3600) pts.push([x, v[k]]); });
-  if (pts.length < 3) return '';
-  const W = 300, H = 70, t0 = pts[0][0], t1 = pts[pts.length - 1][0];
+  times.forEach((x, k) => { if (v[k] != null && x >= d0 - 3600 && x <= d1 + 3600) pts.push([x, v[k]]); });
+  if (pts.length < 6) return '';
+  const W = 300, H = 76;
   const lo = Math.min(...pts.map(p => p[1])), hi = Math.max(...pts.map(p => p[1]));
-  const X_ = x => (x - t0) / (t1 - t0) * W, Y_ = y => H - 6 - (y - lo) / ((hi - lo) || 1) * (H - 14);
+  const X_ = x => (x - d0) / (d1 - d0) * W, Y_ = y => H - 6 - (y - lo) / ((hi - lo) || 1) * (H - 16);
   const line = pts.map((p, i) => (i ? 'L' : 'M') + X_(p[0]).toFixed(1) + ' ' + Y_(p[1]).toFixed(1)).join(' ');
-  const nx = X_(nowS).toFixed(1);
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '" class="kf-tidesvg" preserveAspectRatio="none">' +
-    '<path d="' + line + ' L' + W + ' ' + H + ' L0 ' + H + ' Z" fill="#cfe6f7"/><path d="' + line + '" fill="none" stroke="#0b5c9e" stroke-width="2"/>' +
-    '<line x1="' + nx + '" y1="0" x2="' + nx + '" y2="' + H + '" stroke="#10212b" stroke-dasharray="3 3"/></svg>';
+  const xs = ms => Math.max(0, Math.min(W, X_(ms / 1000)));
+  const night = '<rect x="0" y="0" width="' + xs(sun.dawn).toFixed(1) + '" height="' + H + '" fill="#dde3e7"/>' +
+    '<rect x="' + xs(sun.dawn).toFixed(1) + '" y="0" width="' + (xs(sun.rise) - xs(sun.dawn)).toFixed(1) + '" height="' + H + '" fill="#ebeff2"/>' +
+    '<rect x="' + xs(sun.set).toFixed(1) + '" y="0" width="' + (xs(sun.dusk) - xs(sun.set)).toFixed(1) + '" height="' + H + '" fill="#ebeff2"/>' +
+    '<rect x="' + xs(sun.dusk).toFixed(1) + '" y="0" width="' + (W - xs(sun.dusk)).toFixed(1) + '" height="' + H + '" fill="#dde3e7"/>';
+  const nx = X_(nowS), lv = tideNow(times, v, nowS);
+  const dot = lv == null ? '' : '<span class="kf-tidedot" style="left:' + (nx / W * 100).toFixed(2) + '%;top:' + (Y_(lv) / H * 100).toFixed(2) + '%"></span>';
+  let ticks = '';
+  for (let h = 0; h <= 24; h += 3) ticks += '<span style="left:' + (h / 24 * 100).toFixed(2) + '%">' + String(h % 24).padStart(2, '0') + '</span>';
+  return '<div><div class="kf-tidebox">' + dot + '<svg viewBox="0 0 ' + W + ' ' + H + '" class="kf-tidesvg" preserveAspectRatio="none">' + night +
+    '<clipPath id="kfDay"><rect x="0" y="0" width="' + W + '" height="' + H + '"/></clipPath><g clip-path="url(#kfDay)">' +
+    '<path d="' + line + ' L' + W + ' ' + H + ' L0 ' + H + ' Z" fill="#9fd0a8" fill-opacity=".75"/><path d="' + line + '" fill="none" stroke="#2f8a43" stroke-width="2" vector-effect="non-scaling-stroke"/></g>' +
+    '<line x1="' + nx.toFixed(1) + '" y1="0" x2="' + nx.toFixed(1) + '" y2="' + H + '" stroke="#0b5c9e" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>' +
+    '<div class="kf-ticks">' + ticks + '</div></div>';
+}
+function tideNow(times, v, nowS) {   // level now, interpolated between the hours
+  for (let k = 0; k < times.length - 1; k++) {
+    if (times[k] <= nowS && nowS < times[k + 1] && v[k] != null && v[k + 1] != null)
+      return v[k] + (v[k + 1] - v[k]) * (nowS - times[k]) / (times[k + 1] - times[k]);
+  }
+  return null;
 }
 
 // ---------- page
@@ -586,12 +632,17 @@ function renderOverview(S, i, k0, nowS) {
   const th = wv ? wv[0][k0] : null, tp = wv ? wv[1][k0] : null;
   const sst = S.sst && S.sst[i] ? S.sst[i][k0] : null;
   const rel = angle(sp.facing, wd), en = energy(th, tp);
-  const sun = sunTimes(new Date(), sp.lat, sp.lng != null ? sp.lng : sp.lon);
+  const sun = sunTimes(new Date(nowS * 1000), sp.lat, sp.lng != null ? sp.lng : sp.lon);
   let tides = '', curve = '';
-  if (S.tide && S.tide[i]) {
-    curve = tideSVG(S.times, S.tide[i], nowS);
-    tides = tideTurns(S.times, S.tide[i], nowS, nowS + 26 * 3600).slice(0, 4).map(x =>
-      '<tr><td>' + (x.high ? t('high') : t('low')) + '</td><td class="m">' + hm(x.t * 1000) + '</td><td class="m">' + (x.v >= 0 ? '+' : '−') + Math.abs(x.v).toFixed(1) + ' m</td></tr>').join('');
+  const tf = S.tideFull && S.tideFull.v && S.tideFull.v[i] ? { t: S.tideFull.times, v: S.tideFull.v[i] } : (S.tide && S.tide[i] ? { t: S.times, v: S.tide[i] } : null);
+  if (tf) {
+    curve = tideDay(tf.t, tf.v, nowS, sun);
+    const d0 = localMidnight(nowS * 1000) / 1000;
+    const turns = tideTurns(tf.t, tf.v, d0, d0 + 24 * 3600);
+    const lv = tideNow(tf.t, tf.v, nowS), nxt = tideTurns(tf.t, tf.v, nowS, nowS + 14 * 3600)[0];
+    const row = (x, cls) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + (x.high ? t('high') : t('low')) + '</td><td class="m">' + hm(x.t * 1000) + '</td><td class="m">' + (x.v >= 0 ? '+' : '−') + Math.abs(x.v).toFixed(1) + ' m</td></tr>';
+    const nowRow = lv == null ? '' : '<tr class="now"><td>' + t('nowWord') + '</td><td class="m">' + hm(nowS * 1000) + '</td><td class="m">' + (lv >= 0 ? '+' : '−') + Math.abs(lv).toFixed(1) + ' m ' + (nxt ? (nxt.high ? '↑' : '↓') : '') + '</td></tr>';
+    tides = turns.filter(x => x.t < nowS).map(x => row(x, 'past')).join('') + nowRow + turns.filter(x => x.t >= nowS).map(x => row(x)).join('');
   }
   const line = (k, v) => v ? '<div class="kf-kv"><span>' + k + '</span><b>' + v + '</b></div>' : '';
   $('ov').innerHTML =
@@ -674,6 +725,11 @@ function renderLive(S, i, k0, nowS, L) {
   btn.setAttribute('aria-expanded', liveAll);
 }
 window.kfRender = render;
+setInterval(() => {
+  const S = D && D.snap; if (!S) return;
+  const nowS = Date.now() / 1000;
+  renderOverview(S, Math.max(0, S.spots.findIndex(x => isMaja(x.name))), S.times.findIndex(x => x <= nowS && nowS < x + 3600), nowS);
+}, 60000);
 
 $('spotSel').addEventListener('change', e => {
   if (!D || !D.snap) return;
@@ -744,7 +800,7 @@ async function liveModels(S0) {
   const F = 'https://api.open-meteo.com/v1/forecast', M = 'https://marine-api.open-meteo.com/v1/marine';
   const jobs = WIND_M.map(m => omGet(omURL(F, windPts, 'models=' + m + '&wind_speed_unit=kn&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m')))
     .concat(WAVE_M.map(m => omGet(omURL(M, wavePts, 'models=' + m + '&hourly=' + WAVE_V.join(',')))))
-    .concat([omGet(omURL(M, wavePts, 'hourly=sea_level_height_msl,sea_surface_temperature'))]);
+    .concat([omGet(omURL(M, wavePts, 'hourly=sea_level_height_msl,sea_surface_temperature&past_days=1'))]);
   const res = await Promise.allSettled(jobs);
   if (!res.some(r => r.status === 'fulfilled')) return;   // Open-Meteo unreachable: keep the Action's copy
   const now = Date.now(), S = Object.assign({}, S0, { times: times, asof: {}, labels: Object.assign({}, S0.labels),
@@ -780,6 +836,8 @@ async function liveModels(S0) {
   if (tr.status === 'fulfilled' && anyData(tr.value.map(p => seriesOf(p.hourly, 'sea_level_height_msl', times)))) {
     S.tide = tr.value.map(p => seriesOf(p.hourly, 'sea_level_height_msl', times).map(x => rnd(x, 2)));
     S.sst = tr.value.map(p => seriesOf(p.hourly, 'sea_surface_temperature', times).map(x => rnd(x, 1)));
+    const ft = tr.value[0].hourly.time;   // full axis, from yesterday: the overview draws the whole day
+    S.tideFull = { times: ft, v: tr.value.map(p => seriesOf(p.hourly, 'sea_level_height_msl', ft).map(x => rnd(x, 2))) };
     S.asof.tide = now;
   } else if (S0.tide) {
     S.tide = S0.tide.map(sr => realignTo(sr, S0.times, times));
