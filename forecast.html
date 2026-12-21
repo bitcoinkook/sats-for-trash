@@ -149,7 +149,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-small { font-size: 0.75rem; color: #777; margin-bottom: 4px; }
 .kook-trash .kf-row b { font-family: var(--font-mono); color: #111; }
 .kook-trash .kf-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
-.kook-trash .kf-dot.sw { background: #0b5c9e; } .kook-trash .kf-dot.wi { background: #e8590c; }
+.kook-trash .kf-dot.sw { background: #0b5c9e; } .kook-trash .kf-dot.no { background: transparent; } .kook-trash .kf-dot.wi { background: #e8590c; }
 .kook-trash .kf-tidehead { font-size: 0.75rem; color: #777; }
 .kook-trash .kf-tidesvg { width: 100%; height: 60px; display: block; }
 .kook-trash .kf-mini { border-collapse: collapse; font-size: 0.8rem; width: 100%; }
@@ -165,8 +165,26 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash tr.gd td { font-size: 15px; }
 .kook-trash tr.gd .ar { font-size: 19px; font-weight: 800; -webkit-text-stroke: 0.6px #10212b; }
 .kook-trash .kf-labtog { font: 700 16px/1 var(--font-sans); border: 1px solid #ddd; background: #fff; color: var(--brand-blue); border-radius: 4px; width: 24px; height: 24px; cursor: pointer; padding: 0; }
-.kook-trash .kf-collapsed .lab { min-width: 30px; width: 30px; padding: 0 3px; }
-.kook-trash .kf-collapsed .lab .lt { display: none; }
+.kook-trash .kf-collapsed .lab { display: none; }
+.kook-trash tr.cp td.v { height: 44px; }
+.kook-trash .kf-radio { grid-column: 1 / -1; background: #fff; border: 1px solid #e3ecf3; border-left: 4px solid var(--brand-blue); border-radius: 0 4px 4px 0; padding: 14px 16px; font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.6; color: #222; }
+.kook-trash .kf-wait { min-height: 160px; justify-content: center; color: #888; font-style: italic; grid-column: 1 / -1; }
+/* Windguru-like: bar above each table, narrow columns, tables full screen width on phones */
+.kook-trash .kf-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 16px 0 6px; font-family: var(--font-sans); }
+.kook-trash .kf-bar b { font-size: 0.8rem; font-weight: 600; color: #444; margin-right: 8px; }
+.kook-trash .kf-bar small { font-size: 0.72rem; color: #888; white-space: nowrap; }
+.kook-trash .kf-bar .kf-labtog { flex: none; width: 30px; height: 28px; }
+.kook-trash th, .kook-trash td { min-width: 30px; }
+.kook-trash .kf-wrap table { font-size: 11px; }
+.kook-trash tr.g td { font-size: 11.5px; height: 28px; }
+.kook-trash tr.g.en td { font-size: 9.5px; letter-spacing: -0.02em; }
+.kook-trash .c b { font-size: 12px; }
+.kook-trash .c small { font-size: 9px; }
+.kook-trash .c small.en { font-size: 9px; letter-spacing: -0.02em; }
+.kook-trash tr.hr th { font-size: 10px; }
+@media (max-width: 852px) {
+  .kook-trash .kf-wrap { margin: 0 -16px; border-left: 0; border-right: 0; border-radius: 0; }
+}
 .kook-trash .kf-pick { padding: 10px 0 4px; }
 .kook-trash .kf-pick select { font: 600 1rem var(--font-sans); color: #fff; background: var(--brand-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; border: 0; border-radius: 999px; padding: 10px 40px 10px 18px; min-height: 44px; appearance: none; -webkit-appearance: none; cursor: pointer; }
 .kook-trash .kf-pick select:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }
@@ -218,7 +236,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 
   <h1><span class="kook-title-accent">Kook</span>forecast.com</h1>
   <p class="kook-positioning" data-lang-es="">Previsión de viento y olas, estaciones meteo, boyas y links a webcams en directo, todo para la costa norte.<br><em class="kf-advice">«Sé siempre amable, disfruta de las olas y respeta a los locales.»</em></p>
-  <p class="kook-positioning" data-lang-en="">Wind and wave forecasts, live weather stations and buoys for the north shore.<br><em class="kf-advice">“Always be kind, enjoy the waves and respect the locals.”</em></p>
+  <p class="kook-positioning" data-lang-en="">Wind and wave forecasts, live weather stations, buoys and webcam links, everything for the north shore.<br><em class="kf-advice">“Always be kind, enjoy the waves and respect the locals.”</em></p>
   <p class="kook-meta" id="meta">Loading…</p>
 
   <h2><span>🧭 <span data-lang-es="">Visión general</span><span data-lang-en="">Overview</span></span><span class="kook-meta" id="ovMeta"></span></h2>
@@ -240,12 +258,14 @@ html, body { background: #ffffff; color: #222; margin: 0; }
     <span class="kf-tog" id="tog"><button data-s="1" aria-pressed="false">1h</button> <button data-s="3" aria-pressed="true">3h</button></span>
   </h2>
   <div class="kf-pick"><select id="spotSel" aria-label="Spot"></select></div>
-  <h3 class="kf-sub" id="mainTitle"></h3>
+  <div class="kf-bar"><span><b id="mainTitle"></b><small id="mainUpd"></small></span><button type="button" class="kf-labtog" id="labBtn" aria-label="labels"></button></div>
   <div class="kf-wrap kf-main" id="mainWrap"><table id="tblMain"></table></div>
   <p class="kf-note" data-lang-es="">Energía: energía de la ola por metro de frente, calculada a partir de la altura y el periodo (ρg²H²T²/64π). Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite).</p>
+  <p class="kf-note" data-lang-es=""><b>Mar total</b>: todo el oleaje junto (swell principal, swell secundario y mar de viento). No se suman tal cual: se combinan (raíz de la suma de los cuadrados), por eso 2,9 m de swell y 2,5 m de mar de viento dan unos 3,8 m, no 5,4. Todas las alturas son <b>altura significativa (Hs)</b>: la media del tercio de olas más grandes, más o menos lo que aprecia el ojo. La mayoría de las olas miden la mitad de Hs, 1 de cada 7 la supera, y cada pocas horas entra alguna de casi el doble. Son datos de mar abierto: en la orilla cambian con la orientación y el fondo.</p>
+  <p class="kf-note" data-lang-en=""><b>Total sea</b>: all the waves together (primary swell, secondary swell and wind sea). They don't simply add up: they combine (square root of the sum of squares), so 2.9 m of swell and 2.5 m of wind sea make about 3.8 m, not 5.4. All heights are <b>significant height (Hs)</b>: the average of the highest third of the waves, roughly what the eye sees. Most waves are about half of Hs, 1 in 7 is bigger, and every few hours one of almost double comes through. These are open-water figures: at the shore they change with the coastline and the seabed.</p>
   <p class="kf-note" data-lang-en="">Energy: wave energy per metre of crest, calculated from height and period (ρg²H²T²/64π). Angle: on = onshore, cross = cross-shore, off = offshore (clean for surf, unsafe for kiting).</p>
 
-  <h3 class="kf-sub">🗂️ <span data-lang-es="">Todos los modelos</span><span data-lang-en="">All models</span></h3>
+  <div class="kf-bar"><span><b>🗂️ <span data-lang-es="">Todos los modelos</span><span data-lang-en="">All models</span></b><small id="allUpd"></small></span><button type="button" class="kf-labtog" id="labBtn2" aria-label="labels"></button></div>
   <div class="kf-wrap" id="allWrap"><table id="tbl"></table></div>
 
   <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Swell en metros con periodo y energía (kJ). Las flechas indican hacia dónde van el viento y el swell. Modelos: Open-Meteo y Puertos del Estado. En directo: estaciones de AEMET, METAR de aeropuertos, mareógrafo y boyas de Puertos del Estado.</p>
@@ -303,22 +323,22 @@ const TZ = 'Atlantic/Canary';
 
 const TXT = {
   en: { loading: 'Loading…', nodata: 'No data yet: run the Kook Forecast workflow in the Actions tab.',
-        fail: 'Could not load data: ', updated: 'Updated', ago: 'ago', wm: 'wind models', vm: 'wave models', skipped: 'Skipped: ',
+        fail: 'Could not load data: ', updated: 'Updated', updShort: 'Updated', ago: 'ago', wm: 'wind models', vm: 'wave models', skipped: 'Skipped: ',
         gusts: 'gusts', modelsNow: 'Models at {s} now:', noLive: 'No live readings yet.',
         hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Swell · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', vsMid: 'vs mid-tide', rising: 'rising', falling: 'falling', measured: 'Measured', expected: 'Forecast', gaugeLast: 'Last reading', buoy: 'Buoy', waves: 'waves', windWord: 'wind', locale: 'en-GB',
-        showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', nowWord: 'Now', waveWord: 'Waves', swellWord: 'Primary swell', energy: 'Energy',
+        showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', nowWord: 'Now', waveWord: 'Total sea · significant height', swellWord: 'Primary swell', swell2Word: 'Secondary swell', windSeaWord: 'Wind sea', energy: 'Energy', feels: 'feels like', maxW: 'Max', minW: 'Min', pressure: 'Pressure', clouds: 'clouds', presTrend: ['falling', 'steady', 'rising'],
         air: 'Air', sea: 'Sea', firstLight: 'First light', sunrise: 'Sunrise', sunset: 'Sunset', lastLight: 'Last light', high: 'High', low: 'Low', nextTides: 'Next tides',
-        rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Wave (m)', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
+        rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Total sea (m)', rSw1: 'Primary swell', rSw2: 'Secondary swell', rWsea: 'Wind sea', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
         mainTitle: 'GFS · wind GFS 13 km · waves GFS-Wave 16 km', noGfs: 'GFS not available right now.', fromModel: 'GFS',
         speed: ['calm', 'light', 'gentle', 'moderate', 'fresh', 'strong', 'very strong'],
         rel: { on: 'onshore', 'x-on': 'cross-onshore', cross: 'cross-shore', 'x-off': 'cross-offshore', off: 'offshore' } },
   es: { loading: 'Cargando…', nodata: 'Aún no hay datos: ejecuta el workflow Kook Forecast en la pestaña Actions.',
-        fail: 'No se pudieron cargar los datos: ', updated: 'Actualizado hace', ago: '', wm: 'modelos de viento', vm: 'modelos de olas', skipped: 'Omitidos: ',
+        fail: 'No se pudieron cargar los datos: ', updated: 'Actualizado hace', updShort: 'Actualizado', ago: '', wm: 'modelos de viento', vm: 'modelos de olas', skipped: 'Omitidos: ',
         gusts: 'rachas', modelsNow: 'Modelos en {s} ahora:', noLive: 'Aún no hay lecturas en directo.',
         hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Swell · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', vsMid: 'sobre marea media', rising: 'subiendo', falling: 'bajando', measured: 'Medido', expected: 'Previsto', gaugeLast: 'Último dato', buoy: 'Boya', waves: 'olas', windWord: 'viento', locale: 'es-ES',
-        showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', nowWord: 'Ahora', waveWord: 'Olas', swellWord: 'Swell principal', energy: 'Energía',
+        showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', nowWord: 'Ahora', waveWord: 'Mar total · altura significativa', swellWord: 'Swell principal', swell2Word: 'Swell secundario', windSeaWord: 'Mar de viento', energy: 'Energía', feels: 'sensación', maxW: 'Máx', minW: 'Mín', pressure: 'Presión', clouds: 'nubes', presTrend: ['bajando', 'estable', 'subiendo'],
         air: 'Aire', sea: 'Agua', firstLight: 'Primera luz', sunrise: 'Amanecer', sunset: 'Atardecer', lastLight: 'Última luz', high: 'Pleamar', low: 'Bajamar', nextTides: 'Próximas mareas',
-        rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Ola (m)', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
+        rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Mar total (m)', rSw1: 'Swell principal', rSw2: 'Swell secundario', rWsea: 'Mar de viento', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
         mainTitle: 'GFS · viento GFS 13 km · olas GFS-Wave 16 km', noGfs: 'GFS no disponible ahora mismo.', fromModel: 'GFS',
         speed: ['calma', 'flojo', 'suave', 'moderado', 'fresco', 'fuerte', 'muy fuerte'],
         rel: { on: 'de mar a tierra', 'x-on': 'cruzado a tierra', cross: 'cruzado', 'x-off': 'cruzado a mar', off: 'de tierra a mar' } }
@@ -327,7 +347,7 @@ const t = k => TXT[currentLang][k];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let D = null, X = null, spot = 0, spotName = 'Majanicho', step = 3, msg = 'loading', msgExtra = '', liveAll = false, labelsOpen = false, labelsOpen2 = false;
+let omReady = false, D = null, X = null, spot = 0, spotName = 'Majanicho', step = 3, msg = 'loading', msgExtra = '', liveAll = false, labelsOpen = false, labelsOpen2 = false;
 try { spotName = localStorage.getItem('kf_spotname') || 'Majanicho'; step = +localStorage.getItem('kf_step') || 3;
       labelsOpen = localStorage.getItem('kf_labels') === '1'; labelsOpen2 = localStorage.getItem('kf_labels2') === '1'; } catch (e) {}
 
@@ -383,7 +403,103 @@ const PS = [[5,'#fdf3f3'],[9,'#fbdcdc'],[12,'#f7c0c0'],[15,'#ef8f8f'],[18,'#e65c
 const ES = [[0,'#f4f8fb'],[150,'#d6ebff'],[400,'#a8d0ff'],[800,'#78b0ff'],[1500,'#5a8cff'],[3000,'#8a5cff'],[6000,'#c945d6']];
 const TS = [[10,'#fff3d6'],[16,'#ffd98a'],[20,'#ffbf4d'],[24,'#ffa31a'],[30,'#ff7a00']];
 const energy = (h, p) => h == null || p == null ? null : Math.round(0.4906 * h * h * p * p);   // kJ per m of crest
+const fEn = v => v == null ? '' : v < 1000 ? String(v) : (v / 1000).toPrecision(3) + 'k';   // 3 figures: 809, 1.32k, 13.2k
 const POINTS = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
+const DIRW = {
+  es: ['norte','nornoreste','noreste','estenoreste','este','estesureste','sureste','sursureste','sur','sursuroeste','suroeste','oestesuroeste','oeste','oestenoroeste','noroeste','nornoroeste'],
+  en: ['north','north-northeast','northeast','east-northeast','east','east-southeast','southeast','south-southeast','south','south-southwest','southwest','west-southwest','west','west-northwest','northwest','north-northwest'] };
+const dirWord = d => d == null ? '' : DIRW[currentLang][Math.round(((d % 360) + 360) % 360 / 22.5) % 16];
+// WMO weather codes (Open-Meteo) → icon + word
+function sky(code) {
+  const es = currentLang === 'es';
+  if (code == null) return null;
+  if (code === 0) return ['☀️', es ? 'Despejado' : 'Clear'];
+  if (code === 1) return ['🌤️', es ? 'Poco nuboso' : 'Mostly clear'];
+  if (code === 2) return ['⛅', es ? 'Parcialmente nuboso' : 'Partly cloudy'];
+  if (code === 3) return ['☁️', es ? 'Nublado' : 'Overcast'];
+  if (code === 45 || code === 48) return ['🌫️', es ? 'Niebla' : 'Fog'];
+  if (code >= 51 && code <= 57) return ['🌦️', es ? 'Llovizna' : 'Drizzle'];
+  if (code >= 61 && code <= 67) return ['🌧️', es ? 'Lluvia' : 'Rain'];
+  if (code >= 80 && code <= 82) return ['🌦️', es ? 'Chubascos' : 'Showers'];
+  if (code >= 95) return ['⛈️', es ? 'Tormenta' : 'Thunderstorm'];
+  if (code >= 71 && code <= 86) return ['❄️', es ? 'Nieve' : 'Snow'];
+  return null;
+}
+// "Radio" report for the North Shore, written from the data. Phrases vary by day, not by minute.
+function radioText(o) {
+  const es = currentLang === 'es', day = Math.floor(o.nowS / 86400);
+  const pick = (a, n) => a[(day + (n || 0)) % a.length];
+  const num = (v, d) => { const x = v.toFixed(d); return es ? x.replace('.', ',') : x; };
+  const hr = new Date(o.nowS * 1000).toLocaleString('en-GB', { hour: '2-digit', hour12: false, timeZone: TZ }) * 1;
+  const greet = es ? (hr >= 6 && hr < 13 ? '¡Buenos días, sarfer!' : hr >= 13 && hr < 20 ? '¡Buenas tardes, sarfer!' : '¡Buenas noches, sarfer!')
+                   : (hr >= 6 && hr < 13 ? 'Good morning, sarfer!' : hr >= 13 && hr < 20 ? 'Good afternoon, sarfer!' : 'Good evening, sarfer!');
+  const out = [greet + ' 🤙🤙 ' + pick(es ? ['Aquí va el parte de la costa norte.', 'Vamos con cómo está la costa norte.', 'Te cuento cómo pinta la costa norte.']
+                                          : ['Here is the North Shore report.', "Let's see how the North Shore looks.", "Here's what the North Shore is doing."])];
+  // weather
+  const sk = sky(o.code);
+  let w = '';
+  if (sk || o.air != null) {
+    w = (sk ? sk[1] + (o.air != null ? (es ? ' y ' : ' and ') : '') : '') + (o.air != null ? Math.round(o.air) + (es ? ' grados' : ' degrees') : '');
+    w = w.charAt(0).toUpperCase() + w.slice(1);
+    if (o.tmax != null && o.tmin != null) w += es ? ', con máximas de ' + Math.round(o.tmax) + ' y mínimas de ' + Math.round(o.tmin) : ', highs of ' + Math.round(o.tmax) + ' and lows of ' + Math.round(o.tmin);
+    w += '.';
+    if (o.pres != null && o.ptr != null) w += ' ' + (es ? ['La presión baja (' + Math.round(o.pres) + ' hPa): ojo, que el tiempo puede cambiar.', 'Presión estable en ' + Math.round(o.pres) + ' hPa, tiempo tranquilo.', 'La presión sube (' + Math.round(o.pres) + ' hPa), tiempo estable.']
+                                                     : ['Pressure is falling (' + Math.round(o.pres) + ' hPa): the weather may change.', 'Pressure steady at ' + Math.round(o.pres) + ' hPa, settled weather.', 'Pressure is rising (' + Math.round(o.pres) + ' hPa), settled weather.'])[o.ptr + 1];
+    out.push(w);
+  }
+  // wind
+  if (o.ws != null) {
+    const dirS = dirWord(o.wd), r = o.rel ? o.rel[0] : null;
+    let s1 = o.ws < 5 ? (es ? 'Apenas corre el viento, ' + o.ws + ' nudos del ' + dirS + '.' : 'Barely any wind, ' + o.ws + ' knots from the ' + dirS + '.')
+      : (es ? 'El viento sopla ' + speedWord(o.ws) + ' del ' + dirS + ', ' + o.ws + ' nudos' + (o.wg != null ? ' con rachas de ' + o.wg : '')
+            : 'The wind is ' + speedWord(o.ws) + ' from the ' + dirS + ', ' + o.ws + ' knots' + (o.wg != null ? ' gusting ' + o.wg : ''));
+    if (o.ws >= 5) {
+      const surf = es ? { on: ', de mar a tierra, así que el mar estará movido.', 'x-on': ', cruzado a tierra: algo de chop en la cara de la ola.', cross: ', cruzado: se surfea, pero no está limpio.', 'x-off': ', cruzado a mar: bastante limpio.', off: ', de tierra a mar: ¡peinando las olas, condiciones limpias!' }
+                      : { on: ', onshore, so expect a bumpy sea.', 'x-on': ', cross-onshore: some chop on the faces.', cross: ', cross-shore: surfable, but not clean.', 'x-off': ', cross-offshore: fairly clean.', off: ', offshore: grooming the waves, clean conditions!' };
+      s1 += r ? surf[r] : '.';
+      if (o.ws < 8 && r !== 'off') s1 += es ? ' Con tan poco viento, el mar estará bastante limpio.' : ' With so little wind, the sea should be fairly clean.';
+    }
+    out.push(s1);
+  }
+  // swell, secondary swell, wind sea, total
+  if (o.sh != null) {
+    const q = o.sper == null ? '' : o.sper >= 12 ? (es ? ', mar de fondo con fuerza' : ', a powerful groundswell') : o.sper >= 9 ? (es ? ', un swell decente' : ', a decent swell') : (es ? ', olas cortas y con poca fuerza' : ', short and weak waves');
+    let s2 = (es ? pick(['Entra un swell del ', 'Llega swell del ', 'Tenemos swell del ']) : pick(['A swell is coming from the ', 'Swell arriving from the ', "We've got swell from the "])) +
+      dirWord(o.sdir) + (es ? ' de ' : ' of ') + num(o.sh, 1) + ' m' + (o.sper != null ? (es ? ' a ' : ' at ') + Math.round(o.sper) + (es ? ' segundos' : ' seconds') : '') + q;
+    if (o.s2h != null && o.s2h >= 0.3) s2 += es ? ', y por detrás otro del ' + dirWord(o.s2d) + ' de ' + num(o.s2h, 1) + ' m a ' + Math.round(o.s2p) + ' s'
+                                             : ', with a second one from the ' + dirWord(o.s2d) + ' of ' + num(o.s2h, 1) + ' m at ' + Math.round(o.s2p) + ' s';
+    s2 += '.';
+    if (o.wsh != null && o.wsh >= 0.5) s2 += es ? ' Encima va la mar de viento, ' + num(o.wsh, 1) + ' m' + (o.wsp != null ? ' a ' + Math.round(o.wsp) + ' s' : '') + '.'
+                                                : ' On top of that there is wind sea, ' + num(o.wsh, 1) + ' m' + (o.wsp != null ? ' at ' + Math.round(o.wsp) + ' s' : '') + '.';
+    out.push(s2);
+  }
+  if (o.th != null) {
+    let s3 = es ? 'Todo junto, el mar total ronda los ' + num(o.th, 1) + ' m' : 'All together, the total sea is around ' + num(o.th, 1) + ' m';
+    if (o.th >= 1.5) s3 += es ? ', y cada pocas horas puede entrar alguna serie de casi el doble, unos ' + num(1.9 * o.th, 1) + ' m en mar abierto. ¡Ojo!'
+                              : ', and every few hours a set of almost double, about ' + num(1.9 * o.th, 1) + ' m in open water, can roll in. Watch out!';
+    else s3 += '.';
+    out.push(s3);
+  }
+  // tides
+  if (o.turns && o.turns.length) {
+    const tw = x => (x.high ? (es ? 'la pleamar' : 'high tide') : (es ? 'la bajamar' : 'low tide')) + (es ? ' a las ' : ' at ') + hm(x.t * 1000);
+    out.push(es ? 'Mareas: ' + tw(o.turns[0]) + (o.turns[1] ? ' y luego ' + tw(o.turns[1]) : '') + '.'
+                : 'Tides: ' + tw(o.turns[0]) + (o.turns[1] ? ', then ' + tw(o.turns[1]) : '') + '.');
+  }
+  // water
+  if (o.sst != null) {
+    const suit = o.sst < 19 ? (es ? 'un 4/3 te vendrá bien' : 'a 4/3 will feel right') : o.sst < 21.5 ? (es ? 'con un 3/2 vas perfecto' : 'a 3/2 is perfect') : (es ? 'con un shorty o un 3/2 fino vas sobrado' : 'a shorty or a light 3/2 is plenty');
+    out.push((es ? 'El agua está a ' : 'The water is ') + Math.round(o.sst) + (es ? ' grados: ' : ' degrees: ') + suit + '.');
+  }
+  // sun
+  if (o.sun) {
+    if (o.nowS * 1000 < o.sun.set) out.push((es ? 'El sol se despide a las ' : 'The sun goes down at ') + hm(o.sun.set) + '.');
+    else if (o.sunT) out.push((es ? 'Mañana hay luz desde las ' : 'Tomorrow, first light is at ') + hm(o.sunT.dawn) + '.');
+  }
+  out.push(pick(es ? ['Disfruta, sé amable y respeta a los locales. 🌊', 'Pásalo bien ahí fuera, comparte las olas y respeta a los locales. 🌊', 'A disfrutar del agua, con buen rollo y respeto a los locales. 🌊']
+                   : ['Enjoy, be kind and respect the locals. 🌊', 'Have fun out there, share the waves and respect the locals. 🌊', 'Enjoy the water, good vibes and respect for the locals. 🌊'], 1));
+  return out.join(' ');
+}
 const compass = d => d == null ? '' : POINTS[Math.round(((d % 360) + 360) % 360 / 22.5) % 16];
 const speedWord = v => t('speed')[v < 3 ? 0 : v < 7 ? 1 : v < 11 ? 2 : v < 17 ? 3 : v < 22 ? 4 : v < 28 ? 5 : 6];
 const fHM = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false });
@@ -552,8 +668,11 @@ function render() {
 
   // ---- main GFS table (Windguru style)
   $('mainTitle').textContent = t('mainTitle');
-  const corner = '<button type="button" class="kf-labtog" id="labBtn" aria-expanded="' + labelsOpen + '" aria-label="labels">' + (labelsOpen ? '‹' : '›') + '</button>';
-  let m = head(corner);
+  const upd = ms => ms ? t('updShort') + ' ' + hm(ms) : '';
+  $('mainUpd').textContent = upd(S.asof && (S.asof.gfs_seamless || S.asof.ncep_gfswave016));
+  $('allUpd').textContent = upd(S.asof ? Math.max(...Object.values(S.asof).filter(Number.isFinite)) : null);
+  [['labBtn', labelsOpen], ['labBtn2', labelsOpen2]].forEach(([id, open]) => { $(id).textContent = open ? '‹' : '›'; $(id).setAttribute('aria-expanded', open); });
+  let m = head('');
   if (!gW && !wv) m += '<tr><td class="lab"></td><td colspan="' + cols.length + '" style="text-align:left;padding:8px">' + esc(t('noGfs')) + '</td></tr>';
   if (gW) {
     m += numRow(t('rWind') + age('gfs_seamless'), gW[0], WS, v => v, 28);
@@ -564,7 +683,19 @@ function render() {
     m += numRow(t('rWave') + age('ncep_gfswave016'), wv[0], SW, v => v.toFixed(1), 2.5);
     m += numRow(t('rPer'), wv[1], PS, v => Math.round(v), 18);
     m += dirRow(t('rVdir'), wv[2]);
-    m += numRow(t('rEn'), wv[0].map((h, k) => energy(h, wv[1][k])), ES, v => v, 1500);
+    m += numRow(t('rEn'), wv[0].map((h, k) => energy(h, wv[1][k])), ES, fEn, 1500).replace('<tr class="g">', '<tr class="g en">');
+    // components of the total sea: height (big), period (small), arrow
+    const compRow = (label, hA, pA, dA) => !hA || !cols.some(k => hA[k] != null && hA[k] > 0) ? '' :
+      '<tr class="cp">' + lab(label) + cols.map(k => {
+        const v = hA[k], p = pA ? pA[k] : null;
+        return v == null ? '<td class="' + dc(k).trim() + '"></td>' : '<td class="v' + dc(k) + '" style="background:' + col(SW, v) + '"><div class="c" style="color:' + ink(v, 2.5) + '">' +
+          arrow(dA ? dA[k] : null) + '<b>' + v.toFixed(1) + '</b><small>' + (p == null ? '' : Math.round(p) + 's') + '</small></div></td>';
+      }).join('') + '</tr>';
+    if (gV) {
+      m += compRow('🌊 ' + t('rSw1'), gV[0], gV[1], gV[2]);
+      m += compRow('🌊 ' + t('rSw2'), gV[9], gV[10], gV[11]);
+      m += compRow('〰️ ' + t('rWsea'), gV[6], gV[7], gV[8]);
+    }
   }
   if (gW && gW[3]) m += numRow(t('rTemp'), gW[3], TS, v => Math.round(v), 99);
   if (sp.facing != null && gW) m += '<tr class="g">' + lab(t('angle')) + cols.map(k => {
@@ -576,7 +707,7 @@ function render() {
   $('mainWrap').classList.toggle('kf-collapsed', !labelsOpen);
 
   // ---- all models
-  let h = head('<button type="button" class="kf-labtog" id="labBtn2" aria-expanded="' + labelsOpen2 + '" aria-label="labels">' + (labelsOpen2 ? '‹' : '›') + '</button>');
+  let h = head('');
   h += '<tr class="sep"><td class="lab"></td><td colspan="' + cols.length + '">' + t('wind') + '</td></tr>';
   S.windModels.forEach(mm => {
     const a = S.wind[mm][spot];
@@ -616,18 +747,23 @@ function render() {
       const v = a[0][k], p = a[1][k];
       const en = energy(v, p);
       return '<td class="v w' + dc(k) + '" style="background:' + col(SW, v) + '"><div class="c" style="color:' + ink(v, 2.5) + '">' +
-        arrow(a[2][k]) + '<b>' + (v == null ? '' : v.toFixed(1)) + '</b><small>' + (p == null ? '' : p + 's') + '</small><small class="en">' + (en == null ? '' : en) + '</small></div></td>';
+        arrow(a[2][k]) + '<b>' + (v == null ? '' : v.toFixed(1)) + '</b><small>' + (p == null ? '' : p + 's') + '</small><small class="en">' + fEn(en) + '</small></div></td>';
     }).join('') + '</tr>';
   });
   if (waveRows.length > 1) {
     h += '<tr class="comb">' + lab(t('combined')) + cols.map(k => {
-      const hs = waveRows.map(w => w.a[0][k]).filter(v => v != null), ps = waveRows.map(w => w.a[1][k]).filter(v => v != null);
+      // Leave out a model whose swell is missing or under half of its own total sea at this hour
+      // (GFS-Wave sometimes puts the whole sea into wind sea and reports swell 0.0). If that leaves none, use all.
+      const has = waveRows.filter(w => w.a[0][k] != null);
+      const fair = has.filter(w => !(w.a[3] && w.a[3][k] != null && w.a[0][k] < 0.5 * w.a[3][k]));
+      const use = fair.length ? fair : has;
+      const hs = use.map(w => w.a[0][k]), ps = use.map(w => w.a[1][k]).filter(v => v != null);
       if (!hs.length) return '<td class="v' + dc(k) + '"></td>';
       const avg = hs.reduce((a, b) => a + b, 0) / hs.length, per = ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null;
-      const dir = meanDir(waveRows.map(w => w.a[2][k]));
+      const dir = meanDir(use.map(w => w.a[2][k]));
       const en = energy(avg, per);
       return '<td class="v w' + dc(k) + '" style="background:' + col(SW, avg) + '"><div class="c" style="color:' + ink(avg, 2.5) + '">' +
-        arrow(dir) + '<b>' + avg.toFixed(1) + '</b><small>' + (per == null ? '' : per + 's') + '</small><small class="en">' + (en == null ? '' : en) + '</small></div></td>';
+        arrow(dir) + '<b>' + avg.toFixed(1) + '</b><small>' + (per == null ? '' : per + 's') + '</small><small class="en">' + fEn(en) + '</small></div></td>';
     }).join('') + '</tr>';
   }
   if (S.tide && S.tide[spot]) {
@@ -648,10 +784,17 @@ function renderOverview(S, i, k0, nowS) {
   const gV = S.wave.ncep_gfswave016 ? S.wave.ncep_gfswave016[i] : null;
   const wv = gV ? (gV[3] && gV[3].some(v => v != null) ? [gV[3], gV[4], gV[5]] : [gV[0], gV[1], gV[2]]) : null;
   $('ovMeta').textContent = t('ovFor').replace('{s}', t('northShore')) + ' · ' + t('fromModel');
+  if (!omReady) { $('ov').innerHTML = '<div class="kf-ovcard kf-wait">' + esc(t('loading')) + '</div>'; return; }   // draw once, with the fresh models
   if (k0 < 0) { $('ov').innerHTML = ''; return; }
   const at = (arr, i) => arr && arr[i] ? arr[i][k0] : null;
   const ws = at(gW, 0), wg = at(gW, 1), wd = at(gW, 2), air = at(gW, 3);
   const sh = at(gV, 0), sper = at(gV, 1), sdir = at(gV, 2);
+  const wsh = at(gV, 6), wsp = at(gV, 7), wsd = at(gV, 8), s2h = at(gV, 9), s2p = at(gV, 10), s2d = at(gV, 11);
+  const W = S.wx && S.wx.h ? S.wx.h[i] : null;
+  const code = W ? W[1][k0] : null, cloud = W ? W[0][k0] : null, feels = W ? W[2][k0] : null, pres = W ? W[3][k0] : null;
+  const pres3 = W && k0 >= 3 ? W[3][k0 - 3] : null;
+  const ptr = pres != null && pres3 != null ? (pres - pres3 > 1 ? 1 : pres - pres3 < -1 ? -1 : 0) : null;
+  const tmax = S.wx && S.wx.max ? S.wx.max[i] : null, tmin = S.wx && S.wx.min ? S.wx.min[i] : null;
   const th = wv ? wv[0][k0] : null, tp = wv ? wv[1][k0] : null;
   const sst = S.sst && S.sst[i] ? S.sst[i][k0] : null;
   const rel = angle(sp.facing, wd), en = energy(th, tp);
@@ -667,14 +810,23 @@ function renderOverview(S, i, k0, nowS) {
     const nowRow = lv == null ? '' : '<tr class="now"><td>' + t('nowWord') + '</td><td class="m">' + hm(nowS * 1000) + '</td><td class="m">' + (lv >= 0 ? '+' : '−') + Math.abs(lv).toFixed(1) + ' m ' + (nxt ? (nxt.high ? '↑' : '↓') : '') + '</td></tr>';
     tides = turns.filter(x => x.t < nowS).map(x => row(x, 'past')).join('') + nowRow + turns.filter(x => x.t >= nowS).map(x => row(x)).join('');
   }
-  const line = (k, v) => v ? '<div class="kf-kv"><span>' + k + '</span><b>' + v + '</b></div>' : '';
+  const sk = sky(code);
+  const turnsNext = tf ? tideTurns(tf.t, tf.v, nowS, nowS + 14 * 3600).slice(0, 2) : [];
+  const sunT = sunTimes(new Date(nowS * 1000 + 86400e3), sp.lat, sp.lng != null ? sp.lng : sp.lon);
+  const radio = radioText({ nowS, code, air, tmax, tmin, pres, ptr, ws, wg, wd, rel, sh, sper, sdir, s2h, s2p, s2d, wsh, wsp, th, sst, turns: turnsNext, sun, sunT });
+  const comp = (ico, word, h, p, d) => h == null ? '' : '<div class="kf-row">' + ico + ' ' + word + ' <b>' + h.toFixed(1) + ' m</b>' + (p != null ? ' @ <b>' + Math.round(p) + ' s</b>' : '') + ' ' + compass(d) + '</div>';
   $('ov').innerHTML =
     '<div class="kf-ovcard">' + compassSVG(sp.facing, sdir != null ? sdir : (wv ? wv[2][k0] : null), wd) +
       '<div class="kf-ovtext">' +
-        (th != null ? '<div class="kf-big">' + th.toFixed(1) + '<span> m</span>' + (tp != null ? '<span> · ' + Math.round(tp) + ' s</span>' : '') + '</div><div class="kf-small">' + t('waveWord') + (en != null ? ' · ' + t('energy') + ' ' + en + ' kJ' : '') + '</div>' : '') +
+        (th != null ? '<div class="kf-big">' + th.toFixed(1) + '<span> m</span>' + (tp != null ? '<span> · ' + Math.round(tp) + ' s</span>' : '') + '</div><div class="kf-small">' + t('waveWord') + (en != null ? ' · ' + t('energy') + ' ' + fEn(en) + ' kJ' : '') + '</div>' : '') +
         (sh != null ? '<div class="kf-row"><span class="kf-dot sw"></span>🌊 ' + t('swellWord') + ' <b>' + sh.toFixed(1) + ' m</b>' + (sper != null ? ' @ <b>' + Math.round(sper) + ' s</b>' : '') + ' ' + compass(sdir) + '</div>' : '') +
+        (s2h != null && s2h >= 0.3 ? comp('<span class="kf-dot no"></span>🌊', t('swell2Word'), s2h, s2p, s2d) : '') +
+        (wsh != null && wsh >= 0.2 ? comp('<span class="kf-dot no"></span>〰️', t('windSeaWord'), wsh, wsp, wsd) : '') +
         (ws != null ? '<div class="kf-row"><span class="kf-dot wi"></span>💨 <b>' + ws + ' kn</b>' + (wg != null ? ' · ' + t('gusts') + ' ' + wg : '') + ' ' + compass(wd) + ' · ' + speedWord(ws) + (rel ? ', ' + t('rel')[rel[0]] : '') + '</div>' : '') +
         '<div class="kf-row kf-temps">' + (air != null ? t('air') + ' <b>' + Math.round(air) + '°C</b>' : '') + (sst != null ? (air != null ? ' · ' : '') + t('sea') + ' <b>' + sst.toFixed(0) + '°C</b>' : '') + '</div>' +
+        (sk || cloud != null ? '<div class="kf-row">' + (sk ? sk[0] + ' ' + sk[1] : '') + (cloud != null ? (sk ? ' · ' : '') + t('clouds') + ' <b>' + Math.round(cloud) + '%</b>' : '') + '</div>' : '') +
+        (tmax != null || feels != null ? '<div class="kf-row">' + (tmax != null ? t('maxW') + ' <b>' + Math.round(tmax) + '°</b> · ' + t('minW') + ' <b>' + Math.round(tmin) + '°</b>' : '') + (feels != null ? (tmax != null ? ' · ' : '') + t('feels') + ' <b>' + Math.round(feels) + '°C</b>' : '') + '</div>' : '') +
+        (pres != null ? '<div class="kf-row">' + t('pressure') + ' <b>' + Math.round(pres) + ' hPa</b>' + (ptr != null ? ' ' + ['↘', '→', '↗'][ptr + 1] + ' ' + t('presTrend')[ptr + 1] : '') + '</div>' : '') +
       '</div></div>' +
     '<div class="kf-ovcard kf-ovtide">' +
       curve +
@@ -682,7 +834,8 @@ function renderOverview(S, i, k0, nowS) {
       '<table class="kf-mini kf-sun">' +
         '<tr><td>🌅 ' + t('firstLight') + '</td><td class="m">' + hm(sun.dawn) + '</td><td>☀️ ' + t('sunrise') + '</td><td class="m">' + hm(sun.rise) + '</td></tr>' +
         '<tr><td>🌇 ' + t('sunset') + '</td><td class="m">' + hm(sun.set) + '</td><td>🌙 ' + t('lastLight') + '</td><td class="m">' + hm(sun.dusk) + '</td></tr>' +
-      '</table></div>';
+      '</table></div>' +
+    '<div class="kf-radio">📻 ' + esc(radio) + '</div>';
 }
 
 // 12 boxes ending at the newest reading, with the hour under each box; '–' = no reading in that slot.
@@ -722,7 +875,7 @@ function renderLive(S, i, k0, nowS, L) {
     return '<div class="kf-st"><div class="top"><span>🌊 ' + (/boya|buoy/i.test(b.id) ? '' : esc(t('buoy')) + ' ') + esc(b.id) + ' · ' + esc(b.src) + '</span><span>' +
       b.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
       '<div class="now">' + arrow(last[3]) + '<b>' + last[1].toFixed(1) + '</b><span>m' + (last[2] != null ? ' · ' + Math.round(last[2]) + 's' : '') +
-      (last[2] != null && last[1] != null ? ' · ' + energy(last[1], last[2]) + ' kJ' : '') +
+      (last[2] != null && last[1] != null ? ' · ' + fEn(energy(last[1], last[2])) + ' kJ' : '') +
       (last[4] != null ? ' · ' + t('windWord') + ' ' + Math.round(last[4]) + ' kn' : '') + '</span></div>' + hourStrip(b.series, p => p[1], v => col(SW, v), 2.5, v => v.toFixed(1), 2) + '</div>';
   };
   const tideCard = tg => {
@@ -784,13 +937,11 @@ $('tog').addEventListener('click', e => {
   render();
 });
 $('liveAll').addEventListener('click', () => { liveAll = !liveAll; render(); });
-$('allWrap').addEventListener('click', e => {
-  if (!e.target.closest('#labBtn2')) return;
+$('labBtn2').addEventListener('click', () => {
   labelsOpen2 = !labelsOpen2; try { localStorage.setItem('kf_labels2', labelsOpen2 ? '1' : '0'); } catch (x) {}
   render();
 });
-$('mainWrap').addEventListener('click', e => {
-  if (!e.target.closest('#labBtn')) return;
+$('labBtn').addEventListener('click', () => {
   labelsOpen = !labelsOpen; try { localStorage.setItem('kf_labels', labelsOpen ? '1' : '0'); } catch (x) {}
   render();
 });
@@ -798,14 +949,21 @@ $('mainWrap').addEventListener('click', e => {
 render();
 fetch(DATA_URL + '?' + Date.now())
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-  .then(j => { D = j; X = j.extra || null; if (!j.snap) msg = 'nodata'; render(); if (j.snap) liveModels(j.snap); })
+  .then(j => {
+    D = j; X = j.extra || null; if (!j.snap) msg = 'nodata'; render();
+    if (!j.snap) return;
+    const ready = () => { if (!omReady) { omReady = true; render(); } };
+    setTimeout(ready, 4000);   // models slow or blocked: show the Action's copy
+    liveModels(j.snap).catch(() => {}).finally(ready);
+  })
   .catch(e => { msg = 'fail'; msgExtra = e.message; render(); });
 
 // ---- Models straight from Open-Meteo, from this browser (its own address, its own daily limit).
 // Same models and rules as kookforecast/fetch.py. Whatever fails keeps the Action's copy.
 const WIND_M = ['ecmwf_ifs025', 'ecmwf_aifs025_single', 'gfs_seamless', 'icon_seamless', 'meteofrance_seamless', 'ukmo_seamless'];
 const WAVE_M = ['ecmwf_wam025', 'meteofrance_wave', 'ncep_gfswave016'];
-const WAVE_V = ['swell_wave_height', 'swell_wave_period', 'swell_wave_direction', 'wave_height', 'wave_period', 'wave_direction', 'wind_wave_height'];
+const WAVE_V = ['swell_wave_height', 'swell_wave_period', 'swell_wave_direction', 'wave_height', 'wave_period', 'wave_direction', 'wind_wave_height',
+  'wind_wave_period', 'wind_wave_direction', 'secondary_swell_wave_height', 'secondary_swell_wave_period', 'secondary_swell_wave_direction'];
 function seaPoint(s) {   // ~4 km out to sea along the spot's facing
   if (s.facing == null) return [s.lat, s.lon];
   const a = s.facing * Math.PI / 180, d = 0.035;
@@ -842,6 +1000,7 @@ async function liveModels(S0) {
   const F = 'https://api.open-meteo.com/v1/forecast', M = 'https://marine-api.open-meteo.com/v1/marine';
   const jobs = WIND_M.map(m => omGet(omURL(F, windPts, 'models=' + m + '&wind_speed_unit=kn&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m')))
     .concat(WAVE_M.map(m => omGet(omURL(M, wavePts, 'models=' + m + '&hourly=' + WAVE_V.join(',')))))
+    .concat([omGet(omURL(F, windPts, 'models=gfs_seamless&hourly=cloud_cover,weather_code,apparent_temperature,pressure_msl&daily=temperature_2m_max,temperature_2m_min&timezone=Atlantic%2FCanary'))])
     .concat([omGet(omURL(M, wavePts, 'hourly=sea_level_height_msl,sea_surface_temperature&past_days=1'))]);
   const res = await Promise.allSettled(jobs);
   if (!res.some(r => r.status === 'fulfilled')) return;   // Open-Meteo unreachable: keep the Action's copy
@@ -868,12 +1027,18 @@ async function liveModels(S0) {
         let total = false;   // ECMWF has no swell split: use total sea and say so
         per.forEach(a => { if (!anyData(a[0]) && anyData(a[3])) { a[0] = a[3]; a[1] = a[4]; a[2] = a[5]; total = true; } });
         if (total) S.labels[m] = (S0.labels[m] || m).replace(/ \(total\)$/, '') + ' (total)';
-        S.wave[m] = per.map(a => a.map((sr, k) => sr.map(x => rnd(x, [1, 2, 4, 5].includes(k) ? 0 : 1))));
+        S.wave[m] = per.map(a => a.map((sr, k) => sr.map(x => rnd(x, [1, 2, 4, 5, 7, 8, 10, 11].includes(k) ? 0 : 1))));
         S.asof[m] = now; return;
       }
     }
     keep('wave', m);
   });
+  const wx = res[res.length - 2];   // GFS sky, clouds, feels-like, pressure; today's max/min
+  if (wx.status === 'fulfilled') {
+    S.wx = { h: wx.value.map(p => ['cloud_cover', 'weather_code', 'apparent_temperature', 'pressure_msl'].map(v => seriesOf(p.hourly, v, times))),
+             max: wx.value.map(p => p.daily && p.daily.temperature_2m_max ? p.daily.temperature_2m_max[0] : null),
+             min: wx.value.map(p => p.daily && p.daily.temperature_2m_min ? p.daily.temperature_2m_min[0] : null) };
+  }
   const tr = res[res.length - 1];
   if (tr.status === 'fulfilled' && anyData(tr.value.map(p => seriesOf(p.hourly, 'sea_level_height_msl', times)))) {
     S.tide = tr.value.map(p => seriesOf(p.hourly, 'sea_level_height_msl', times).map(x => rnd(x, 2)));
