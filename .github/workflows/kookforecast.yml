@@ -1,9 +1,7 @@
 name: Kook Forecast data
 
 on:
-  schedule:
-    - cron: "23 * * * *"   # every hour at :23 UTC (models are logged only at 08, 14, 20); may start late
-  workflow_dispatch:          # "Run workflow" button in the Actions tab
+  workflow_dispatch:          # started every hour by cron-job.org (job "Kookforecast hourly"), or by the "Run workflow" button
 
 permissions:
   contents: write
