@@ -10,6 +10,8 @@ Fetches:
   - Live wind: AEMET stations (env AEMET_API_KEY) and airport METARs
   - Puertos del Estado Canary Islands wave model, Fuerteventura tide gauge
   - Wave buoys near the eastern Canaries (Puertos del Estado, Portus)
+  - AEMET HARMONIE-AROME 2.5 km (Canarias): wind, gusts, direction, rain, lightning, cloud per spot (in bands)
+  - AEMET hourly forecast for La Oliva (exact wind, gusts, sky, rain)
 
 Writes into the data folder (published to the kook-data branch by the workflow):
   forecast.json            everything the page shows
@@ -35,6 +37,11 @@ import requests
 DATA = os.environ.get("KOOK_DATA_DIR") or os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data")
 UA = {"User-Agent": "KookForecast (satsfortrash.com)"}
 UTC = dt.timezone.utc
+try:
+    from zoneinfo import ZoneInfo
+    CANARY = ZoneInfo("Atlantic/Canary")
+except Exception:   # no tz database: winter time is UTC
+    CANARY = UTC
 THREDDS = "https://opendap.puertos.es/thredds/fileServer"
 
 FORECAST_DAYS = 7
@@ -180,6 +187,178 @@ def sea_point(s):
     a = math.radians(s["facing"])
     d = 0.035
     return s["lat"] + d * math.cos(a), s["lon"] + d * math.sin(a) / math.cos(math.radians(s["lat"]))
+
+
+# ---------------------------------------------------------------- AEMET HARMONIE-AROME 2.5 km
+# AEMET publishes it as coloured GeoTIFF maps (one per field and hour, 48 h, in a .tar.gz), not as numbers:
+# each colour is a band of values, listed in the file's own metadata. We read the band at each spot.
+HARMONIE_URL = "https://www.aemet.es/es/api-eltiempo/modelos/download/harmonie/CAN"
+HARMONIE_FIELDS = {"32": "w", "228": "g", "61_1HH": "r", "207": "l", "71": "c"}   # wind km/h, gust km/h, rain mm/1h, lightning, cloud %
+HARMONIE_EVERY_H = 3   # download at most every 3 hours (about 7 MB)
+
+
+def near_shore(s):
+    """Halfway between the spot and the 4 km sea point (about 2 km out): local, but over water."""
+    la, lo = sea_point(s)
+    return (s["lat"] + la) / 2, (s["lon"] + lo) / 2
+
+
+def _tif_bands(content):
+    """Decode one coloured map: returns (pixels, palette [(low, high, rgb)], lon0, lat0, step)."""
+    import ast
+    import re
+    from PIL import Image
+    im = Image.open(io.BytesIO(content))
+    scale, tie = im.tag_v2.get(33550), im.tag_v2.get(33922)
+    md = str(im.tag_v2.get(42112) or "")
+    esc = re.search(r'ESCALA">(.*?)</Item', md, re.S)
+    if not (scale and tie and esc):
+        raise RuntimeError("HARMONIE map without georeference or colour scale")
+    scale_d = ast.literal_eval(esc.group(1).replace("&apos;", "'").replace("&quot;", '"'))
+    pal = []
+    for e in scale_d["Lista RGBA"]:
+        lo, hi = e["Valores"]
+        pal.append((float(lo), None if hi in ("", None) else float(hi), np.array([int(x) for x in e["RGBA"][:3]])))
+    px = np.asarray(im.convert("RGBA"), dtype=int)   # transparent pixel = nothing (no rain, no lightning, clear sky)
+    return px, pal, tie[3], tie[4], scale[0], scale[1]
+
+
+def _band_at(dec, lat, lon):
+    """Band at a point: nearest palette colour, majority of the 3x3 pixels (the maps are JPEG-compressed)."""
+    px, pal, lon0, lat0, dx, dy = dec
+    c, r = int((lon - lon0) / dx), int((lat0 - lat) / dy)
+    if not (0 <= r < px.shape[0] and 0 <= c < px.shape[1]):
+        return None
+    votes = {}
+    for rr in range(max(0, r - 1), min(px.shape[0], r + 2)):
+        for cc in range(max(0, c - 1), min(px.shape[1], c + 2)):
+            w = 3 if (rr, cc) == (r, c) else 1
+            if px[rr, cc, 3] < 128:
+                votes[-1] = votes.get(-1, 0) + w
+                continue
+            d = [int(((p[2] - px[rr, cc, :3]) ** 2).sum()) for p in pal]
+            k = int(np.argmin(d))
+            if d[k] < 60 ** 2:      # far from every colour: background, not data
+                votes[k] = votes.get(k, 0) + w
+    if not votes:
+        return None
+    k = max(votes, key=votes.get)
+    if k == -1:
+        return [0, 0]
+    lo, hi, _ = pal[k]
+    return [lo, hi]
+
+
+def harmonie(spots, now, prev_extra):
+    prev = (prev_extra or {}).get("harmonie")
+    same_spots = (prev_extra or {}).get("spotNames") == [s["name"] for s in spots]
+    if prev and same_spots and now.timestamp() - prev.get("fetched", 0) < HARMONIE_EVERY_H * 3600:
+        log("HARMONIE: recent copy, not downloading")
+        return prev
+    import tarfile
+    resp = requests.get(HARMONIE_URL, headers={"User-Agent": "Mozilla/5.0 KookForecast (satsfortrash.com)"}, timeout=120)
+    resp.raise_for_status()
+    pts = [near_shore(s) for s in spots]
+    by_time = {}
+    dirs = {}
+    with tarfile.open(fileobj=io.BytesIO(resp.content), mode="r:*") as tar:
+        for m in tar.getmembers():
+            name = os.path.basename(m.name)
+            if not name.startswith("down_"):
+                continue
+            stamp, _, code = name[5:].partition("_")
+            code = code.rsplit(".", 1)[0]
+            try:
+                t = int(dt.datetime.fromisoformat(stamp).timestamp())
+            except ValueError:
+                continue
+            if code == "direcc_viento_33":
+                feats = json.load(tar.extractfile(m)).get("features", [])
+                dirs[t] = [(f["geometry"]["coordinates"][0], f["geometry"]["coordinates"][1], f["properties"].get("ang_viento"))
+                           for f in feats if f.get("geometry", {}).get("type") == "Point"]
+                continue
+            key = HARMONIE_FIELDS.get(code)
+            if not key:
+                continue
+            dec = _tif_bands(tar.extractfile(m).read())
+            by_time.setdefault(t, {})[key] = [_band_at(dec, la, lo) for la, lo in pts]
+    times = sorted(by_time)
+    if not times:
+        raise RuntimeError("HARMONIE download had no maps")
+    out_spots = []
+    for i, (la, lo) in enumerate(pts):
+        sp = {}
+        for key in HARMONIE_FIELDS.values():
+            sp[key] = [by_time[t].get(key, [None] * len(pts))[i] for t in times]
+        d = []
+        for t in times:
+            pts_d = dirs.get(t) or []
+            if not pts_d:
+                d.append(None)
+                continue
+            x, y, a = min(pts_d, key=lambda q: (q[0] - lo) ** 2 + (q[1] - la) ** 2)
+            d.append(None if a is None else (a + 180) % 360)   # the map's arrows point where the wind goes
+        sp["d"] = d
+        out_spots.append(sp)
+    log("HARMONIE:", len(times), "hours from", iso(times[0]))
+    return {"fetched": int(now.timestamp()), "run": times[0], "times": times, "spots": out_spots,
+            "units": {"w": "km/h", "g": "km/h", "r": "mm/1h", "c": "%"}}
+
+
+# ---------------------------------------------------------------- AEMET hourly forecast, La Oliva
+LA_OLIVA = "35014"   # INE municipality code
+AEMET_DIRS = {"N": 0, "NE": 45, "E": 90, "SE": 135, "S": 180, "SO": 225, "O": 270, "NO": 315}
+
+
+def _anum(v):
+    """AEMET numbers as text: '' = none, 'Ip' = trace of rain."""
+    if v is None or str(v).strip() == "":
+        return None
+    if str(v).strip().lower() == "ip":
+        return 0.05
+    x = num(v)
+    return None if x != x else x
+
+
+def aemet_la_oliva():
+    key = os.environ.get("AEMET_API_KEY", "").strip()
+    if not key:
+        return None
+    r1 = requests.get(f"https://opendata.aemet.es/opendata/api/prediccion/especifica/municipio/horaria/{LA_OLIVA}",
+                      params={"api_key": key}, headers=UA, timeout=60)
+    j1 = r1.json()
+    if not j1.get("datos"):
+        raise RuntimeError(f"{j1.get('descripcion', 'no data')} (HTTP {r1.status_code})")
+    data = json.loads(requests.get(j1["datos"], headers=UA, timeout=60).content.decode("iso-8859-15"))
+    rows = {}
+    for dia in (data[0].get("prediccion", {}).get("dia", []) if data else []):
+        day = dia.get("fecha", "")[:10]
+
+        def at(h):   # AEMET hours are local Canary time
+            local = dt.datetime.fromisoformat(f"{day}T{int(h):02d}:00:00")
+            return int(local.replace(tzinfo=CANARY).timestamp())
+        for v in dia.get("vientoAndRachaMax", []):
+            if "periodo" not in v:
+                continue
+            row = rows.setdefault(at(v["periodo"]), {})
+            if "velocidad" in v:
+                spd, dr = _anum((v.get("velocidad") or [None])[0]), (v.get("direccion") or [None])[0]
+                row["kn"] = None if spd is None else r0(spd / 1.852)
+                row["dir"] = AEMET_DIRS.get(dr)
+            elif "value" in v:
+                g = _anum(v.get("value"))
+                row["gust"] = None if g is None else r0(g / 1.852)
+        for v in dia.get("estadoCielo", []):
+            if v.get("periodo"):
+                rows.setdefault(at(v["periodo"]), {})["sky"] = v.get("descripcion")
+        for v in dia.get("precipitacion", []):
+            if v.get("periodo"):
+                rows.setdefault(at(v["periodo"]), {})["rain"] = _anum(v.get("value"))
+    ts = sorted(t for t in rows if rows[t].get("kn") is not None)
+    if not ts:
+        raise RuntimeError("La Oliva forecast had no wind")
+    log("AEMET La Oliva:", len(ts), "hours")
+    return {"name": "La Oliva", "t": ts, **{k: [rows[t].get(k) for t in ts] for k in ("kn", "gust", "dir", "sky", "rain")}}
 
 
 # ---------------------------------------------------------------- live observations
@@ -860,6 +1039,13 @@ def main():
     extra["tide"] = tide
     run("buoys", fetch_buoys)
     extra["buoys"] = buoy_series()
+    harm = run("HARMONIE", harmonie, spots, now, prev.get("extra"))
+    if harm is None:
+        old = (prev.get("extra") or {}).get("harmonie")
+        if old and (prev.get("extra") or {}).get("spotNames") == names and now.timestamp() - old.get("fetched", 0) < 24 * 3600:
+            harm = old
+    extra["harmonie"] = harm
+    extra["laOliva"] = run("AEMET La Oliva", aemet_la_oliva) or (prev.get("extra") or {}).get("laOliva")
 
     snap = {"generated": now_ms, "times": times, "spots": spots,
             "labels": dict(WIND_MODELS, **WAVE_MODELS),
