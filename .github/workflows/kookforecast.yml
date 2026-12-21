@@ -22,7 +22,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install
-        run: pip install --quiet netCDF4 numpy requests
+        run: pip install --quiet netCDF4 numpy requests pillow
 
       # The data lives on its own branch (kook-data), so the site's main branch is never touched.
       - name: Get previous data
