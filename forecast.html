@@ -218,6 +218,10 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash td.w { height: 62px; }
 .kook-trash .c small.en { display: block; font-size: 9.5px; opacity: .8; }
 .kook-trash tr.sep td { text-align: left; padding-left: 6px; }
+.kook-trash .kf-maptog { display: flex; gap: 6px; margin: 4px 0 8px; }
+.kook-trash .kf-map { margin: 0 -16px; }
+.kook-trash .kf-map iframe { display: block; width: 100%; height: 420px; border: 0; }
+@media (min-width: 853px) { .kook-trash .kf-map { margin: 0; } .kook-trash .kf-map iframe { border-radius: 4px; } }
 .kook-trash .kf-cams { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
 .kook-trash .kf-cams a { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500; color: var(--brand-blue); text-decoration: none; border: 1px solid #cfe0ee; background: var(--brand-blue-soft); border-radius: 999px; padding: 9px 14px; min-height: 40px; display: inline-flex; align-items: center; }
 .kook-trash .kf-cams a:hover { border-color: var(--brand-blue); }
@@ -302,9 +306,23 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <div class="kf-bar"><button type="button" class="kf-labtog" id="labBtn2" aria-label="labels"></button><span><b>🗂️ <span data-lang-es="">Todos los modelos</span><span data-lang-en="">All models</span></b><small id="allUpd"></small></span><span class="kf-tog"><button data-s="1" aria-pressed="false">1h</button> <button data-s="3" aria-pressed="true">3h</button></span></div>
   <div class="kf-wrap" id="allWrap"><table id="tbl"></table></div>
 
-  <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Swell en metros con periodo y energía (kJ). Las flechas indican hacia dónde van el viento y el swell. Modelos: Open-Meteo y Puertos del Estado. En directo: estaciones de AEMET, METAR de aeropuertos, mareógrafo y boyas de Puertos del Estado.</p>
-  <p class="kf-note" data-lang-en="">Wind in knots (big) with gusts (small). Swell in metres with period and energy (kJ). Arrows show where wind and swell are going. Models: Open-Meteo and Puertos del Estado. Live: AEMET stations, airport METARs, Puertos del Estado tide gauge and buoys.</p>
+  <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Swell en metros con periodo y energía (kJ). Las flechas indican hacia dónde van el viento y el swell. Modelos: Open-Meteo, Puertos del Estado y AEMET (HARMONIE-AROME y previsión de La Oliva). Fuente de los datos de AEMET: © AEMET. En directo: estaciones de AEMET, METAR de aeropuertos, mareógrafo y boyas de Puertos del Estado.</p>
+  <p class="kf-note" data-lang-en="">Wind in knots (big) with gusts (small). Swell in metres with period and energy (kJ). Arrows show where wind and swell are going. Models: Open-Meteo, Puertos del Estado and AEMET (HARMONIE-AROME and the La Oliva forecast). AEMET data source: © AEMET. Live: AEMET stations, airport METARs, Puertos del Estado tide gauge and buoys.</p>
   <p class="kf-err" id="err"></p>
+
+  <h2><span>🗺️ <span data-lang-es="">Mapas</span><span data-lang-en="">Maps</span></span></h2>
+  <div class="kf-tog kf-maptog" id="mapTog">
+    <button data-o="wind" aria-pressed="true">💨 <span data-lang-es="">Viento</span><span data-lang-en="">Wind</span></button>
+    <button data-o="rain" aria-pressed="false">🌧️ <span data-lang-es="">Lluvia</span><span data-lang-en="">Rain</span></button>
+    <button data-o="waves" aria-pressed="false">🌊 <span data-lang-es="">Olas</span><span data-lang-en="">Waves</span></button>
+  </div>
+  <div class="kf-map"><iframe id="windyMap" title="Windy" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    src="https://embed.windy.com/embed2.html?lat=28.70&lon=-13.95&detailLat=28.745&detailLon=-13.94&zoom=9&level=surface&overlay=wind&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=kt&metricTemp=%C2%B0C&radarRange=-1"></iframe></div>
+  <p class="kook-meta"><span data-lang-es="">Mapa animado de</span><span data-lang-en="">Animated map by</span> Windy.com (ECMWF)</p>
+  <div class="kf-cams">
+    <a href="https://www.aemet.es/es/eltiempo/prediccion/modelosnumericos/harmonie_arome" target="_blank" rel="noopener">🗺️ <span data-lang-es="">Mapas HARMONIE de AEMET</span><span data-lang-en="">AEMET HARMONIE maps</span></a>
+  </div>
+  <p class="kook-meta"><span data-lang-es="">Mapas oficiales de alta resolución (2,5 km) · © AEMET</span><span data-lang-en="">Official high-resolution maps (2.5 km) · © AEMET</span></p>
 
   <h2 data-lang-es="">🤙 Apoya este proyecto</h2>
   <h2 data-lang-en="">🤙 Support this project</h2>
@@ -1086,6 +1104,11 @@ document.addEventListener('click', e => {
   const b = e.target.closest('.kf-tog button'); if (!b) return;
   step = +b.dataset.s; try { localStorage.setItem('kf_step', step); } catch (x) {}
   render();
+});
+$('mapTog').addEventListener('click', e => {   // switch the Windy layer
+  const b = e.target.closest('button[data-o]'); if (!b) return;
+  $('mapTog').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  $('windyMap').src = $('windyMap').src.replace(/overlay=[a-z]+/, 'overlay=' + b.dataset.o);
 });
 $('liveAll').addEventListener('click', () => { liveAll = !liveAll; render(); });
 $('ov').addEventListener('click', e => { const b = e.target.closest('[data-r]'); if (b) { radioMode = b.dataset.r; render(); } });
