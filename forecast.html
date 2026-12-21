@@ -192,6 +192,8 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash tr.tc .tl.hi { top: 1px; } .kook-trash tr.tc .tl.lo { bottom: 0; color: #b4453a; }
 .kook-trash tr.rep th { border-top: 2px solid #eee; }
 .kook-trash .lab small.md { display: block; font-size: 9.5px; font-weight: 500; color: #8a959c; margin-top: 1px; }
+.kook-trash tr.hmr .c b { font-size: 10px; letter-spacing: -0.03em; }
+.kook-trash tr.cl td { height: 22px; font-size: 10px; font-weight: 500; }
 .kook-trash .kf-radio { grid-column: 1 / -1; background: #fff; border: 1px solid #e3ecf3; border-left: 4px solid var(--brand-blue); border-radius: 0 4px 4px 0; padding: 14px 16px; font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.6; color: #222; }
 .kook-trash .kf-wait { min-height: 160px; justify-content: center; color: #888; font-style: italic; grid-column: 1 / -1; }
 /* Windguru-like: bar above each table, narrow columns, tables full screen width on phones */
@@ -360,7 +362,7 @@ const TXT = {
         hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Swell · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', vsMid: 'vs mid-tide', rising: 'rising', falling: 'falling', measured: 'Measured', expected: 'Forecast', gaugeLast: 'Last reading', buoy: 'Buoy', waves: 'waves', windWord: 'wind', locale: 'en-GB',
         showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', nowWord: 'Now', waveWord: 'Total sea · significant height', swellWord: 'Primary swell', swell2Word: 'Secondary swell', windSeaWord: 'Wind sea', energy: 'Energy', feels: 'feels like', maxW: 'Max', minW: 'Min', pressure: 'Pressure', clouds: 'clouds', presTrend: ['falling fast', 'falling', 'steady', 'rising'], perDay: '/day',
         air: 'Air', sea: 'Sea', firstLight: 'First light', sunrise: 'Sunrise', sunset: 'Sunset', lastLight: 'Last light', high: 'High', low: 'Low', nextTides: 'Next tides',
-        rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Total sea (m)', rSw1: 'Primary swell', rSw2: 'Secondary swell', rWsea: 'Wind sea', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
+        rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Total sea (m)', rCloudH: 'High clouds (%)', rCloudM: 'Mid clouds (%)', rCloudL: 'Low clouds (%)', rRain: 'Rain (mm)', rStorm: 'Lightning', localSep: 'Local · AEMET', rSw1: 'Primary swell', rSw2: 'Secondary swell', rWsea: 'Wind sea', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
         mainTitle: '⭐ Recommended · ECMWF 9 km + MFWAM', gfsTitle: 'GFS · wind GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', ec9Title: 'ECMWF · IFS 9 km · WAM 9 km', noModel: 'Model not available right now.', more: 'Continue reading ›', less: 'Show less', readTom: "Read tomorrow's forecast ›", moreTom: "Continue reading tomorrow's forecast ›", backToday: 'Today ›', windW: 'Wind', airSea: 'Air / Sea', maxMin: 'Max / Min', noGfs: 'GFS not available right now.', fromModel: 'ECMWF 9 km + MFWAM',
         speed: ['calm', 'light', 'gentle', 'moderate', 'fresh', 'strong', 'very strong'],
         rel: { on: 'onshore', 'x-on': 'cross-onshore', cross: 'cross-shore', 'x-off': 'cross-offshore', off: 'offshore' } },
@@ -370,7 +372,7 @@ const TXT = {
         hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Swell · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', vsMid: 'sobre marea media', rising: 'subiendo', falling: 'bajando', measured: 'Medido', expected: 'Previsto', gaugeLast: 'Último dato', buoy: 'Boya', waves: 'olas', windWord: 'viento', locale: 'es-ES',
         showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', nowWord: 'Ahora', waveWord: 'Mar total · altura significativa', swellWord: 'Swell principal', swell2Word: 'Swell secundario', windSeaWord: 'Mar de viento', energy: 'Energía', feels: 'sensación', maxW: 'Máx', minW: 'Mín', pressure: 'Presión', clouds: 'nubes', presTrend: ['bajando rápido', 'bajando', 'estable', 'subiendo'], perDay: '/día',
         air: 'Aire', sea: 'Agua', firstLight: 'Primera luz', sunrise: 'Amanecer', sunset: 'Atardecer', lastLight: 'Última luz', high: 'Pleamar', low: 'Bajamar', nextTides: 'Próximas mareas',
-        rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Mar total (m)', rSw1: 'Swell principal', rSw2: 'Swell secundario', rWsea: 'Mar de viento', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
+        rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Mar total (m)', rCloudH: 'Nubes altas (%)', rCloudM: 'Nubes medias (%)', rCloudL: 'Nubes bajas (%)', rRain: 'Lluvia (mm)', rStorm: 'Tormenta', localSep: 'Local · AEMET', rSw1: 'Swell principal', rSw2: 'Swell secundario', rWsea: 'Mar de viento', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
         mainTitle: '⭐ Recomendado · ECMWF 9 km + MFWAM', gfsTitle: 'GFS · viento GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', ec9Title: 'ECMWF · IFS 9 km · WAM 9 km', noModel: 'Modelo no disponible ahora mismo.', more: 'Seguir leyendo ›', less: 'Ver menos', readTom: 'Leer la previ de mañana ›', moreTom: 'Seguir leyendo la previ de mañana ›', backToday: 'Hoy ›', windW: 'Viento', airSea: 'Aire / Agua', maxMin: 'Máx / Mín', noGfs: 'GFS no disponible ahora mismo.', fromModel: 'ECMWF 9 km + MFWAM',
         speed: ['calma', 'flojo', 'suave', 'moderado', 'fresco', 'fuerte', 'muy fuerte'],
         rel: { on: 'de mar a tierra', 'x-on': 'cruzado a tierra', cross: 'cruzado', 'x-off': 'cruzado a mar', off: 'de tierra a mar' } }
@@ -545,14 +547,16 @@ const MDESC = {
         ukmo_seamless: ['Británico · 10 km', '4 pases/día · 7 días'],
         ecmwf_wam: ['Olas ECMWF · 9 km', '4 pases/día · 15 días'], ecmwf_wam025: ['Olas ECMWF · 25 km · mar total', '4 pases/día · 15 días · sin swell'],
         meteofrance_wave: ['Olas Météo-France · 8 km', '2 pases/día · 10 días'], ncep_gfswave016: ['Olas NOAA · 16 km · solo swell', '4 pases/día · 16 días · a veces confunde swell'],
-        puertos: ['Puertos del Estado · Canarias', '2 pases/día · 3 días'] },
+        puertos: ['Puertos del Estado · Canarias', '2 pases/día · 3 días'],
+        harmonie: ['AEMET · Canarias 2.5 km', 'en bandas de ~5 kn · 48 h'], laoliva: ['Previsión oficial AEMET', 'municipio · cada hora · 48 h'] },
   en: { ecmwf_ifs: ['European · 9 km · the benchmark', '4 runs/day · 15 days'], ecmwf_ifs025: ['European · 25 km', '4 runs/day · 15 days'],
         ecmwf_aifs025_single: ["ECMWF's AI model · 25 km", '4 runs/day · 15 days · no gusts'], gfs_seamless: ['USA (NOAA) · 13 km', '4 runs/day · 16 days'],
         icon_seamless: ['German (DWD) · 13 km', '4 runs/day · 7.5 days'], meteofrance_seamless: ['French (ARPEGE) · 11 km', '4 runs/day · only 4 days'],
         ukmo_seamless: ['British · 10 km', '4 runs/day · 7 days'],
         ecmwf_wam: ['ECMWF waves · 9 km', '4 runs/day · 15 days'], ecmwf_wam025: ['ECMWF waves · 25 km · total sea', '4 runs/day · 15 days · no swell split'],
         meteofrance_wave: ['Météo-France waves · 8 km', '2 runs/day · 10 days'], ncep_gfswave016: ['NOAA waves · 16 km · swell only', '4 runs/day · 16 days · sometimes mixes up swell'],
-        puertos: ['Puertos del Estado · Canaries', '2 runs/day · 3 days'] } };
+        puertos: ['Puertos del Estado · Canaries', '2 runs/day · 3 days'],
+        harmonie: ['AEMET · Canaries 2.5 km', 'in ~5 kn bands · 48 h'], laoliva: ['Official AEMET forecast', 'municipality · hourly · 48 h'] } };
 const mdesc = m => MDESC[currentLang][m] ? MDESC[currentLang][m].map(x => '<small class="md">' + esc(x) + '</small>').join('') : '';
 const compass = d => d == null ? '' : POINTS[Math.round(((d % 360) + 360) % 360 / 22.5) % 16];
 const speedWord = v => t('speed')[v < 3 ? 0 : v < 7 ? 1 : v < 11 ? 2 : v < 17 ? 3 : v < 22 ? 4 : v < 28 ? 5 : 6];
@@ -727,6 +731,13 @@ function render() {
         '</svg></div></td>';
     }).join('') + '</tr>';
   };
+  // AEMET local data (from the Action), lined up with the table's hours
+  const xs = X && X.spotNames ? X.spotNames.indexOf(sp.name) : -1;
+  const HM = X && X.harmonie && xs >= 0 && X.harmonie.spots[xs] ? X.harmonie : null;
+  const hmAt = (key, k) => { if (!HM) return null; const j = HM.times.indexOf(S.times[k]); return j < 0 ? null : HM.spots[xs][key][j]; };
+  const LO = X && X.laOliva && X.laOliva.t ? X.laOliva : null;
+  const loAt = (key, k) => { if (!LO) return null; const j = LO.t.indexOf(S.times[k]); return j < 0 ? null : LO[key][j]; };
+  const inStep = k => { const out = []; for (let j = Math.max(0, k - step + 1); j <= k; j++) out.push(j); return out; };   // the hours a column stands for
   const numRow = (label, arr, scale, fmt, white) => '<tr class="g">' + lab(label) + cols.map(k => {
       const v = arr ? arr[k] : null;
       return '<td class="' + dc(k).trim() + '" style="background:' + (v == null ? 'transparent' : col(scale, v)) + ';color:' + (v != null && white != null && v >= white ? '#fff' : '#10212b') + '">' + (v == null ? '' : fmt(v)) + '</td>';
@@ -766,6 +777,23 @@ function render() {
       }
     }
     if (W_ && W_[3]) m += numRow(t('rTemp'), W_[3], TS, v => Math.round(v), 99);
+    if (id === 'tgm' && S.wx && S.wx.h && S.wx.h[spot]) {   // Windguru-style weather rows, recommended table only
+      const WX = S.wx.h[spot];
+      const cloudRow = (label, arr) => '<tr class="g cl">' + lab(label) + cols.map(k => {
+        const v = arr[k]; if (v == null || v < 5) return '<td class="' + dc(k).trim() + '"></td>';
+        const g = Math.round(250 - v * 1.5);
+        return '<td class="' + dc(k).trim() + '" style="background:rgb(' + g + ',' + g + ',' + (g + 4) + ');color:' + (v > 70 ? '#fff' : '#333') + '">' + Math.round(v) + '</td>';
+      }).join('') + '</tr>';
+      m += cloudRow(t('rCloudH'), WX[6]) + cloudRow(t('rCloudM'), WX[5]) + cloudRow(t('rCloudL'), WX[4]);
+      m += '<tr class="g">' + lab(t('rRain')) + cols.map(k => {
+        const v = inStep(k).reduce((a, j) => a + (WX[7][j] || 0), 0);
+        return '<td class="' + dc(k).trim() + '"' + (v >= 0.1 ? ' style="background:rgba(30,110,220,' + Math.min(0.85, 0.2 + v / 4).toFixed(2) + ');color:' + (v > 2 ? '#fff' : '#10212b') + '">' + (v < 10 ? v.toFixed(1) : Math.round(v)) : '>') + '</td>';
+      }).join('') + '</tr>';
+      if (HM) m += '<tr class="g">' + lab(t('rStorm')) + cols.map(k => {
+        const hit = inStep(k).some(j => { const b = hmAt('l', j); return b && b[1] > 0; });
+        return '<td class="' + dc(k).trim() + '">' + (hit ? '⚡' : '') + '</td>';
+      }).join('') + '</tr>';
+    }
     if (sp.facing != null && W_) m += '<tr class="g">' + lab(t('angle')) + cols.map(k => {
         const g = angle(sp.facing, W_[2][k]);
         return '<td class="' + dc(k).trim() + '"' + (g ? ' style="background:' + g[1] + '"><span class="ang">' + g[0] + '</span>' : '>') + '</td>';
@@ -810,6 +838,24 @@ function render() {
     h += '<tr>' + lab(t('angle')) + cols.map(k => {
       const g = angle(sp.facing, meanDir(S.windModels.map(mm => S.wind[mm][spot][2][k])));
       return '<td class="' + dc(k).trim() + '"' + (g ? ' style="background:' + g[1] + '"><span class="ang">' + g[0] + '</span>' : '>') + '</td>';
+    }).join('') + '</tr>';
+  }
+  if (HM || LO) {
+    h += '<tr class="sep"><td class="lab"></td><td colspan="' + cols.length + '">' + t('localSep') + '</td></tr>';
+    const KN = v => v / 1.852;
+    if (HM) h += '<tr class="hmr">' + lab('HARMONIE 2.5 km' + mdesc('harmonie')) + cols.map(k => {
+      const b = hmAt('w', k), g = hmAt('g', k);
+      if (!b) return '<td class="v' + dc(k) + '"></td>';
+      const lo = Math.round(KN(b[0])), hi = b[1] == null ? null : Math.round(KN(b[1])), mid = hi == null ? lo : Math.round((lo + hi) / 2);
+      const gs = g ? (g[1] == null ? '≥' + Math.round(KN(g[0])) : Math.round(KN(g[0])) + '–' + Math.round(KN(g[1]))) : '';
+      return '<td class="v' + dc(k) + '" style="background:' + col(WS, mid) + '"><div class="c" style="color:' + ink(mid, 28) + '">' +
+        arrow(hmAt('d', k)) + '<b>' + (hi == null ? '≥' + lo : lo + '–' + hi) + '</b><small>' + gs + '</small></div></td>';
+    }).join('') + '</tr>';
+    if (LO) h += '<tr>' + lab('AEMET La Oliva' + mdesc('laoliva')) + cols.map(k => {
+      const v = loAt('kn', k), g = loAt('gust', k);
+      if (v == null) return '<td class="v' + dc(k) + '"></td>';
+      return '<td class="v' + dc(k) + '" style="background:' + col(WS, v) + '"><div class="c" style="color:' + ink(v, 28) + '">' +
+        arrow(loAt('dir', k)) + '<b>' + v + '</b><small>' + (g == null ? '' : g) + '</small></div></td>';
     }).join('') + '</tr>';
   }
   h += head('').replace(/<tr class="(day|hr)">/g, '<tr class="$1 rep">') + '<tr class="sep"><td class="lab"></td><td colspan="' + cols.length + '">' + t('swell') + ' · kJ</td></tr>';
@@ -1121,7 +1167,7 @@ async function liveModels(S0) {
   const F = 'https://api.open-meteo.com/v1/forecast', M = 'https://marine-api.open-meteo.com/v1/marine';
   const jobs = WIND_M.map(m => omGet(omURL(F, windPts, 'models=' + m + '&wind_speed_unit=kn&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m')))
     .concat(WAVE_M.map(m => omGet(omURL(M, wavePts, 'models=' + m + '&hourly=' + WAVE_V.join(',')))))
-    .concat([omGet(omURL(F, windPts, 'models=ecmwf_ifs&hourly=cloud_cover,weather_code,apparent_temperature,pressure_msl&daily=temperature_2m_max,temperature_2m_min&timezone=Atlantic%2FCanary&past_days=3'))])
+    .concat([omGet(omURL(F, windPts, 'models=ecmwf_ifs&hourly=cloud_cover,weather_code,apparent_temperature,pressure_msl,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation&daily=temperature_2m_max,temperature_2m_min&timezone=Atlantic%2FCanary&past_days=3'))])
     .concat([omGet(omURL(M, wavePts, 'hourly=sea_level_height_msl,sea_surface_temperature&past_days=1'))]);
   const res = await Promise.allSettled(jobs);
   if (!res.some(r => r.status === 'fulfilled')) return;   // Open-Meteo unreachable: keep the Action's copy
@@ -1156,7 +1202,7 @@ async function liveModels(S0) {
   });
   const wx = res[res.length - 2];   // GFS sky, clouds, feels-like, pressure; today's max/min
   if (wx.status === 'fulfilled') {
-    S.wx = { h: wx.value.map(p => ['cloud_cover', 'weather_code', 'apparent_temperature', 'pressure_msl'].map(v => seriesOf(p.hourly, v, times))),
+    S.wx = { h: wx.value.map(p => ['cloud_cover', 'weather_code', 'apparent_temperature', 'pressure_msl', 'cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high', 'precipitation'].map(v => seriesOf(p.hourly, v, times))),
              pres: wx.value.map(p => ({ t: p.hourly.time, v: p.hourly.pressure_msl })),
              max: wx.value.map(p => today(p.daily, 'temperature_2m_max')), min: wx.value.map(p => today(p.daily, 'temperature_2m_min')),
              maxT: wx.value.map(p => today(p.daily, 'temperature_2m_max', 1)), minT: wx.value.map(p => today(p.daily, 'temperature_2m_min', 1)) };
