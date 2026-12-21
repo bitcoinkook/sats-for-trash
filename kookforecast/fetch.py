@@ -43,6 +43,7 @@ KN_PER_MS = 1.943844
 # Open-Meteo ids, checked against Open-Meteo's source code.
 # DWD EWAM is left out: its grid starts at 30°N, north of the Canaries.
 WIND_MODELS = {
+    "ecmwf_ifs": "ECMWF 9 km",          # IFS HRES at full 9 km, open data since Oct 2025
     "ecmwf_ifs025": "ECMWF",
     "ecmwf_aifs025_single": "ECMWF AI",
     "gfs_seamless": "GFS",
@@ -53,6 +54,7 @@ WIND_MODELS = {
 # Best match is left out: here it just repeats MF wave (and would count twice in Combined).
 # ECMWF WAM 0.1 returned no data for this area, so the 0.25 version is used.
 WAVE_MODELS = {
+    "ecmwf_wam": "ECMWF WAM 9 km",      # 9 km wave model; if Open-Meteo has no data here it is just skipped
     "ecmwf_wam025": "ECMWF WAM",
     "meteofrance_wave": "MF wave",
     "ncep_gfswave016": "GFS wave",
