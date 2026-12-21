@@ -191,6 +191,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash tr.tc .tl { position: absolute; transform: translateX(-50%); font-family: var(--font-mono); font-size: 9px; font-weight: 700; color: #2f8a43; white-space: nowrap; z-index: 1; }
 .kook-trash tr.tc .tl.hi { top: 1px; } .kook-trash tr.tc .tl.lo { bottom: 0; color: #b4453a; }
 .kook-trash tr.rep th { border-top: 2px solid #eee; }
+.kook-trash .lab small.md { display: block; font-size: 9.5px; font-weight: 500; color: #8a959c; margin-top: 1px; }
 .kook-trash .kf-radio { grid-column: 1 / -1; background: #fff; border: 1px solid #e3ecf3; border-left: 4px solid var(--brand-blue); border-radius: 0 4px 4px 0; padding: 14px 16px; font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.6; color: #222; }
 .kook-trash .kf-wait { min-height: 160px; justify-content: center; color: #888; font-style: italic; grid-column: 1 / -1; }
 /* Windguru-like: bar above each table, narrow columns, tables full screen width on phones */
@@ -283,6 +284,10 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <div class="kf-pick"><select id="spotSel" aria-label="Spot"></select></div>
   <div class="kf-bar"><button type="button" class="kf-labtog" id="labBtn" aria-label="labels"></button><span><b id="mainTitle"></b><small id="mainUpd"></small></span><span class="kf-tog"><button data-s="1" aria-pressed="false">1h</button> <button data-s="3" aria-pressed="true">3h</button></span></div>
   <div class="kf-wrap kf-main" id="mainWrap"><table id="tblMain"></table></div>
+  <div class="kf-bar"><button type="button" class="kf-labtog" id="labBtnMF" aria-label="labels"></button><span><b id="mfTitle"></b><small id="mfUpd"></small></span><span class="kf-tog"><button data-s="1" aria-pressed="false">1h</button> <button data-s="3" aria-pressed="true">3h</button></span></div>
+  <div class="kf-wrap kf-main" id="mfWrap"><table id="tblMF"></table></div>
+  <div class="kf-bar"><button type="button" class="kf-labtog" id="labBtnEC" aria-label="labels"></button><span><b id="ecTitle"></b><small id="ecUpd"></small></span><span class="kf-tog"><button data-s="1" aria-pressed="false">1h</button> <button data-s="3" aria-pressed="true">3h</button></span></div>
+  <div class="kf-wrap kf-main" id="ecWrap"><table id="tblEC"></table></div>
   <p class="kf-note" data-lang-es="">Energía: energía de la ola por metro de frente, calculada a partir de la altura y el periodo (ρg²H²T²/64π). Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite).</p>
   <p class="kf-note" data-lang-es=""><b>Mar total</b>: todo el oleaje junto (swell principal, swell secundario y mar de viento). No se suman tal cual: se combinan (raíz de la suma de los cuadrados), por eso 2,9 m de swell y 2,5 m de mar de viento dan unos 3,8 m, no 5,4. Todas las alturas son <b>altura significativa (Hs)</b>: la media del tercio de olas más grandes, más o menos lo que aprecia el ojo. La mayoría de las olas miden la mitad de Hs, 1 de cada 7 la supera, y cada pocas horas entra alguna de casi el doble. Son datos de mar abierto: en la orilla cambian con la orientación y el fondo.</p>
   <p class="kf-note" data-lang-en=""><b>Total sea</b>: all the waves together (primary swell, secondary swell and wind sea). They don't simply add up: they combine (square root of the sum of squares), so 2.9 m of swell and 2.5 m of wind sea make about 3.8 m, not 5.4. All heights are <b>significant height (Hs)</b>: the average of the highest third of the waves, roughly what the eye sees. Most waves are about half of Hs, 1 in 7 is bigger, and every few hours one of almost double comes through. These are open-water figures: at the shore they change with the coastline and the seabed.</p>
@@ -352,7 +357,7 @@ const TXT = {
         showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', nowWord: 'Now', waveWord: 'Total sea · significant height', swellWord: 'Primary swell', swell2Word: 'Secondary swell', windSeaWord: 'Wind sea', energy: 'Energy', feels: 'feels like', maxW: 'Max', minW: 'Min', pressure: 'Pressure', clouds: 'clouds', presTrend: ['falling fast', 'falling', 'steady', 'rising'], perDay: '/day',
         air: 'Air', sea: 'Sea', firstLight: 'First light', sunrise: 'Sunrise', sunset: 'Sunset', lastLight: 'Last light', high: 'High', low: 'Low', nextTides: 'Next tides',
         rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Total sea (m)', rSw1: 'Primary swell', rSw2: 'Secondary swell', rWsea: 'Wind sea', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
-        mainTitle: 'GFS · wind GFS 13 km · GFS-Wave 16 km', more: 'Continue reading ›', less: 'Show less', readTom: "Read tomorrow's forecast ›", moreTom: "Continue reading tomorrow's forecast ›", backToday: 'Today ›', windW: 'Wind', airSea: 'Air / Sea', maxMin: 'Max / Min', noGfs: 'GFS not available right now.', fromModel: 'GFS',
+        mainTitle: 'GFS · wind GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', noModel: 'Model not available right now.', more: 'Continue reading ›', less: 'Show less', readTom: "Read tomorrow's forecast ›", moreTom: "Continue reading tomorrow's forecast ›", backToday: 'Today ›', windW: 'Wind', airSea: 'Air / Sea', maxMin: 'Max / Min', noGfs: 'GFS not available right now.', fromModel: 'GFS',
         speed: ['calm', 'light', 'gentle', 'moderate', 'fresh', 'strong', 'very strong'],
         rel: { on: 'onshore', 'x-on': 'cross-onshore', cross: 'cross-shore', 'x-off': 'cross-offshore', off: 'offshore' } },
   es: { loading: 'Cargando…', nodata: 'Aún no hay datos: ejecuta el workflow Kook Forecast en la pestaña Actions.',
@@ -362,7 +367,7 @@ const TXT = {
         showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', nowWord: 'Ahora', waveWord: 'Mar total · altura significativa', swellWord: 'Swell principal', swell2Word: 'Swell secundario', windSeaWord: 'Mar de viento', energy: 'Energía', feels: 'sensación', maxW: 'Máx', minW: 'Mín', pressure: 'Presión', clouds: 'nubes', presTrend: ['bajando rápido', 'bajando', 'estable', 'subiendo'], perDay: '/día',
         air: 'Aire', sea: 'Agua', firstLight: 'Primera luz', sunrise: 'Amanecer', sunset: 'Atardecer', lastLight: 'Última luz', high: 'Pleamar', low: 'Bajamar', nextTides: 'Próximas mareas',
         rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Mar total (m)', rSw1: 'Swell principal', rSw2: 'Swell secundario', rWsea: 'Mar de viento', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
-        mainTitle: 'GFS · viento GFS 13 km · GFS-Wave 16 km', more: 'Seguir leyendo ›', less: 'Ver menos', readTom: 'Leer la previ de mañana ›', moreTom: 'Seguir leyendo la previ de mañana ›', backToday: 'Hoy ›', windW: 'Viento', airSea: 'Aire / Agua', maxMin: 'Máx / Mín', noGfs: 'GFS no disponible ahora mismo.', fromModel: 'GFS',
+        mainTitle: 'GFS · viento GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', noModel: 'Modelo no disponible ahora mismo.', more: 'Seguir leyendo ›', less: 'Ver menos', readTom: 'Leer la previ de mañana ›', moreTom: 'Seguir leyendo la previ de mañana ›', backToday: 'Hoy ›', windW: 'Viento', airSea: 'Aire / Agua', maxMin: 'Máx / Mín', noGfs: 'GFS no disponible ahora mismo.', fromModel: 'GFS',
         speed: ['calma', 'flojo', 'suave', 'moderado', 'fresco', 'fuerte', 'muy fuerte'],
         rel: { on: 'de mar a tierra', 'x-on': 'cruzado a tierra', cross: 'cruzado', 'x-off': 'cruzado a mar', off: 'de tierra a mar' } }
 };
@@ -528,6 +533,17 @@ function radioText(o) {
   out.push(es ? '¡Buen baño, niño! 🌊' : 'Have a good session, mate! 🌊');
   return out;   // [greeting, ...rest]
 }
+// one line under each model's name in "All models": who runs it and its grid near the Canaries
+const MDESC = {
+  es: { ecmwf_ifs025: 'Europeo · 25 km · la referencia', ecmwf_aifs025_single: 'IA del ECMWF · 25 km', gfs_seamless: 'EE. UU. (NOAA) · 13 km',
+        icon_seamless: 'Alemán (DWD) · 13 km', meteofrance_seamless: 'Francés (ARPEGE) · 11 km', ukmo_seamless: 'Británico · 10 km',
+        ecmwf_wam025: 'Olas ECMWF · 25 km · mar total', meteofrance_wave: 'Olas Météo-France · 8 km', ncep_gfswave016: 'Olas NOAA · 16 km · solo swell',
+        puertos: 'Puertos del Estado · Canarias' },
+  en: { ecmwf_ifs025: 'European · 25 km · the benchmark', ecmwf_aifs025_single: "ECMWF's AI model · 25 km", gfs_seamless: 'USA (NOAA) · 13 km',
+        icon_seamless: 'German (DWD) · 13 km', meteofrance_seamless: 'French (ARPEGE) · 11 km', ukmo_seamless: 'British · 10 km',
+        ecmwf_wam025: 'ECMWF waves · 25 km · total sea', meteofrance_wave: 'Météo-France waves · 8 km', ncep_gfswave016: 'NOAA waves · 16 km · swell only',
+        puertos: 'Puertos del Estado · Canaries' } };
+const mdesc = m => MDESC[currentLang][m] ? '<small class="md">' + esc(MDESC[currentLang][m]) + '</small>' : '';
 const compass = d => d == null ? '' : POINTS[Math.round(((d % 360) + 360) % 360 / 22.5) % 16];
 const speedWord = v => t('speed')[v < 3 ? 0 : v < 7 ? 1 : v < 11 ? 2 : v < 17 ? 3 : v < 22 ? 4 : v < 28 ? 5 : 6];
 const fHM = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false });
@@ -711,52 +727,61 @@ function render() {
     }).join('') + '</tr>';
   const dirRow = (label, arr) => '<tr class="g gd">' + lab(label) + cols.map(k => '<td class="' + dc(k).trim() + '">' + (arr ? arrow(arr[k]) : '') + '</td>').join('') + '</tr>';
 
-  // ---- main GFS table (Windguru style)
-  $('mainTitle').textContent = t('mainTitle');
+  // ---- model tables (Windguru style): GFS, Météo-France, ECMWF — same rows; swell split only where the model has it
   const upd = ms => ms ? t('updShort') + ' ' + hm(ms) : '';
-  $('mainUpd').textContent = upd(S.asof && (S.asof.gfs_seamless || S.asof.ncep_gfswave016));
   $('allUpd').textContent = upd(S.asof ? Math.max(...Object.values(S.asof).filter(Number.isFinite)) : null);
-  [['labBtn', labelsOpen], ['labBtn2', labelsOpen2]].forEach(([id, open]) => { $(id).textContent = open ? '‹' : '›'; $(id).setAttribute('aria-expanded', open); });
-  let m = head('');
-  if (!gW && !wv) m += '<tr><td class="lab"></td><td colspan="' + cols.length + '" style="text-align:left;padding:8px">' + esc(t('noGfs')) + '</td></tr>';
-  if (gW) {
-    m += numRow(t('rWind') + age('gfs_seamless'), gW[0], WS, v => v, 28);
-    m += numRow(t('rGust'), gW[1], WS, v => v, 28);
-    m += dirRow(t('rWdir'), gW[2]);
-  }
-  if (wv) {
-    m += numRow(t('rWave') + age('ncep_gfswave016'), wv[0], SW, v => v.toFixed(1), 2.5);
-    m += numRow(t('rPer'), wv[1], PS, v => Math.round(v), 18);
-    m += dirRow(t('rVdir'), wv[2]);
-    m += numRow(t('rEn'), wv[0].map((h, k) => energy(h, wv[1][k])), ES, fEn, 1500).replace('<tr class="g">', '<tr class="g en">');
-    // components of the total sea: height (big), period (small), arrow
-    const compRow = (label, hA, pA, dA) => !hA || !cols.some(k => hA[k] != null && hA[k] > 0) ? '' :
-      '<tr class="cp">' + lab(label) + cols.map(k => {
-        const v = hA[k], p = pA ? pA[k] : null;
-        return v == null ? '<td class="' + dc(k).trim() + '"></td>' : '<td class="v' + dc(k) + '" style="background:' + col(SW, v) + '"><div class="c" style="color:' + ink(v, 2.5) + '">' +
-          arrow(dA ? dA[k] : null) + '<b>' + v.toFixed(1) + '</b><small>' + (p == null ? '' : Math.round(p) + 's') + '</small></div></td>';
-      }).join('') + '</tr>';
-    if (gV) {
-      m += compRow('🌊 ' + t('rSw1'), gV[0], gV[1], gV[2]);
-      m += compRow('🌊 ' + t('rSw2'), gV[9], gV[10], gV[11]);
-      m += compRow('〰️ ' + t('rWsea'), gV[6], gV[7], gV[8]);
-    }
-  }
-  if (gW && gW[3]) m += numRow(t('rTemp'), gW[3], TS, v => Math.round(v), 99);
-  if (sp.facing != null && gW) m += '<tr class="g">' + lab(t('angle')) + cols.map(k => {
-      const g = angle(sp.facing, gW[2][k]);
-      return '<td class="' + dc(k).trim() + '"' + (g ? ' style="background:' + g[1] + '"><span class="ang">' + g[0] + '</span>' : '>') + '</td>';
+  [['labBtn', labelsOpen], ['labBtnMF', labelsOpen], ['labBtnEC', labelsOpen], ['labBtn2', labelsOpen2]].forEach(([id, open]) => { $(id).textContent = open ? '‹' : '›'; $(id).setAttribute('aria-expanded', open); });
+  const compRow = (label, hA, pA, dA) => !hA || !cols.some(k => hA[k] != null && hA[k] > 0) ? '' :
+    '<tr class="cp">' + lab(label) + cols.map(k => {
+      const v = hA[k], p = pA ? pA[k] : null;
+      return v == null ? '<td class="' + dc(k).trim() + '"></td>' : '<td class="v' + dc(k) + '" style="background:' + col(SW, v) + '"><div class="c" style="color:' + ink(v, 2.5) + '">' +
+        arrow(dA ? dA[k] : null) + '<b>' + v.toFixed(1) + '</b><small>' + (p == null ? '' : Math.round(p) + 's') + '</small></div></td>';
     }).join('') + '</tr>';
-  if (S.tide && S.tide[spot]) m += tideRow(S.tide[spot], 'tgm');
-  $('tblMain').innerHTML = m;
-  $('mainWrap').classList.toggle('kf-collapsed', !labelsOpen);
+  const modelTable = (wm, vm, comps, id) => {
+    const W_ = S.wind[wm] ? S.wind[wm][spot] : null, V_ = S.wave[vm] ? S.wave[vm][spot] : null;
+    const hasTotal = V_ && V_[3] && V_[3].some(v => v != null);
+    const wv_ = V_ ? (hasTotal ? [V_[3], V_[4], V_[5]] : [V_[0], V_[1], V_[2]]) : null;
+    let m = head('');
+    if (!W_ && !wv_) m += '<tr><td class="lab"></td><td colspan="' + cols.length + '" style="text-align:left;padding:8px">' + esc(t('noModel')) + '</td></tr>';
+    if (W_) {
+      m += numRow(t('rWind') + age(wm), W_[0], WS, v => v, 28);
+      m += numRow(t('rGust'), W_[1], WS, v => v, 28);
+      m += dirRow(t('rWdir'), W_[2]);
+    }
+    if (wv_) {
+      m += numRow(t('rWave') + age(vm), wv_[0], SW, v => v.toFixed(1), 2.5);
+      m += numRow(t('rPer'), wv_[1], PS, v => Math.round(v), 18);
+      m += dirRow(t('rVdir'), wv_[2]);
+      m += numRow(t('rEn'), wv_[0].map((h, k) => energy(h, wv_[1][k])), ES, fEn, 1500).replace('<tr class="g">', '<tr class="g en">');
+      if (comps && hasTotal && !/\(total\)$/.test(L[vm] || '')) {
+        m += compRow('🌊 ' + t('rSw1'), V_[0], V_[1], V_[2]);
+        m += compRow('🌊 ' + t('rSw2'), V_[9], V_[10], V_[11]);
+        m += compRow('〰️ ' + t('rWsea'), V_[6], V_[7], V_[8]);
+      }
+    }
+    if (W_ && W_[3]) m += numRow(t('rTemp'), W_[3], TS, v => Math.round(v), 99);
+    if (sp.facing != null && W_) m += '<tr class="g">' + lab(t('angle')) + cols.map(k => {
+        const g = angle(sp.facing, W_[2][k]);
+        return '<td class="' + dc(k).trim() + '"' + (g ? ' style="background:' + g[1] + '"><span class="ang">' + g[0] + '</span>' : '>') + '</td>';
+      }).join('') + '</tr>';
+    if (S.tide && S.tide[spot]) m += tideRow(S.tide[spot], id);
+    return m;
+  };
+  [['tblMain', 'mainWrap', 'mainTitle', 'mainUpd', 'gfs_seamless', 'ncep_gfswave016', true, 'tgm'],
+   ['tblMF', 'mfWrap', 'mfTitle', 'mfUpd', 'meteofrance_seamless', 'meteofrance_wave', true, 'tgf'],
+   ['tblEC', 'ecWrap', 'ecTitle', 'ecUpd', 'ecmwf_ifs025', 'ecmwf_wam025', false, 'tge']].forEach(([tb, wr, ti, up, wm, vm, comps, id]) => {
+    $(ti).textContent = t(ti);
+    $(up).textContent = upd(S.asof && (S.asof[wm] || S.asof[vm]));
+    $(tb).innerHTML = modelTable(wm, vm, comps, id);
+    $(wr).classList.toggle('kf-collapsed', !labelsOpen);
+  });
 
   // ---- all models
   let h = head('');
   h += '<tr class="sep"><td class="lab"></td><td colspan="' + cols.length + '">' + t('wind') + '</td></tr>';
   S.windModels.forEach(mm => {
     const a = S.wind[mm][spot];
-    h += '<tr>' + lab(esc(L[mm] || mm) + age(mm)) + cols.map(k => {
+    h += '<tr>' + lab(esc(L[mm] || mm) + age(mm) + mdesc(mm)) + cols.map(k => {
       const v = a[0][k], g = a[1][k];
       return '<td class="v' + dc(k) + '" style="background:' + col(WS, v) + '"><div class="c" style="color:' + ink(v, 28) + '">' +
         arrow(a[2][k]) + '<b>' + (v == null ? '' : v) + '</b><small>' + (g == null ? '' : g) + '</small></div></td>';
@@ -779,12 +804,12 @@ function render() {
     }).join('') + '</tr>';
   }
   h += head('').replace(/<tr class="(day|hr)">/g, '<tr class="$1 rep">') + '<tr class="sep"><td class="lab"></td><td colspan="' + cols.length + '">' + t('swell') + ' · kJ</td></tr>';
-  const waveRows = S.waveModels.map(mm => ({ label: L[mm] || mm, tag: age(mm), a: S.wave[mm][spot] }));
+  const waveRows = S.waveModels.map(mm => ({ label: L[mm] || mm, tag: age(mm) + mdesc(mm), a: S.wave[mm][spot] }));
   const xi = X && X.wave && X.spotNames ? X.spotNames.indexOf(sp.name) : -1;
   if (xi >= 0) {
     const pos = new Map(X.wave.times.map((x, i) => [x, i])), src = X.wave.spots[xi];
     const al = j => S.times.map(x => pos.has(x) ? src[j][pos.get(x)] : null);
-    waveRows.push({ label: 'Puertos', a: [al(0), al(1), al(2)] });
+    waveRows.push({ label: 'Puertos', tag: mdesc('puertos'), a: [al(0), al(1), al(2)] });
   }
   waveRows.forEach(row => {
     const a = row.a;
@@ -1010,10 +1035,10 @@ $('labBtn2').addEventListener('click', () => {
   labelsOpen2 = !labelsOpen2; try { localStorage.setItem('kf_labels2', labelsOpen2 ? '1' : '0'); } catch (x) {}
   render();
 });
-$('labBtn').addEventListener('click', () => {
+['labBtn', 'labBtnMF', 'labBtnEC'].forEach(id => $(id).addEventListener('click', () => {
   labelsOpen = !labelsOpen; try { localStorage.setItem('kf_labels', labelsOpen ? '1' : '0'); } catch (x) {}
   render();
-});
+}));
 
 render();
 fetch(DATA_URL + '?' + Date.now())
