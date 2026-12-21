@@ -181,6 +181,12 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-rmore { margin-left: 4px; font-size: 0.75rem; min-height: 28px; padding: 2px 10px; vertical-align: 2px; }
 .kook-trash .kf-bar { justify-content: flex-start; }
 .kook-trash .kf-bar small { display: block; }
+.kook-trash tr.tc td.tcell { height: 58px; padding: 0; vertical-align: bottom; }
+.kook-trash tr.tc td.tcell > div { position: relative; height: 58px; }
+.kook-trash tr.tc svg { position: absolute; left: 0; right: 0; top: 12px; width: 100%; height: 34px; display: block; }
+.kook-trash tr.tc .tl { position: absolute; transform: translateX(-50%); font-family: var(--font-mono); font-size: 9px; font-weight: 700; color: #2f8a43; white-space: nowrap; z-index: 1; }
+.kook-trash tr.tc .tl.hi { top: 1px; } .kook-trash tr.tc .tl.lo { bottom: 0; color: #b4453a; }
+.kook-trash tr.rep th { border-top: 2px solid #eee; }
 .kook-trash .kf-radio { grid-column: 1 / -1; background: #fff; border: 1px solid #e3ecf3; border-left: 4px solid var(--brand-blue); border-radius: 0 4px 4px 0; padding: 14px 16px; font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.6; color: #222; }
 .kook-trash .kf-wait { min-height: 160px; justify-content: center; color: #888; font-style: italic; grid-column: 1 / -1; }
 /* Windguru-like: bar above each table, narrow columns, tables full screen width on phones */
@@ -340,7 +346,7 @@ const TXT = {
         fail: 'Could not load data: ', updated: 'Updated', updShort: 'Updated', ago: 'ago', wm: 'wind models', vm: 'wave models', skipped: 'Skipped: ',
         gusts: 'gusts', modelsNow: 'Models at {s} now:', noLive: 'No live readings yet.',
         hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Swell · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', vsMid: 'vs mid-tide', rising: 'rising', falling: 'falling', measured: 'Measured', expected: 'Forecast', gaugeLast: 'Last reading', buoy: 'Buoy', waves: 'waves', windWord: 'wind', locale: 'en-GB',
-        showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', nowWord: 'Now', waveWord: 'Total sea · significant height', swellWord: 'Primary swell', swell2Word: 'Secondary swell', windSeaWord: 'Wind sea', energy: 'Energy', feels: 'feels like', maxW: 'Max', minW: 'Min', pressure: 'Pressure', clouds: 'clouds', presTrend: ['falling', 'steady', 'rising'],
+        showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', nowWord: 'Now', waveWord: 'Total sea · significant height', swellWord: 'Primary swell', swell2Word: 'Secondary swell', windSeaWord: 'Wind sea', energy: 'Energy', feels: 'feels like', maxW: 'Max', minW: 'Min', pressure: 'Pressure', clouds: 'clouds', presTrend: ['falling fast', 'falling', 'steady', 'rising'], perDay: '/day',
         air: 'Air', sea: 'Sea', firstLight: 'First light', sunrise: 'Sunrise', sunset: 'Sunset', lastLight: 'Last light', high: 'High', low: 'Low', nextTides: 'Next tides',
         rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Total sea (m)', rSw1: 'Primary swell', rSw2: 'Secondary swell', rWsea: 'Wind sea', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
         mainTitle: 'GFS · wind GFS 13 km · GFS-Wave 16 km', more: 'Continue reading ›', less: 'Show less', windW: 'Wind', airSea: 'Air / Sea', maxMin: 'Max / Min', noGfs: 'GFS not available right now.', fromModel: 'GFS',
@@ -350,7 +356,7 @@ const TXT = {
         fail: 'No se pudieron cargar los datos: ', updated: 'Actualizado hace', updShort: 'Actualizado', ago: '', wm: 'modelos de viento', vm: 'modelos de olas', skipped: 'Omitidos: ',
         gusts: 'rachas', modelsNow: 'Modelos en {s} ahora:', noLive: 'Aún no hay lecturas en directo.',
         hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Swell · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', vsMid: 'sobre marea media', rising: 'subiendo', falling: 'bajando', measured: 'Medido', expected: 'Previsto', gaugeLast: 'Último dato', buoy: 'Boya', waves: 'olas', windWord: 'viento', locale: 'es-ES',
-        showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', nowWord: 'Ahora', waveWord: 'Mar total · altura significativa', swellWord: 'Swell principal', swell2Word: 'Swell secundario', windSeaWord: 'Mar de viento', energy: 'Energía', feels: 'sensación', maxW: 'Máx', minW: 'Mín', pressure: 'Presión', clouds: 'nubes', presTrend: ['bajando', 'estable', 'subiendo'],
+        showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', nowWord: 'Ahora', waveWord: 'Mar total · altura significativa', swellWord: 'Swell principal', swell2Word: 'Swell secundario', windSeaWord: 'Mar de viento', energy: 'Energía', feels: 'sensación', maxW: 'Máx', minW: 'Mín', pressure: 'Presión', clouds: 'nubes', presTrend: ['bajando rápido', 'bajando', 'estable', 'subiendo'], perDay: '/día',
         air: 'Aire', sea: 'Agua', firstLight: 'Primera luz', sunrise: 'Amanecer', sunset: 'Atardecer', lastLight: 'Última luz', high: 'Pleamar', low: 'Bajamar', nextTides: 'Próximas mareas',
         rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Mar total (m)', rSw1: 'Swell principal', rSw2: 'Swell secundario', rWsea: 'Mar de viento', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
         mainTitle: 'GFS · viento GFS 13 km · GFS-Wave 16 km', more: 'Seguir leyendo ›', less: 'Ver menos', windW: 'Viento', airSea: 'Aire / Agua', maxMin: 'Máx / Mín', noGfs: 'GFS no disponible ahora mismo.', fromModel: 'GFS',
@@ -457,8 +463,9 @@ function radioText(o) {
     w = w.charAt(0).toUpperCase() + w.slice(1);
     if (o.tmax != null && o.tmin != null) w += es ? ', con máximas de ' + Math.round(o.tmax) + ' y mínimas de ' + Math.round(o.tmin) : ', highs of ' + Math.round(o.tmax) + ' and lows of ' + Math.round(o.tmin);
     w += '.';
-    if (o.pres != null && o.ptr != null) w += ' ' + (es ? ['La presión baja (' + Math.round(o.pres) + ' hPa): ojo, que el tiempo puede cambiar.', 'Presión estable en ' + Math.round(o.pres) + ' hPa, tiempo tranquilo.', 'La presión sube (' + Math.round(o.pres) + ' hPa), tiempo estable.']
-                                                     : ['Pressure is falling (' + Math.round(o.pres) + ' hPa): the weather may change.', 'Pressure steady at ' + Math.round(o.pres) + ' hPa, settled weather.', 'Pressure is rising (' + Math.round(o.pres) + ' hPa), settled weather.'])[o.ptr + 1];
+    const P = o.pres != null ? Math.round(o.pres) + ' hPa' : '';
+    if (o.pres != null && o.ptr != null) w += ' ' + (es ? ['La presión cae rápido (' + P + '): se acerca un frente, el viento puede rolar al sur, que aquí es de tierra a mar.', 'La presión va bajando poco a poco (' + P + '): el alisio tiende a aflojar.', 'Presión estable en ' + P + ', sin cambios a la vista.', 'La presión sube (' + P + '): el alisio tiende a apretar.']
+                                                     : ['Pressure is dropping fast (' + P + '): a front is coming, the wind may swing south, offshore here.', 'Pressure is easing (' + P + '): the trades tend to ease off.', 'Pressure steady at ' + P + ', no change in sight.', 'Pressure is rising (' + P + '): the trades tend to pick up.'])[o.ptr + 2];
     out.push(w);
   }
   // wind
@@ -659,7 +666,7 @@ function render() {
   // columns
   const startT = k0 < 0 ? nowS - 3600 : S.times[k0];
   const cols = [];
-  S.times.forEach((x, k) => { if (x >= startT && hourOf(x) % step === 0) cols.push(k); });
+  S.times.forEach((x, k) => { const h = hourOf(x); if (x >= startT && h % step === 0 && h !== 0) cols.push(k); });   // midnight left out
   const days = [];
   cols.forEach(k => {
     const d = fDK.format(new Date(S.times[k] * 1000));
@@ -673,6 +680,23 @@ function render() {
     '<tr class="hr"><th class="lab"><span class="lt">' + t('hour') + '</span></th>' + cols.map(k =>
       '<th class="' + dc(k) + '">' + fH.format(new Date(S.times[k] * 1000)) + '</th>').join('') + '</tr>';
   const lab = txt => '<td class="lab"><span class="lt">' + txt + '</span></td>';
+  const tideRow = (tv, id) => {
+    if (!tv || !tv.some(v => v != null)) return '';
+    const vals = tv.filter(v => v != null), lo = Math.min(...vals) - 0.15, hi = Math.max(...vals) + 0.15, H = 48;
+    const Y = v => (H - 4 - (v - lo) / (hi - lo) * (H - 8)).toFixed(1), y0 = (H - 4 - (0 - lo) / (hi - lo) * (H - 8)) / H;
+    const T = S.times, turns = tideTurns(T, tv, T[cols[0]] - 3600 * step, T[cols[cols.length - 1]] + 3600 * step);
+    return '<tr class="tc">' + lab(t('tide')) + cols.map((k, i) => {
+      const a = i ? (T[cols[i - 1]] + T[k]) / 2 : T[k] - step * 1800, b = i < cols.length - 1 ? (T[k] + T[cols[i + 1]]) / 2 : T[k] + step * 1800;
+      let d = '';
+      for (let j = 0; j <= 8; j++) { const x = a + (b - a) * j / 8, v = tideNow(T, tv, x); if (v != null) d += (d ? 'L' : 'M') + (j * 12.5).toFixed(1) + ' ' + Y(v); }
+      const g = id + i, lbl = turns.filter(x => x.t >= a && x.t < b).map(x =>
+        '<span class="tl ' + (x.high ? 'hi' : 'lo') + '" style="left:' + ((x.t - a) / (b - a) * 100).toFixed(0) + '%">' + hm(x.t * 1000) + '</span>').join('');
+      return '<td class="tcell' + dc(k) + '"><div>' + lbl + '<svg viewBox="0 0 100 ' + H + '" preserveAspectRatio="none">' +
+        '<defs><linearGradient id="' + g + '" x1="0" y1="0" x2="0" y2="1"><stop offset="' + y0.toFixed(3) + '" stop-color="#9fd8a6"/><stop offset="' + y0.toFixed(3) + '" stop-color="#f3b3ab"/></linearGradient></defs>' +
+        (d ? '<path d="' + d + 'L100 ' + (y0 * H).toFixed(1) + 'L0 ' + (y0 * H).toFixed(1) + 'Z" fill="url(#' + g + ')"/><path d="' + d + '" fill="none" stroke="#2f8a43" stroke-width="1.6" vector-effect="non-scaling-stroke"/>' : '') +
+        '</svg></div></td>';
+    }).join('') + '</tr>';
+  };
   const numRow = (label, arr, scale, fmt, white) => '<tr class="g">' + lab(label) + cols.map(k => {
       const v = arr ? arr[k] : null;
       return '<td class="' + dc(k).trim() + '" style="background:' + (v == null ? 'transparent' : col(scale, v)) + ';color:' + (v != null && white != null && v >= white ? '#fff' : '#10212b') + '">' + (v == null ? '' : fmt(v)) + '</td>';
@@ -715,7 +739,7 @@ function render() {
       const g = angle(sp.facing, gW[2][k]);
       return '<td class="' + dc(k).trim() + '"' + (g ? ' style="background:' + g[1] + '"><span class="ang">' + g[0] + '</span>' : '>') + '</td>';
     }).join('') + '</tr>';
-  if (S.tide && S.tide[spot]) m += numRow(t('tide'), S.tide[spot], [[-1.5,'#e8f1f8'],[1.5,'#7fb0d6']], v => v.toFixed(1), 99);
+  if (S.tide && S.tide[spot]) m += tideRow(S.tide[spot], 'tgm');
   $('tblMain').innerHTML = m;
   $('mainWrap').classList.toggle('kf-collapsed', !labelsOpen);
 
@@ -746,7 +770,7 @@ function render() {
       return '<td class="' + dc(k).trim() + '"' + (g ? ' style="background:' + g[1] + '"><span class="ang">' + g[0] + '</span>' : '>') + '</td>';
     }).join('') + '</tr>';
   }
-  h += '<tr class="sep"><td class="lab"></td><td colspan="' + cols.length + '">' + t('swell') + ' · kJ</td></tr>';
+  h += head('').replace(/<tr class="(day|hr)">/g, '<tr class="$1 rep">') + '<tr class="sep"><td class="lab"></td><td colspan="' + cols.length + '">' + t('swell') + ' · kJ</td></tr>';
   const waveRows = S.waveModels.map(mm => ({ label: L[mm] || mm, tag: age(mm), a: S.wave[mm][spot] }));
   const xi = X && X.wave && X.spotNames ? X.spotNames.indexOf(sp.name) : -1;
   if (xi >= 0) {
@@ -779,14 +803,7 @@ function render() {
         arrow(dir) + '<b>' + avg.toFixed(1) + '</b><small>' + (per == null ? '' : per + 's') + '</small><small class="en">' + fEn(en) + '</small></div></td>';
     }).join('') + '</tr>';
   }
-  if (S.tide && S.tide[spot]) {
-    const tv = S.tide[spot];
-    h += '<tr>' + lab(t('tide')) + cols.map(k => {
-      const v = tv[k];
-      const bg = v == null ? 'transparent' : 'rgba(11,92,158,' + (0.08 + Math.max(0, Math.min(1, (v + 1.5) / 3)) * 0.45).toFixed(2) + ')';
-      return '<td class="' + dc(k).trim() + '" style="background:' + bg + ';font-family:var(--font-mono)">' + (v == null ? '' : v.toFixed(1)) + '</td>';
-    }).join('') + '</tr>';
-  }
+  if (S.tide && S.tide[spot]) h += tideRow(S.tide[spot], 'tga');
   $('tbl').innerHTML = h;
   $('allWrap').classList.toggle('kf-collapsed', !labelsOpen2);
 }
@@ -805,8 +822,8 @@ function renderOverview(S, i, k0, nowS) {
   const wsh = at(gV, 6), wsp = at(gV, 7), wsd = at(gV, 8), s2h = at(gV, 9), s2p = at(gV, 10), s2d = at(gV, 11);
   const W = S.wx && S.wx.h ? S.wx.h[i] : null;
   const code = W ? W[1][k0] : null, cloud = W ? W[0][k0] : null, feels = W ? W[2][k0] : null, pres = W ? W[3][k0] : null;
-  const pres3 = W && k0 >= 3 ? W[3][k0 - 3] : null;
-  const ptr = pres != null && pres3 != null ? (pres - pres3 > 1 ? 1 : pres - pres3 < -1 ? -1 : 0) : null;
+  const PT = S.wx && S.wx.pres ? presTrend(S.wx.pres[i], nowS) : null;
+  const ptr = pres != null && PT ? PT.level : null;
   const tmax = S.wx && S.wx.max ? S.wx.max[i] : null, tmin = S.wx && S.wx.min ? S.wx.min[i] : null;
   const th = wv ? wv[0][k0] : null, tp = wv ? wv[1][k0] : null;
   const sst = S.sst && S.sst[i] ? S.sst[i][k0] : null;
@@ -817,7 +834,13 @@ function renderOverview(S, i, k0, nowS) {
   if (tf) {
     curve = tideDay(tf.t, tf.v, nowS, sun);
     const d0 = localMidnight(nowS * 1000) / 1000;
-    const turns = tideTurns(tf.t, tf.v, d0, d0 + 24 * 3600);
+    let turns = tideTurns(tf.t, tf.v, d0, d0 + 24 * 3600);
+    if (turns.length > 3) {   // keep 3: drop a night-time one, a past one first
+      const dawn = sun.dawn / 1000, dusk = sun.dusk / 1000, night = x => x.t < dawn ? dawn - x.t : x.t > dusk ? x.t - dusk : 0;
+      const nightTurns = turns.filter(x => night(x) > 0), past = nightTurns.filter(x => x.t < nowS);
+      const drop = past.length ? past[0] : nightTurns.length ? nightTurns.reduce((a, x) => night(x) > night(a) ? x : a) : turns[0];
+      turns = turns.filter(x => x !== drop);
+    }
     const lv = tideNow(tf.t, tf.v, nowS), nxt = tideTurns(tf.t, tf.v, nowS, nowS + 14 * 3600)[0];
     const row = (x, cls) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + (x.high ? '🔼 ' + t('high') : '🔽 ' + t('low')) + '</td><td class="m">' + hm(x.t * 1000) + '</td><td class="m" colspan="2">' + (x.v >= 0 ? '+' : '−') + Math.abs(x.v).toFixed(1) + ' m</td></tr>';
     const nowRow = lv == null ? '' : '<tr class="now"><td>📍 ' + t('nowWord') + '</td><td class="m">' + hm(nowS * 1000) + '</td><td class="m" colspan="2">' + (lv >= 0 ? '+' : '−') + Math.abs(lv).toFixed(1) + ' m ' + (nxt ? (nxt.high ? '↑' : '↓') : '') + '</td></tr>';
@@ -841,7 +864,7 @@ function renderOverview(S, i, k0, nowS) {
         it('🌡️', t('airSea'), (air != null ? Math.round(air) + '°' : '–') + ' / ' + (sst != null ? Math.round(sst) + '°C' : '–')) +
         (sk ? it(sk[0], sk[1], cloud != null ? t('clouds') + ' ' + Math.round(cloud) + '%' : '') : '') +
         (tmax != null ? it('↕️', t('maxMin'), Math.round(tmax) + '° / ' + Math.round(tmin) + '°', feels != null ? t('feels') + ' ' + Math.round(feels) + '°C' : '') : '') +
-        (pres != null ? it('⏲️', t('pressure'), Math.round(pres) + ' hPa' + (ptr != null ? ' ' + ['↘', '→', '↗'][ptr + 1] + ' ' + t('presTrend')[ptr + 1] : '')) : '') +
+        (pres != null ? it('⏲️', t('pressure'), Math.round(pres) + ' hPa' + (ptr != null ? ' ' + ['↘↘', '↘', '→', '↗'][ptr + 2] : ''), ptr != null ? t('presTrend')[ptr + 2] + ' (' + (PT.slope >= 0 ? '+' : '−') + Math.abs(PT.slope).toFixed(0) + ' hPa' + t('perDay') + ')' : '') : '') +
       '</div></div>' +
     '<div class="kf-ovcard kf-ovtide">' +
       curve +
@@ -1010,6 +1033,21 @@ function realignTo(seq, oldT, newT) {
   const idx = new Map(oldT.map((t, i) => [t, i]));
   return newT.map(t => idx.has(t) ? seq[idx.get(t)] : null);
 }
+const today = (d, k) => {   // daily value for today (the series starts 3 days back)
+  if (!d || !d.time || !d[k]) return null;
+  const nowS = Date.now() / 1000; let j = -1;
+  d.time.forEach((x, i) => { if (x <= nowS) j = i; });
+  return j >= 0 ? d[k][j] : null;
+};
+function presTrend(P, nowS) {   // hPa per day from the same hour now, 24, 48 and 72 h ago (cancels the daily cycle)
+  if (!P || !P.t || !P.v) return null;
+  const at = x => { let best = null, d = 1e9; P.t.forEach((tt, i) => { if (P.v[i] != null && Math.abs(tt - x) < d) { d = Math.abs(tt - x); best = P.v[i]; } }); return d <= 5400 ? best : null; };
+  const pts = [0, 1, 2, 3].map(n => [-n, at(nowS - n * 86400)]).filter(p => p[1] != null);
+  if (pts.length < 2) return null;
+  const mx = pts.reduce((a, p) => a + p[0], 0) / pts.length, my = pts.reduce((a, p) => a + p[1], 0) / pts.length;
+  const sl = pts.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((a, p) => a + (p[0] - mx) ** 2, 0);
+  return { slope: sl, level: sl < -5 ? -2 : sl < -2 ? -1 : sl > 2 ? 1 : 0 };
+}
 async function liveModels(S0) {
   const spots = S0.spots, nowH = Math.floor(Date.now() / 3600e3) * 3600, start = nowH - 3 * 3600;
   const times = []; for (let t = start; t < start + 7 * 24 * 3600; t += 3600) times.push(t);
@@ -1017,7 +1055,7 @@ async function liveModels(S0) {
   const F = 'https://api.open-meteo.com/v1/forecast', M = 'https://marine-api.open-meteo.com/v1/marine';
   const jobs = WIND_M.map(m => omGet(omURL(F, windPts, 'models=' + m + '&wind_speed_unit=kn&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m')))
     .concat(WAVE_M.map(m => omGet(omURL(M, wavePts, 'models=' + m + '&hourly=' + WAVE_V.join(',')))))
-    .concat([omGet(omURL(F, windPts, 'models=gfs_seamless&hourly=cloud_cover,weather_code,apparent_temperature,pressure_msl&daily=temperature_2m_max,temperature_2m_min&timezone=Atlantic%2FCanary'))])
+    .concat([omGet(omURL(F, windPts, 'models=gfs_seamless&hourly=cloud_cover,weather_code,apparent_temperature,pressure_msl&daily=temperature_2m_max,temperature_2m_min&timezone=Atlantic%2FCanary&past_days=3'))])
     .concat([omGet(omURL(M, wavePts, 'hourly=sea_level_height_msl,sea_surface_temperature&past_days=1'))]);
   const res = await Promise.allSettled(jobs);
   if (!res.some(r => r.status === 'fulfilled')) return;   // Open-Meteo unreachable: keep the Action's copy
@@ -1053,8 +1091,8 @@ async function liveModels(S0) {
   const wx = res[res.length - 2];   // GFS sky, clouds, feels-like, pressure; today's max/min
   if (wx.status === 'fulfilled') {
     S.wx = { h: wx.value.map(p => ['cloud_cover', 'weather_code', 'apparent_temperature', 'pressure_msl'].map(v => seriesOf(p.hourly, v, times))),
-             max: wx.value.map(p => p.daily && p.daily.temperature_2m_max ? p.daily.temperature_2m_max[0] : null),
-             min: wx.value.map(p => p.daily && p.daily.temperature_2m_min ? p.daily.temperature_2m_min[0] : null) };
+             pres: wx.value.map(p => ({ t: p.hourly.time, v: p.hourly.pressure_msl })),
+             max: wx.value.map(p => today(p.daily, 'temperature_2m_max')), min: wx.value.map(p => today(p.daily, 'temperature_2m_min')) };
   }
   const tr = res[res.length - 1];
   if (tr.status === 'fulfilled' && anyData(tr.value.map(p => seriesOf(p.hourly, 'sea_level_height_msl', times)))) {
