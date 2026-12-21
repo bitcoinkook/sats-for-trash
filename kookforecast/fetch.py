@@ -224,11 +224,19 @@ def _tif_bands(content):
 
 
 def _band_at(dec, lat, lon):
-    """Band at a point: nearest palette colour, majority of the 3x3 pixels (the maps are JPEG-compressed)."""
+    """Band at a point. The spot's own pixel wins when its colour is clearly one of the legend's
+    (keeps 1-pixel lulls and accelerations, e.g. behind Lobos). Only a 'dirty' pixel (JPEG noise,
+    about 5% of them) is decided by the majority of the 3x3 around it."""
     px, pal, lon0, lat0, dx, dy = dec
     c, r = int((lon - lon0) / dx), int((lat0 - lat) / dy)
     if not (0 <= r < px.shape[0] and 0 <= c < px.shape[1]):
         return None
+    if px[r, c, 3] < 128:
+        return [0, 0]
+    d0 = [int(((p[2] - px[r, c, :3]) ** 2).sum()) for p in pal]
+    k0 = int(np.argmin(d0))
+    if d0[k0] <= 20 ** 2:
+        return [pal[k0][0], pal[k0][1]]
     votes = {}
     for rr in range(max(0, r - 1), min(px.shape[0], r + 2)):
         for cc in range(max(0, c - 1), min(px.shape[1], c + 2)):
