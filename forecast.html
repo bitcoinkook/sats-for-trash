@@ -98,9 +98,6 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-spark i.gap { background: transparent; color: #b8c2c9; }
 .kook-trash .kf-hrs { display: flex; gap: 2px; margin-top: 2px; }
 .kook-trash .kf-hrs span { flex: 1; text-align: center; font-family: var(--font-mono); font-size: 9px; color: #8a959c; }
-.kook-trash .kf-cmp { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; font-family: var(--font-sans); font-size: 0.75rem; color: #555; line-height: 1.4; }
-.kook-trash .kf-cmp span { background: #fff; border: 1px solid #e3ecf3; border-radius: 4px; padding: 2px 7px; }
-.kook-trash .kf-cmp b { font-family: var(--font-mono); color: #111; }
 
 /* Forecast table */
 .kook-trash .kf-wrap { overflow-x: auto; border: 1px solid #eee; border-radius: 4px; }
@@ -184,6 +181,12 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-bar .kf-tog { flex: none; white-space: nowrap; }
 .kook-trash .kf-bar .kf-tog button { min-height: 28px; padding: 2px 8px; font-size: 0.72rem; }
 .kook-trash .kf-bar > span:not(.kf-tog) b { font-size: 0.72rem; margin-right: 0; }
+.kook-trash .kf-spark + .kf-spark { margin-top: 2px; }
+.kook-trash .kf-camcard { margin-top: 10px; }
+.kook-trash .kf-camcard .kf-cams { margin: 8px 0 2px; }
+.kook-trash .kf-camcard .kf-cams a { background: #fff; }
+.kook-trash .kf-upd { margin: 0 0 10px; }
+.kook-trash .kf-rlink { font: inherit; color: var(--brand-blue); background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
 .kook-trash .kf-rbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .kook-trash tr.tc td.tcell { height: 58px; padding: 0; vertical-align: bottom; }
 .kook-trash tr.tc td.tcell > div { position: relative; height: 58px; }
@@ -266,24 +269,25 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   </div>
 
   <h1><span class="kook-title-accent">Kook</span>forecast.com</h1>
-  <p class="kook-positioning" data-lang-es="">Previsión de viento y olas, estaciones meteo, boyas y links a webcams en directo, todo para la costa norte.<br><em class="kf-advice">«Sé siempre amable, disfruta de las olas y respeta a los locales.»</em></p>
-  <p class="kook-positioning" data-lang-en="">Wind and wave forecasts, live weather stations, buoys and webcam links, everything for the north shore.<br><em class="kf-advice">“Always be kind, enjoy the waves and respect the locals.”</em></p>
-  <p class="kook-meta" id="meta">Loading…</p>
+  <p class="kook-positioning" data-lang-es="">Previsión de viento y olas, estaciones meteo, boyas y links a webcams en directo, todo para la costa norte.<br><em class="kf-advice">Stoke and respect</em></p>
+  <p class="kook-positioning" data-lang-en="">Wind and wave forecasts, live weather stations, buoys and webcam links, everything for the north shore.<br><em class="kf-advice">Stoke and respect</em></p>
 
   <h2><span>🧭 <span data-lang-es="">Visión general</span><span data-lang-en="">Overview</span></span><span class="kook-meta" id="ovMeta"></span></h2>
+  <p class="kook-meta kf-upd" id="meta">Loading…</p>
   <div class="kf-ov" id="ov"></div>
 
   <h2><span>📡 <span data-lang-es="">En directo</span><span data-lang-en="">Live now</span></span>
     <button class="kf-more" id="liveAll" type="button"></button>
   </h2>
   <div class="kf-live" id="live"></div>
-  <h3 class="kf-sub">📹 Webcams</h3>
-  <div class="kf-cams">
-    <a href="https://www.fuerteventuraplayas.com/en/webcams/hierro/" target="_blank" rel="noopener">📹 Hierro</a>
-    <a href="https://www.fuerteventuraplayas.com/en/webcams/el-cotillo-piedra-playa/" target="_blank" rel="noopener">📹 Coti</a>
-    <a href="https://www.fuerteventuraplayas.com/en/webcams/corralejo-rocky-point/" target="_blank" rel="noopener">📹 Corra</a>
+  <div class="kf-st kf-camcard">
+    <div class="top"><span>📹 <span data-lang-es="">Cámaras de</span><span data-lang-en="">Cameras by</span> FuerteventuraPlayas</span></div>
+    <div class="kf-cams">
+      <a href="https://www.fuerteventuraplayas.com/en/webcams/hierro/" target="_blank" rel="noopener">Hierro</a>
+      <a href="https://www.fuerteventuraplayas.com/en/webcams/el-cotillo-piedra-playa/" target="_blank" rel="noopener">Coti</a>
+      <a href="https://www.fuerteventuraplayas.com/en/webcams/corralejo-rocky-point/" target="_blank" rel="noopener">Corra</a>
+    </div>
   </div>
-  <p class="kook-meta"><span data-lang-es="">Cámaras de</span><span data-lang-en="">Cameras by</span> FuerteventuraPlayas</p>
 
   <h2><span>📈 <span data-lang-es="">Previsión</span><span data-lang-en="">Forecast</span></span>
   </h2>
@@ -376,22 +380,22 @@ const TZ = 'Atlantic/Canary';
 const TXT = {
   en: { loading: 'Loading…', nodata: 'No data yet: run the Kook Forecast workflow in the Actions tab.',
         fail: 'Could not load data: ', updated: 'Updated', updShort: 'Updated', ago: 'ago', wm: 'wind models', vm: 'wave models', skipped: 'Skipped: ',
-        gusts: 'gusts', modelsNow: 'Models at {s} now:', noLive: 'No live readings yet.',
+        gusts: 'gusts', noLive: 'No live readings yet.',
         hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Swell · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', vsMid: 'vs mid-tide', rising: 'rising', falling: 'falling', measured: 'Measured', expected: 'Forecast', gaugeLast: 'Last reading', buoy: 'Buoy', waves: 'waves', windWord: 'wind', locale: 'en-GB',
         showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', nowWord: 'Now', waveWord: 'Total sea · significant height', swellWord: 'Primary swell', swell2Word: 'Secondary swell', windSeaWord: 'Wind sea', energy: 'Energy', feels: 'feels like', maxW: 'Max', minW: 'Min', pressure: 'Pressure', clouds: 'clouds', presTrend: ['falling fast', 'falling', 'steady', 'rising'], perDay: '/day',
         air: 'Air', sea: 'Sea', firstLight: 'First light', sunrise: 'Sunrise', sunset: 'Sunset', lastLight: 'Last light', high: 'High', low: 'Low', nextTides: 'Next tides',
         rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Total sea (m)', rCloudH: 'High clouds (%)', rCloudM: 'Mid clouds (%)', rCloudL: 'Low clouds (%)', rRain: 'Rain (mm)', rStorm: 'Lightning', localSep: 'Local · AEMET', rSw1: 'Primary swell', rSw2: 'Secondary swell', rWsea: 'Wind sea', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
-        mainTitle: '⭐ Recommended · ECMWF 9 km + MFWAM', gfsTitle: 'GFS · wind GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', ec9Title: 'ECMWF · IFS 9 km · WAM 9 km', noModel: 'Model not available right now.', more: 'Continue reading ›', less: 'Show less', readTom: "Read tomorrow's forecast ›", moreTom: "Continue reading tomorrow's forecast ›", readD2: 'Read the day-after-tomorrow forecast instead ›', readWe: 'Read the weekend forecast ›', listen: '🔊 Listen', stop: '⏹ Stop', backToday: 'Today ›', windW: 'Wind', airSea: 'Air / Sea', maxMin: 'Max / Min', noGfs: 'GFS not available right now.', fromModel: 'ECMWF 9 km + MFWAM',
+        mainTitle: '⭐ Recommended · ECMWF 9 km + MFWAM', gfsTitle: 'GFS · wind GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', ec9Title: 'ECMWF · IFS 9 km · WAM 9 km', noModel: 'Model not available right now.', more: 'Continue reading ›', less: 'Show less', readTom: "Read tomorrow's forecast ›", teaseTom: "Here's tomorrow's forecast", readWe: 'Read the weekend forecast ›', listen: '🔊 Listen', stop: '⏹ Stop', backToday: 'Today ›', windW: 'Wind', airSea: 'Air / Sea', maxMin: 'Max / Min', noGfs: 'GFS not available right now.', fromModel: 'ECMWF 9 km + MFWAM',
         speed: ['calm', 'light', 'gentle', 'moderate', 'fresh', 'strong', 'very strong'],
         rel: { on: 'onshore', 'x-on': 'cross-onshore', cross: 'cross-shore', 'x-off': 'cross-offshore', off: 'offshore' } },
   es: { loading: 'Cargando…', nodata: 'Aún no hay datos: ejecuta el workflow Kook Forecast en la pestaña Actions.',
         fail: 'No se pudieron cargar los datos: ', updated: 'Actualizado hace', updShort: 'Actualizado', ago: '', wm: 'modelos de viento', vm: 'modelos de olas', skipped: 'Omitidos: ',
-        gusts: 'rachas', modelsNow: 'Modelos en {s} ahora:', noLive: 'Aún no hay lecturas en directo.',
+        gusts: 'rachas', noLive: 'Aún no hay lecturas en directo.',
         hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Swell · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', vsMid: 'sobre marea media', rising: 'subiendo', falling: 'bajando', measured: 'Medido', expected: 'Previsto', gaugeLast: 'Último dato', buoy: 'Boya', waves: 'olas', windWord: 'viento', locale: 'es-ES',
         showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', nowWord: 'Ahora', waveWord: 'Mar total · altura significativa', swellWord: 'Swell principal', swell2Word: 'Swell secundario', windSeaWord: 'Mar de viento', energy: 'Energía', feels: 'sensación', maxW: 'Máx', minW: 'Mín', pressure: 'Presión', clouds: 'nubes', presTrend: ['bajando rápido', 'bajando', 'estable', 'subiendo'], perDay: '/día',
         air: 'Aire', sea: 'Agua', firstLight: 'Primera luz', sunrise: 'Amanecer', sunset: 'Atardecer', lastLight: 'Última luz', high: 'Pleamar', low: 'Bajamar', nextTides: 'Próximas mareas',
         rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Mar total (m)', rCloudH: 'Nubes altas (%)', rCloudM: 'Nubes medias (%)', rCloudL: 'Nubes bajas (%)', rRain: 'Lluvia (mm)', rStorm: 'Tormenta', localSep: 'Local · AEMET', rSw1: 'Swell principal', rSw2: 'Swell secundario', rWsea: 'Mar de viento', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
-        mainTitle: '⭐ Recomendado · ECMWF 9 km + MFWAM', gfsTitle: 'GFS · viento GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', ec9Title: 'ECMWF · IFS 9 km · WAM 9 km', noModel: 'Modelo no disponible ahora mismo.', more: 'Seguir leyendo ›', less: 'Ver menos', readTom: 'Leer la previ de mañana ›', moreTom: 'Seguir leyendo la previ de mañana ›', readD2: 'Leer en cambio la previ de pasado mañana ›', readWe: 'Leer la previ del finde ›', listen: '🔊 Escuchar', stop: '⏹ Parar', backToday: 'Hoy ›', windW: 'Viento', airSea: 'Aire / Agua', maxMin: 'Máx / Mín', noGfs: 'GFS no disponible ahora mismo.', fromModel: 'ECMWF 9 km + MFWAM',
+        mainTitle: '⭐ Recomendado · ECMWF 9 km + MFWAM', gfsTitle: 'GFS · viento GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', ec9Title: 'ECMWF · IFS 9 km · WAM 9 km', noModel: 'Modelo no disponible ahora mismo.', more: 'Seguir leyendo ›', less: 'Ver menos', readTom: 'Leer la previ de mañana ›', teaseTom: 'Aquí va la previ de mañana', readWe: 'Leer la previ del finde ›', listen: '🔊 Escuchar', stop: '⏹ Parar', backToday: 'Hoy ›', windW: 'Viento', airSea: 'Aire / Agua', maxMin: 'Máx / Mín', noGfs: 'GFS no disponible ahora mismo.', fromModel: 'ECMWF 9 km + MFWAM',
         speed: ['calma', 'flojo', 'suave', 'moderado', 'fresco', 'fuerte', 'muy fuerte'],
         rel: { on: 'de mar a tierra', 'x-on': 'cruzado a tierra', cross: 'cruzado', 'x-off': 'cruzado a mar', off: 'de tierra a mar' } }
 };
@@ -484,12 +488,12 @@ function radioText(o) {
   const num = (v, d) => { const x = v.toFixed(d); return es ? x.replace('.', ',') : x; };
   const hr = new Date(o.nowS * 1000).toLocaleString('en-GB', { hour: '2-digit', hour12: false, timeZone: TZ }) * 1;
   const dark = (o.sun && o.nowS * 1000 > o.sun.dusk) || hr >= 20 || hr < 6;
-  const greet = es ? (dark ? '¡Buenas noches, sarfer!' : hr < 13 ? '¡Buenos días, sarfer!' : '¡Buenas tardes, sarfer!')
-                   : (dark ? 'Good evening, sarfer!' : hr < 13 ? 'Good morning, sarfer!' : 'Good afternoon, sarfer!');
+  const greet = es ? (dark ? '¡Buenas noches sarfer!' : hr < 13 ? '¡Buenos días sarfer!' : '¡Buenas tardes sarfer!')
+                   : (dark ? 'Good evening sarfer!' : hr < 13 ? 'Good morning sarfer!' : 'Good afternoon sarfer!');
   const V = (now, tom) => o.tom ? tom : now;
   const W_ = o.when || { es: 'mañana', en: 'tomorrow', esT: 'de mañana' };
   const cap = x => x.charAt(0).toUpperCase() + x.slice(1);
-  const out = [greet + ' 🤙🤙 ' + (o.tom ? (es ? 'Aquí va la previ de ' + W_.es + ' a las 10:00 en la costa norte.' : "Here's the forecast for " + W_.en + ' at 10:00 on the North Shore.')
+  const out = [greet + ' 🤙 ' + (o.tom ? (es ? 'Aquí va la previ de ' + W_.es + ' a las 10:00 en la costa norte.' : "Here's the forecast for " + W_.en + ' at 10:00 on the North Shore.')
     : pick(es ? ['Aquí va el parte de la costa norte.', 'Vamos con cómo está la costa norte.', 'Te cuento cómo pinta la costa norte.']
               : ['Here is the North Shore report.', "Let's see how the North Shore looks.", "Here's what the North Shore is doing."]))];
   // weather
@@ -556,7 +560,7 @@ function radioText(o) {
     if (o.nowS * 1000 < o.sun.set) out.push((es ? 'El sol se despide a las ' : 'The sun goes down at ') + hm(o.sun.set) + '.');
     else if (o.sunT) out.push((es ? 'Mañana hay luz desde las ' : 'Tomorrow, first light is at ') + hm(o.sunT.dawn) + '.');
   }
-  out.push(es ? '¡Buen baño, niño! 🌊' : 'Have a good session, mate! 🌊');
+  out.push(es ? '¡Buen baño niño! 🌊' : 'Have a good session mate! 🌊');
   return out;   // [greeting, ...rest]
 }
 // one line under each model's name in "All models": who runs it and its grid near the Canaries
@@ -961,7 +965,7 @@ function renderOverview(S, i, k0, nowS) {
   const turnsNext = tf ? tideTurns(tf.t, tf.v, nowS, nowS + 14 * 3600).slice(0, 2) : [];
   const sunT = sunTimes(new Date(nowS * 1000 + 86400e3), sp.lat, sp.lng != null ? sp.lng : sp.lon);
   const radio = radioText({ nowS, code, air, tmax, tmin, pres, ptr, ws, wg, wd, rel, sh, sper, sdir, s2h, s2p, s2d, wsh, wsp, th, sst, turns: turnsNext, sun, sunT });
-  // future days at 10:00, same sources: tomorrow, the day after, the weekend
+  // future days at 10:00, same sources: tomorrow and the weekend
   const mid0 = localMidnight(nowS * 1000) / 1000;
   const dayO = (off, when) => {
     const tT = mid0 + off * 86400 + 10 * 3600, kT = S.times.indexOf(tT);
@@ -976,13 +980,12 @@ function renderOverview(S, i, k0, nowS) {
   };
   const dayReport = (off, when) => { const o = dayO(off, when); return o ? radioText(o) : null; };
   const radioT = dayReport(1, { es: 'mañana', en: 'tomorrow', esT: 'de mañana' });
-  const radioD2 = dayReport(2, { es: 'pasado mañana', en: 'the day after tomorrow', esT: 'de pasado mañana' });
   // weekend: the next Saturday/Sunday from tomorrow on (only Sunday if tomorrow is Sunday)
   const wdOf = off => new Date((mid0 + off * 86400 + 12 * 3600) * 1000).toLocaleDateString('en-GB', { weekday: 'short', timeZone: TZ });
   let weOffs = []; for (let off = 1; off <= 7 && weOffs.length < 2; off++) { const d = wdOf(off); if (d === 'Sat' || d === 'Sun') weOffs.push(off); else if (weOffs.length) break; }
   const WEN = { Sat: { es: 'el sábado', en: 'Saturday', esT: 'del sábado', h: ['Sábado', 'Saturday'] }, Sun: { es: 'el domingo', en: 'Sunday', esT: 'del domingo', h: ['Domingo', 'Sunday'] } };
   const weDays = weOffs.map(off => dayO(off, WEN[wdOf(off)])).filter(Boolean);
-  const radioWE = weDays.length ? weekendText(radio[0].split('🤙🤙')[0] + '🤙🤙', weDays) : null;
+  const radioWE = weDays.length ? weekendText(radio[0].split('🤙')[0] + '🤙', weDays) : null;
   const isNight = nowS * 1000 > sun.dusk;
   const it = (ico, label, val, sub) => val ? '<div class="i">' + ico + '</div><div class="l">' + label + '</div><div class="v">' + val + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') : '';
   const hp = (h, p, d) => h == null ? '' : h.toFixed(1) + ' m' + (p != null ? ' · ' + Math.round(p) + ' s' : '') + (d != null ? ' · ' + compass(d) : '');
@@ -1007,7 +1010,7 @@ function renderOverview(S, i, k0, nowS) {
         '<tr><td>🌅 ' + t('firstLight') + '</td><td class="m">' + hm(sun.dawn) + '</td><td>☀️ ' + t('sunrise') + '</td><td class="m">' + hm(sun.rise) + '</td></tr>' +
         '<tr><td>🌇 ' + t('sunset') + '</td><td class="m">' + hm(sun.set) + '</td><td>🌙 ' + t('lastLight') + '</td><td class="m">' + hm(sun.dusk) + '</td></tr>' +
       '</table></div>' +
-    radioBox(radio, { tom: radioT, d2: radioD2, we: radioWE }, isNight);
+    radioBox(radio, { tom: radioT, we: radioWE }, isNight);
 }
 
 // Weekend: one overview of both days (10:00 each), comparing them instead of two full reports
@@ -1060,58 +1063,57 @@ function weekendText(greet, days) {
   const sst = days.map(o => o.sst).find(v => v != null);
   if (sst != null) out.push((es ? 'El agua, a ' : 'Water at ') + Math.round(sst) + (es ? ' grados.' : ' degrees.'));
   if (days[0].sunT) out.push((es ? 'Hay luz desde las ' : 'First light at ') + hm(days[0].sunT.dawn) + '.');
-  out.push(es ? '¡Buen baño, niño! 🌊' : 'Have a good session, mate! 🌊');
+  out.push(es ? '¡Buen baño niño! 🌊' : 'Have a good session mate! 🌊');
   return out;
 }
 
 // The report: greeting first, the rest behind buttons. Night: only tomorrow's forecast.
 function radioBox(now, more, isNight) {
-  const greet = now[0].split('🤙🤙')[0] + '🤙🤙';
+  const greet = now[0].split('🤙')[0] + '🤙';
   const btn = (mode, label) => '<button type="button" class="kf-more kf-rmore" data-r="' + mode + '">' + esc(label) + '</button>';
-  const future = mode => (more.tom && mode !== 'tom' ? btn('tom', t(isNight && !radioMode ? 'moreTom' : 'readTom')) : '') +
-    (more.d2 && mode !== 'd2' ? btn('d2', t('readD2')) : '') + (more.we && mode !== 'we' ? btn('we', t('readWe')) : '');
-  let txt, btns;
-  const body = r => greet + ' ' + r.join(' ').replace(/^.*?🤙🤙\s*/, '');
-  if (radioMode === 'now') { txt = now.join(' '); btns = btn('', t('less')) + future('now'); }
-  else if (radioMode && more[radioMode]) { txt = body(more[radioMode]); btns = btn('', t('less')) + (isNight ? '' : btn('now', t('backToday'))) + future(radioMode); }
-  else if (isNight) { txt = greet; btns = future(''); }
-  else { txt = now[0]; btns = btn('now', t('more')) + future(''); }
-  radioSpoken = txt;
-  const voice = 'speechSynthesis' in window && radioMode ? '<button type="button" class="kf-more kf-rmore kf-voice" data-v="1">' + esc(speaking ? t('stop') : t('listen')) + '</button>' : '';
-  return '<div class="kf-radio">📻 ' + esc(txt) + '<div class="kf-rbtns">' + voice + btns + '</div></div>';
+  const future = skip => (more.tom && skip !== 'tom' ? btn('tom', t('readTom')) : '') + (more.we && skip !== 'we' ? btn('we', t('readWe')) : '');
+  const open = radioMode === 'now' ? now : radioMode ? more[radioMode] : null;
+  if (open) {
+    radioSpoken = greet + ' ' + open.join(' ').replace(/^.*?🤙\s*/, '');
+    const voice = 'speechSynthesis' in window ? '<button type="button" class="kf-more kf-rmore kf-voice" data-v="1">' + esc(speaking ? t('stop') : t('listen')) + '</button>' : '';
+    return '<div class="kf-radio">📻 ' + esc(radioSpoken) + '<div class="kf-rbtns">' + voice + btn('', t('less')) +
+      (radioMode !== 'now' && !isNight ? btn('now', t('backToday')) : '') + future(radioMode) + '</div></div>';
+  }
+  // closed: greeting + one sentence + "... Continue reading" in the same line of text. At night it leads to tomorrow's report
+  const mode = isNight && more.tom ? 'tom' : 'now';
+  const teaser = mode === 'tom' ? greet + ' ' + t('teaseTom') : now[0];
+  return '<div class="kf-radio">📻 ' + esc(teaser.replace(/\.$/, '')) + '... <button type="button" class="kf-rlink" data-r="' + mode + '">' + esc(t('more')) + '</button>' +
+    '<div class="kf-rbtns">' + future(mode) + '</div></div>';
 }
 
 // 12 boxes ending at the newest reading, with the hour under each box; '–' = no reading in that slot.
 // step 1 = one box per hour (wind); step 2 = one box per 2 hours on even hours (buoys)
-function hourStrip(series, pick, colour, inkMax, fmt, step) {
+// rows = [{ pick, colour, inkMax, fmt }]: wind over gusts, or height over period
+function hourStrip(series, rows, step) {
   step = step || 1;
   let end = Math.floor(series[series.length - 1][0] / 3600) * 3600;
   if (step === 2 && +fH.format(new Date(end * 1000)) % 2) end -= 3600;
-  let cells = '', hrs = '';
-  for (let h = 11; h >= 0; h--) {
-    const t0 = end - h * step * 3600;
-    const hit = series.filter(p => p[0] >= t0 && p[0] < t0 + step * 3600 && pick(p) != null).pop();
-    const v = hit ? pick(hit) : null;
-    cells += v == null ? '<i class="gap">–</i>' : '<i style="background:' + colour(v) + ';color:' + ink(v, inkMax) + '">' + fmt(v) + '</i>';
-    hrs += '<span>' + fH.format(new Date(t0 * 1000)) + '</span>';
-  }
-  return '<div class="kf-spark">' + cells + '</div><div class="kf-hrs">' + hrs + '</div>';
+  const slots = []; for (let h = 11; h >= 0; h--) slots.push(end - h * step * 3600);
+  const strip = r => {
+    if (!series.some(p => p[0] >= slots[0] && r.pick(p) != null)) return '';   // e.g. an airport that reports no gusts
+    return '<div class="kf-spark">' + slots.map(t0 => {
+      const hit = series.filter(p => p[0] >= t0 && p[0] < t0 + step * 3600 && r.pick(p) != null).pop();
+      const v = hit ? r.pick(hit) : null;
+      return v == null ? '<i class="gap">–</i>' : '<i style="background:' + col(r.scale, v) + ';color:' + ink(v, r.inkMax) + '">' + r.fmt(v) + '</i>';
+    }).join('') + '</div>';
+  };
+  return rows.map(strip).join('') + '<div class="kf-hrs">' + slots.map(t0 => '<span>' + fH.format(new Date(t0 * 1000)) + '</span>').join('') + '</div>';
 }
 
 function renderLive(S, i, k0, nowS, L) {
   const sp = S.spots[i];
-  const windCard = (o, withModels) => {
+  const windCard = o => {
     const last = o.series[o.series.length - 1];
-    const models = withModels && k0 >= 0 ? S.windModels.map(m => {
-      const v = S.wind[m][i][0][k0];
-      return v == null ? '' : '<span>' + esc(L[m] || m) + ' <b>' + v + '</b></span>';
-    }).join('') : '';
     return '<div class="kf-st"><div class="top"><span>💨 ' + esc(nice(o.name)) + ' · ' + esc(o.src) + '</span><span>' +
       o.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
       '<div class="now">' + arrow(last[3]) + '<b>' + Math.round(last[1]) + '</b><span>kn' +
       (last[2] != null ? ' · ' + t('gusts') + ' ' + Math.round(last[2]) : '') + '</span></div>' +
-      hourStrip(o.series, p => p[1] == null ? null : Math.round(p[1]), v => col(WS, v), 28, v => v) +
-      (models ? '<div class="kf-cmp"><span>' + esc(t('modelsNow').replace('{s}', t('northShore'))) + '</span>' + models + '</div>' : '') + '</div>';
+      hourStrip(o.series, [1, 2].map(j => ({ pick: p => p[j] == null ? null : Math.round(p[j]), scale: WS, inkMax: 28, fmt: v => v }))) + '</div>';
   };
   const buoyCard = b => {
     const last = b.series[b.series.length - 1];
@@ -1119,7 +1121,8 @@ function renderLive(S, i, k0, nowS, L) {
       b.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
       '<div class="now">' + arrow(last[3]) + '<b>' + last[1].toFixed(1) + '</b><span>m' + (last[2] != null ? ' · ' + Math.round(last[2]) + 's' : '') +
       (last[2] != null && last[1] != null ? ' · ' + fEn(energy(last[1], last[2])) + ' kJ' : '') +
-      (last[4] != null ? ' · ' + t('windWord') + ' ' + Math.round(last[4]) + ' kn' : '') + '</span></div>' + hourStrip(b.series, p => p[1], v => col(SW, v), 2.5, v => v.toFixed(1), 2) + '</div>';
+      (last[4] != null ? ' · ' + t('windWord') + ' ' + Math.round(last[4]) + ' kn' : '') + '</span></div>' + hourStrip(b.series, [{ pick: p => p[1], scale: SW, inkMax: 2.5, fmt: v => v.toFixed(1) },
+        { pick: p => p[2], scale: PS, inkMax: 18, fmt: v => Math.round(v) + 's' }], 2) + '</div>';
   };
   const tideCard = tg => {
     const last = tg.series[tg.series.length - 1];
@@ -1149,8 +1152,8 @@ function renderLive(S, i, k0, nowS, L) {
   // Default: main station, main buoy, tide gauge. Show all: every station, then every buoy, then the tide gauge.
   const otherSt = stations.filter(o => o !== mainSt), otherBuoys = buoys.filter(b => b !== mainBuoy);
   const rest = otherSt.concat(otherBuoys);
-  let html = mainSt ? windCard(mainSt, true) : '<div class="kf-st"><div class="top"><span>' + esc(t('noLive')) + '</span></div></div>';
-  if (liveAll) html += otherSt.map(o => windCard(o, false)).join('');
+  let html = mainSt ? windCard(mainSt) : '<div class="kf-st"><div class="top"><span>' + esc(t('noLive')) + '</span></div></div>';
+  if (liveAll) html += otherSt.map(o => windCard(o)).join('');
   if (mainBuoy) html += buoyCard(mainBuoy);
   if (liveAll) html += otherBuoys.map(buoyCard).join('');
   if (tg) html += tideCard(tg);
