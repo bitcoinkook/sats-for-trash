@@ -561,7 +561,7 @@ function seaEnergy(S, m, A, i, k) {
   if (h2 < 0.5 * H * H) return energy(H, T);   // the parts don't explain the sea: use the total
   return Math.round(KJ * e);
 }
-const fEn = v => v == null ? '' : v < 1000 ? String(v) : (v / 1000).toPrecision(3) + 'k';   // 3 figures: 809, 1.32k, 13.2k
+const fEn = v => v == null ? '' : String(v < 1000 ? v : v < 1e4 ? Math.round(v / 10) * 10 : Math.round(v / 100) * 100);   // all the digits, 3 figures: 809, 2420, 13200
 const POINTS = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
 const DIRW = {
   es: ['norte','nornoreste','noreste','estenoreste','este','estesureste','sureste','sursureste','sur','sursuroeste','suroeste','oestesuroeste','oeste','oestenoroeste','noroeste','nornoroeste'],
