@@ -300,6 +300,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
         <p><strong>Energía</strong>: altura y periodo en un solo número (kJ). Va bien para comparar un día con otro.</p>
         <p><strong>Ángulo</strong>: por dónde entra el viento. On es de mar a tierra, cross de lado y off de tierra a mar. Con off las olas se ponen limpias, pero para kite es peligroso.</p>
         <p><strong>Coeficiente</strong>: cuánto sube y baja la marea ese día. Por encima de 90 se mueve mucha agua, por debajo de 50 muy poca.</p>
+        <button type="button" class="kook-manifesto-toggle" style="padding:8px 0" onclick="closeNew('es')">▲ Cerrar</button>
       </div>
     </div>
   </div>
@@ -321,6 +322,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
         <p><strong>Energy</strong>: height and period in one number (kJ). Handy for comparing one day with another.</p>
         <p><strong>Angle</strong>: where the wind comes in from. On is from the sea, cross from the side, off from the land. Offshore cleans up the waves, but it's dangerous for kiting.</p>
         <p><strong>Coefficient</strong>: how much the tide goes up and down that day. Above 90 a lot of water moves, below 50 very little.</p>
+        <button type="button" class="kook-manifesto-toggle" style="padding:8px 0" onclick="closeNew('en')">▲ Close</button>
       </div>
     </div>
   </div>
@@ -416,6 +418,10 @@ function toggleNew(lang) {
   const open = document.getElementById("new" + L).classList.toggle("open");
   btn.setAttribute("aria-expanded", open);
   btn.textContent = open ? (lang === "es" ? "▼ Cerrar" : "▼ Close") : (lang === "es" ? "► ¿Primera vez aquí? Qué son estos números" : "► New here? What the heck are these numbers");
+}
+function closeNew(lang) {   // the button at the end of the box: close it and go back to where it was opened
+  toggleNew(lang);
+  document.getElementById("toggleNew" + (lang === "es" ? "Es" : "En")).scrollIntoView({ block: "center" });
 }
 function setLang(lang) {
   const root = document.getElementById("kookTrash");
@@ -1354,8 +1360,7 @@ function renderLive(S, i, k0, nowS, L) {
     return '<div class="kf-st"><div class="top"><span>🌊 ' + (/boya|buoy/i.test(b.id) ? '' : esc(t('buoy')) + ' ') + esc(b.id) + ' · ' + esc(b.src) + '</span><span>' +
       b.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
       '<div class="now">' + arrow(last[3]) + '<b>' + last[1].toFixed(1) + '</b><span>m' + (last[2] != null ? ' · ' + Math.round(last[2]) + 's' : '') +
-      (last[2] != null && last[1] != null ? ' · ' + fEn(energy(last[1], last[2])) + ' kJ' : '') +
-      (last[4] != null ? ' · ' + t('windWord') + ' ' + Math.round(last[4]) + ' kn' : '') + '</span></div>' + hourStrip(b.series, [{ pick: p => p[1], scale: SW, inkMax: 2.5, fmt: v => v.toFixed(1) },
+      (last[2] != null && last[1] != null ? ' · ' + fEn(energy(last[1], last[2])) + ' kJ' : '') + '</span></div>' + hourStrip(b.series, [{ pick: p => p[1], scale: SW, inkMax: 2.5, fmt: v => v.toFixed(1) },
         { pick: p => p[2], scale: PS, inkMax: 18, fmt: v => Math.round(v) + 's' }], 2) + '</div>';
   };
   const tideCard = tg => {   // same look as wind and waves: measured over forecast, one box per hour
