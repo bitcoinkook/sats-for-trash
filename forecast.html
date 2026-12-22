@@ -22,7 +22,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
   --brand-blue: #0b5c9e;
   --brand-blue-soft: #f1f7fc;
-  --text-h1: 2.2em;
+  --text-h1: 2.4em;
   --text-h2: 1.4em;
   --text-lead: 1.1em;
   --text-meta: 0.85em;
@@ -58,14 +58,22 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 }
 .kook-trash .kook-lang button.active { background: var(--brand-blue); color: #fff; border-color: var(--brand-blue); }
 
-.kook-trash h1 { font-size: var(--text-h1); font-weight: 700; margin: 0 0 0.2em; color: #111; line-height: 1.15; letter-spacing: -0.01em; }
+.kook-trash h1 { font-size: var(--text-h1); font-weight: 700; margin: 0 0 0.3em; color: #111; line-height: 1.15; letter-spacing: -0.01em; }
 .kook-trash .kook-title-accent { color: var(--brand-blue); }
 .kook-trash h2 {
   font-size: var(--text-h2); font-weight: 600; margin: 1.8em 0 0.6em; color: #111;
   border-bottom: 1px solid #f0f0f0; padding-bottom: 6px; line-height: 1.25;
   display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap;
 }
-.kook-trash .kook-positioning { font-size: var(--text-lead); font-style: italic; color: #555; margin: 0 0 4px; line-height: 1.5; }
+.kook-trash .kook-positioning { font-size: var(--text-lead); font-style: italic; color: #555; margin: 0 0 28px; line-height: 1.5; }
+.kook-trash .kook-kicker { font-family: var(--font-sans); font-size: var(--text-label); font-weight: 500; letter-spacing: var(--letter-label); text-transform: uppercase; color: var(--brand-blue); opacity: 0.85; margin: 2px 0 16px; display: block; }
+.kook-trash .kook-manifesto-toggle { background: none; border: none; color: var(--brand-blue); font-family: var(--font-sans); font-size: var(--text-label); letter-spacing: var(--letter-label); text-transform: uppercase; text-align: left; cursor: pointer; padding: 0; margin-top: 8px; display: block; font-weight: 600; }
+.kook-trash .kook-manifesto-toggle:hover { text-decoration: underline; }
+.kook-trash .kook-manifesto-content { display: none; }
+.kook-trash .kook-manifesto-content.open { display: block; padding-top: 8px; }
+.kook-trash .kook-hook { font-family: var(--font-serif); color: #222; margin: 24px 0; padding: 14px 18px; background: var(--brand-blue-soft); border-left: 4px solid var(--brand-blue); border-radius: 0 4px 4px 0; line-height: 1.55; }
+.kook-trash .kook-hook p { margin: 0 0 0.8em; }
+.kook-trash .kook-hook p:last-child { margin-bottom: 0; }
 .kook-trash .kook-meta { font-family: var(--font-sans); font-size: var(--text-meta); color: #888; margin: 0; line-height: 1.5; }
 
 /* Language visibility */
@@ -129,7 +137,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kook-footer a:hover { color: var(--brand-blue); border-bottom-color: var(--brand-blue); }
 
 @media (max-width: 600px) {
-  .kook-trash { --text-h1: 1.8em; --text-h2: 1.2em; --text-lead: 1em; --text-meta: 0.8em; --text-label: 0.7em; }
+  .kook-trash { --text-h1: 2.05em; --text-h2: 1.2em; --text-lead: 1em; --text-meta: 0.8em; --text-label: 0.7em; }
 }
 @media (max-width: 480px) {
   .kook-trash .kook-header { gap: 10px; }
@@ -239,8 +247,6 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-support .addr a { color: var(--brand-blue); text-decoration: none; border-bottom: 1px dotted var(--brand-blue); }
 .kook-trash .kf-support .qr { display: inline-block; padding: 12px; background: #fff; border-radius: 8px; }
 .kook-trash .kf-support .qr svg { display: block; width: 200px; height: 200px; max-width: 100%; }
-.kook-trash .kf-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 12px; }
-.kf-advice { font-size: 1rem; font-style: italic; font-weight: 600; color: var(--brand-blue); white-space: nowrap; }
 .kook-trash .kf-mini tr.now td { color: #0b5c9e; font-weight: 700; }
 .kook-trash .kf-gtab { margin-top: 6px; font-size: 0.85rem; width: auto; }
 .kook-trash .kf-gtab td { white-space: nowrap; padding-right: 14px; vertical-align: baseline; }
@@ -271,10 +277,38 @@ html, body { background: #ffffff; color: #222; margin: 0; }
     </div>
   </div>
 
-  <div class="kf-title"><h1><span class="kook-title-accent">Kook</span>forecast</h1>
-    <em class="kf-advice" data-lang-es="">«Stoke and respect»</em><em class="kf-advice" data-lang-en="">“Stoke and respect”</em></div>
-  <p class="kook-positioning" data-lang-es="">Previsión de viento y olas, estaciones meteo, boyas y links a webcams en directo, todo para la costa norte.</p>
-  <p class="kook-positioning" data-lang-en="">Wind and wave forecasts, live weather stations, buoys and webcam links, everything for the north shore.</p>
+  <h1><span class="kook-title-accent">Kook</span> Forecast</h1>
+  <span class="kook-kicker">Stoke and respect</span>
+  <p class="kook-positioning" data-lang-es="">Previsión de viento y olas; estaciones meteo, boyas y links a webcams en directo, todo para la costa norte.</p>
+  <p class="kook-positioning" data-lang-en="">Wind and wave forecasts; live weather stations, buoys and webcam links, everything for the north shore.</p>
+
+  <div data-lang-es="">
+    <button type="button" class="kook-manifesto-toggle" id="toggleNewEs" aria-expanded="false" aria-controls="newEs" onclick="toggleNew('es')">► ¿Primera vez aquí? Qué son estos números</button>
+    <div class="kook-manifesto-content" id="newEs">
+      <div class="kook-hook" style="margin-top:10px;">
+        <p><strong>Viento</strong>: en nudos. 1 nudo = 1,85 km/h. Las <strong>rachas</strong> son los picos.</p>
+        <p><strong>Mar total</strong>: la altura de todas las olas juntas, en mar abierto. En la orilla cambia según el spot.</p>
+        <p><strong>Periodo</strong>: los segundos entre una ola y la siguiente. Cuanto más largo, más fuerza trae la ola.</p>
+        <p><strong>Energía</strong>: altura y periodo juntos en un solo número, en kJ. Cuanto más alto, más potente el mar.</p>
+        <p><strong>Swell y mar de viento</strong>: el swell viene de lejos y ordenado. El mar de viento se levanta aquí cerca, corto y revuelto.</p>
+        <p><strong>Ángulo</strong>: por dónde entra el viento en el spot. On = de mar a tierra. Cross = de lado. Off = de tierra a mar: limpio para surf, peligroso para kite.</p>
+      </div>
+    </div>
+  </div>
+
+  <div data-lang-en="">
+    <button type="button" class="kook-manifesto-toggle" id="toggleNewEn" aria-expanded="false" aria-controls="newEn" onclick="toggleNew('en')">► New here? What the heck are these numbers</button>
+    <div class="kook-manifesto-content" id="newEn">
+      <div class="kook-hook" style="margin-top:10px;">
+        <p><strong>Wind</strong>: in knots. 1 knot = 1.85 km/h. <strong>Gusts</strong> are the peaks.</p>
+        <p><strong>Total sea</strong>: the height of all the waves together, out in open water. At the shore it changes with the spot.</p>
+        <p><strong>Period</strong>: the seconds between one wave and the next. The longer it is, the more punch the wave has.</p>
+        <p><strong>Energy</strong>: height and period in a single number, in kJ. The higher it is, the more powerful the sea.</p>
+        <p><strong>Swell and wind sea</strong>: swell comes from far away and is tidy. Wind sea is kicked up nearby, short and messy.</p>
+        <p><strong>Angle</strong>: how the wind hits the spot. On = from sea to land. Cross = from the side. Off = from land to sea: clean for surf, dangerous for kiting.</p>
+      </div>
+    </div>
+  </div>
 
   <h2><span>🧭 <span data-lang-es="">Visión general</span><span data-lang-en="">Overview</span></span><span class="kook-meta" id="ovMeta"></span></h2>
   <p class="kook-meta kf-upd" id="meta">Loading…</p>
@@ -351,6 +385,12 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 
 <script>
 let currentLang = "en";
+function toggleNew(lang) {
+  const L = lang === "es" ? "Es" : "En", btn = document.getElementById("toggleNew" + L);
+  const open = document.getElementById("new" + L).classList.toggle("open");
+  btn.setAttribute("aria-expanded", open);
+  btn.textContent = open ? (lang === "es" ? "▼ Cerrar" : "▼ Close") : (lang === "es" ? "► ¿Primera vez aquí? Qué son estos números" : "► New here? What the heck are these numbers");
+}
 function setLang(lang) {
   const root = document.getElementById("kookTrash");
   root.classList.toggle("lang-en", lang === "en");
@@ -768,7 +808,7 @@ function render() {
   // AEMET local data (from the Action), lined up with the table's hours
   const xs = X && X.spotNames ? X.spotNames.indexOf(sp.name) : -1;
   const HM = X && X.harmonie && xs >= 0 && X.harmonie.spots[xs] ? X.harmonie : null;
-  const hmAt = (key, k) => { if (!HM) return null; const j = HM.times.indexOf(S.times[k]); return j < 0 ? null : HM.spots[xs][key][j]; };
+  const hmAt = (key, k) => { if (!HM) return null; const j = HM.times.indexOf(S.times[k]); const a = HM.spots[xs][key]; return j < 0 || !a ? null : a[j]; };   // a field can be missing in older data
   const LO = X && X.laOliva && X.laOliva.t ? X.laOliva : null;
   const loAt = (key, k) => { if (!LO) return null; const j = LO.t.indexOf(S.times[k]); return j < 0 ? null : LO[key][j]; };
   const inStep = k => { const out = []; for (let j = Math.max(0, k - step + 1); j <= k; j++) out.push(j); return out; };   // the hours a column stands for
@@ -873,14 +913,13 @@ function render() {
 
   const hmCols = HM ? allCols.filter(k => hmAt('w', k)) : [];
   $('hmBox').hidden = !hmCols.length;
-  if (hmCols.length) {
+  if (hmCols.length) try {
     setCols(hmCols);
     $('hmTitle').textContent = t('hmTitle');
     $('hmUpd').textContent = upd(HM.fetched * 1000);
     $('tblHM').innerHTML = harmonieTable();
     $('hmWrap').classList.toggle('kf-collapsed', !labelsOpen);
-    setCols(allCols);
-  }
+  } catch (e) { $('hmBox').hidden = true; } finally { setCols(allCols); }   // one source must never stop the page
   $('moreModels').hidden = !moreOpen;
   $('moreBtn').textContent = t(moreOpen ? 'hideModels' : 'showModels');
   $('moreBtn').setAttribute('aria-expanded', moreOpen);
@@ -1257,7 +1296,8 @@ render();
 fetch(DATA_URL + '?' + Date.now())
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
   .then(j => {
-    D = j; X = j.extra || null; if (!j.snap) msg = 'nodata'; render();
+    D = j; X = j.extra || null; if (!j.snap) msg = 'nodata';
+    try { render(); } catch (e) { console.error(e); }
     if (!j.snap) return;
     const ready = () => { if (!omReady) { omReady = true; render(); } };
     setTimeout(ready, 4000);   // models slow or blocked: show the Action's copy
