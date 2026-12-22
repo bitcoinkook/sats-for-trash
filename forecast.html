@@ -231,11 +231,14 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 @media (max-width: 852px) {
   .kook-trash .kf-wrap { margin: 0 -16px; border-left: 0; border-right: 0; border-radius: 0; }
 }
-.kook-trash .kf-pick { padding: 10px 0 4px; }
-.kook-trash .kf-pick select { font: 600 1rem var(--font-sans); color: #fff; background: var(--brand-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; border: 0; border-radius: 999px; padding: 10px 40px 10px 18px; min-height: 44px; appearance: none; -webkit-appearance: none; cursor: pointer; }
-.kook-trash .kf-ovpick { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 0 0 8px; }
-.kook-trash .kf-ovpick select { padding: 6px 36px 6px 14px; min-height: 40px; }
-.kook-trash .kf-pick select:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }
+.kook-trash .kf-pick { padding: 8px 0 4px; }
+/* the box shows the chosen name, so it is only as wide as that; the phone's own list sits on top of it, invisible */
+.kook-trash .kf-box { position: relative; display: inline-flex; align-items: center; gap: 6px; flex: none; height: 28px; padding: 0 10px; border-radius: 999px; background: var(--brand-blue); color: #fff; font: 600 13.5px/1.35 var(--font-sans); white-space: nowrap; }
+.kook-trash .kf-box svg { width: 10px; height: 7px; flex: none; }
+.kook-trash .kf-box select { position: absolute; left: 0; top: -7px; width: 100%; height: 44px; margin: 0; opacity: 0; font-size: 16px; cursor: pointer; }
+.kook-trash .kf-box:focus-within { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+.kook-trash .kf-ovpick { display: flex; align-items: center; gap: 7px; padding: 0 0 8px; }
+.kook-trash .kf-ovpick .kook-meta { flex: none; font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
 .kook-trash td.w { height: 62px; }
 .kook-trash .c small.en { display: block; font-size: 9.5px; opacity: .8; }
 .kook-trash tr.sep td { text-align: left; padding-left: 6px; }
@@ -290,7 +293,8 @@ html, body { background: #ffffff; color: #222; margin: 0; }
     <div class="kook-manifesto-content" id="newEs">
       <div class="kook-hook" style="margin-top:10px;">
         <p>Esto es una previsión al estilo de Windguru o Surf-Forecast, pero solo del norte de Fuerteventura, de momento.</p>
-        <p><strong>Visión general</strong>: cómo está ahora la costa norte. Olas, viento, mareas y un parte corto. Si vas con prisa, con eso te vale.</p>
+        <p><strong>Visión general</strong>: cómo está ahora el spot que elijas. Olas, viento y mareas. Si vas con prisa, con eso te vale.</p>
+        <p><strong>Surf report</strong>: lo mismo contado con palabras, para hoy, mañana y el finde.</p>
         <p><strong>Previsión</strong>: las dos primeras tablas son las que te recomiendo. En la primera, el viento es del modelo europeo (ECMWF), que suele ser el que más acierta, y las olas son de Météo-France, que separa bien cada swell. La segunda es HARMONIE, de AEMET. Solo llega a 48 horas, pero es mucho más fino y nota mejor las islas.</p>
         <p><strong>Los demás modelos</strong> están detrás de un botón, para comparar. Si todos dicen lo mismo, buena señal. Si cada uno va por su lado, no te fíes mucho.</p>
         <p><strong>Últimas lecturas</strong>: el viento que miden las estaciones de AEMET y las olas y la marea que miden las boyas y el mareógrafo de Puertos del Estado. Llega con unas horas de retraso, pero es lo que hay de verdad en el agua. Que yo sepa, ninguna otra web lo junta todo con la previsión de esta zona.</p>
@@ -312,7 +316,8 @@ html, body { background: #ffffff; color: #222; margin: 0; }
     <div class="kook-manifesto-content" id="newEn">
       <div class="kook-hook" style="margin-top:10px;">
         <p>This is a forecast in the style of Windguru or Surf-Forecast, but only for the north of Fuerteventura, for now.</p>
-        <p><strong>Overview</strong>: what the north shore is doing right now. Waves, wind, tides and a short report. If you're in a hurry, that's all you need.</p>
+        <p><strong>Overview</strong>: what the spot you pick is doing right now. Waves, wind and tides. If you're in a hurry, that's all you need.</p>
+        <p><strong>Surf report</strong>: the same thing in words, for today, tomorrow and the weekend.</p>
         <p><strong>Forecast</strong>: the first two tables are the ones I'd go with. In the first one, the wind comes from the European model (ECMWF), usually the one that gets it right most often, and the waves from Météo-France, which does a good job of splitting up the swells. The second is HARMONIE, from AEMET, the Spanish met office. It only goes 48 hours out, but it's much finer and picks up the islands better.</p>
         <p><strong>The other models</strong> are behind a button, so you can compare. If they all agree, good sign. If they're all over the place, don't trust it too much.</p>
         <p><strong>Latest readings</strong>: the wind measured by AEMET's stations, and the waves and tide measured by the buoys and the tide gauge of Puertos del Estado, the Spanish ports authority. It comes in a few hours late, but it's what's really happening out there. As far as I know, no other site puts all of it next to the forecast for this area.</p>
@@ -330,9 +335,12 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   </div>
 
   <h2><span>🧭 <span data-lang-es="">Visión general</span><span data-lang-en="">Overview</span></span></h2>
-  <div class="kf-pick kf-ovpick"><select id="ovSel" aria-label="Spot"></select><span class="kook-meta" id="ovMeta"></span></div>
+  <div class="kf-pick kf-ovpick"><span class="kf-box"><span id="ovSelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="ovSel" aria-label="Spot"></select></span><span class="kook-meta" id="ovMeta"></span></div>
   <p class="kook-meta kf-upd" id="meta">Loading…</p>
   <div class="kf-ov" id="ov"></div>
+
+  <h2><span>📻 Surf report</span></h2>
+  <div id="report"></div>
 
   <h2><span>📡 <span data-lang-es="">Últimas lecturas / En directo</span><span data-lang-en="">Latest readings / Live now</span></span>
     <button class="kf-more" id="liveAll" type="button"></button>
@@ -351,7 +359,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 
   <h2><span>📈 <span data-lang-es="">Previsión</span><span data-lang-en="">Forecast</span></span>
   </h2>
-  <div class="kf-pick"><select id="spotSel" aria-label="Spot"></select></div>
+  <div class="kf-pick"><span class="kf-box"><span id="spotSelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="spotSel" aria-label="Spot"></select></span></div>
   <div class="kf-bar"><button type="button" class="kf-labtog" id="labBtn" aria-label="labels"></button><span><b id="mainTitle"></b><small id="mainUpd"></small></span><span class="kf-tog"><button data-s="1" aria-pressed="false">1h</button> <button data-s="3" aria-pressed="true">3h</button></span></div>
   <div class="kf-wrap kf-main" id="mainWrap"><table id="tblMain"></table></div>
   <div id="hmBox" hidden>
@@ -372,8 +380,8 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <div class="kf-wrap" id="allWrap"><table id="tbl"></table></div>
   </div>
   <div id="notesShort">
-  <p class="kf-note" data-lang-es=""><b>Mar total</b>: todo el oleaje junto (swell principal, swell secundario... <button type="button" class="kf-rlink" data-notes="1">Seguir leyendo ›</button></p>
-  <p class="kf-note" data-lang-en=""><b>Total sea</b>: all the waves together (primary swell, secondary swell... <button type="button" class="kf-rlink" data-notes="1">Continue reading ›</button></p>
+  <p class="kf-note" data-lang-es=""><b>Mar total</b>: todo el oleaje junto (swell principal, swell secundario y mar de viento). No se suman tal cual: se combinan... <button type="button" class="kf-rlink" data-notes="1">Seguir leyendo ›</button></p>
+  <p class="kf-note" data-lang-en=""><b>Total sea</b>: all the waves together (primary swell, secondary swell and wind sea). They don't simply add up: they combine... <button type="button" class="kf-rlink" data-notes="1">Continue reading ›</button></p>
   </div>
   <div id="notesFull" hidden>
   <p class="kf-note" data-lang-es=""><b>Mar total</b>: todo el oleaje junto (swell principal, swell secundario y mar de viento). No se suman tal cual: se combinan (raíz de la suma de los cuadrados), por eso 2,9 m de swell y 2,5 m de mar de viento dan unos 3,8 m, no 5,4. Todas las alturas son <b>altura significativa (Hs)</b>: la media del tercio de olas más grandes, más o menos lo que aprecia el ojo. La mayoría de las olas miden la mitad de Hs, 1 de cada 7 la supera, y cada pocas horas entra alguna de casi el doble. Son datos de mar abierto: en la orilla cambian con la orientación y el fondo.</p>
@@ -537,7 +545,7 @@ function meanDir(ds) {
 
 // ---------- small helpers
 const isMaja = n => /^maja(nicho)?$/i.test(String(n).trim());
-const showName = n => isMaja(n) ? 'Maja' : n;
+const showName = n => isMaja(n) ? 'Majanicho' : n;
 const TIDE_S = [[0.2,'#f0c987'],[1,'#e6dfa8'],[1.8,'#9ed8b0'],[2.8,'#4fb477']];   // tide: sand at low, green at high
 const PS = [[5,'#fdf3f3'],[9,'#fbdcdc'],[12,'#f7c0c0'],[15,'#ef8f8f'],[18,'#e65c5c'],[21,'#cc2e2e']];
 const ES = [[0,'#f4f8fb'],[200,'#d6ebff'],[500,'#a8d0ff'],[1000,'#78b0ff'],[2000,'#5a8cff'],[4000,'#8a5cff'],[8000,'#c945d6']];
@@ -913,7 +921,7 @@ function tideNow(times, v, nowS) {   // level now, interpolated between the hour
 function render() {
   const S = D && D.snap;
   if (!S) { $('meta').textContent = t(msg) + msgExtra; return; }
-  // One spot for the whole page: the overview, the report and the forecast tables. Majanicho stands for the North Shore
+  // One spot for the whole page: the overview, the report and the forecast tables. Majanicho comes first
   const ovI = Math.max(0, S.spots.findIndex(x => isMaja(x.name)));
   spot = S.spots.findIndex(x => x.name === spotName);
   if (spot < 0) spot = ovI;
@@ -928,7 +936,9 @@ function render() {
   $('err').textContent = errs.length ? t('skipped') + errs.join(' · ') : '';
   const order = S.spots.map((x, i) => i).sort((a, b) => (isMaja(S.spots[b].name) - isMaja(S.spots[a].name)));
   $('spotSel').innerHTML = order.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(showName(S.spots[i].name)) + '</option>').join('');
-  $('ovSel').innerHTML = order.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(isMaja(S.spots[i].name) ? t('northShore') + ' · Maja' : S.spots[i].name) + '</option>').join('');   // same spot as the forecast's picker
+  $('ovSel').innerHTML = order.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(showName(S.spots[i].name)) + '</option>').join('');   // same spot as the forecast's picker
+  $('spotSelName').textContent = showName(S.spots[spot].name);
+  $('ovSelName').textContent = showName(S.spots[spot].name);
   document.querySelectorAll('.kf-tog button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === step));
 
   const sp = S.spots[spot], nowS = Date.now() / 1000;
@@ -1182,6 +1192,13 @@ function render() {
 }
 
 // Recommended pair for the overview, the report and the first table: wind ECMWF 9 km, waves Météo-France MFWAM
+// "now · ECMWF…" beside the spot's box: as big as fits in one line
+function fitMeta() {
+  const m = $('ovMeta'), box = m.parentNode;
+  for (let px = 15.5; px >= 11; px -= 0.5) { m.style.fontSize = px + 'px'; if (m.getBoundingClientRect().right <= box.getBoundingClientRect().right + 0.5) break; }
+}
+window.addEventListener('resize', fitMeta);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMeta);
 const bestWind = S => ['ecmwf_ifs', 'ecmwf_ifs025', 'gfs_seamless'].find(m => S.wind[m]) || 'ecmwf_ifs';
 const bestWave = S => ['meteofrance_wave', 'ncep_gfswave016'].find(m => S.wave[m] && !/\(total\)$/.test((S.labels || {})[m] || '')) || 'meteofrance_wave';
 function renderOverview(S, i, k0, nowS) {
@@ -1190,8 +1207,9 @@ function renderOverview(S, i, k0, nowS) {
   const gV = S.wave[bestWave(S)] ? S.wave[bestWave(S)][i] : null;
   const wv = gV ? (gV[3] && gV[3].some(v => v != null) ? [gV[3], gV[4], gV[5]] : [gV[0], gV[1], gV[2]]) : null;
   $('ovMeta').textContent = t('nowWord').toLowerCase() + ' · ' + t('fromModel');
-  if (!omReady) { $('ov').innerHTML = '<div class="kf-ovcard kf-wait">' + esc(t('loading')) + '</div>'; return; }   // draw once, with the fresh models
-  if (k0 < 0) { $('ov').innerHTML = ''; return; }
+  fitMeta();
+  if (!omReady) { $('ov').innerHTML = '<div class="kf-ovcard kf-wait">' + esc(t('loading')) + '</div>'; $('report').innerHTML = '<div class="kf-radio">' + esc(t('loading')) + '</div>'; return; }   // draw once, with the fresh models
+  if (k0 < 0) { $('ov').innerHTML = $('report').innerHTML = ''; return; }
   const at = (arr, i) => arr && arr[i] ? arr[i][k0] : null;
   const ws = at(gW, 0), wg = at(gW, 1), wd = at(gW, 2), air = at(gW, 3);
   const sh = at(gV, 0), sper = at(gV, 1), sdir = at(gV, 2);
@@ -1231,7 +1249,7 @@ function renderOverview(S, i, k0, nowS) {
     return { x, facing: sp.facing, ws: A(gW, 0), wg: A(gW, 1), wd: A(gW, 2), sh: A(gV, 0), sper: A(gV, 1), sdir: A(gV, 2), wsh: A(gV, 6), wsp: A(gV, 7), s2h: A(gV, 9), s2p: A(gV, 10), s2d: A(gV, 11), th: wv ? wv[0][k] : null };
   });
   const later = surfMean(hoursOf(Math.max(nowS + 2 * 3600, sun.dawn / 1000), sun.dusk / 1000));   // the rest of today's light
-  const place = isMaja(sp.name) ? '' : sp.name;   // the report's text says "North Shore" for Majanicho
+  const place = showName(sp.name);
   const radio = radioText({ place, facing: sp.facing, nowS, code, air, tmax, tmin, pres, ptr, ws, wg, wd, rel, sh, sper, sdir, s2h, s2p, s2d, wsh, wsp, th, sst, turns: turnsNext, sun, sunT, other: later });
   // future days, same sources: the whole day with light, split at noon. If one half is better, the report talks about that one
   const dayO = (off, when) => {
@@ -1278,8 +1296,8 @@ function renderOverview(S, i, k0, nowS) {
       '<table class="kf-mini kf-grid kf-sun"><colgroup><col style="width:34%"><col style="width:16%"><col style="width:34%"><col style="width:16%"></colgroup>' +
         '<tr><td>🌅 ' + t('firstLight') + '</td><td class="m">' + hm(sun.dawn) + '</td><td>☀️ ' + t('sunrise') + '</td><td class="m">' + hm(sun.rise) + '</td></tr>' +
         '<tr><td>🌇 ' + t('sunset') + '</td><td class="m">' + hm(sun.set) + '</td><td>🌙 ' + t('lastLight') + '</td><td class="m">' + hm(sun.dusk) + '</td></tr>' +
-      '</table></div>' +
-    radioBox(radio, { tom: radioT, we: radioWE }, isNight);
+      '</table></div>';
+  $('report').innerHTML = radioBox(radio, { tom: radioT, we: radioWE }, isNight);
 }
 
 // Weekend: first whether it looks good and which day is better (wind counts most, then swell), then each day, then the rest
@@ -1353,13 +1371,16 @@ function radioBox(now, more, isNight) {
   if (open) {
     radioSpoken = greet + ' ' + open.join(' ').replace(/^.*?🤙\s*/, '');
     const voice = 'speechSynthesis' in window ? '<button type="button" class="kf-more kf-rmore kf-voice" data-v="1">' + esc(speaking ? t('stop') : t('listen')) + '</button>' : '';
-    return '<div class="kf-radio">📻 ' + esc(radioSpoken) + '<div class="kf-rbtns">' + voice + btn('', t('less')) +
+    return '<div class="kf-radio">' + esc(radioSpoken) + '<div class="kf-rbtns">' + voice + btn('', t('less')) +
       (radioMode !== 'now' && !isNight ? btn('now', t('backToday')) : '') + future(radioMode) + '</div></div>';
   }
-  // closed: greeting + one sentence + "... Continue reading" in the same line of text. At night it leads to tomorrow's report
+  // closed: greeting + one sentence + the start of the report + "... Continue reading" in the same line of text. At night it leads to tomorrow's report
   const mode = isNight && more.tom ? 'tom' : 'now';
-  const teaser = mode === 'tom' ? greet + ' ' + t('teaseTom') : now[0];
-  return '<div class="kf-radio">📻 ' + esc(teaser.replace(/\.$/, '')) + '... <button type="button" class="kf-rlink" data-r="' + mode + '">' + esc(t('more')) + '</button>' +
+  const rep = mode === 'tom' ? more.tom : now, first = mode === 'tom' ? greet + ' ' + t('teaseTom') + '.' : now[0];
+  let next = rep[1] || '';   // one more line: how the report starts, cut between words
+  if (next.length > 48) next = next.slice(0, 48).replace(/\s+\S*$/, '');
+  const teaser = first + ' ' + next.replace(/[\s.,:;]+$/, '');
+  return '<div class="kf-radio">' + esc(teaser) + '... <button type="button" class="kf-rlink" data-r="' + mode + '">' + esc(t('more')) + '</button>' +
     '<div class="kf-rbtns kf-rone">' + future(mode) + '</div></div>';
 }
 
@@ -1469,7 +1490,7 @@ document.addEventListener('click', e => {   // notes under the tables: first wor
 });
 $('moreBtn').addEventListener('click', () => { moreOpen = !moreOpen; render(); });
 $('liveAll').addEventListener('click', () => { liveAll = !liveAll; render(); });
-$('ov').addEventListener('click', e => {
+$('report').addEventListener('click', e => {
   if (e.target.closest('[data-v]')) {   // read the open report aloud with the phone's own voice
     if (speaking) { speechSynthesis.cancel(); speaking = false; render(); return; }
     const u = new SpeechSynthesisUtterance(radioSpoken.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}—]/gu, ' ').replace(/(\d),(\d)/g, '$1 coma $2'));
