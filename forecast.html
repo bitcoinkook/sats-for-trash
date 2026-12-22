@@ -74,6 +74,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kook-hook { font-family: var(--font-serif); color: #222; margin: 24px 0; padding: 14px 18px; background: var(--brand-blue-soft); border-left: 4px solid var(--brand-blue); border-radius: 0 4px 4px 0; line-height: 1.55; }
 .kook-trash .kook-hook p { margin: 0 0 0.8em; }
 .kook-trash .kook-hook p:last-child { margin-bottom: 0; }
+.kook-trash .kook-hook .kf-newh { margin-top: 1.2em; padding-top: 0.8em; border-top: 1px solid #d5e3ef; }
 .kook-trash .kook-meta { font-family: var(--font-sans); font-size: var(--text-meta); color: #888; margin: 0; line-height: 1.5; }
 
 /* Language visibility */
@@ -106,7 +107,6 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-spark i { flex: 1; height: 22px; border-radius: 3px; font-style: normal; font-family: var(--font-mono); font-size: 10px; display: flex; align-items: center; justify-content: center; }
 .kook-trash .kf-spark i.gap { background: transparent; color: #b8c2c9; }
 .kook-trash .kf-coef { font-size: 0.8rem; color: #444; }
-.kook-trash .kf-tleg { margin-top: 4px; font-family: var(--font-sans); font-size: 0.7rem; color: #8a959c; }
 .kook-trash .kf-hrs { display: flex; gap: 2px; margin-top: 2px; }
 .kook-trash .kf-hrs span { flex: 1; text-align: center; font-family: var(--font-mono); font-size: 9px; color: #8a959c; }
 
@@ -285,12 +285,19 @@ html, body { background: #ffffff; color: #222; margin: 0; }
     <button type="button" class="kook-manifesto-toggle" id="toggleNewEs" aria-expanded="false" aria-controls="newEs" onclick="toggleNew('es')">► ¿Primera vez aquí? Qué son estos números</button>
     <div class="kook-manifesto-content" id="newEs">
       <div class="kook-hook" style="margin-top:10px;">
-        <p><strong>Viento</strong>: en nudos. 1 nudo = 1,85 km/h. Las <strong>rachas</strong> son los picos.</p>
-        <p><strong>Mar total</strong>: la altura de todas las olas juntas, en mar abierto. En la orilla cambia según el spot.</p>
-        <p><strong>Periodo</strong>: los segundos entre una ola y la siguiente. Cuanto más largo, más fuerza trae la ola.</p>
-        <p><strong>Energía</strong>: altura y periodo juntos en un solo número, en kJ. Cuanto más alto, más potente el mar.</p>
-        <p><strong>Swell y mar de viento</strong>: el swell viene de lejos y ordenado. El mar de viento se levanta aquí cerca, corto y revuelto.</p>
-        <p><strong>Ángulo</strong>: por dónde entra el viento en el spot. On = de mar a tierra. Cross = de lado. Off = de tierra a mar: limpio para surf, peligroso para kite.</p>
+        <p>Esto es una previsión al estilo de Windguru o Surf-Forecast, pero solo del norte de Fuerteventura, de momento.</p>
+        <p><strong>Visión general</strong>: cómo está ahora la costa norte. Olas, viento, mareas y un parte corto. Si vas con prisa, con eso te vale.</p>
+        <p><strong>Previsión</strong>: las dos primeras tablas son las que te recomiendo. En la primera, el viento es del modelo europeo (ECMWF), que suele ser el que más acierta, y las olas son de Météo-France, que separa bien cada swell. La segunda es HARMONIE, de AEMET. Solo llega a 48 horas, pero es mucho más fino y nota mejor las islas.</p>
+        <p><strong>Los demás modelos</strong> están detrás de un botón, para comparar. Si todos dicen lo mismo, buena señal. Si cada uno va por su lado, no te fíes mucho.</p>
+        <p><strong>En directo</strong>: el viento que miden las estaciones de AEMET y las olas y la marea que miden las boyas y el mareógrafo de Puertos del Estado. Llega con unas horas de retraso, pero es lo que hay de verdad en el agua. Que yo sepa, ninguna otra web lo junta todo con la previsión de esta zona.</p>
+        <p class="kf-newh"><strong>Y los números:</strong></p>
+        <p><strong>Viento</strong>: en nudos. 16/24 es 16 de media con rachas de 24. Diez nudos son unos 18 km/h.</p>
+        <p><strong>Mar total</strong>: todas las olas juntas, medidas en mar abierto. Lo que llega a la orilla depende del spot.</p>
+        <p><strong>Swell y mar de viento</strong>: el swell viene de lejos y llega ordenado. El mar de viento se forma aquí al lado y es corto y revuelto.</p>
+        <p><strong>Periodo</strong>: los segundos entre ola y ola. Con más periodo, la misma altura pega más fuerte.</p>
+        <p><strong>Energía</strong>: altura y periodo en un solo número (kJ). Va bien para comparar un día con otro.</p>
+        <p><strong>Ángulo</strong>: por dónde entra el viento. On es de mar a tierra, cross de lado y off de tierra a mar. Con off las olas se ponen limpias, pero para kite es peligroso.</p>
+        <p><strong>Coeficiente</strong>: cuánto sube y baja la marea ese día. Por encima de 90 se mueve mucha agua, por debajo de 50 muy poca.</p>
       </div>
     </div>
   </div>
@@ -299,12 +306,19 @@ html, body { background: #ffffff; color: #222; margin: 0; }
     <button type="button" class="kook-manifesto-toggle" id="toggleNewEn" aria-expanded="false" aria-controls="newEn" onclick="toggleNew('en')">► New here? What the heck are these numbers</button>
     <div class="kook-manifesto-content" id="newEn">
       <div class="kook-hook" style="margin-top:10px;">
-        <p><strong>Wind</strong>: in knots. 1 knot = 1.85 km/h. <strong>Gusts</strong> are the peaks.</p>
-        <p><strong>Total sea</strong>: the height of all the waves together, out in open water. At the shore it changes with the spot.</p>
-        <p><strong>Period</strong>: the seconds between one wave and the next. The longer it is, the more punch the wave has.</p>
-        <p><strong>Energy</strong>: height and period in a single number, in kJ. The higher it is, the more powerful the sea.</p>
-        <p><strong>Swell and wind sea</strong>: swell comes from far away and is tidy. Wind sea is kicked up nearby, short and messy.</p>
-        <p><strong>Angle</strong>: how the wind hits the spot. On = from sea to land. Cross = from the side. Off = from land to sea: clean for surf, dangerous for kiting.</p>
+        <p>This is a forecast in the style of Windguru or Surf-Forecast, but only for the north of Fuerteventura, for now.</p>
+        <p><strong>Overview</strong>: what the north shore is doing right now. Waves, wind, tides and a short report. If you're in a hurry, that's all you need.</p>
+        <p><strong>Forecast</strong>: the first two tables are the ones I'd go with. In the first one, the wind comes from the European model (ECMWF), usually the one that gets it right most often, and the waves from Météo-France, which does a good job of splitting up the swells. The second is HARMONIE, from AEMET, the Spanish met office. It only goes 48 hours out, but it's much finer and picks up the islands better.</p>
+        <p><strong>The other models</strong> are behind a button, so you can compare. If they all agree, good sign. If they're all over the place, don't trust it too much.</p>
+        <p><strong>Live now</strong>: the wind measured by AEMET's stations, and the waves and tide measured by the buoys and the tide gauge of Puertos del Estado, the Spanish ports authority. It comes in a few hours late, but it's what's really happening out there. As far as I know, no other site puts all of it next to the forecast for this area.</p>
+        <p class="kf-newh"><strong>And the numbers:</strong></p>
+        <p><strong>Wind</strong>: in knots. 16/24 means 16 on average with gusts of 24. Ten knots is about 18 km/h.</p>
+        <p><strong>Total sea</strong>: all the waves together, out in open water. What reaches the shore depends on the spot.</p>
+        <p><strong>Swell and wind sea</strong>: swell comes from far away and arrives tidy. Wind sea is made close by, and it's short and messy.</p>
+        <p><strong>Period</strong>: the seconds between one wave and the next. With more period, the same height hits harder.</p>
+        <p><strong>Energy</strong>: height and period in one number (kJ). Handy for comparing one day with another.</p>
+        <p><strong>Angle</strong>: where the wind comes in from. On is from the sea, cross from the side, off from the land. Offshore cleans up the waves, but it's dangerous for kiting.</p>
+        <p><strong>Coefficient</strong>: how much the tide goes up and down that day. Above 90 a lot of water moves, below 50 very little.</p>
       </div>
     </div>
   </div>
@@ -429,20 +443,20 @@ const TXT = {
   en: { loading: 'Loading…', nodata: 'No data yet: run the Kook Forecast workflow in the Actions tab.',
         fail: 'Could not load data: ', updated: 'Updated', updShort: 'Updated', ago: 'ago', wm: 'wind models', vm: 'wave models', skipped: 'Skipped: ',
         gusts: 'gusts', noLive: 'No live readings yet.',
-        hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Swell · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', vsMid: 'vs mid-tide', rising: 'rising', falling: 'falling', measured: 'Measured', expected: 'Forecast', windGust: 'Wind/Gust', coef: 'Coef.', springs: 'spring tides', neaps: 'neap tides', midTides: 'medium tides', growing: 'growing until', shrinking: 'shrinking until', biggestToday: 'at their biggest today', smallestToday: 'at their smallest today', gaugeRows: 'Top: measured · Bottom: forecast', buoy: 'Buoy', waves: 'waves', windWord: 'wind', locale: 'en-GB',
+        hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Swell · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', vsMid: 'vs mid-tide', rising: 'rising', falling: 'falling', measured: 'Measured', expected: 'Forecast', windGust: 'Wind/Gust', coef: 'Coef.', springs: 'spring tides', neaps: 'neap tides', midTides: 'medium tides', growing: 'growing until', shrinking: 'shrinking until', biggestToday: 'at their biggest today', smallestToday: 'at their smallest today', buoy: 'Buoy', waves: 'waves', windWord: 'wind', locale: 'en-GB',
         showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', nowWord: 'Now', waveWord: 'Total sea · significant height', swellWord: 'Primary swell', swell2Word: 'Secondary swell', windSeaWord: 'Wind sea', energy: 'Energy', feels: 'feels like', maxW: 'Max', minW: 'Min', pressure: 'Pressure', clouds: 'clouds', presTrend: ['falling fast', 'falling', 'steady', 'rising'], perDay: '/day',
         air: 'Air', sea: 'Sea', firstLight: 'First light', sunrise: 'Sunrise', sunset: 'Sunset', lastLight: 'Last light', high: 'High', low: 'Low', nextTides: 'Next tides',
-        rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Total sea (m)', hmTitle: 'HARMONIE 2.5 km · AEMET', hLow: 'Wind low (kn)', hHigh: 'Wind high (kn)', hGust: 'Gusts up to (kn)', hTemp: 'Temp. (°C ±1)', hCloud: 'Clouds (% ±5)', hRain: 'Rain (mm/h)', showModels: 'Show all models', hideModels: 'Hide the other models', rCloudH: 'High clouds (%)', rCloudM: 'Mid clouds (%)', rCloudL: 'Low clouds (%)', rRain: 'Rain (mm)', rStorm: 'Lightning', localSep: 'Local · AEMET', rSw1: 'Primary swell', rSw2: 'Secondary swell', rWsea: 'Wind sea', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
+        rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Total sea (m)', hmTitle: '⭐ Recommended · HARMONIE 2.5 km', hLow: 'Wind low (kn)', hHigh: 'Wind high (kn)', hGust: 'Gusts up to (kn)', hTemp: 'Temp. (°C ±1)', hCloud: 'Clouds (% ±5)', hRain: 'Rain (mm/h)', showModels: 'Show all models', hideModels: 'Hide the other models', rCloudH: 'High clouds (%)', rCloudM: 'Mid clouds (%)', rCloudL: 'Low clouds (%)', rRain: 'Rain (mm)', rStorm: 'Lightning', localSep: 'Local · AEMET', rSw1: 'Primary swell', rSw2: 'Secondary swell', rWsea: 'Wind sea', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
         mainTitle: '⭐ Recommended · ECMWF 9 km + MFWAM', gfsTitle: 'GFS · wind GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', ec9Title: 'ECMWF · IFS 9 km · WAM 9 km', noModel: 'Model not available right now.', more: 'Continue reading ›', less: 'Show less', readTom: "Read tomorrow's forecast ›", teaseTom: "Here's tomorrow's forecast", readWe: 'Read the weekend forecast ›', listen: '🔊 Listen', stop: '⏹ Stop', backToday: 'Today ›', windW: 'Wind', airSea: 'Air / Sea', maxMin: 'Max / Min', noGfs: 'GFS not available right now.', fromModel: 'ECMWF 9 km + MFWAM',
         speed: ['calm', 'light', 'gentle', 'moderate', 'fresh', 'strong', 'very strong'],
         rel: { on: 'onshore', 'x-on': 'cross-onshore', cross: 'cross-shore', 'x-off': 'cross-offshore', off: 'offshore' } },
   es: { loading: 'Cargando…', nodata: 'Aún no hay datos: ejecuta el workflow Kook Forecast en la pestaña Actions.',
         fail: 'No se pudieron cargar los datos: ', updated: 'Actualizado hace', updShort: 'Actualizado', ago: '', wm: 'modelos de viento', vm: 'de olas', skipped: 'Omitidos: ',
         gusts: 'rachas', noLive: 'Aún no hay lecturas en directo.',
-        hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Swell · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', vsMid: 'sobre marea media', rising: 'subiendo', falling: 'bajando', measured: 'Medido', expected: 'Previsto', windGust: 'Viento/Racha', coef: 'Coef.', springs: 'mareas vivas', neaps: 'mareas muertas', midTides: 'mareas medias', growing: 'crecen hasta el', shrinking: 'bajan hasta el', biggestToday: 'hoy en su máximo', smallestToday: 'hoy en su mínimo', gaugeRows: 'Arriba: medido · Abajo: previsto', buoy: 'Boya', waves: 'olas', windWord: 'viento', locale: 'es-ES',
+        hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Swell · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', vsMid: 'sobre marea media', rising: 'subiendo', falling: 'bajando', measured: 'Medido', expected: 'Previsto', windGust: 'Viento/Racha', coef: 'Coef.', springs: 'mareas vivas', neaps: 'mareas muertas', midTides: 'mareas medias', growing: 'crecen hasta el', shrinking: 'bajan hasta el', biggestToday: 'hoy en su máximo', smallestToday: 'hoy en su mínimo', buoy: 'Boya', waves: 'olas', windWord: 'viento', locale: 'es-ES',
         showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', nowWord: 'Ahora', waveWord: 'Mar total · altura significativa', swellWord: 'Swell principal', swell2Word: 'Swell secundario', windSeaWord: 'Mar de viento', energy: 'Energía', feels: 'sensación', maxW: 'Máx', minW: 'Mín', pressure: 'Presión', clouds: 'nubes', presTrend: ['bajando rápido', 'bajando', 'estable', 'subiendo'], perDay: '/día',
         air: 'Aire', sea: 'Agua', firstLight: 'Primera luz', sunrise: 'Amanecer', sunset: 'Atardecer', lastLight: 'Última luz', high: 'Pleamar', low: 'Bajamar', nextTides: 'Próximas mareas',
-        rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Mar total (m)', hmTitle: 'HARMONIE 2,5 km · AEMET', hLow: 'Viento mín (kn)', hHigh: 'Viento máx (kn)', hGust: 'Rachas hasta (kn)', hTemp: 'Temp. (°C ±1)', hCloud: 'Nubes (% ±5)', hRain: 'Lluvia (mm/h)', showModels: 'Ver todos los modelos', hideModels: 'Ocultar los demás modelos', rCloudH: 'Nubes altas (%)', rCloudM: 'Nubes medias (%)', rCloudL: 'Nubes bajas (%)', rRain: 'Lluvia (mm)', rStorm: 'Tormenta', localSep: 'Local · AEMET', rSw1: 'Swell principal', rSw2: 'Swell secundario', rWsea: 'Mar de viento', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
+        rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Mar total (m)', hmTitle: '⭐ Recomendado · HARMONIE 2,5 km', hLow: 'Viento mín (kn)', hHigh: 'Viento máx (kn)', hGust: 'Rachas hasta (kn)', hTemp: 'Temp. (°C ±1)', hCloud: 'Nubes (% ±5)', hRain: 'Lluvia (mm/h)', showModels: 'Ver todos los modelos', hideModels: 'Ocultar los demás modelos', rCloudH: 'Nubes altas (%)', rCloudM: 'Nubes medias (%)', rCloudL: 'Nubes bajas (%)', rRain: 'Lluvia (mm)', rStorm: 'Tormenta', localSep: 'Local · AEMET', rSw1: 'Swell principal', rSw2: 'Swell secundario', rWsea: 'Mar de viento', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
         mainTitle: '⭐ Recomendado · ECMWF 9 km + MFWAM', gfsTitle: 'GFS · viento GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', ec9Title: 'ECMWF · IFS 9 km · WAM 9 km', noModel: 'Modelo no disponible ahora mismo.', more: 'Seguir leyendo ›', less: 'Ver menos', readTom: 'Leer la previ de mañana ›', teaseTom: 'Aquí va la previ de mañana', readWe: 'Leer la previ del finde ›', listen: '🔊 Escuchar', stop: '⏹ Parar', backToday: 'Hoy ›', windW: 'Viento', airSea: 'Aire / Agua', maxMin: 'Máx / Mín', noGfs: 'GFS no disponible ahora mismo.', fromModel: 'ECMWF 9 km + MFWAM',
         speed: ['calma', 'flojo', 'suave', 'moderado', 'fresco', 'fuerte', 'muy fuerte'],
         rel: { on: 'de mar a tierra', 'x-on': 'cruzado a tierra', cross: 'cruzado', 'x-off': 'cruzado a mar', off: 'de tierra a mar' } }
@@ -503,7 +517,7 @@ function meanDir(ds) {
 // ---------- small helpers
 const isMaja = n => /^maja(nicho)?$/i.test(String(n).trim());
 const showName = n => isMaja(n) ? 'Maja' : n;
-const TIDE_S = [[0.1,'#f6ead2'],[1.1,'#eef3ee'],[1.9,'#cfe9d6'],[2.9,'#8fcfa0']];   // tide: sand at low, green at high
+const TIDE_S = [[0.2,'#f0c987'],[1,'#e6dfa8'],[1.8,'#9ed8b0'],[2.8,'#4fb477']];   // tide: sand at low, green at high
 const PS = [[5,'#fdf3f3'],[9,'#fbdcdc'],[12,'#f7c0c0'],[15,'#ef8f8f'],[18,'#e65c5c'],[21,'#cc2e2e']];
 const ES = [[0,'#f4f8fb'],[150,'#d6ebff'],[400,'#a8d0ff'],[800,'#78b0ff'],[1500,'#5a8cff'],[3000,'#8a5cff'],[6000,'#c945d6']];
 const TS = [[10,'#fff3d6'],[16,'#ffd98a'],[20,'#ffbf4d'],[24,'#ffa31a'],[30,'#ff7a00']];
@@ -973,7 +987,7 @@ function render() {
   if (hmCols.length) try {
     setCols(hmCols);
     $('hmTitle').textContent = t('hmTitle');
-    $('hmUpd').textContent = upd(HM.fetched * 1000);
+    $('hmUpd').textContent = 'AEMET · ' + upd(HM.fetched * 1000);
     $('tblHM').innerHTML = harmonieTable();
     $('hmWrap').classList.toggle('kf-collapsed', !labelsOpen);
   } catch (e) { $('hmBox').hidden = true; } finally { setCols(allCols); }   // one source must never stop the page
@@ -1271,7 +1285,7 @@ function renderLive(S, i, k0, nowS, L) {
   const tideCard = tg => {   // same look as wind and waves: measured over forecast, one box per hour
     const G = tg.series, last = G[G.length - 1], tf = tideOf(S, i, true), fc = x => tf ? tideNow(tf.t, tf.v, x) : null;
     const prev = G.filter(p => p[0] <= last[0] - 3600).pop();
-    const trend = prev ? (last[1] > prev[1] ? '↑ ' + t('rising') : '↓ ' + t('falling')) : '';
+    const trend = prev ? '<span class="ar">' + (last[1] > prev[1] ? '↑' : '↓') + '</span>' : '';
     // The gauge counts from another zero: bring it to the tables' with the readings that have a forecast (else its own mean)
     const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
     const both = G.map(p => [p[1], fc(p[0])]).filter(p => p[1] != null), zero = both.length >= 36 ? avg(both.map(p => p[0] - p[1])) : avg(G.map(p => p[1])) - TIDE_MID;
@@ -1283,8 +1297,8 @@ function renderLive(S, i, k0, nowS, L) {
     const box = j => ({ pick: p => p[j], scale: TIDE_S, inkMax: 9, fmt: v => tideM(v, 1) });
     return '<div class="kf-st"><div class="top"><span>↕️ ' + esc(t('tideGauge')) + ' · ' + esc(tg.name) + '</span><span>' +
       dist(sp, tg).toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
-      '<div class="now"><b>' + tideM(last[1] - zero, 2) + '</b><span>m · ' + trend + (lastFc != null ? ' · ' + t('expected').toLowerCase() + ' ' + tideM(lastFc, 2) : '') + '</span></div>' +
-      hourStrip(rows, [box(1), box(2)]) + (rows.some(p => p[2] != null) ? '<div class="kf-tleg">' + esc(t('gaugeRows')) + '</div>' : '') + '</div>';
+      '<div class="now">' + trend + '<b>' + tideM(last[1] - zero, 2) + '</b><span>m ' + t('measured').toLowerCase() + (lastFc != null ? ' · ' + t('expected').toLowerCase() + ' ' + tideM(lastFc, 2) : '') + '</span></div>' +
+      hourStrip(rows, [box(1), box(2)]) + '</div>';
   };
   const stations = (D.obs || []).filter(o => o.series.length && isFinite(o.lat)).map(o => Object.assign({ km: dist(sp, o) }, o)).sort((a, b) => a.km - b.km);
   const buoys = (X && X.buoys || []).filter(b => b.series && b.series.length && b.series[b.series.length - 1][1] != null)
