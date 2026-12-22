@@ -20,6 +20,7 @@ Writes into the data folder (published to the kook-data branch by the workflow):
   log/forecasts.csv        model forecasts at the stations, twice a day (for calibration)
   log/wave_forecasts.csv   wave model forecasts at the buoys, 3 times a day (for calibration, against buoys.csv)
   tides/ptorosario_YYYY.json   official highs and lows for the year; tides/coef_YYYY.json   tide coefficients
+  log/tidegauge.csv        tide gauge readings (10-min means), to find its fixed zero against the official tables
   log/sessions.csv         copy of the Sessions tab
   log/buoys.csv            every buoy reading, appended
 Each source is independent: if one fails, the rest is still written and the error is listed.
@@ -900,6 +901,15 @@ def tide_gauge(now):
     return {"name": TIDE_NAME, "lat": TIDE_POS[0], "lon": TIDE_POS[1], "src": "Puertos del Estado", "series": out}
 
 
+def log_tide_gauge(tide):
+    """Keep every 10-min mean. The first and last of the window may be half-filled: the last one is saved next run."""
+    path = os.path.join(DATA, "log", "tidegauge.csv")
+    seen = {o["time_utc"] for o in read_csv(path)}
+    rows = [[iso(t), v] for t, v in tide["series"][1:-1] if iso(t) not in seen]
+    append_csv(path, ["time_utc", "level_m"], rows)
+    log("tide gauge log: +", len(rows))
+
+
 # ---------------------------------------------------------------- official tides (IHM)
 # The navy's tide tables ("Anuario de Mareas"): every high and low of the year, in UTC, metres above the harbour's
 # chart zero. Corralejo is not in the API; its official times are Puerto del Rosario's minus 7-8 min (the page does that).
@@ -1247,6 +1257,8 @@ def main():
     extra = {"spotNames": names}
     extra["wave"] = run("Puertos waves", puertos_cached, spots, now, prev.get("extra"))
     tide = run("tide gauge", tide_gauge, now)
+    if tide:
+        run("tide gauge log", log_tide_gauge, tide)
     if tide is None:
         old = (prev.get("extra") or {}).get("tide")
         if old and old.get("series") and now.timestamp() - old["series"][-1][0] < KEEP_HOURS * 3600:
