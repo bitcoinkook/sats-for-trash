@@ -233,6 +233,8 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 }
 .kook-trash .kf-pick { padding: 10px 0 4px; }
 .kook-trash .kf-pick select { font: 600 1rem var(--font-sans); color: #fff; background: var(--brand-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E") no-repeat right 14px center; border: 0; border-radius: 999px; padding: 10px 40px 10px 18px; min-height: 44px; appearance: none; -webkit-appearance: none; cursor: pointer; }
+.kook-trash .kf-ovpick { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 0 0 8px; }
+.kook-trash .kf-ovpick select { padding: 6px 36px 6px 14px; min-height: 40px; }
 .kook-trash .kf-pick select:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }
 .kook-trash td.w { height: 62px; }
 .kook-trash .c small.en { display: block; font-size: 9.5px; opacity: .8; }
@@ -327,7 +329,8 @@ html, body { background: #ffffff; color: #222; margin: 0; }
     </div>
   </div>
 
-  <h2><span>🧭 <span data-lang-es="">Visión general</span><span data-lang-en="">Overview</span></span><span class="kook-meta" id="ovMeta"></span></h2>
+  <h2><span>🧭 <span data-lang-es="">Visión general</span><span data-lang-en="">Overview</span></span></h2>
+  <div class="kf-pick kf-ovpick"><select id="ovSel" aria-label="Spot"></select><span class="kook-meta" id="ovMeta"></span></div>
   <p class="kook-meta kf-upd" id="meta">Loading…</p>
   <div class="kf-ov" id="ov"></div>
 
@@ -586,11 +589,13 @@ function sky(code) {
 // ---------- the reports: first how it looks (waves and wind together), then the data
 // Thresholds agreed with Bob (22 Dec 2026). Wind: under 8 kn clean, 8-12 some chop, over 12 messy; offshore is clean up to 18.
 // Primary swell: under 0.8 m small, 0.8-2.5 good, over 2.5 big; 10 s or more has power.
+const swellSide = o => { if (o.facing == null || o.sdir == null) return null; const d = Math.abs(((o.sdir - o.facing) % 360 + 540) % 360 - 180); return d <= 45 ? 0 : d <= 75 ? 1 : 2; };
 function surfLook(o) {   // { wind: 2 clean / 1 some chop / 0 messy, size: 0 small / 1 good / 2 big, eff: knots that spoil the waves }
   if (!o || o.ws == null || o.sh == null) return null;
   const off = !!o.rel && (o.rel[0] === 'off' || o.rel[0] === 'x-off'), light = o.ws < 8, windy = off && o.ws > 18;
   const left = light && o.wsh != null && o.wsh >= 1;   // little wind now, but the wind sea is still there
-  return { off, light, windy, left, wind: windy || left ? 1 : off || light ? 2 : o.ws <= 12 ? 1 : 0,
+  const side = swellSide(o);   // how the swell meets the spot: 0 straight in, 1 from the side, 2 it hardly faces it
+  return { side, off, light, windy, left, wind: windy || left ? 1 : off || light ? 2 : o.ws <= 12 ? 1 : 0,
     size: o.sh < 0.8 ? 0 : o.sh <= 2.5 ? 1 : 2, eff: off && !windy ? o.ws * 0.3 : o.ws };
 }
 const numL = (v, d) => { const x = v.toFixed(d); return currentLang === 'es' ? x.replace('.', ',') : x; };
@@ -602,7 +607,7 @@ function surfVerdict(o, lead, day) {
   const D = numL(o.sh, 1) + ' m' + (o.sper != null ? (es ? ' a ' : ' at ') + Math.round(o.sper) + (es ? ' segundos' : ' seconds') : '');
   const W = kn + (es ? ' nudos' : ' knots') + (rel ? ' ' + rel : '');
   const calm = es ? (kn < 5 ? 'casi no hay viento' : 'poco viento') : (kn < 5 ? 'hardly any wind' : 'not much wind');
-  const gold = es ? ['¡Aprovecha!', '¡Aprovecha, que aquí esto es oro!', '¡De esto no hay todos los días!'][day % 3] : ['Make the most of it!', "Don't miss it, that's gold around here!", "You don't get this every day!"][day % 3];
+  const gold = L.side === 2 ? '' : es ? ['¡Aprovecha!', '¡Aprovecha, que aquí esto es oro!', '¡De esto no hay todos los días!'][day % 3] : ['Make the most of it!', "Don't miss it, that's gold around here!", "You don't get this every day!"][day % 3];
   const care = es ? 'Solo si sabes dónde te metes.' : 'Only if you know what you are doing.';
   const S = L.size, big = lead ? 'viene grande' : 'está grande';
   let x;
@@ -620,6 +625,8 @@ function surfVerdict(o, lead, day) {
                                   : ['small waves, ' + D + ', and some chop: ' + W + '.', 'waves, ' + D + ', with some chop: ' + W + '.', "it's big, " + D + ', with some chop: ' + W + '. ' + care][S];
   else x = es ? ['no pinta muy allá: poca ola, ' + D + ', y ' + W + ' que lo revuelven todo.', 'hay olas, ' + D + ', pero el viento lo tiene todo revuelto: ' + W + '.', big + ' y revuelto: ' + D + ' y ' + W + '. ' + care][S]
               : ['not looking great: small waves, ' + D + ', and ' + W + ' messing it all up.', 'waves, ' + D + ', but the wind is making a mess of them: ' + W + '.', 'big and messy: ' + D + ' and ' + W + '. ' + care][S];
+  x = x.trim();
+  if (L.side === 2) x += es ? ' Eso es mar adentro: aquí el swell llega muy de lado, así que seguramente entre menos.' : " That's out at sea: the swell hits this spot at a wide angle, so less of it will probably get in.";
   return lead ? lead + (es ? ' ' : ': ') + x : capL(x);
 }
 // Average of some hours of the day, as one "moment" (at least 2 hours with data)
@@ -629,7 +636,8 @@ function surfMean(hrs) {
   const o = {}; ['ws', 'wg', 'sh', 'sper', 's2h', 's2p', 'wsh', 'wsp', 'th'].forEach(k => o[k] = av(k));
   ['wd', 'sdir', 's2d'].forEach(k => o[k] = meanDir(g.map(h => h[k])));
   ['ws', 'wg'].forEach(k => { if (o[k] != null) o[k] = Math.round(o[k]); });
-  o.rel = angle(g[0].facing, o.wd);
+  o.facing = g[0].facing;
+  o.rel = angle(o.facing, o.wd);
   return o;
 }
 // "Radio" report for the North Shore, written from the data. Phrases vary by day, not by minute.
@@ -643,8 +651,9 @@ function radioText(o) {
                    : (dark ? 'Good evening sarfer!' : hr < 13 ? 'Good morning sarfer!' : 'Good afternoon sarfer!');
   const V = (now, tom) => o.tom ? tom : now;
   const W_ = o.when || { es: 'mañana', en: 'tomorrow', esT: 'de mañana' };
-  const out = [greet + ' 🤙 ' + (o.tom ? (es ? 'Aquí va la previ de ' + W_.es + ' en la costa norte.' : "Here's the forecast for " + W_.en + ' on the North Shore.')
-    : pick(es ? ['Aquí va el parte de la costa norte.', 'Vamos con cómo está la costa norte.', 'Te cuento cómo pinta la costa norte.']
+  const out = [greet + ' 🤙 ' + (o.tom ? (es ? 'Aquí va la previ de ' + W_.es + ' en ' + (o.place || 'la costa norte') + '.' : "Here's the forecast for " + W_.en + (o.place ? ' at ' + o.place : ' on the North Shore') + '.')
+    : pick(es ? ['Aquí va el parte de ', 'Vamos con cómo está ', 'Te cuento cómo pinta '].map(x => x + (o.place || 'la costa norte') + '.')
+              : o.place ? ['Here is the ' + o.place + ' report.', "Let's see how " + o.place + ' looks.', "Here's what " + o.place + ' is doing.']
               : ['Here is the North Shore report.', "Let's see how the North Shore looks.", "Here's what the North Shore is doing."]))];
   // 1. how it looks, and whether it gets better or worse during the day
   const part = o.tom && o.half ? (es ? (o.half === 'am' ? ' por la mañana' : ' por la tarde') : (o.half === 'am' ? ' morning' : ' afternoon')) : '';
@@ -666,8 +675,9 @@ function radioText(o) {
   // 2. swell, secondary swell, wind sea, total (the verdict already gives height and period)
   if (o.sh != null) {
     const q = o.sper == null ? '' : o.sper >= 10 ? (es ? ', con fuerza' : ', with power') : o.sper >= 8 ? (es ? ', con fuerza justita' : ', with modest power') : (es ? ', corto y con poca fuerza' : ', short and weak');
-    let s2 = (es ? 'Swell del ' : 'Swell from the ') + dirWord(o.sdir) + (look ? '' : (es ? ' de ' : ' of ') + num(o.sh, 1) + ' m' + (o.sper != null ? (es ? ' a ' : ' at ') + Math.round(o.sper) + ' s' : '')) + q;
-    if (o.s2h != null && o.s2h >= 0.3) s2 += (es ? ', y por detrás otro del ' + dirWord(o.s2d) + ' de ' + num(o.s2h, 1) + ' m' : ', with a second one from the ' + dirWord(o.s2d) + ' of ' + num(o.s2h, 1) + ' m') + (o.s2p != null ? (es ? ' a ' : ' at ') + Math.round(o.s2p) + ' s' : '');
+    const sd = swellSide(o), into = sd == null || (sd === 2 && look) ? '' : es ? [', y entra de lleno', ', y entra algo de lado', ', y llega muy de lado'][sd] : [', coming straight in', ', coming in a bit from the side', ', at a wide angle to the spot'][sd];
+    let s2 = (es ? 'Swell del ' : 'Swell from the ') + dirWord(o.sdir) + (look ? '' : (es ? ' de ' : ' of ') + num(o.sh, 1) + ' m' + (o.sper != null ? (es ? ' a ' : ' at ') + Math.round(o.sper) + ' s' : '')) + q + into;
+    if (o.s2h != null && o.s2h >= 0.3) s2 += (es ? '. Por detrás, otro del ' + dirWord(o.s2d) + ' de ' + num(o.s2h, 1) + ' m' : '. Behind it, a second one from the ' + dirWord(o.s2d) + ' of ' + num(o.s2h, 1) + ' m') + (o.s2p != null ? (es ? ' a ' : ' at ') + Math.round(o.s2p) + ' s' : '');
     s2 += '.';
     if (o.wsh != null && o.wsh >= 0.5) s2 += es ? V(' Encima va la mar de viento, ', ' Encima irá la mar de viento, ') + num(o.wsh, 1) + ' m' + (o.wsp != null ? ' a ' + Math.round(o.wsp) + ' s' : '') + '.'
                                                 : V(' On top of that there is wind sea, ', ' On top of that there will be wind sea, ') + num(o.wsh, 1) + ' m' + (o.wsp != null ? ' at ' + Math.round(o.wsp) + ' s' : '') + '.';
@@ -699,9 +709,10 @@ function radioText(o) {
     let w = (sk ? sk[1] + (o.air != null ? (es ? ' y ' : ' and ') : '') : '') + (o.air != null ? Math.round(o.air) + (es ? ' grados' : ' degrees') : '');
     if (o.tmax != null && o.tmin != null) w += es ? ', con máximas de ' + Math.round(o.tmax) + ' y mínimas de ' + Math.round(o.tmin) : ', highs of ' + Math.round(o.tmax) + ' and lows of ' + Math.round(o.tmin);
     w = cap(w) + '.';
+    const sr = angle(o.facing, 180), south = sr ? (es ? ', que aquí es ' + t('rel')[sr[0]] : ', ' + t('rel')[sr[0]] + ' here') : '';
     const P = o.pres != null ? Math.round(o.pres) + ' hPa' : '';
-    if (o.pres != null && o.ptr != null) w += ' ' + (es ? ['La presión cae rápido (' + P + '): se acerca un frente, el viento puede rolar al sur, que aquí es de tierra a mar.', 'La presión va bajando poco a poco (' + P + '): el alisio tiende a aflojar.', 'Presión estable en ' + P + ', sin cambios a la vista.', 'La presión sube (' + P + '): el alisio tiende a apretar.']
-                                                     : ['Pressure is dropping fast (' + P + '): a front is coming, the wind may swing south, offshore here.', 'Pressure is easing (' + P + '): the trades tend to ease off.', 'Pressure steady at ' + P + ', no change in sight.', 'Pressure is rising (' + P + '): the trades tend to pick up.'])[o.ptr + 2];
+    if (o.pres != null && o.ptr != null) w += ' ' + (es ? ['La presión cae rápido (' + P + '): se acerca un frente, el viento puede rolar al sur' + south + '.', 'La presión va bajando poco a poco (' + P + '): el alisio tiende a aflojar.', 'Presión estable en ' + P + ', sin cambios a la vista.', 'La presión sube (' + P + '): el alisio tiende a apretar.']
+                                                     : ['Pressure is dropping fast (' + P + '): a front is coming, the wind may swing south' + south + '.', 'Pressure is easing (' + P + '): the trades tend to ease off.', 'Pressure steady at ' + P + ', no change in sight.', 'Pressure is rising (' + P + '): the trades tend to pick up.'])[o.ptr + 2];
     out.push(w);
   }
   // 7. sun
@@ -902,7 +913,7 @@ function tideNow(times, v, nowS) {   // level now, interpolated between the hour
 function render() {
   const S = D && D.snap;
   if (!S) { $('meta').textContent = t(msg) + msgExtra; return; }
-  // Overview and Live are for the North Shore (Majanicho's data); the spot picker drives the forecast tables
+  // One spot for the whole page: the overview, the report and the forecast tables. Majanicho stands for the North Shore
   const ovI = Math.max(0, S.spots.findIndex(x => isMaja(x.name)));
   spot = S.spots.findIndex(x => x.name === spotName);
   if (spot < 0) spot = ovI;
@@ -917,13 +928,14 @@ function render() {
   $('err').textContent = errs.length ? t('skipped') + errs.join(' · ') : '';
   const order = S.spots.map((x, i) => i).sort((a, b) => (isMaja(S.spots[b].name) - isMaja(S.spots[a].name)));
   $('spotSel').innerHTML = order.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(showName(S.spots[i].name)) + '</option>').join('');
+  $('ovSel').innerHTML = order.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(isMaja(S.spots[i].name) ? t('northShore') + ' · Maja' : S.spots[i].name) + '</option>').join('');   // same spot as the forecast's picker
   document.querySelectorAll('.kf-tog button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === step));
 
   const sp = S.spots[spot], nowS = Date.now() / 1000;
   const k0 = S.times.findIndex(x => x <= nowS && nowS < x + 3600);
 
-  renderOverview(S, ovI, k0, nowS);
-  renderLive(S, ovI, k0, nowS, L);
+  renderOverview(S, spot, k0, nowS);
+  renderLive(S, spot, k0, nowS, L);
 
   // columns
   const startT = k0 < 0 ? nowS - 3600 : S.times[k0];
@@ -1177,7 +1189,7 @@ function renderOverview(S, i, k0, nowS) {
   const gW = S.wind[bestWind(S)] ? S.wind[bestWind(S)][i] : null;
   const gV = S.wave[bestWave(S)] ? S.wave[bestWave(S)][i] : null;
   const wv = gV ? (gV[3] && gV[3].some(v => v != null) ? [gV[3], gV[4], gV[5]] : [gV[0], gV[1], gV[2]]) : null;
-  $('ovMeta').textContent = t('ovFor').replace('{s}', t('northShore')) + ' · ' + t('fromModel');
+  $('ovMeta').textContent = t('nowWord').toLowerCase() + ' · ' + t('fromModel');
   if (!omReady) { $('ov').innerHTML = '<div class="kf-ovcard kf-wait">' + esc(t('loading')) + '</div>'; return; }   // draw once, with the fresh models
   if (k0 < 0) { $('ov').innerHTML = ''; return; }
   const at = (arr, i) => arr && arr[i] ? arr[i][k0] : null;
@@ -1219,7 +1231,8 @@ function renderOverview(S, i, k0, nowS) {
     return { x, facing: sp.facing, ws: A(gW, 0), wg: A(gW, 1), wd: A(gW, 2), sh: A(gV, 0), sper: A(gV, 1), sdir: A(gV, 2), wsh: A(gV, 6), wsp: A(gV, 7), s2h: A(gV, 9), s2p: A(gV, 10), s2d: A(gV, 11), th: wv ? wv[0][k] : null };
   });
   const later = surfMean(hoursOf(Math.max(nowS + 2 * 3600, sun.dawn / 1000), sun.dusk / 1000));   // the rest of today's light
-  const radio = radioText({ nowS, code, air, tmax, tmin, pres, ptr, ws, wg, wd, rel, sh, sper, sdir, s2h, s2p, s2d, wsh, wsp, th, sst, turns: turnsNext, sun, sunT, other: later });
+  const place = isMaja(sp.name) ? '' : sp.name;   // the report's text says "North Shore" for Majanicho
+  const radio = radioText({ place, facing: sp.facing, nowS, code, air, tmax, tmin, pres, ptr, ws, wg, wd, rel, sh, sper, sdir, s2h, s2p, s2d, wsh, wsp, th, sst, turns: turnsNext, sun, sunT, other: later });
   // future days, same sources: the whole day with light, split at noon. If one half is better, the report talks about that one
   const dayO = (off, when) => {
     const d0 = mid0 + off * 86400, noon = d0 + 12 * 3600, kT = S.times.indexOf(noon);
@@ -1229,7 +1242,7 @@ function renderOverview(S, i, k0, nowS) {
     const am = surfMean(hoursOf(dsun.dawn / 1000, noon - 1)), pm = surfMean(hoursOf(noon, dsun.dusk / 1000)), all = surfMean(hoursOf(dsun.dawn / 1000, dsun.dusk / 1000));
     const a = surfLook(am), p = surfLook(pm), half = a && p && a.wind !== p.wind ? (a.wind > p.wind ? 'am' : 'pm') : null;
     const best = (half ? (half === 'am' ? am : pm) : all) || {};
-    return Object.assign({}, best, { tom: true, when, nowS, half, other: half ? (half === 'am' ? pm : am) : null, am, pm, all,
+    return Object.assign({}, best, { place, facing: sp.facing, tom: true, when, nowS, half, other: half ? (half === 'am' ? pm : am) : null, am, pm, all,
       code: W ? W[1][kT] : null, air: null, tmax: today(D_, 'temperature_2m_max', off), tmin: today(D_, 'temperature_2m_min', off),
       sst: S.sst && S.sst[i] && S.sst[i][kT] != null ? S.sst[i][kT] : sst,
       turns: tf ? tideTurns(tf.t, tf.v, d0 + 5 * 3600, d0 + 22 * 3600) : [], sun, sunT: dsun });
@@ -1273,11 +1286,11 @@ function renderOverview(S, i, k0, nowS) {
 function weekendText(greet, days) {
   const es = currentLang === 'es', num = numL, day = Math.floor(days[0].nowS / 86400);
   const nm = o => es ? o.when.es : o.when.en;   // "el sábado" / "Saturday"
-  const out = [greet + ' ' + (es ? 'Aquí va la previ del finde en la costa norte.' : "Here's the weekend on the North Shore.")];
+  const out = [greet + ' ' + (es ? 'Aquí va la previ del finde en ' + (days[0].place || 'la costa norte') + '.' : "Here's the weekend " + (days[0].place ? 'at ' + days[0].place : 'on the North Shore') + '.')];
   const L = days.map(surfLook), known = L.every(Boolean);
   if (known && days.length === 1) out.push(surfVerdict(days[0], capL(nm(days[0])), day));
   else if (known) {
-    const [A, B] = days, [a, b] = L, rate = x => x.size === 0 || x.wind === 0 || x.windy ? 0 : x.wind;   // 2 good, 1 decent, 0 not great
+    const [A, B] = days, [a, b] = L, rate = x => x.size === 0 || x.wind === 0 || x.windy ? 0 : x.side === 2 ? 1 : x.wind;   // 2 good, 1 decent, 0 not great
     const top = Math.max(rate(a), rate(b));
     const wind = a.wind !== b.wind ? (a.wind > b.wind ? 0 : 1) : Math.abs(a.eff - b.eff) >= 4 ? (a.eff < b.eff ? 0 : 1) : null;
     const swell = Math.abs(A.sh - B.sh) > 0.3 ? (A.sh > B.sh ? 0 : 1) : null;
@@ -1297,6 +1310,7 @@ function weekendText(greet, days) {
     else if (best) x += top === 0 ? (es ? '. Si acaso, mejor ' + nm(best) + ': ' : '. If anything, ' + nm(best) + ' is better: ') + why + '.' : (es ? ', sobre todo ' + nm(best) + ': ' : ', especially ' + nm(best) + ': ') + why + '.';
     else x += top === 0 ? '.' : (es ? ' los dos días, muy parecidos.' : ' both days, much the same.');
     if (top > 0 && L.some(q => q.size === 2)) x += es ? ' Ojo, que está grande.' : " Careful, it's big.";
+    if (L.every(q => q.side === 2)) x += es ? ' El swell llega muy de lado a este spot, así que seguramente entre menos.' : ' The swell hits this spot at a wide angle, so less of it will probably get in.';
     out.push(x);
   }
   // each day: swell, wind, and the better half of the day
@@ -1429,16 +1443,19 @@ window.kfRender = render;
 setInterval(() => {
   const S = D && D.snap; if (!S) return;
   const nowS = Date.now() / 1000;
-  const ovI = Math.max(0, S.spots.findIndex(x => isMaja(x.name))), k0 = S.times.findIndex(x => x <= nowS && nowS < x + 3600);
-  renderOverview(S, ovI, k0, nowS);
-  renderLive(S, ovI, k0, nowS, S.labels || {});
+  const k0 = S.times.findIndex(x => x <= nowS && nowS < x + 3600);
+  renderOverview(S, spot, k0, nowS);
+  renderLive(S, spot, k0, nowS, S.labels || {});
 }, 60000);
 
-$('spotSel').addEventListener('change', e => {
+['spotSel', 'ovSel'].forEach(id => $(id).addEventListener('change', e => {   // both pickers move together
   if (!D || !D.snap) return;
+  if (speaking) { speechSynthesis.cancel(); speaking = false; }
+  const top = $(id).getBoundingClientRect().top;
   spotName = D.snap.spots[+e.target.value].name; try { localStorage.setItem('kf_spotname', spotName); } catch (x) {}
   render();
-});
+  window.scrollBy(0, $(id).getBoundingClientRect().top - top);   // the picker stays under the finger
+}));
 document.addEventListener('click', e => {
   const b = e.target.closest('.kf-tog button'); if (!b) return;
   step = +b.dataset.s; try { localStorage.setItem('kf_step', step); } catch (x) {}
