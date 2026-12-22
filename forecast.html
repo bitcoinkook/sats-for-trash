@@ -1013,9 +1013,9 @@ function render() {
       m += dirRow(t('rVdir'), wv_[2]);
       m += numRow(t('rEn'), wv_[0].map((h, k) => energy(h, wv_[1][k])), ES, fEn, 1500).replace('<tr class="g">', '<tr class="g en">');
       if (comps && hasTotal && !/\(total\)$/.test(L[vm] || '')) {
-        m += compRow('🌊 ' + t('rSw1'), V_[0], V_[1], V_[2]);
-        m += compRow('🌊 ' + t('rSw2'), V_[9], V_[10], V_[11]);
-        m += compRow('〰️ ' + t('rWsea'), V_[6], V_[7], V_[8]);
+        m += compRow(t('rSw1'), V_[0], V_[1], V_[2]);
+        m += compRow(t('rSw2'), V_[9], V_[10], V_[11]);
+        m += compRow(t('rWsea'), V_[6], V_[7], V_[8]);
       }
     }
     if (W_) m += angleRow(W_[2]);
@@ -1128,7 +1128,7 @@ function render() {
       return '<td class="v w' + dc(k) + '" style="background:' + col(SW, v) + '"><div class="c" style="color:' + ink(v, 2.5) + '">' +
         arrow(a[2][k]) + '<b>' + (v == null ? '' : v.toFixed(1)) + '</b><small>' + (p == null ? '' : p + 's') + '</small><small class="en">' + fEn(en) + '</small></div></td>';
     }).join('') + '</tr>';
-    if (A) h += (compRow('🌊 ' + t('rSw1'), A[0], A[1], A[2]) + compRow('🌊 ' + t('rSw2'), A[9], A[10], A[11]) + compRow('〰️ ' + t('rWsea'), A[6], A[7], A[8])).replace(/<tr class="cp">/g, '<tr class="cp part">');
+    if (A) h += (compRow(t('rSw1'), A[0], A[1], A[2]) + compRow(t('rSw2'), A[9], A[10], A[11]) + compRow(t('rWsea'), A[6], A[7], A[8])).replace(/<tr class="cp">/g, '<tr class="cp part">');
   });
   const inComb = waveRows.filter(w => w.comb);
   if (inComb.length > 1) {
