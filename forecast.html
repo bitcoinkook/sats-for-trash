@@ -969,7 +969,7 @@ function render() {
       let d = '';
       for (let j = 0; j <= 8; j++) { const x = a + (b - a) * j / 8, v = tideNow(M, tv, x); if (v != null) d += (d ? 'L' : 'M') + (j * 12.5).toFixed(1) + ' ' + Y(v); }
       const g = id + i, lbl = turns.filter(x => x.t >= a && x.t < b).map(x =>
-        '<span class="tl ' + (x.high ? 'hi' : 'lo') + '" style="left:' + ((x.t - a) / (b - a) * 100).toFixed(0) + '%">' + hm(x.t * 1000) + '</span>').join('');
+        '<span class="tl ' + (x.high ? 'hi' : 'lo') + '" style="left:' + ((x.t - a) / (b - a) * 100).toFixed(0) + '%">' + tideM(x.v, 1) + '</span>').join('');   // height; the times are in the overview
       return '<td class="tcell' + dc(k) + '"><div>' + lbl + '<svg viewBox="0 0 100 ' + H + '" preserveAspectRatio="none">' +
         '<defs><linearGradient id="' + g + '" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="' + H + '"><stop offset="' + y0.toFixed(3) + '" stop-color="#9fd8a6"/><stop offset="' + y0.toFixed(3) + '" stop-color="#f3b3ab"/></linearGradient></defs>' +
         (d ? '<path d="' + d + 'L100 ' + (y0 * H).toFixed(1) + 'L0 ' + (y0 * H).toFixed(1) + 'Z" fill="url(#' + g + ')"/><path d="' + d + '" fill="none" stroke="#2f8a43" stroke-width="1.6" vector-effect="non-scaling-stroke"/>' : '') +
