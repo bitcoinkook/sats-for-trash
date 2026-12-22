@@ -202,13 +202,14 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash tr.rng td.lab { font-size: inherit; letter-spacing: 0; }
 .kook-trash .kf-morebtn { display: block; width: 100%; margin: 16px 0; min-height: 44px; font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500; color: var(--brand-blue); background: var(--brand-blue-soft); border: 1px solid #cfe0ee; border-radius: 999px; cursor: pointer; }
 .kook-trash .kf-rbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.kook-trash .kf-rone { gap: 6px; } .kook-trash .kf-rone .kf-rmore { font-size: clamp(0.62rem, 3vw, 0.78rem); padding: 4px 7px; white-space: nowrap; }   /* tomorrow + weekend in one row */
 .kook-trash tr.tc td.tcell { height: 58px; padding: 0; vertical-align: bottom; }
 .kook-trash tr.tc td.tcell > div { position: relative; height: 58px; }
 .kook-trash tr.tc svg { position: absolute; left: 0; right: 0; top: 12px; width: 100%; height: 34px; display: block; }
 .kook-trash tr.tc .tl { position: absolute; transform: translateX(-50%); font-family: var(--font-mono); font-size: 9px; font-weight: 700; color: #2f8a43; white-space: nowrap; z-index: 1; }
 .kook-trash tr.tc .tl.hi { top: 1px; } .kook-trash tr.tc .tl.lo { bottom: 0; color: #b4453a; }
 .kook-trash tr.rep th { border-top: 2px solid #eee; }
-.kook-trash .lab small.md { display: block; font-size: 9.5px; font-weight: 500; color: #8a959c; margin-top: 1px; }
+.kook-trash .lab small.md { display: block; font-size: 9.5px; font-weight: 500; color: #8a959c; line-height: 1.12; margin-top: 0; }
 .kook-trash tr.hmr .c b { font-size: 10px; letter-spacing: -0.03em; }
 .kook-trash tr.cl td { height: 22px; font-size: 10px; font-weight: 500; }
 .kook-trash .kf-radio { grid-column: 1 / -1; background: #fff; border: 1px solid #e3ecf3; border-left: 4px solid var(--brand-blue); border-radius: 0 4px 4px 0; padding: 14px 16px; font-family: var(--font-serif); font-size: 1.05rem; line-height: 1.6; color: #222; }
@@ -277,7 +278,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   </div>
 
   <h1><span class="kook-title-accent">Kook</span> Forecast</h1>
-  <span class="kook-kicker">Stoke and respect</span>
+  <span class="kook-kicker">RESPECT · THE · LOCALS</span>
   <p class="kook-positioning" data-lang-es="">Previsión de viento y olas; estaciones meteo, boyas y links a webcams en directo, todo para la costa norte.</p>
   <p class="kook-positioning" data-lang-en="">Wind and wave forecasts; live weather stations, buoys and webcam links, everything for the north shore.</p>
 
@@ -362,14 +363,20 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <div class="kf-bar"><button type="button" class="kf-labtog" id="labBtn2" aria-label="labels"></button><span><b>🗂️ <span data-lang-es="">Todos los modelos</span><span data-lang-en="">All models</span></b><small id="allUpd"></small></span><span class="kf-tog"><button data-s="1" aria-pressed="false">1h</button> <button data-s="3" aria-pressed="true">3h</button></span></div>
   <div class="kf-wrap" id="allWrap"><table id="tbl"></table></div>
   </div>
-  <p class="kf-note" data-lang-es="">Energía: energía de la ola por metro de frente, calculada a partir de la altura y el periodo (ρg²H²T²/64π). Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite).</p>
+  <div id="notesShort">
+  <p class="kf-note" data-lang-es=""><b>Mar total</b>: todo el oleaje junto (swell principal, swell secundario... <button type="button" class="kf-rlink" data-notes="1">Seguir leyendo ›</button></p>
+  <p class="kf-note" data-lang-en=""><b>Total sea</b>: all the waves together (primary swell, secondary swell... <button type="button" class="kf-rlink" data-notes="1">Continue reading ›</button></p>
+  </div>
+  <div id="notesFull" hidden>
   <p class="kf-note" data-lang-es=""><b>Mar total</b>: todo el oleaje junto (swell principal, swell secundario y mar de viento). No se suman tal cual: se combinan (raíz de la suma de los cuadrados), por eso 2,9 m de swell y 2,5 m de mar de viento dan unos 3,8 m, no 5,4. Todas las alturas son <b>altura significativa (Hs)</b>: la media del tercio de olas más grandes, más o menos lo que aprecia el ojo. La mayoría de las olas miden la mitad de Hs, 1 de cada 7 la supera, y cada pocas horas entra alguna de casi el doble. Son datos de mar abierto: en la orilla cambian con la orientación y el fondo.</p>
+  <p class="kf-note" data-lang-es="">Energía: energía de la ola por metro de frente, calculada a partir de la altura y el periodo (ρg²H²T²/64π). Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite).</p>
+  <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Swell en metros con periodo y energía (kJ). Las flechas indican hacia dónde van el viento y el swell. Modelos: Open-Meteo, Puertos del Estado y AEMET (HARMONIE-AROME y previsión de La Oliva). Fuente de los datos de AEMET: © AEMET. Mareas: tablas oficiales © Instituto Hidrográfico de la Marina. En directo: estaciones de AEMET, METAR de aeropuertos, mareógrafo y boyas de Puertos del Estado.</p>
   <p class="kf-note" data-lang-en=""><b>Total sea</b>: all the waves together (primary swell, secondary swell and wind sea). They don't simply add up: they combine (square root of the sum of squares), so 2.9 m of swell and 2.5 m of wind sea make about 3.8 m, not 5.4. All heights are <b>significant height (Hs)</b>: the average of the highest third of the waves, roughly what the eye sees. Most waves are about half of Hs, 1 in 7 is bigger, and every few hours one of almost double comes through. These are open-water figures: at the shore they change with the coastline and the seabed.</p>
   <p class="kf-note" data-lang-en="">Energy: wave energy per metre of crest, calculated from height and period (ρg²H²T²/64π). Angle: on = onshore, cross = cross-shore, off = offshore (clean for surf, unsafe for kiting).</p>
-
-
-  <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Swell en metros con periodo y energía (kJ). Las flechas indican hacia dónde van el viento y el swell. Modelos: Open-Meteo, Puertos del Estado y AEMET (HARMONIE-AROME y previsión de La Oliva). Fuente de los datos de AEMET: © AEMET. Mareas: tablas oficiales © Instituto Hidrográfico de la Marina. En directo: estaciones de AEMET, METAR de aeropuertos, mareógrafo y boyas de Puertos del Estado.</p>
   <p class="kf-note" data-lang-en="">Wind in knots (big) with gusts (small). Swell in metres with period and energy (kJ). Arrows show where wind and swell are going. Models: Open-Meteo, Puertos del Estado and AEMET (HARMONIE-AROME and the La Oliva forecast). AEMET data source: © AEMET. Tides: official tables © Instituto Hidrográfico de la Marina. Live: AEMET stations, airport METARs, Puertos del Estado tide gauge and buoys.</p>
+  <p class="kf-note" data-lang-es=""><button type="button" class="kf-rlink" data-notes="0">Ver menos</button></p>
+  <p class="kf-note" data-lang-en=""><button type="button" class="kf-rlink" data-notes="0">Show less</button></p>
+  </div>
   <p class="kf-err" id="err"></p>
 
   <h2><span>🗺️ <span data-lang-es="">Mapas</span><span data-lang-en="">Maps</span></span></h2>
@@ -447,7 +454,7 @@ const TXT = {
         showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', nowWord: 'Now', waveWord: 'Total sea · significant height', swellWord: 'Primary swell', swell2Word: 'Secondary swell', windSeaWord: 'Wind sea', energy: 'Energy', feels: 'feels like', maxW: 'Max', minW: 'Min', pressure: 'Pressure', clouds: 'clouds', presTrend: ['falling fast', 'falling', 'steady', 'rising'], perDay: '/day',
         air: 'Air', sea: 'Sea', firstLight: 'First light', sunrise: 'Sunrise', sunset: 'Sunset', lastLight: 'Last light', high: 'High', low: 'Low', nextTides: 'Next tides',
         rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Total sea (m)', hmTitle: '⭐ Recommended · HARMONIE 2.5 km', hLow: 'Wind low (kn)', hHigh: 'Wind high (kn)', hGust: 'Gusts up to (kn)', hTemp: 'Temp. (°C ±1)', hCloud: 'Clouds (% ±5)', hRain: 'Rain (mm/h)', showModels: 'Show all models', hideModels: 'Hide the other models', rCloudH: 'High clouds (%)', rCloudM: 'Mid clouds (%)', rCloudL: 'Low clouds (%)', rRain: 'Rain (mm)', rStorm: 'Lightning', localSep: 'Local · AEMET', rSw1: 'Primary swell', rSw2: 'Secondary swell', rWsea: 'Wind sea', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
-        mainTitle: '⭐ Recommended · ECMWF 9 km + MFWAM', gfsTitle: 'GFS · wind GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', ec9Title: 'ECMWF · IFS 9 km · WAM 9 km', noModel: 'Model not available right now.', more: 'Continue reading ›', less: 'Show less', readTom: "Read tomorrow's forecast ›", teaseTom: "Here's tomorrow's forecast", readWe: 'Read the weekend forecast ›', listen: '🔊 Listen', stop: '⏹ Stop', backToday: 'Today ›', windW: 'Wind', airSea: 'Air / Sea', maxMin: 'Max / Min', noGfs: 'GFS not available right now.', fromModel: 'ECMWF 9 km + MFWAM',
+        mainTitle: '⭐ Recommended · ECMWF 9 km + MFWAM', gfsTitle: 'GFS · wind GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', ec9Title: 'ECMWF · IFS 9 km · WAM 9 km', noModel: 'Model not available right now.', more: 'Continue reading ›', less: 'Show less', readTom: "Read tomorrow's forecast ›", teaseTom: "Here's tomorrow's forecast", readWe: 'Weekend forecast ›', listen: '🔊 Listen', stop: '⏹ Stop', backToday: 'Today ›', windW: 'Wind', airSea: 'Air / Sea', maxMin: 'Max / Min', noGfs: 'GFS not available right now.', fromModel: 'ECMWF 9 km + MFWAM',
         speed: ['calm', 'light', 'gentle', 'moderate', 'fresh', 'strong', 'very strong'],
         rel: { on: 'onshore', 'x-on': 'cross-onshore', cross: 'cross-shore', 'x-off': 'cross-offshore', off: 'offshore' } },
   es: { loading: 'Cargando…', nodata: 'Aún no hay datos: ejecuta el workflow Kook Forecast en la pestaña Actions.',
@@ -457,7 +464,7 @@ const TXT = {
         showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', nowWord: 'Ahora', waveWord: 'Mar total · altura significativa', swellWord: 'Swell principal', swell2Word: 'Swell secundario', windSeaWord: 'Mar de viento', energy: 'Energía', feels: 'sensación', maxW: 'Máx', minW: 'Mín', pressure: 'Presión', clouds: 'nubes', presTrend: ['bajando rápido', 'bajando', 'estable', 'subiendo'], perDay: '/día',
         air: 'Aire', sea: 'Agua', firstLight: 'Primera luz', sunrise: 'Amanecer', sunset: 'Atardecer', lastLight: 'Última luz', high: 'Pleamar', low: 'Bajamar', nextTides: 'Próximas mareas',
         rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Mar total (m)', hmTitle: '⭐ Recomendado · HARMONIE 2,5 km', hLow: 'Viento mín (kn)', hHigh: 'Viento máx (kn)', hGust: 'Rachas hasta (kn)', hTemp: 'Temp. (°C ±1)', hCloud: 'Nubes (% ±5)', hRain: 'Lluvia (mm/h)', showModels: 'Ver todos los modelos', hideModels: 'Ocultar los demás modelos', rCloudH: 'Nubes altas (%)', rCloudM: 'Nubes medias (%)', rCloudL: 'Nubes bajas (%)', rRain: 'Lluvia (mm)', rStorm: 'Tormenta', localSep: 'Local · AEMET', rSw1: 'Swell principal', rSw2: 'Swell secundario', rWsea: 'Mar de viento', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
-        mainTitle: '⭐ Recomendado · ECMWF 9 km + MFWAM', gfsTitle: 'GFS · viento GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', ec9Title: 'ECMWF · IFS 9 km · WAM 9 km', noModel: 'Modelo no disponible ahora mismo.', more: 'Seguir leyendo ›', less: 'Ver menos', readTom: 'Leer la previ de mañana ›', teaseTom: 'Aquí va la previ de mañana', readWe: 'Leer la previ del finde ›', listen: '🔊 Escuchar', stop: '⏹ Parar', backToday: 'Hoy ›', windW: 'Viento', airSea: 'Aire / Agua', maxMin: 'Máx / Mín', noGfs: 'GFS no disponible ahora mismo.', fromModel: 'ECMWF 9 km + MFWAM',
+        mainTitle: '⭐ Recomendado · ECMWF 9 km + MFWAM', gfsTitle: 'GFS · viento GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', ec9Title: 'ECMWF · IFS 9 km · WAM 9 km', noModel: 'Modelo no disponible ahora mismo.', more: 'Seguir leyendo ›', less: 'Ver menos', readTom: 'Leer la previ de mañana ›', teaseTom: 'Aquí va la previ de mañana', readWe: 'Leer la del finde ›', listen: '🔊 Escuchar', stop: '⏹ Parar', backToday: 'Hoy ›', windW: 'Viento', airSea: 'Aire / Agua', maxMin: 'Máx / Mín', noGfs: 'GFS no disponible ahora mismo.', fromModel: 'ECMWF 9 km + MFWAM',
         speed: ['calma', 'flojo', 'suave', 'moderado', 'fresco', 'fuerte', 'muy fuerte'],
         rel: { on: 'de mar a tierra', 'x-on': 'cruzado a tierra', cross: 'cruzado', 'x-off': 'cruzado a mar', off: 'de tierra a mar' } }
 };
@@ -628,23 +635,24 @@ function radioText(o) {
 }
 // one line under each model's name in "All models": who runs it and its grid near the Canaries
 const MDESC = {
-  es: { ecmwf_ifs: ['Europeo · 9 km · la referencia', '4 pases/día · 15 días'], ecmwf_ifs025: ['Europeo · 25 km', '4 pases/día · 15 días'],
-        ecmwf_aifs025_single: ['IA del ECMWF · 25 km', '4 pases/día · 15 días · sin rachas'], gfs_seamless: ['EE. UU. (NOAA) · 13 km', '4 pases/día · 16 días'],
-        icon_seamless: ['Alemán (DWD) · 13 km', '4 pases/día · 7,5 días'], meteofrance_seamless: ['Francés (ARPEGE) · 11 km', '4 pases/día · solo 4 días'],
+  es: { ecmwf_ifs: ['Europeo · 9 km', 'La referencia', '4 pases/día · 15 días'], ecmwf_ifs025: ['Europeo · 25 km', '4 pases/día · 15 días'],
+        ecmwf_aifs025_single: ['IA del ECMWF', '25 km · 4 pases/día', '15 días · sin rachas'], gfs_seamless: ['EE. UU. (NOAA)', '13 km · 4 pases/día', '16 días'],
+        icon_seamless: ['Alemán (DWD)', '13 km · 4 pases/día', '7,5 días'], meteofrance_seamless: ['Francés (ARPEGE)', '11 km · 4 pases/día', 'Solo 4 días'],
         ukmo_seamless: ['Británico · 10 km', '4 pases/día · 7 días'],
-        ecmwf_wam: ['Olas ECMWF · 9 km', '4 pases/día · 15 días'], ecmwf_wam025: ['Olas ECMWF · 25 km · mar total', '4 pases/día · 15 días · sin swell'],
-        meteofrance_wave: ['Olas Météo-France · 8 km', '2 pases/día · 10 días'], ncep_gfswave016: ['Olas NOAA · 16 km · solo swell', '4 pases/día · 16 días · a veces confunde swell'],
-        puertos: ['Puertos del Estado · Canarias', '2 pases/día · 3 días'],
-        harmonie: ['AEMET · Canarias 2.5 km', 'en bandas de ~5 kn · 48 h'], laoliva: ['Previsión oficial AEMET', 'municipio · cada hora · 48 h'] },
-  en: { ecmwf_ifs: ['European · 9 km · the benchmark', '4 runs/day · 15 days'], ecmwf_ifs025: ['European · 25 km', '4 runs/day · 15 days'],
-        ecmwf_aifs025_single: ["ECMWF's AI model · 25 km", '4 runs/day · 15 days · no gusts'], gfs_seamless: ['USA (NOAA) · 13 km', '4 runs/day · 16 days'],
-        icon_seamless: ['German (DWD) · 13 km', '4 runs/day · 7.5 days'], meteofrance_seamless: ['French (ARPEGE) · 11 km', '4 runs/day · only 4 days'],
+        ecmwf_wam: ['Olas del ECMWF', '4 pases/día · 15 días'], ecmwf_wam025: ['Olas del ECMWF', '4 pases/día · 15 días'],
+        meteofrance_wave: ['Olas Météo-France', '8 km · 2 pases/día', '10 días'], ncep_gfswave016: ['Olas de la NOAA', '16 km · solo swell', '4 pases/día · 16 días', 'A veces lo confunde'],
+        puertos: ['Puertos del Estado', 'Canarias', '2 pases/día · 3 días'],
+        harmonie: ['AEMET · Canarias', 'Bandas de ~5 kn', '48 h'], laoliva: ['Previsión oficial', 'Municipio · 48 h', 'Cada hora'], total: 'Solo mar total' },
+  en: { ecmwf_ifs: ['European · 9 km', 'The benchmark', '4 runs/day · 15 days'], ecmwf_ifs025: ['European · 25 km', '4 runs/day · 15 days'],
+        ecmwf_aifs025_single: ["ECMWF's AI model", '25 km · 4 runs/day', '15 days · no gusts'], gfs_seamless: ['USA (NOAA)', '13 km · 4 runs/day', '16 days'],
+        icon_seamless: ['German (DWD)', '13 km · 4 runs/day', '7.5 days'], meteofrance_seamless: ['French (ARPEGE)', '11 km · 4 runs/day', 'Only 4 days'],
         ukmo_seamless: ['British · 10 km', '4 runs/day · 7 days'],
-        ecmwf_wam: ['ECMWF waves · 9 km', '4 runs/day · 15 days'], ecmwf_wam025: ['ECMWF waves · 25 km · total sea', '4 runs/day · 15 days · no swell split'],
-        meteofrance_wave: ['Météo-France waves · 8 km', '2 runs/day · 10 days'], ncep_gfswave016: ['NOAA waves · 16 km · swell only', '4 runs/day · 16 days · sometimes mixes up swell'],
-        puertos: ['Puertos del Estado · Canaries', '2 runs/day · 3 days'],
-        harmonie: ['AEMET · Canaries 2.5 km', 'in ~5 kn bands · 48 h'], laoliva: ['Official AEMET forecast', 'municipality · hourly · 48 h'] } };
-const mdesc = m => MDESC[currentLang][m] ? MDESC[currentLang][m].map(x => '<small class="md">' + esc(x) + '</small>').join('') : '';
+        ecmwf_wam: ['ECMWF waves', '4 runs/day · 15 days'], ecmwf_wam025: ['ECMWF waves', '4 runs/day · 15 days'],
+        meteofrance_wave: ['Météo-France waves', '8 km · 2 runs/day', '10 days'], ncep_gfswave016: ['NOAA waves', '16 km · swell only', '4 runs/day · 16 days', 'Sometimes mixed up'],
+        puertos: ['Puertos del Estado', 'Canaries', '2 runs/day · 3 days'],
+        harmonie: ['AEMET · Canaries', '~5 kn bands', '48 h'], laoliva: ['Official forecast', 'Municipality · 48 h', 'Hourly'], total: 'Total sea only' } };
+const WNAME = { ecmwf_wam: 'WAM 9 km', ecmwf_wam025: 'WAM 25 km' };   // short names for this table's first column
+const mdesc = (m, total) => MDESC[currentLang][m] ? MDESC[currentLang][m].concat(total ? MDESC[currentLang].total : []).map(x => '<small class="md">' + esc(x) + '</small>').join('') : '';
 const compass = d => d == null ? '' : POINTS[Math.round(((d % 360) + 360) % 360 / 22.5) % 16];
 const speedWord = v => t('speed')[v < 3 ? 0 : v < 7 ? 1 : v < 11 ? 2 : v < 17 ? 3 : v < 22 ? 4 : v < 28 ? 5 : 6];
 const fHM = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false });
@@ -1041,7 +1049,7 @@ function render() {
     }).join('') + '</tr>';
   }
   h += head('').replace(/<tr class="(day|hr)">/g, '<tr class="$1 rep">') + '<tr class="sep"><td class="lab"></td><td colspan="' + cols.length + '">' + t('swell') + ' · kJ</td></tr>';
-  const waveRows = S.waveModels.map(mm => ({ label: L[mm] || mm, tag: age(mm) + mdesc(mm), a: S.wave[mm][spot] }));
+  const waveRows = S.waveModels.map(mm => ({ label: WNAME[mm] || L[mm] || mm, tag: age(mm) + mdesc(mm, / \(total\)$/.test(L[mm] || '')), a: S.wave[mm][spot] }));
   const xi = X && X.wave && X.spotNames ? X.spotNames.indexOf(sp.name) : -1;
   if (xi >= 0) {
     const pos = new Map(X.wave.times.map((x, i) => [x, i])), src = X.wave.spots[xi];
@@ -1153,9 +1161,9 @@ function renderOverview(S, i, k0, nowS) {
       '<div>' + (th != null ? '<div class="kf-big">' + th.toFixed(1) + '<span> m</span>' + (tp != null ? '<span> · ' + Math.round(tp) + ' s</span>' : '') + '</div><div class="kf-small">' + t('waveWord') + (en != null ? '<br>' + t('energy') + ' ' + fEn(en) + ' kJ' : '') + '</div>' : '') + '</div></div>' +
       '<div class="kf-ovlist">' +
         it(dot('sw') + '🌊', t('swellWord'), hp(sh, sper, sdir)) +
+        (ws != null ? it(dot('wi') + '💨', wg != null ? t('windGust') : t('windW'), ws + (wg != null ? '/' + wg : '') + ' kn · ' + compass(wd), speedWord(ws) + (rel ? ', ' + t('rel')[rel[0]] : '')) : '') +
         (s2h != null && s2h >= 0.3 ? it('<span style="letter-spacing:-2px">2️⃣🌊</span>', t('swell2Word'), hp(s2h, s2p, s2d)) : '') +
         (wsh != null && wsh >= 0.2 ? it('<span style="letter-spacing:-2px">🌬️🌊</span>', t('windSeaWord'), hp(wsh, wsp, wsd)) : '') +
-        (ws != null ? it(dot('wi') + '💨', wg != null ? t('windGust') : t('windW'), ws + (wg != null ? '/' + wg : '') + ' kn · ' + compass(wd), speedWord(ws) + (rel ? ', ' + t('rel')[rel[0]] : '')) : '') +
         it('<span style="letter-spacing:-2px">🌡️🌊</span>', t('airSea'), (air != null ? Math.round(air) + '°' : '–') + ' / ' + (sst != null ? Math.round(sst) + '°C' : '–')) +
         (sk ? it(sk[0], sk[1], cloud != null ? t('clouds') + ' ' + Math.round(cloud) + '%' : '') : '') +
         (tmax != null ? it('<span style="letter-spacing:-2px">🌡️🏖️</span>', t('maxMin'), Math.round(tmax) + '° / ' + Math.round(tmin) + '°', feels != null ? t('feels') + ' ' + Math.round(feels) + '°C' : '') : '') +
@@ -1241,7 +1249,7 @@ function radioBox(now, more, isNight) {
   const mode = isNight && more.tom ? 'tom' : 'now';
   const teaser = mode === 'tom' ? greet + ' ' + t('teaseTom') : now[0];
   return '<div class="kf-radio">📻 ' + esc(teaser.replace(/\.$/, '')) + '... <button type="button" class="kf-rlink" data-r="' + mode + '">' + esc(t('more')) + '</button>' +
-    '<div class="kf-rbtns">' + future(mode) + '</div></div>';
+    '<div class="kf-rbtns kf-rone">' + future(mode) + '</div></div>';
 }
 
 // 12 boxes ending at the newest reading, with the hour under each box; '–' = no reading in that slot.
@@ -1339,6 +1347,12 @@ document.addEventListener('click', e => {
   const b = e.target.closest('.kf-tog button'); if (!b) return;
   step = +b.dataset.s; try { localStorage.setItem('kf_step', step); } catch (x) {}
   render();
+});
+document.addEventListener('click', e => {   // notes under the tables: first words, the rest on tap
+  const b = e.target.closest('[data-notes]'); if (!b) return;
+  const open = b.dataset.notes === '1';
+  $('notesFull').hidden = !open; $('notesShort').hidden = open;
+  if (!open) $('notesShort').scrollIntoView({ block: 'center' });
 });
 $('moreBtn').addEventListener('click', () => { moreOpen = !moreOpen; render(); });
 $('liveAll').addEventListener('click', () => { liveAll = !liveAll; render(); });
