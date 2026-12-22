@@ -800,7 +800,7 @@ def wave_name(valid, base):
 def puertos_waves(spots, now, base):
     log("Puertos wave run", base)
     pts = [sea_point(s) for s in spots]
-    times, rows = [], [[[], [], []] for _ in spots]
+    times, rows = [], [[[] for _ in range(12)] for _ in spots]
     cells = None
     start = max(base, now.replace(minute=0, second=0, microsecond=0) - dt.timedelta(hours=3))
     t = start
@@ -835,6 +835,9 @@ def puertos_waves(spots, now, base):
             if hs is None:
                 raise RuntimeError("no wave height variable; variables: " + ", ".join(ds.variables))
             H = field(hs)
+            # The rest of the file, in the page's order: total sea, wind sea, secondary swell (height, period, direction)
+            more = [find_var(ds, (), (n + suffix,)) for suffix in ("", "_WS", "_SW2") for n in ("VHM0", "VSMC", "VMDR")]
+            M = [field(v) if v is not None else None for v in more]
             if cells is None:
                 la, lo = coords(ds)
                 cells = [nearest_valid(la, lo, np.isfinite(H), p[0], p[1]) for p in pts]
@@ -846,6 +849,8 @@ def puertos_waves(spots, now, base):
                 rows[i][0].append(r(H[c]) if c else None)
                 rows[i][1].append(r(P[c], 0) if c and P is not None else None)
                 rows[i][2].append(r(D[c], 0) if c and D is not None else None)
+                for j, F in enumerate(M):
+                    rows[i][3 + j].append(r(F[c], 1 if j % 3 == 0 else 0) if c and F is not None else None)
         finally:
             close_nc(ds)
         t += dt.timedelta(hours=1)
@@ -1213,7 +1218,8 @@ def puertos_cached(spots, now, prev_extra):
             errors.append(f"Puertos waves: {short(e)} (showing the earlier run)")
             return usable
         raise
-    if usable and usable.get("run") == int(base.timestamp()):
+    full = usable and all(len(x) == 12 for x in usable.get("spots", []))   # older copies only had the primary swell
+    if full and usable.get("run") == int(base.timestamp()):
         log("Puertos wave run unchanged: reusing it")
         return usable
     try:
