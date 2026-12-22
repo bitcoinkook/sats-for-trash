@@ -12,11 +12,14 @@ Fetches:
   - Wave buoys near the eastern Canaries (Puertos del Estado, Portus)
   - AEMET HARMONIE-AROME 2.5 km (Canarias): wind, gusts, direction, rain, lightning, cloud per spot (in bands)
   - AEMET hourly forecast for La Oliva (exact wind, gusts, sky, rain)
+  - Official tide tables (Instituto Hidrografico de la Marina), a whole year at a time, once a year
 
 Writes into the data folder (published to the kook-data branch by the workflow):
   forecast.json            everything the page shows
   log/observations.csv     every station reading, appended
   log/forecasts.csv        model forecasts at the stations, twice a day (for calibration)
+  log/wave_forecasts.csv   wave model forecasts at the buoys, 3 times a day (for calibration, against buoys.csv)
+  tides/ptorosario_YYYY.json   official highs and lows for the year; tides/coef_YYYY.json   tide coefficients
   log/sessions.csv         copy of the Sessions tab
   log/buoys.csv            every buoy reading, appended
 Each source is independent: if one fails, the rest is still written and the error is listed.
@@ -94,6 +97,7 @@ DEFAULT_SPOTS = [
 
 OBS_COLS = ["time_utc", "source", "station_id", "station", "lat", "lon", "wind_kn", "gust_kn", "dir"]
 FC_COLS = ["run_utc", "model", "source", "station_id", "valid_utc", "lead_h", "wind_kn", "gust_kn", "dir"]
+WFC_COLS = ["run_utc", "model", "station_id", "valid_utc", "lead_h", "hs_m", "period_s", "peak_period_s", "dir"]
 
 errors = []
 
@@ -619,8 +623,8 @@ def log_due(now):
     return None
 
 
-def last_logged_run():
-    path = os.path.join(DATA, "log", "forecasts.csv")
+def last_logged_run(name="forecasts.csv"):
+    path = os.path.join(DATA, "log", name)
     if not os.path.exists(path) or os.path.getsize(path) < 10:
         return 0
     with open(path, "rb") as f:
@@ -649,6 +653,47 @@ def log_forecasts(at_stations, stations, times, now):
                              "" if a[1][k] is None else r(a[1][k]), "" if a[2][k] is None else r0(a[2][k])])
     append_csv(path, FC_COLS, rows)
     log("forecast log: +", len(rows))
+
+
+def log_wave_forecasts(now):
+    """What each wave model says at the buoys, to compare later with what the buoys measured (buoys.csv).
+    Only the log is written: nothing here reaches the page."""
+    due = log_due(now)
+    if not due or last_logged_run("wave_forecasts.csv") >= due.timestamp():
+        return
+    buoys = {}   # latest known position of each buoy
+    for o in read_csv(os.path.join(DATA, "log", "buoys.csv")):
+        buoys[o["station_id"]] = (float(o["lat"]), float(o["lon"]))
+    if not buoys:
+        return
+    base = int(now.replace(minute=0, second=0, microsecond=0).timestamp())
+    times = [base + h * 3600 for h in range(0, LOG_MAX_LEAD + 1, LOG_STEP)]
+    # The buoys report the peak period. Some models only give the mean one, so both are kept apart.
+    names = ["wave_height", "wave_period", "wave_peak_period", "wave_direction"]
+    base_params = dict(om_points(list(buoys.values())), timeformat="unixtime", forecast_days=LOG_MAX_LEAD // 24 + 1)
+    rows = []
+    for m in WAVE_MODELS:
+        try:
+            try:
+                arr = om_get("https://marine-api.open-meteo.com/v1/marine", dict(base_params, models=m, hourly=",".join(names)))
+            except RuntimeError:   # no peak period for this model
+                arr = om_get("https://marine-api.open-meteo.com/v1/marine",
+                             dict(base_params, models=m, hourly=",".join(n for n in names if n != "wave_peak_period")))
+        except OMLimit:
+            log("wave forecast log: Open-Meteo daily limit reached")
+            break
+        except Exception as e:
+            log("wave forecast log:", m, "failed:", repr(e))
+            continue
+        for sid, p in zip(buoys, arr):
+            hs, per, peak, d = (series(p.get("hourly"), n, times) for n in names)
+            for k, t in enumerate(times):
+                if hs[k] is not None:
+                    rows.append([iso(base), m, sid, iso(t), (t - base) // 3600, r(hs[k], 2)]
+                                + ["" if x[k] is None else r(x[k]) for x in (per, peak)] + ["" if d[k] is None else r0(d[k])])
+    if rows:
+        append_csv(os.path.join(DATA, "log", "wave_forecasts.csv"), WFC_COLS, rows)
+    log("wave forecast log: +", len(rows))
 
 
 # ---------------------------------------------------------------- netCDF helpers
@@ -853,6 +898,148 @@ def tide_gauge(now):
             buckets.setdefault(int(ts_ // 600) * 600, []).append(v)
     out = [[k, round(float(np.mean(v)), 3)] for k, v in sorted(buckets.items())]
     return {"name": TIDE_NAME, "lat": TIDE_POS[0], "lon": TIDE_POS[1], "src": "Puertos del Estado", "series": out}
+
+
+# ---------------------------------------------------------------- official tides (IHM)
+# The navy's tide tables ("Anuario de Mareas"): every high and low of the year, in UTC, metres above the harbour's
+# chart zero. Corralejo is not in the API; its official times are Puerto del Rosario's minus 7-8 min (the page does that).
+# Tides are astronomy, so each year is downloaded once and kept in tides/. Next year's file is fetched in December.
+IHM_URL = "https://ideihm.covam.es/api-ihm/getmarea"
+IHM_PORT, IHM_NAME = 54, "ptorosario"
+COEF_URL = "https://armada.defensa.gob.es/ihm/Documentacion/Mareas/docs/coeficientes_{Y}.pdf"
+TIDES_BACK_D, TIDES_AHEAD_D = 3, 17     # days sent to the page (enough to find the next springs or neaps)
+
+
+def _get_es(url, **k):
+    """Some Spanish government sites use a certificate that is not in Python's list: these are public tables, so use http then."""
+    try:
+        resp = requests.get(url, headers=UA, timeout=60, **k)
+    except requests.exceptions.SSLError:
+        resp = requests.get(url.replace("https://", "http://", 1), headers=UA, timeout=60, **k)
+    resp.raise_for_status()
+    return resp
+
+
+def tide_year(year):
+    """[[time, height, 1 = high / 0 = low], ...] for the whole year. Returns (list, was it downloaded now)."""
+    path = os.path.join(DATA, "tides", f"{IHM_NAME}_{year}.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)["tides"], False
+    except (OSError, ValueError, KeyError):
+        pass
+    out = []
+    for month in range(1, 13):
+        j = _get_es(IHM_URL, params={"request": "gettide", "id": IHM_PORT, "format": "json", "month": f"{year}{month:02d}"}).json()
+        for e in j["mareas"]["datos"]["marea"]:
+            t = dt.datetime.strptime(f"{e['fecha']} {e['hora'][:5]}", "%Y-%m-%d %H:%M").replace(tzinfo=UTC)
+            out.append([int(t.timestamp()), round(num(e["altura"]), 3), 1 if e["tipo"].lower().startswith("pl") else 0])
+    out.sort()
+    # Save it only if it is a sound full year: highs and lows taking turns, 4-9 h apart, no missing stretch
+    good = len(out) > 1350 and all(a[2] != b[2] and 4 * 3600 < b[0] - a[0] < 9 * 3600 and (a[1] > b[1]) == (a[2] == 1)
+                                   for a, b in zip(out, out[1:]))
+    if not good:
+        raise RuntimeError(f"tide table for {year} incomplete")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump({"port": IHM_NAME, "year": year, "src": "Instituto Hidrografico de la Marina", "tides": out}, f, separators=(",", ":"))
+    log("official tides:", year, "saved,", len(out), "tides")
+    return out, True
+
+
+def _clusters(xs, gap):
+    """Centres of groups of nearby positions (the PDF table's columns and rows)."""
+    xs, groups = sorted(xs), []
+    for x in xs:
+        if groups and x - groups[-1][-1] <= gap:
+            groups[-1].append(x)
+        else:
+            groups.append([x])
+    return [sum(g) / len(g) for g in groups]
+
+
+def parse_coefs(words, year):
+    """Coefficients from the PDF's words [(text, x, y)]. Table: a row per day; per month, two columns (0 h and 12 h UTC);
+    January-June and July-December are two blocks, side by side or one under the other."""
+    import calendar
+    import re
+    cells = [(float(w.replace(",", ".")), x, y) for w, x, y in words if re.fullmatch(r"[01][.,]\d\d", w)]
+    if len(cells) < 700:
+        raise RuntimeError("coefficients table not readable")
+    cols, rows = _clusters([c[1] for c in cells], 4), _clusters([c[2] for c in cells], 3)
+    if (len(cols), len(rows)) not in ((24, 31), (12, 62)):
+        raise RuntimeError(f"coefficients table has another layout ({len(cols)} x {len(rows)})")
+    out = {}
+    for v, x, y in cells:
+        c = min(range(len(cols)), key=lambda i: abs(cols[i] - x))
+        r_ = min(range(len(rows)), key=lambda i: abs(rows[i] - y))
+        month, day = c // 2 + 1 + (6 if r_ >= 31 else 0), r_ % 31 + 1
+        if day > calendar.monthrange(year, month)[1]:
+            raise RuntimeError("coefficients table does not match the calendar")
+        out.setdefault(f"{year}-{month:02d}-{day:02d}", [None, None])[c % 2] = int(round(v * 100))
+    return out
+
+
+def coefs_fit(coefs, tides):
+    """Do the coefficients rise and fall with the official tide range? (catches a table read in the wrong order)"""
+    days = {}
+    for a, b in zip(tides, tides[1:]):
+        days.setdefault(iso(a[0])[:10], []).append(abs(a[1] - b[1]))
+    pairs = [(np.mean([v for v in coefs[d] if v is not None]), np.mean(days[d])) for d in coefs if d in days]
+    return len(pairs) > 350 and float(np.corrcoef(np.array(pairs).T)[0, 1]) > 0.9
+
+
+def tide_coefs(year, tides, try_now):
+    path = os.path.join(DATA, "tides", f"coef_{year}.json")
+    try:
+        with open(path, encoding="utf-8") as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        pass
+    if not try_now:
+        return {}
+    try:
+        try:
+            import pdfplumber
+        except ImportError:   # needed only once a year, so it is not in the workflow's install step
+            import subprocess
+            subprocess.run([sys.executable, "-m", "pip", "install", "--quiet", "pdfplumber"], check=True, timeout=180)
+            import pdfplumber
+        with pdfplumber.open(io.BytesIO(_get_es(COEF_URL.format(Y=year)).content)) as pdf:
+            words = [(w["text"], (w["x0"] + w["x1"]) / 2, (w["top"] + w["bottom"]) / 2) for w in pdf.pages[0].extract_words()]
+        coefs = parse_coefs(words, year)
+        if not coefs_fit(coefs, tides):
+            raise RuntimeError("coefficients do not follow the tide range: not used")
+    except Exception as e:   # only the coefficient is lost: the page hides it
+        log("tide coefficients", year, "failed:", repr(e))
+        return {}
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(coefs, f, separators=(",", ":"))
+    log("tide coefficients:", year, "saved,", len(coefs), "days")
+    return coefs
+
+
+def official_tides(now):
+    a, b = now - dt.timedelta(days=TIDES_BACK_D), now + dt.timedelta(days=TIDES_AHEAD_D)
+    tides, coefs, ranges = [], {}, []
+    years = sorted({now.year, a.year, b.year} | ({now.year + 1} if now.month == 12 else set()))
+    for y in years:
+        try:
+            t, fresh = tide_year(y)
+        except Exception as e:
+            if y == now.year:
+                raise
+            log("official tides", y, "failed:", repr(e))   # the neighbouring year: try again next run
+            continue
+        tides += t
+        coefs.update(tide_coefs(y, t, fresh or now.hour == 4))   # a failed PDF is tried again once a day
+        if y == now.year:
+            ranges = [abs(p[1] - q[1]) for p, q in zip(t, t[1:])]
+    lo, hi = a.timestamp(), b.timestamp()
+    days = {iso(t)[:10] for t in range(int(lo), int(hi), 86400)}
+    return {"port": IHM_NAME, "src": "IHM", "tides": [x for x in tides if lo <= x[0] <= hi],
+            "coef": {d: c for d, c in coefs.items() if d in days},
+            "neap": r(np.percentile(ranges, 30), 2), "spring": r(np.percentile(ranges, 70), 2)}   # this year's small and big ranges
 
 
 # ---------------------------------------------------------------- buoys (Puertos del Estado, Portus)
@@ -1065,8 +1252,10 @@ def main():
         if old and old.get("series") and now.timestamp() - old["series"][-1][0] < KEEP_HOURS * 3600:
             tide = old
     extra["tide"] = tide
+    extra["tides"] = run("official tides", official_tides, now)
     run("buoys", fetch_buoys)
     extra["buoys"] = buoy_series()
+    run("wave forecast log", log_wave_forecasts, now)
     harm = run("HARMONIE", harmonie, spots, now, prev.get("extra"))
     if harm is None:
         old = (prev.get("extra") or {}).get("harmonie")
