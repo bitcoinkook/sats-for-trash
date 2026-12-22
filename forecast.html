@@ -375,11 +375,11 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <div id="notesFull" hidden>
   <p class="kf-note" data-lang-es=""><b>Mar total</b>: todo el oleaje junto (swell principal, swell secundario y mar de viento). No se suman tal cual: se combinan (raíz de la suma de los cuadrados), por eso 2,9 m de swell y 2,5 m de mar de viento dan unos 3,8 m, no 5,4. Todas las alturas son <b>altura significativa (Hs)</b>: la media del tercio de olas más grandes, más o menos lo que aprecia el ojo. La mayoría de las olas miden la mitad de Hs, 1 de cada 7 la supera, y cada pocas horas entra alguna de casi el doble. Son datos de mar abierto: en la orilla cambian con la orientación y el fondo.</p>
   <p class="kf-note" data-lang-es=""><b>Combinado</b>: la media de los modelos. En las olas es la media del mar total, para comparar lo mismo con lo mismo. GFS-Wave no entra, porque a veces confunde el swell con el mar de viento. Puertos cuenta en la altura pero no en el periodo, porque lo mide de otra forma y sale más corto. Si un modelo separa el swell principal, el secundario y el mar de viento, los tienes justo debajo de su fila.</p>
-  <p class="kf-note" data-lang-es="">Energía: energía de la ola por metro de frente, calculada a partir de la altura y el periodo (ρg²H²T²/64π). Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite).</p>
+  <p class="kf-note" data-lang-es=""><b>Energía</b>: la de una ola con esa altura y ese periodo, por metro de frente (ρg²H²T²/16π), en una escala parecida a la de Surf-Forecast y Windguru. Sumamos la de cada swell y la del mar de viento, cada una con su periodo. En el swell principal usamos el periodo de pico del ECMWF cuando encaja, por eso no sale igual si la calculas con el periodo de la tabla. Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite).</p>
   <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Olas en metros con periodo y energía (kJ). Las flechas indican hacia dónde van el viento y el swell. Modelos: Open-Meteo, Puertos del Estado y AEMET (HARMONIE-AROME y previsión de La Oliva). Fuente de los datos de AEMET: © AEMET. Mareas: tablas oficiales © Instituto Hidrográfico de la Marina. Lecturas: estaciones de AEMET, METAR de aeropuertos, mareógrafo y boyas de Puertos del Estado.</p>
   <p class="kf-note" data-lang-en=""><b>Total sea</b>: all the waves together (primary swell, secondary swell and wind sea). They don't simply add up: they combine (square root of the sum of squares), so 2.9 m of swell and 2.5 m of wind sea make about 3.8 m, not 5.4. All heights are <b>significant height (Hs)</b>: the average of the highest third of the waves, roughly what the eye sees. Most waves are about half of Hs, 1 in 7 is bigger, and every few hours one of almost double comes through. These are open-water figures: at the shore they change with the coastline and the seabed.</p>
   <p class="kf-note" data-lang-en=""><b>Combined</b>: the average of the models. For waves it's the average of the total sea, so we compare like with like. GFS-Wave is left out, because it sometimes mixes up swell and wind sea. Puertos counts for height but not for period, because it measures it differently and it comes out shorter. If a model splits out the primary swell, the secondary swell and the wind sea, you'll find them right below its row.</p>
-  <p class="kf-note" data-lang-en="">Energy: wave energy per metre of crest, calculated from height and period (ρg²H²T²/64π). Angle: on = onshore, cross = cross-shore, off = offshore (clean for surf, unsafe for kiting).</p>
+  <p class="kf-note" data-lang-en=""><b>Energy</b>: what one wave of that height and period carries, per metre of crest (ρg²H²T²/16π), on a scale similar to Surf-Forecast's and Windguru's. We add up each swell and the wind sea, each with its own period. For the primary swell we use ECMWF's peak period when it fits, so you won't get the same number from the period in the table. Angle: on = onshore, cross = cross-shore, off = offshore (clean for surf, unsafe for kiting).</p>
   <p class="kf-note" data-lang-en="">Wind in knots (big) with gusts (small). Waves in metres with period and energy (kJ). Arrows show where wind and swell are going. Models: Open-Meteo, Puertos del Estado and AEMET (HARMONIE-AROME and the La Oliva forecast). AEMET data source: © AEMET. Tides: official tables © Instituto Hidrográfico de la Marina. Readings: AEMET stations, airport METARs, Puertos del Estado tide gauge and buoys.</p>
   <p class="kf-note" data-lang-es=""><button type="button" class="kf-rlink" data-notes="0">Ver menos</button></p>
   <p class="kf-note" data-lang-en=""><button type="button" class="kf-rlink" data-notes="0">Show less</button></p>
@@ -537,9 +537,30 @@ const isMaja = n => /^maja(nicho)?$/i.test(String(n).trim());
 const showName = n => isMaja(n) ? 'Maja' : n;
 const TIDE_S = [[0.2,'#f0c987'],[1,'#e6dfa8'],[1.8,'#9ed8b0'],[2.8,'#4fb477']];   // tide: sand at low, green at high
 const PS = [[5,'#fdf3f3'],[9,'#fbdcdc'],[12,'#f7c0c0'],[15,'#ef8f8f'],[18,'#e65c5c'],[21,'#cc2e2e']];
-const ES = [[0,'#f4f8fb'],[150,'#d6ebff'],[400,'#a8d0ff'],[800,'#78b0ff'],[1500,'#5a8cff'],[3000,'#8a5cff'],[6000,'#c945d6']];
+const ES = [[0,'#f4f8fb'],[200,'#d6ebff'],[500,'#a8d0ff'],[1000,'#78b0ff'],[2000,'#5a8cff'],[4000,'#8a5cff'],[8000,'#c945d6']];
 const TS = [[10,'#fff3d6'],[16,'#ffd98a'],[20,'#ffbf4d'],[24,'#ffa31a'],[30,'#ff7a00']];
-const energy = (h, p) => h == null || p == null ? null : Math.round(0.4906 * h * h * p * p);   // kJ per m of crest
+// kJ per metre of crest in one wave of that height and period (rho g2 H2 T2 / 16 pi): the scale that fits Surf-Forecast's and Windguru's numbers
+const KJ = 1.962;
+const energy = (h, p) => h == null || p == null ? null : Math.round(KJ * h * h * p * p);
+// Energy of the whole sea for wave model m, spot i, hour k. Each part (swells, wind sea) counts with its own period and they are added up,
+// so it doesn't jump when a model moves waves from one part to another. The big sites use the peak period: Meteo-France and Puertos only give
+// the average one, so their primary swell takes ECMWF's peak when it can be the same swell (longer, but not over 1.5 times).
+function seaEnergy(S, m, A, i, k) {
+  const at = j => A[j] && A[j][k] != null ? A[j][k] : null;
+  const H = at(3), T = at(4), w = S.wave.ecmwf_wam || S.wave.ecmwf_wam025, pk = w && w[i] && w[i][12] ? w[i][12][k] : null;
+  if (/^ecmwf_wam/.test(m)) { const p = at(12); return energy(H != null ? H : at(0), p != null ? Math.max(p, T || 0) : T != null ? T : at(1)); }   // only the total sea
+  const avg = m === 'meteofrance_wave' || m === 'puertos';
+  let h2 = 0, e = 0;
+  [[0, 1], [9, 10], [6, 7]].forEach(([a, b], n) => {
+    const h = at(a); let p = at(b); if (h == null || (p == null && n < 2)) return;
+    if (p == null) p = H != null && h * h > 0.5 * H * H && T != null ? T : 5;   // wind sea without a period (older copies): short, unless it is most of the sea
+    if (n === 0 && avg && pk != null && pk > p && pk <= 1.5 * p) p = pk;
+    h2 += h * h; e += h * h * p * p;
+  });
+  if (H == null) return h2 ? Math.round(KJ * e) : null;
+  if (h2 < 0.5 * H * H) return energy(H, T);   // the parts don't explain the sea: use the total
+  return Math.round(KJ * e);
+}
 const fEn = v => v == null ? '' : v < 1000 ? String(v) : (v / 1000).toPrecision(3) + 'k';   // 3 figures: 809, 1.32k, 13.2k
 const POINTS = ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'];
 const DIRW = {
@@ -1011,7 +1032,7 @@ function render() {
       m += numRow(t('rWave') + age(vm), wv_[0], SW, v => v.toFixed(1), 2.5);
       m += numRow(t('rPer'), wv_[1], PS, v => Math.round(v), 18);
       m += dirRow(t('rVdir'), wv_[2]);
-      m += numRow(t('rEn'), wv_[0].map((h, k) => energy(h, wv_[1][k])), ES, fEn, 1500).replace('<tr class="g">', '<tr class="g en">');
+      m += numRow(t('rEn'), wv_[0].map((h, k) => h == null ? null : seaEnergy(S, vm, V_, spot, k)), ES, fEn, 2000).replace('<tr class="g">', '<tr class="g en">');
       if (comps && hasTotal && !/\(total\)$/.test(L[vm] || '')) {
         m += compRow(t('rSw1'), V_[0], V_[1], V_[2]);
         m += compRow(t('rSw2'), V_[9], V_[10], V_[11]);
@@ -1112,7 +1133,7 @@ function render() {
   const some = a => !!a && a.some(v => v != null);
   const waveRow = (label, age_, m, A, comb) => {
     const tot = some(A[3]), only = /\(total\)$/.test(L[m] || ''), parts = !only && tot && [A[0], A[6], A[9]].some(some);
-    return { label, tag: age_ + mdesc(m, only || (tot && !parts) ? 'only' : tot ? 'total' : 'sw'), a: tot ? [A[3], A[4], A[5]] : [A[0], A[1], A[2]], parts: parts ? A : null, comb: comb && (tot || only), per: m !== 'puertos' };
+    return { label, tag: age_ + mdesc(m, only || (tot && !parts) ? 'only' : tot ? 'total' : 'sw'), a: tot ? [A[3], A[4], A[5]] : [A[0], A[1], A[2]], parts: parts ? A : null, en: k => seaEnergy(S, m, A, spot, k), comb: comb && (tot || only), per: m !== 'puertos' };
   };
   const waveRows = S.waveModels.map(mm => waveRow(WNAME[mm] || L[mm] || mm, age(mm), mm, S.wave[mm][spot], mm !== 'ncep_gfswave016'));   // GFS-Wave stays out of Combined (Bob's choice)
   const xi = X && X.wave && X.spotNames ? X.spotNames.indexOf(sp.name) : -1;
@@ -1124,7 +1145,7 @@ function render() {
     const a = row.a, A = row.parts;
     h += '<tr>' + lab(esc(row.label) + (row.tag || '')) + cols.map(k => {
       const v = a[0][k], p = a[1][k];
-      const en = energy(v, p);
+      const en = v == null ? null : row.en(k);
       return '<td class="v w' + dc(k) + '" style="background:' + col(SW, v) + '"><div class="c" style="color:' + ink(v, 2.5) + '">' +
         arrow(a[2][k]) + '<b>' + (v == null ? '' : v.toFixed(1)) + '</b><small>' + (p == null ? '' : p + 's') + '</small><small class="en">' + fEn(en) + '</small></div></td>';
     }).join('') + '</tr>';
@@ -1138,7 +1159,7 @@ function render() {
       if (!hs.length) return '<td class="v' + dc(k) + '"></td>';
       const avg = hs.reduce((a, b) => a + b, 0) / hs.length, per = ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null;
       const dir = meanDir(use.map(w => w.a[2][k]));
-      const en = energy(avg, per);
+      const es_ = use.map(w => w.en(k)).filter(v => v != null), en = es_.length ? Math.round(es_.reduce((a, b) => a + b, 0) / es_.length) : null;
       return '<td class="v w' + dc(k) + '" style="background:' + col(SW, avg) + '"><div class="c" style="color:' + ink(avg, 2.5) + '">' +
         arrow(dir) + '<b>' + avg.toFixed(1) + '</b><small>' + (per == null ? '' : per + 's') + '</small><small class="en">' + fEn(en) + '</small></div></td>';
     }).join('') + '</tr>';
@@ -1170,7 +1191,7 @@ function renderOverview(S, i, k0, nowS) {
   const tmax = S.wx && S.wx.max ? S.wx.max[i] : null, tmin = S.wx && S.wx.min ? S.wx.min[i] : null;
   const th = wv ? wv[0][k0] : null, tp = wv ? wv[1][k0] : null;
   const sst = S.sst && S.sst[i] ? S.sst[i][k0] : null;
-  const rel = angle(sp.facing, wd), en = energy(th, tp);
+  const rel = angle(sp.facing, wd), en = gV && th != null ? seaEnergy(S, bestWave(S), gV, i, k0) : null;
   const sun = sunTimes(new Date(nowS * 1000), sp.lat, sp.lng != null ? sp.lng : sp.lon);
   let tides = '', curve = '';
   const tf = tideOf(S, i);
@@ -1471,6 +1492,7 @@ const WIND_M = ['ecmwf_ifs', 'ecmwf_ifs025', 'ecmwf_aifs025_single', 'gfs_seamle
 const WAVE_M = ['ecmwf_wam', 'ecmwf_wam025', 'meteofrance_wave', 'ncep_gfswave016'];
 const WAVE_V = ['swell_wave_height', 'swell_wave_period', 'swell_wave_direction', 'wave_height', 'wave_period', 'wave_direction', 'wind_wave_height',
   'wind_wave_period', 'wind_wave_direction', 'secondary_swell_wave_height', 'secondary_swell_wave_period', 'secondary_swell_wave_direction'];
+const waveVars = m => /^ecmwf_wam/.test(m) ? WAVE_V.concat('wave_peak_period') : WAVE_V;   // only ECMWF gives the peak period of the whole sea
 function seaPoint(s) {   // ~4 km out to sea along the spot's facing
   if (s.facing == null) return [s.lat, s.lon];
   const a = s.facing * Math.PI / 180, d = 0.035;
@@ -1521,7 +1543,7 @@ async function liveModels(S0) {
   const windPts = spots.map(s => [s.lat, s.lon]), wavePts = spots.map(seaPoint);
   const F = 'https://api.open-meteo.com/v1/forecast', M = 'https://marine-api.open-meteo.com/v1/marine';
   const jobs = WIND_M.map(m => omGet(omURL(F, windPts, 'models=' + m + '&wind_speed_unit=kn&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m')))
-    .concat(WAVE_M.map(m => omGet(omURL(M, wavePts, 'models=' + m + '&hourly=' + WAVE_V.join(',')))))
+    .concat(WAVE_M.map(m => omGet(omURL(M, wavePts, 'models=' + m + '&hourly=' + waveVars(m).join(',')))))
     .concat([omGet(omURL(F, windPts, 'models=ecmwf_ifs&hourly=cloud_cover,weather_code,apparent_temperature,pressure_msl,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation&daily=temperature_2m_max,temperature_2m_min&timezone=Atlantic%2FCanary&past_days=3'))])
     .concat([omGet(omURL(M, wavePts, 'hourly=sea_level_height_msl,sea_surface_temperature&past_days=1'))]);
   const res = await Promise.allSettled(jobs);
@@ -1544,7 +1566,7 @@ async function liveModels(S0) {
   WAVE_M.forEach((m, j) => {
     const r = res[WIND_M.length + j];
     if (r.status === 'fulfilled') {
-      const per = r.value.map(p => WAVE_V.map(v => seriesOf(p.hourly, v, times)));
+      const per = r.value.map(p => waveVars(m).map(v => seriesOf(p.hourly, v, times)));
       if (anyData(per)) {
         let total = false;   // ECMWF has no swell split: use total sea and say so
         per.forEach(a => { if (!anyData(a[0]) && anyData(a[3])) { a[0] = a[3]; a[1] = a[4]; a[2] = a[5]; total = true; } });
