@@ -1153,12 +1153,12 @@ function renderOverview(S, i, k0, nowS) {
       '<div>' + (th != null ? '<div class="kf-big">' + th.toFixed(1) + '<span> m</span>' + (tp != null ? '<span> · ' + Math.round(tp) + ' s</span>' : '') + '</div><div class="kf-small">' + t('waveWord') + (en != null ? '<br>' + t('energy') + ' ' + fEn(en) + ' kJ' : '') + '</div>' : '') + '</div></div>' +
       '<div class="kf-ovlist">' +
         it(dot('sw') + '🌊', t('swellWord'), hp(sh, sper, sdir)) +
-        (s2h != null && s2h >= 0.3 ? it('🌊', t('swell2Word'), hp(s2h, s2p, s2d)) : '') +
-        (wsh != null && wsh >= 0.2 ? it('〰️', t('windSeaWord'), hp(wsh, wsp, wsd)) : '') +
+        (s2h != null && s2h >= 0.3 ? it('<span style="letter-spacing:-2px">2️⃣🌊</span>', t('swell2Word'), hp(s2h, s2p, s2d)) : '') +
+        (wsh != null && wsh >= 0.2 ? it('<span style="letter-spacing:-2px">🌬️🌊</span>', t('windSeaWord'), hp(wsh, wsp, wsd)) : '') +
         (ws != null ? it(dot('wi') + '💨', wg != null ? t('windGust') : t('windW'), ws + (wg != null ? '/' + wg : '') + ' kn · ' + compass(wd), speedWord(ws) + (rel ? ', ' + t('rel')[rel[0]] : '')) : '') +
-        it('🌡️', t('airSea'), (air != null ? Math.round(air) + '°' : '–') + ' / ' + (sst != null ? Math.round(sst) + '°C' : '–')) +
+        it('<span style="letter-spacing:-2px">🌡️🌊</span>', t('airSea'), (air != null ? Math.round(air) + '°' : '–') + ' / ' + (sst != null ? Math.round(sst) + '°C' : '–')) +
         (sk ? it(sk[0], sk[1], cloud != null ? t('clouds') + ' ' + Math.round(cloud) + '%' : '') : '') +
-        (tmax != null ? it('↕️', t('maxMin'), Math.round(tmax) + '° / ' + Math.round(tmin) + '°', feels != null ? t('feels') + ' ' + Math.round(feels) + '°C' : '') : '') +
+        (tmax != null ? it('<span style="letter-spacing:-2px">🌡️🏖️</span>', t('maxMin'), Math.round(tmax) + '° / ' + Math.round(tmin) + '°', feels != null ? t('feels') + ' ' + Math.round(feels) + '°C' : '') : '') +
         (pres != null ? it('⏲️', t('pressure'), Math.round(pres) + ' hPa' + (ptr != null ? ' ' + ['↘↘', '↘', '→', '↗'][ptr + 2] : ''), ptr != null ? t('presTrend')[ptr + 2] + ' (' + (PT.slope >= 0 ? '+' : '−') + Math.abs(PT.slope).toFixed(0) + ' hPa' + t('perDay') + ')' : '') : '') +
       '</div></div>' +
     '<div class="kf-ovcard kf-ovtide">' +
