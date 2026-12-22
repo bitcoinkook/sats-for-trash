@@ -193,7 +193,7 @@ def sea_point(s):
 # AEMET publishes it as coloured GeoTIFF maps (one per field and hour, 48 h, in a .tar.gz), not as numbers:
 # each colour is a band of values, listed in the file's own metadata. We read the band at each spot.
 HARMONIE_URL = "https://www.aemet.es/es/api-eltiempo/modelos/download/harmonie/CAN"
-HARMONIE_FIELDS = {"32": "w", "228": "g", "61_1HH": "r", "207": "l", "71": "c"}   # wind km/h, gust km/h, rain mm/1h, lightning, cloud %
+HARMONIE_FIELDS = {"32": "w", "228": "g", "61_1HH": "r", "207": "l", "71": "c", "11": "t"}   # wind km/h, gust km/h, rain mm/1h, lightning, cloud %, temperature C
 HARMONIE_EVERY_H = 3   # download at most every 3 hours (about 7 MB)
 
 
@@ -257,10 +257,27 @@ def _band_at(dec, lat, lon):
     return [lo, hi]
 
 
+def _temp_at(dec, lat, lon):
+    """The temperature maps can be blank over water: take the nearest coloured pixel within ~7 km."""
+    px, pal, lon0, lat0, dx, dy = dec
+    c, r = int((lon - lon0) / dx), int((lat0 - lat) / dy)
+    best = None
+    for rr in range(max(0, r - 3), min(px.shape[0], r + 4)):
+        for cc in range(max(0, c - 3), min(px.shape[1], c + 4)):
+            if px[rr, cc, 3] < 128:
+                continue
+            d = [int(((p[2] - px[rr, cc, :3]) ** 2).sum()) for p in pal]
+            k = int(np.argmin(d))
+            far = (rr - r) ** 2 + (cc - c) ** 2
+            if d[k] <= 20 ** 2 and (best is None or far < best[0]):
+                best = (far, [pal[k][0], pal[k][1]])
+    return best[1] if best else None
+
+
 def harmonie(spots, now, prev_extra):
     prev = (prev_extra or {}).get("harmonie")
     same_spots = (prev_extra or {}).get("spotNames") == [s["name"] for s in spots]
-    if prev and same_spots and now.timestamp() - prev.get("fetched", 0) < HARMONIE_EVERY_H * 3600:
+    if prev and same_spots and all("t" in x for x in prev.get("spots", [])) and now.timestamp() - prev.get("fetched", 0) < HARMONIE_EVERY_H * 3600:
         log("HARMONIE: recent copy, not downloading")
         return prev
     import tarfile
@@ -289,7 +306,10 @@ def harmonie(spots, now, prev_extra):
             if not key:
                 continue
             dec = _tif_bands(tar.extractfile(m).read())
-            by_time.setdefault(t, {})[key] = [_band_at(dec, la, lo) for la, lo in pts]
+            if key == "t":
+                by_time.setdefault(t, {})[key] = [_temp_at(dec, s["lat"], s["lon"]) for s in spots]
+            else:
+                by_time.setdefault(t, {})[key] = [_band_at(dec, la, lo) for la, lo in pts]
     times = sorted(by_time)
     if not times:
         raise RuntimeError("HARMONIE download had no maps")
