@@ -999,7 +999,7 @@ function render() {
   };
   const errs = (S.errors || []).concat(X && X.errors ? X.errors : []);
   $('err').textContent = errs.length ? t('skipped') + errs.join(' · ') : '';
-  const order = S.spots.map((x, i) => i).sort((a, b) => (isMaja(S.spots[b].name) - isMaja(S.spots[a].name)));
+  const order = S.spots.map((x, i) => i).sort((a, b) => showName(S.spots[a].name).localeCompare(showName(S.spots[b].name), 'es'));   // alphabetical
   $('spotSel').innerHTML = order.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(menuName(S.spots[i].name)) + '</option>').join('');
   $('ovSel').innerHTML = order.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(menuName(S.spots[i].name)) + '</option>').join('');   // same spot as the forecast's picker
   $('spotSelName').textContent = showName(S.spots[spot].name);
