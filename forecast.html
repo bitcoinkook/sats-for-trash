@@ -196,6 +196,8 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-camcard .kf-cams { margin: 8px 0 2px; }
 .kook-trash .kf-camcard .kf-cams a { background: #fff; }
 .kook-trash .kf-upd { margin: 0 0 10px; }
+.kook-trash .kf-latest { margin: 0 0 10px; font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.45; color: #333; } .kook-trash .kf-latest[hidden] { display: none; }
+.kook-trash .kf-latest b { color: #111; white-space: nowrap; }
 .kook-trash .kf-rlink { font: inherit; color: var(--brand-blue); background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
 .kook-trash tr.rng td { font-size: 8.5px; letter-spacing: -0.05em; white-space: nowrap; }
 .kook-trash tr.rng td.lab { font-size: inherit; letter-spacing: 0; }
@@ -289,11 +291,11 @@ html, body { background: #ffffff; color: #222; margin: 0; }
     <div class="kook-manifesto-content" id="newEs">
       <div class="kook-hook" style="margin-top:10px;">
         <p>Esto es una previsión al estilo de Windguru o Surf-Forecast, pero solo del norte de Fuerteventura, de momento.</p>
-        <p><strong>Visión general</strong>: cómo está ahora el spot que elijas. Olas, viento y mareas. Si vas con prisa, con eso te vale.</p>
-        <p><strong>Surf report</strong>: lo mismo contado con palabras, para hoy, mañana y el finde.</p>
+        <p><strong>Vista General</strong>: cómo está ahora el spot que elijas. Olas, viento y mareas. Si vas con prisa, con eso te vale.</p>
+        <p><strong>Surf Report</strong>: lo mismo contado con palabras, para hoy, mañana y el finde.</p>
         <p><strong>Previsión</strong>: las dos primeras tablas son las que te recomiendo. En la primera, el viento es del modelo europeo (ECMWF), que suele ser el que más acierta, y las olas son de Météo-France, que separa bien cada swell. La segunda es HARMONIE, de AEMET. Solo llega a 48 horas, pero es mucho más fino y nota mejor las islas.</p>
         <p><strong>Los demás modelos</strong> están detrás de un botón, para comparar. Si todos dicen lo mismo, buena señal. Si cada uno va por su lado, no te fíes mucho.</p>
-        <p><strong>Últimas lecturas</strong>: el viento que miden las estaciones de AEMET y las olas y la marea que miden las boyas y el mareógrafo de Puertos del Estado. Llega con unas horas de retraso, pero es lo que hay de verdad en el agua. Que yo sepa, ninguna otra web lo junta todo con la previsión de esta zona.</p>
+        <p><strong>Últimas Lecturas</strong>: el viento que miden las estaciones de AEMET y las olas y la marea que miden las boyas y el mareógrafo de Puertos del Estado. Llega con unas horas de retraso, pero es lo que hay de verdad en el agua. Que yo sepa, ninguna otra web lo junta todo con la previsión de esta zona.</p>
         <p class="kf-newh"><strong>Y los números:</strong></p>
         <p><strong>Viento</strong>: en nudos. 16/24 es 16 de media con rachas de 24. Diez nudos son unos 18 km/h.</p>
         <p><strong>Mar total</strong>: todas las olas juntas, medidas en mar abierto. Lo que llega a la orilla depende del spot.</p>
@@ -313,10 +315,10 @@ html, body { background: #ffffff; color: #222; margin: 0; }
       <div class="kook-hook" style="margin-top:10px;">
         <p>This is a forecast in the style of Windguru or Surf-Forecast, but only for the north of Fuerteventura, for now.</p>
         <p><strong>Overview</strong>: what the spot you pick is doing right now. Waves, wind and tides. If you're in a hurry, that's all you need.</p>
-        <p><strong>Surf report</strong>: the same thing in words, for today, tomorrow and the weekend.</p>
+        <p><strong>Surf Report</strong>: the same thing in words, for today, tomorrow and the weekend.</p>
         <p><strong>Forecast</strong>: the first two tables are the ones I'd go with. In the first one, the wind comes from the European model (ECMWF), usually the one that gets it right most often, and the waves from Météo-France, which does a good job of splitting up the swells. The second is HARMONIE, from AEMET, the Spanish met office. It only goes 48 hours out, but it's much finer and picks up the islands better.</p>
         <p><strong>The other models</strong> are behind a button, so you can compare. If they all agree, good sign. If they're all over the place, don't trust it too much.</p>
-        <p><strong>Latest readings</strong>: the wind measured by AEMET's stations, and the waves and tide measured by the buoys and the tide gauge of Puertos del Estado, the Spanish ports authority. It comes in a few hours late, but it's what's really happening out there. As far as I know, no other site puts all of it next to the forecast for this area.</p>
+        <p><strong>Latest Readings</strong>: the wind measured by AEMET's stations, and the waves and tide measured by the buoys and the tide gauge of Puertos del Estado, the Spanish ports authority. It comes in a few hours late, but it's what's really happening out there. As far as I know, no other site puts all of it next to the forecast for this area.</p>
         <p class="kf-newh"><strong>And the numbers:</strong></p>
         <p><strong>Wind</strong>: in knots. 16/24 means 16 on average with gusts of 24. Ten knots is about 18 km/h.</p>
         <p><strong>Total sea</strong>: all the waves together, out in open water. What reaches the shore depends on the spot.</p>
@@ -330,15 +332,16 @@ html, body { background: #ffffff; color: #222; margin: 0; }
     </div>
   </div>
 
-  <h2><span>🧭 <span data-lang-es="">Visión general</span><span data-lang-en="">Overview</span></span></h2>
+  <h2><span>🧭 <span data-lang-es="">Vista General</span><span data-lang-en="">Overview</span></span></h2>
+  <p class="kf-latest" id="latest" hidden></p>
   <div class="kf-pick kf-ovpick"><span class="kf-box"><span id="ovSelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="ovSel" aria-label="Spot"></select></span><span class="kook-meta" id="ovMeta"></span></div>
   <p class="kook-meta kf-upd" id="meta">Loading…</p>
   <div class="kf-ov" id="ov"></div>
 
-  <h2><span>📻 Surf report</span></h2>
+  <h2><span>📻 Surf Report</span></h2>
   <div id="report"></div>
 
-  <h2><span>📡 <span data-lang-es="">Últimas lecturas / En directo</span><span data-lang-en="">Latest readings / Live now</span></span>
+  <h2><span>📡 <span data-lang-es="">Últimas Lecturas / En Directo</span><span data-lang-en="">Latest Readings / Live Now</span></span>
     <button class="kf-more" id="liveAll" type="button"></button>
   </h2>
   <p class="kook-meta kf-upd" data-lang-es="">Medido, no previsto. Las estaciones y boyas llegan con 2 a 4 h de retraso. En directo, solo las cámaras.</p>
@@ -382,7 +385,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <div id="notesFull" hidden>
   <p class="kf-note" data-lang-es=""><b>Mar total</b>: todo el oleaje junto (swell principal, swell secundario y mar de viento). No se suman tal cual: se combinan (raíz de la suma de los cuadrados), por eso 2,9 m de swell y 2,5 m de mar de viento dan unos 3,8 m, no 5,4. Todas las alturas son <b>altura significativa (Hs)</b>: la media del tercio de olas más grandes, más o menos lo que aprecia el ojo. La mayoría de las olas miden la mitad de Hs, 1 de cada 7 la supera, y cada pocas horas entra alguna de casi el doble. Son datos de mar abierto: en la orilla cambian con la orientación y el fondo.</p>
   <p class="kf-note" data-lang-es=""><b>Combinado</b>: la media de los modelos. En las olas es la media del mar total, para comparar lo mismo con lo mismo. GFS-Wave también cuenta: a veces confunde el swell con el mar de viento, pero eso no cambia su mar total. Puertos cuenta en la altura pero no en el periodo, porque lo mide de otra forma y sale más corto. Si un modelo separa el swell principal, el secundario y el mar de viento, los tienes justo debajo de su fila.</p>
-  <p class="kf-note" data-lang-es=""><b>Energía</b>: la de una ola con esa altura y ese periodo, por metro de frente (ρg²H²T²/16π), en una escala parecida a la de Surf-Forecast y Windguru. En la visión general y en las tablas es la del swell principal; en Todos los modelos, la de todo el mar junto. <b>Swell principal</b>: va primero el de periodo más largo, salvo que el otro lleve bastante más energía (1,7 veces). Si manda el mar de viento, lo decimos. <b>Periodo</b>: mostramos el de pico, el de las olas que mandan, como Surf-Forecast y Windguru. Météo-France solo da el medio, que sale más corto, así que ahí usamos el pico del ECMWF (o el de GFS si falta). Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite).</p>
+  <p class="kf-note" data-lang-es=""><b>Energía</b>: la de una ola con esa altura y ese periodo, por metro de frente (ρg²H²T²/16π), en una escala parecida a la de Surf-Forecast y Windguru. En la vista general y en las tablas es la del swell principal; en Todos los modelos, la de todo el mar junto. <b>Swell principal</b>: va primero el de periodo más largo, salvo que el otro lleve bastante más energía (1,7 veces). Si manda el mar de viento, lo decimos. <b>Periodo</b>: mostramos el de pico, el de las olas que mandan, como Surf-Forecast y Windguru. Météo-France solo da el medio, que sale más corto, así que ahí usamos el pico del ECMWF (o el de GFS si falta). Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite).</p>
   <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Olas en metros con periodo y energía (kJ). Las flechas indican hacia dónde van el viento y el swell. Modelos: Open-Meteo, Puertos del Estado y AEMET (HARMONIE-AROME y previsión de La Oliva). Fuente de los datos de AEMET: © AEMET. Mareas: tablas oficiales © Instituto Hidrográfico de la Marina. Lecturas: estaciones de AEMET, mareógrafo y boyas de Puertos del Estado.</p>
   <p class="kf-note" data-lang-en=""><b>Total sea</b>: all the waves together (primary swell, secondary swell and wind sea). They don't simply add up: they combine (square root of the sum of squares), so 2.9 m of swell and 2.5 m of wind sea make about 3.8 m, not 5.4. All heights are <b>significant height (Hs)</b>: the average of the highest third of the waves, roughly what the eye sees. Most waves are about half of Hs, 1 in 7 is bigger, and every few hours one of almost double comes through. These are open-water figures: at the shore they change with the coastline and the seabed.</p>
   <p class="kf-note" data-lang-en=""><b>Combined</b>: the average of the models. For waves it's the average of the total sea, so we compare like with like. GFS-Wave counts too: it sometimes mixes up swell and wind sea, but that doesn't change its total sea. Puertos counts for height but not for period, because it measures it differently and it comes out shorter. If a model splits out the primary swell, the secondary swell and the wind sea, you'll find them right below its row.</p>
@@ -405,8 +408,8 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <div class="kf-map" style="margin-top:10px"><iframe id="windyMap" title="Windy" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
     src="https://embed.windy.com/embed2.html?lat=28.70&lon=-13.95&detailLat=28.745&detailLon=-13.94&zoom=9&level=surface&overlay=wind&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=kt&metricTemp=%C2%B0C&radarRange=-1"></iframe></div>
 
-  <h2 data-lang-es="">🤙 Apoya este proyecto</h2>
-  <h2 data-lang-en="">🤙 Support this project</h2>
+  <h2 data-lang-es="">🤙 Apoya Este Proyecto</h2>
+  <h2 data-lang-en="">🤙 Support This Project</h2>
   <div class="kf-support">
     <p data-lang-es="">Si te moló la web puedes mandar <span style="white-space:nowrap">sats⚡ a:</span></p>
     <p data-lang-en="">If you liked the site you can send <span style="white-space:nowrap">sats⚡ to:</span></p>
@@ -1348,8 +1351,8 @@ function renderOverview(S, i, k0, nowS) {
     '<div class="kf-ovcard kf-ovtide">' +
       curve +
       '<div class="kf-ovlist">' + tides + tideSize(nowS) +
-        it('<span style="letter-spacing:-2px">🌅☀️</span>', t('firstLight') + ' / ' + t('sunrise'), hm(sun.dawn) + ' / ' + hm(sun.rise)) +
-        it('<span style="letter-spacing:-2px">🌇🌙</span>', t('sunset') + ' / ' + t('lastLight'), hm(sun.set) + ' / ' + hm(sun.dusk)) +
+        it('🌅', t('firstLight') + ' / <span style="white-space:nowrap">☀️ ' + t('sunrise') + '</span>', hm(sun.dawn) + ' / ' + hm(sun.rise)) +
+        it('🌇', t('sunset') + ' / <span style="white-space:nowrap">🌙 ' + t('lastLight') + '</span>', hm(sun.set) + ' / ' + hm(sun.dusk)) +
       '</div></div>';
   $('report').innerHTML = radioBox(radio, { tom: radioT, we: radioWE }, isNight);
 }
@@ -1457,6 +1460,17 @@ function hourStrip(series, rows, step) {
   return rows.map(strip).join('') + '<div class="kf-hrs">' + slots.map(t0 => '<span>' + fH.format(new Date(t0 * 1000)) + '</span>').join('') + '</div>';
 }
 
+// One line under the Overview title: the newest measured wind and waves (the main station and buoy of Latest readings).
+// One "ago" when both have the same age, else one each. Older than 12 h: left out
+function latestLine(st, buoy, nowS) {
+  const es = currentLang === 'es', last = o => { const p = o && o.series[o.series.length - 1]; return p && nowS - p[0] < 12 * 3600 ? p : null; };
+  const w = last(st), b = last(buoy), when = p => es ? 'hace ' + ago(p[0] * 1000) : ago(p[0] * 1000) + ' ago';
+  const W = w && '<b>' + Math.round(w[1]) + (w[2] != null ? '/' + Math.round(w[2]) : '') + ' kn</b>', B = b && '<b>' + b[1].toFixed(1) + ' m' + (b[2] != null ? ' / ' + Math.round(b[2]) + ' s' : '') + '</b>';
+  const el = $('latest'); el.hidden = !w && !b;
+  el.innerHTML = w && b && when(w) === when(b) ? (es ? 'Última lectura de viento/olas ' : 'Latest wind/wave reading ') + when(w) + ': ' + W + ', ' + B
+    : (es ? 'Última lectura: ' : 'Latest reading: ') + [w && (es ? 'viento ' : 'wind ') + W + ' ' + when(w), b && (es ? 'olas ' : 'waves ') + B + ' ' + when(b)].filter(Boolean).join(', ');
+}
+
 function renderLive(S, i, k0, nowS, L) {
   const sp = S.spots[i];
   const windCard = o => {
@@ -1500,6 +1514,7 @@ function renderLive(S, i, k0, nowS, L) {
   // Defaults: Puerto de Corralejo for wind, the open-ocean Gran Canaria buoy (facing north) for waves
   const mainSt = stations.find(o => /corralejo/i.test(o.name)) || stations[0];
   const mainBuoy = buoys.find(b => /gran canaria/i.test(b.id) && !/palmas/i.test(b.id)) || buoys[0];
+  latestLine(mainSt, mainBuoy, nowS);
   const tg = X && X.tide && X.tide.series && X.tide.series.length ? X.tide : null;
   // Default: main station and main buoy. Show all: every station, then every buoy, then the tide gauge.
   const otherSt = stations.filter(o => o !== mainSt), otherBuoys = buoys.filter(b => b !== mainBuoy);
