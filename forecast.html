@@ -155,6 +155,8 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-big { font-family: var(--font-mono); font-size: 1.9rem; font-weight: 700; color: #111; line-height: 1.05; }
 .kook-trash .kf-big span { font-family: var(--font-sans); font-size: 0.95rem; font-weight: 500; color: #555; }
 .kook-trash .kf-small { font-size: 0.75rem; color: #777; margin-bottom: 4px; }
+.kook-trash .kf-swells .kf-big { white-space: nowrap; } .kook-trash .kf-swells .kf-big.two { font-size: 1.35rem; margin-top: 7px; color: #333; }
+.kook-trash .kf-swells .tot { margin: 7px 0 0; font-size: 0.8rem; } .kook-trash .kf-swells .tot b { font-family: var(--font-mono); color: #333; word-spacing: -0.32em; }
 .kook-trash .kf-row b { font-family: var(--font-mono); color: #111; }
 .kook-trash .kf-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 .kook-trash .kf-dot.sw { background: #0b5c9e; } .kook-trash .kf-dot.no { background: transparent; } .kook-trash .kf-dot.wi { background: #e8590c; }
@@ -386,11 +388,11 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <div id="notesFull" hidden>
   <p class="kf-note" data-lang-es=""><b>Mar total</b>: todo el oleaje junto (swell principal, swell secundario y mar de viento). No se suman tal cual: se combinan (raíz de la suma de los cuadrados), por eso 2,9 m de swell y 2,5 m de mar de viento dan unos 3,8 m, no 5,4. Todas las alturas son <b>altura significativa (Hs)</b>: la media del tercio de olas más grandes, más o menos lo que aprecia el ojo. La mayoría de las olas miden la mitad de Hs, 1 de cada 7 la supera, y cada pocas horas entra alguna de casi el doble. Son datos de mar abierto: en la orilla cambian con la orientación y el fondo.</p>
   <p class="kf-note" data-lang-es=""><b>Combinado</b>: la media de los modelos. En las olas es la media del mar total, para comparar lo mismo con lo mismo. GFS-Wave también cuenta: a veces confunde el swell con el mar de viento, pero eso no cambia su mar total. Puertos cuenta en la altura pero no en el periodo, porque lo mide de otra forma y sale más corto. Si un modelo separa el swell principal, el secundario y el mar de viento, los tienes justo debajo de su fila.</p>
-  <p class="kf-note" data-lang-es=""><b>Energía</b>: la de una ola con esa altura y ese periodo, por metro de frente (ρg²H²T²/16π), en una escala parecida a la de Surf-Forecast y Windguru. Sumamos la de cada swell y la del mar de viento, cada una con su periodo. <b>Periodo</b>: mostramos el de pico, el de las olas que mandan, como Surf-Forecast y Windguru. Météo-France solo da el medio, que sale más corto, así que ahí usamos el pico del ECMWF (o el de GFS si falta). Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite).</p>
+  <p class="kf-note" data-lang-es=""><b>Energía</b>: la de una ola con esa altura y ese periodo, por metro de frente (ρg²H²T²/16π), en una escala parecida a la de Surf-Forecast y Windguru. En la visión general y en las tablas es la del swell principal; en Todos los modelos, la de todo el mar junto. <b>Swell principal</b>: va primero el de periodo más largo, salvo que el otro lleve bastante más energía (1,7 veces). Si manda el mar de viento, lo decimos. <b>Periodo</b>: mostramos el de pico, el de las olas que mandan, como Surf-Forecast y Windguru. Météo-France solo da el medio, que sale más corto, así que ahí usamos el pico del ECMWF (o el de GFS si falta). Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite).</p>
   <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Olas en metros con periodo y energía (kJ). Las flechas indican hacia dónde van el viento y el swell. Modelos: Open-Meteo, Puertos del Estado y AEMET (HARMONIE-AROME y previsión de La Oliva). Fuente de los datos de AEMET: © AEMET. Mareas: tablas oficiales © Instituto Hidrográfico de la Marina. Lecturas: estaciones de AEMET, METAR de aeropuertos, mareógrafo y boyas de Puertos del Estado.</p>
   <p class="kf-note" data-lang-en=""><b>Total sea</b>: all the waves together (primary swell, secondary swell and wind sea). They don't simply add up: they combine (square root of the sum of squares), so 2.9 m of swell and 2.5 m of wind sea make about 3.8 m, not 5.4. All heights are <b>significant height (Hs)</b>: the average of the highest third of the waves, roughly what the eye sees. Most waves are about half of Hs, 1 in 7 is bigger, and every few hours one of almost double comes through. These are open-water figures: at the shore they change with the coastline and the seabed.</p>
   <p class="kf-note" data-lang-en=""><b>Combined</b>: the average of the models. For waves it's the average of the total sea, so we compare like with like. GFS-Wave counts too: it sometimes mixes up swell and wind sea, but that doesn't change its total sea. Puertos counts for height but not for period, because it measures it differently and it comes out shorter. If a model splits out the primary swell, the secondary swell and the wind sea, you'll find them right below its row.</p>
-  <p class="kf-note" data-lang-en=""><b>Energy</b>: what one wave of that height and period carries, per metre of crest (ρg²H²T²/16π), on a scale similar to Surf-Forecast's and Windguru's. We add up each swell and the wind sea, each with its own period. <b>Period</b>: we show the peak one, from the waves that dominate, like Surf-Forecast and Windguru. Météo-France only gives the average, which comes out shorter, so there we use ECMWF's peak (or GFS's if it's missing). Angle: on = onshore, cross = cross-shore, off = offshore (clean for surf, unsafe for kiting).</p>
+  <p class="kf-note" data-lang-en=""><b>Energy</b>: what one wave of that height and period carries, per metre of crest (ρg²H²T²/16π), on a scale similar to Surf-Forecast's and Windguru's. In the overview and the tables it's the main swell's; in All models, the whole sea's. <b>Main swell</b>: the one with the longer period goes first, unless the other carries clearly more energy (1.7 times). If the wind sea is in charge, we say so. <b>Period</b>: we show the peak one, from the waves that dominate, like Surf-Forecast and Windguru. Météo-France only gives the average, which comes out shorter, so there we use ECMWF's peak (or GFS's if it's missing). Angle: on = onshore, cross = cross-shore, off = offshore (clean for surf, unsafe for kiting).</p>
   <p class="kf-note" data-lang-en="">Wind in knots (big) with gusts (small). Waves in metres with period and energy (kJ). Arrows show where wind and swell are going. Models: Open-Meteo, Puertos del Estado and AEMET (HARMONIE-AROME and the La Oliva forecast). AEMET data source: © AEMET. Tides: official tables © Instituto Hidrográfico de la Marina. Readings: AEMET stations, airport METARs, Puertos del Estado tide gauge and buoys.</p>
   <p class="kf-note" data-lang-es=""><button type="button" class="kf-rlink" data-notes="0">Ver menos</button></p>
   <p class="kf-note" data-lang-en=""><button type="button" class="kf-rlink" data-notes="0">Show less</button></p>
@@ -475,7 +477,7 @@ const TXT = {
         hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Waves · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', vsMid: 'vs mid-tide', rising: 'rising', falling: 'falling', measured: 'Measured', expected: 'Forecast', windGust: 'Wind/Gust', coef: 'Coef.', springs: 'spring tides', neaps: 'neap tides', midTides: 'medium tides', growing: 'growing until', shrinking: 'shrinking until', biggestToday: 'at their biggest today', smallestToday: 'at their smallest today', buoy: 'Buoy', waves: 'waves', windWord: 'wind', locale: 'en-GB',
         showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', nowWord: 'Now', waveWord: 'Total sea · significant height', swellWord: 'Primary swell', swell2Word: 'Secondary swell', windSeaWord: 'Wind sea', energy: 'Energy', feels: 'feels like', maxW: 'Max', minW: 'Min', pressure: 'Pressure', clouds: 'clouds', presTrend: ['falling fast', 'falling', 'steady', 'rising'], perDay: '/day',
         air: 'Air', sea: 'Sea', firstLight: 'First light', sunrise: 'Sunrise', sunset: 'Sunset', lastLight: 'Last light', high: 'High', low: 'Low', nextTides: 'Next tides',
-        rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Total sea (m)', hmTitle: '⭐ Recommended · HARMONIE 2.5 km', hLow: 'Wind low (kn)', hHigh: 'Wind high (kn)', hGust: 'Gusts up to (kn)', hTemp: 'Temp. (°C ±1)', hCloud: 'Clouds (% ±5)', hRain: 'Rain (mm/h)', showModels: 'Show all models', hideModels: 'Hide the other models', rCloudH: 'High clouds (%)', rCloudM: 'Mid clouds (%)', rCloudL: 'Low clouds (%)', rRain: 'Rain (mm)', rStorm: 'Lightning', localSep: 'Local · AEMET', rSw1: 'Primary swell', rSw2: 'Secondary swell', rWsea: 'Wind sea', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
+        rWind: 'Wind (kn)', rGust: 'Gusts (kn)', rWdir: 'Wind direction', rWave: 'Total sea (m)', rPerM: 'Main period (s)', rVdirM: 'Main direction', rEnM: 'Main energy (kJ)', mainSwell: 'Main swell', secondSwell: 'Second swell', totalSea: 'Total sea', hmTitle: '⭐ Recommended · HARMONIE 2.5 km', hLow: 'Wind low (kn)', hHigh: 'Wind high (kn)', hGust: 'Gusts up to (kn)', hTemp: 'Temp. (°C ±1)', hCloud: 'Clouds (% ±5)', hRain: 'Rain (mm/h)', showModels: 'Show all models', hideModels: 'Hide the other models', rCloudH: 'High clouds (%)', rCloudM: 'Mid clouds (%)', rCloudL: 'Low clouds (%)', rRain: 'Rain (mm)', rStorm: 'Lightning', localSep: 'Local · AEMET', rSw1: 'Primary swell', rSw2: 'Secondary swell', rWsea: 'Wind sea', rPer: 'Wave period (s)', rVdir: 'Wave direction', rEn: 'Energy (kJ)', rTemp: 'Temperature (°C)',
         mainTitle: '⭐ Recommended · ECMWF 9 km + MFWAM', gfsTitle: 'GFS · wind GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', ec9Title: 'ECMWF · IFS 9 km · WAM 9 km', noModel: 'Model not available right now.', more: 'Continue reading ›', less: 'Show less', readTom: "Read tomorrow's forecast ›", teaseTom: "Here's tomorrow's forecast", readWe: 'Weekend forecast ›', listen: '🔊 Listen', stop: '⏹ Stop', backToday: 'Today ›', windW: 'Wind', airSea: 'Air / Sea', maxMin: 'Max / Min', noGfs: 'GFS not available right now.', fromModel: 'ECMWF 9 km + MFWAM',
         speed: ['calm', 'light', 'gentle', 'moderate', 'fresh', 'strong', 'very strong'],
         rel: { on: 'onshore', 'x-on': 'cross-onshore', cross: 'cross-shore', 'x-off': 'cross-offshore', off: 'offshore' } },
@@ -485,7 +487,7 @@ const TXT = {
         hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Olas · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', vsMid: 'sobre marea media', rising: 'subiendo', falling: 'bajando', measured: 'Medido', expected: 'Previsto', windGust: 'Viento/Racha', coef: 'Coef.', springs: 'mareas vivas', neaps: 'mareas muertas', midTides: 'mareas medias', growing: 'crecen hasta el', shrinking: 'bajan hasta el', biggestToday: 'hoy en su máximo', smallestToday: 'hoy en su mínimo', buoy: 'Boya', waves: 'olas', windWord: 'viento', locale: 'es-ES',
         showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', nowWord: 'Ahora', waveWord: 'Mar total · altura significativa', swellWord: 'Swell principal', swell2Word: 'Swell secundario', windSeaWord: 'Mar de viento', energy: 'Energía', feels: 'sensación', maxW: 'Máx', minW: 'Mín', pressure: 'Presión', clouds: 'nubes', presTrend: ['bajando rápido', 'bajando', 'estable', 'subiendo'], perDay: '/día',
         air: 'Aire', sea: 'Agua', firstLight: 'Primera luz', sunrise: 'Amanecer', sunset: 'Atardecer', lastLight: 'Última luz', high: 'Pleamar', low: 'Bajamar', nextTides: 'Próximas mareas',
-        rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Mar total (m)', hmTitle: '⭐ Recomendado · HARMONIE 2,5 km', hLow: 'Viento mín (kn)', hHigh: 'Viento máx (kn)', hGust: 'Rachas hasta (kn)', hTemp: 'Temp. (°C ±1)', hCloud: 'Nubes (% ±5)', hRain: 'Lluvia (mm/h)', showModels: 'Ver todos los modelos', hideModels: 'Ocultar los demás modelos', rCloudH: 'Nubes altas (%)', rCloudM: 'Nubes medias (%)', rCloudL: 'Nubes bajas (%)', rRain: 'Lluvia (mm)', rStorm: 'Tormenta', localSep: 'Local · AEMET', rSw1: 'Swell principal', rSw2: 'Swell secundario', rWsea: 'Mar de viento', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
+        rWind: 'Viento (kn)', rGust: 'Rachas (kn)', rWdir: 'Dirección viento', rWave: 'Mar total (m)', rPerM: 'Periodo ppal. (s)', rVdirM: 'Dirección ppal.', rEnM: 'Energía ppal. (kJ)', mainSwell: 'Swell principal', secondSwell: 'Segundo swell', totalSea: 'Mar total', hmTitle: '⭐ Recomendado · HARMONIE 2,5 km', hLow: 'Viento mín (kn)', hHigh: 'Viento máx (kn)', hGust: 'Rachas hasta (kn)', hTemp: 'Temp. (°C ±1)', hCloud: 'Nubes (% ±5)', hRain: 'Lluvia (mm/h)', showModels: 'Ver todos los modelos', hideModels: 'Ocultar los demás modelos', rCloudH: 'Nubes altas (%)', rCloudM: 'Nubes medias (%)', rCloudL: 'Nubes bajas (%)', rRain: 'Lluvia (mm)', rStorm: 'Tormenta', localSep: 'Local · AEMET', rSw1: 'Swell principal', rSw2: 'Swell secundario', rWsea: 'Mar de viento', rPer: 'Periodo (s)', rVdir: 'Dirección ola', rEn: 'Energía (kJ)', rTemp: 'Temperatura (°C)',
         mainTitle: '⭐ Recomendado · ECMWF 9 km + MFWAM', gfsTitle: 'GFS · viento GFS 13 km · GFS-Wave 16 km', mfTitle: 'Météo-France 11 km · MFWAM 8 km', ecTitle: 'ECMWF · IFS 25 km · WAM 25 km', ec9Title: 'ECMWF · IFS 9 km · WAM 9 km', noModel: 'Modelo no disponible ahora mismo.', more: 'Seguir leyendo ›', less: 'Ver menos', readTom: 'Leer la previ de mañana ›', teaseTom: 'Aquí va la previ de mañana', readWe: 'Leer la del finde ›', listen: '🔊 Escuchar', stop: '⏹ Parar', backToday: 'Hoy ›', windW: 'Viento', airSea: 'Aire / Agua', maxMin: 'Máx / Mín', noGfs: 'GFS no disponible ahora mismo.', fromModel: 'ECMWF 9 km + MFWAM',
         speed: ['calma', 'flojo', 'suave', 'moderado', 'fresco', 'fuerte', 'muy fuerte'],
         rel: { on: 'de mar a tierra', 'x-on': 'cruzado a tierra', cross: 'cruzado', 'x-off': 'cruzado a mar', off: 'de tierra a mar' } }
@@ -561,20 +563,51 @@ function peakAt(S, i, k) {
   const p = S.wavePeak && S.wavePeak[i] ? S.wavePeak[i][k] : null, g = S.wave.ncep_gfswave016;
   return p != null ? p : g && g[i] && g[i][4] && g[i][4][k] != null ? g[i][4][k] : null;
 }
-// Show the peak period, like Surf-Forecast and Windguru: Meteo-France and ECMWF's wave models come with the average one
-function usePeak(S) {
-  ['meteofrance_wave', 'ecmwf_wam', 'ecmwf_wam025'].forEach(m => (S.wave[m] || []).forEach((A, i) => {
-    const mf = m === 'meteofrance_wave';
-    [4, 1].forEach(j => {   // total sea, then the primary swell (for ECMWF, the total again)
-      if (A[j]) A[j] = A[j].map((v, k) => { const p = peakAt(S, i, k); return v != null && p != null && p > v && (!(mf && j === 1) || p <= 1.5 * v) ? Math.round(p) : v; });
+// Which swell goes first (agreed with Bob, 23 Dec 2026): the one with the longer period, unless the other has clearly more energy (1.67 times;
+// energy = height2 x period2, so both count). To avoid jumping back and forth, the one already in front stays until the other clearly wins.
+function sortSwells(A, pk) {
+  const n = Math.max(...[0, 9, 6].map(j => A[j] ? A[j].length : 0)), get = (j, k) => A[j] && A[j][k] != null ? A[j][k] : null;
+  const e = q => q && q.h != null && q.p != null ? q.h * q.h * q.p * q.p : 0;
+  const out = [0, 1, 2, 6, 7, 8, 9, 10, 11].reduce((o, j) => (o[j] = [], o), {}); A.main = [];
+  let front = null, sea = false;   // the first swell of the hour before; was the wind sea in charge?
+  for (let k = 0; k < n; k++) {
+    const P = [0, 9, 6].map(j => ({ h: get(j, k), p: get(j + 1, k), d: get(j + 2, k) }));
+    const peak = pk ? pk(k) : null;   // models that only give average periods: the peak goes to the part it belongs to
+    if (peak != null && !P.some(q => e(q) && Math.abs(q.p - peak) <= 0.1 * peak)) {
+      const f = P.filter(q => e(q) && peak > q.p && peak <= 1.5 * q.p).sort((a, b) => e(b) - e(a))[0];
+      if (f) f.p = Math.round(peak);
+    }
+    let [a, b, w] = P;
+    if (e(w) && w.p >= 10 && e(w) > Math.max(e(a), e(b))) { b = e(a) >= e(b) ? a : b; a = w; w = { h: null, p: null, d: null }; }   // GFS-Wave calls swell "wind sea" at times: 10 s or more isn't
+    if (e(a) && e(b)) {
+      const long = a.p >= b.p ? a : b, short = long === a ? b : a, x = e(short) / e(long);
+      const near = q => front && Math.abs(q.p - front.p) <= 0.25 * front.p;
+      const lim = near(long) && !near(short) ? 2.1 : near(short) && !near(long) ? 1.35 : 1.67;
+      if (short.p < long.p) { a = x > lim ? short : long; b = a === long ? short : long; } else if (e(b) > e(a)) [a, b] = [b, a];
+    } else if (e(b)) [a, b] = [b, a];
+    front = e(a) ? a : front;
+    sea = e(w) > 0 && e(w) > (sea ? 1.35 : 1.67) * e(a);   // the wind sea leads only when it clearly has more energy than the first swell
+    [[0, a], [9, b], [6, w]].forEach(([j, q]) => { out[j].push(q.h); out[j + 1].push(q.p); out[j + 2].push(q.d); });
+    const m = sea ? w : a; A.main.push(e(m) ? { h: m.h, p: m.p, d: m.d, sea } : null);
+  }
+  Object.keys(out).forEach(j => { if (A[j] || out[j].some(v => v != null)) A[j] = out[j]; });
+  return A;
+}
+// Get every wave model ready: peak period for the total sea (Meteo-France and ECMWF come with the average one) and the swells in order
+function readyWaves(S) {
+  ['meteofrance_wave', 'ecmwf_wam', 'ecmwf_wam025', 'ncep_gfswave016'].forEach(m => (S.wave[m] || []).forEach((A, i) => {
+    const gfs = m === 'ncep_gfswave016', split = gfs || m === 'meteofrance_wave';
+    if (!gfs) (split ? [4] : [4, 1]).forEach(j => {
+      if (A[j]) A[j] = A[j].map((v, k) => { const p = peakAt(S, i, k); return v != null && p != null && p > v ? Math.round(p) : v; });
     });
+    if (split) sortSwells(A, gfs ? null : k => peakAt(S, i, k));
   }));
 }
 function seaEnergy(S, m, A, i, k) {
   const at = j => A[j] && A[j][k] != null ? A[j][k] : null;
   const H = at(3), T = at(4), pk = peakAt(S, i, k);
   if (/^ecmwf_wam/.test(m)) return energy(H != null ? H : at(0), pk != null ? Math.max(pk, T || 0) : T != null ? T : at(1));   // only the total sea
-  const avg = m === 'meteofrance_wave' || m === 'puertos';
+  const avg = !A.main && (m === 'meteofrance_wave' || m === 'puertos');   // once sorted, the peak is already in
   let h2 = 0, e = 0;
   [[0, 1], [9, 10], [6, 7]].forEach(([a, b], n) => {
     const h = at(a); let p = at(b); if (h == null || (p == null && n < 2)) return;
@@ -657,6 +690,11 @@ function surfMean(hrs) {
   const av = k => { const v = g.map(h => h[k]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
   const o = {}; ['ws', 'wg', 'sh', 'sper', 's2h', 's2p', 'wsh', 'wsp', 'th'].forEach(k => o[k] = av(k));
   ['wd', 'sdir', 's2d'].forEach(k => o[k] = meanDir(g.map(h => h[k])));
+  [['sh', 'sper', 'sdir'], ['s2h', 's2p', 's2d']].forEach(([H, P, Q]) => {   // if the first swell changes during the day, talk about the one that is there longest
+    const ps = g.map(h => h[P]).filter(v => v != null).sort((a, b) => a - b); if (!ps.length) return;
+    const mid = ps[Math.floor(ps.length / 2)], same = g.filter(h => h[P] != null && Math.abs(h[P] - mid) <= 0.25 * mid), mean = k => { const v = same.map(h => h[k]).filter(x => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+    o[H] = mean(H); o[P] = mean(P); o[Q] = meanDir(same.map(h => h[Q]));
+  });
   ['ws', 'wg'].forEach(k => { if (o[k] != null) o[k] = Math.round(o[k]); });
   o.facing = g[0].facing;
   o.rel = angle(o.facing, o.wd);
@@ -1066,9 +1104,10 @@ function render() {
     }
     if (wv_) {
       m += numRow(t('rWave') + age(vm), wv_[0], SW, v => v.toFixed(1), 2.5);
-      m += numRow(t('rPer'), wv_[1], PS, v => Math.round(v), 18);
-      m += dirRow(t('rVdir'), wv_[2]);
-      m += numRow(t('rEn'), wv_[0].map((h, k) => h == null ? null : seaEnergy(S, vm, V_, spot, k)), ES, fEn, 2000).replace('<tr class="g">', '<tr class="g en">');
+      const mn = V_.main && V_.main.some(Boolean) ? V_.main : null, M_ = f => mn.map(q => q ? f(q) : null);   // period, direction and energy of the main swell
+      m += numRow(t(mn ? 'rPerM' : 'rPer'), mn ? M_(q => q.p) : wv_[1], PS, v => Math.round(v), 18);
+      m += dirRow(t(mn ? 'rVdirM' : 'rVdir'), mn ? M_(q => q.d) : wv_[2]);
+      m += numRow(t(mn ? 'rEnM' : 'rEn'), mn ? M_(q => energy(q.h, q.p)) : wv_[0].map((h, k) => h == null ? null : seaEnergy(S, vm, V_, spot, k)), ES, fEn, 2000).replace('<tr class="g">', '<tr class="g en">');
       if (comps && hasTotal && !/\(total\)$/.test(L[vm] || '')) {
         m += compRow(t('rSw1'), V_[0], V_[1], V_[2]);
         m += compRow(t('rSw2'), V_[9], V_[10], V_[11]);
@@ -1175,7 +1214,7 @@ function render() {
   const xi = X && X.wave && X.spotNames ? X.spotNames.indexOf(sp.name) : -1;
   if (xi >= 0) {
     const pos = new Map(X.wave.times.map((x, i) => [x, i]));
-    waveRows.push(waveRow('Puertos', '', 'puertos', X.wave.spots[xi].map(sr => S.times.map(x => pos.has(x) ? sr[pos.get(x)] : null)), true));
+    waveRows.push(waveRow('Puertos', '', 'puertos', sortSwells(X.wave.spots[xi].map(sr => S.times.map(x => pos.has(x) ? sr[pos.get(x)] : null)), k => peakAt(S, spot, k)), true));
   }
   waveRows.forEach(row => {
     const a = row.a, A = row.parts;
@@ -1288,17 +1327,23 @@ function renderOverview(S, i, k0, nowS) {
   const weDays = weOffs.map(off => dayO(off, WEN[wdOf(off)])).filter(Boolean);
   const radioWE = weDays.length ? weekendText(radio[0].split('🤙')[0] + '🤙', weDays) : null;
   const isNight = nowS * 1000 > sun.dusk;
+  // top of the card: the two parts of the sea that count most, side by side with their energy, and the total sea below
+  const mq = gV && gV.main ? gV.main[k0] : null, sw1 = sh != null && sper != null ? { h: sh, p: sper, d: sdir } : null, sw2 = s2h != null && s2p != null && s2h >= 0.3 ? { h: s2h, p: s2p, d: s2d } : null;
+  const top = mq ? (mq.sea ? [mq, sw1] : [sw1, sw2]).filter(q => q && q.h >= 0.05) : [];
+  const line = (q, n) => '<div class="kf-big' + (n ? ' two' : '') + '">' + q.h.toFixed(1) + '<span> m · ' + Math.round(q.p) + ' s' + (q.d != null ? ' · ' + compass(q.d) : '') + '</span></div>' +
+    '<div class="kf-small">' + (n ? '' : '<span class="kf-dot sw"></span>') + t(q.sea ? 'windSeaWord' : n && !mq.sea ? 'secondSwell' : 'mainSwell') + ' · ' + fEn(energy(q.h, q.p)) + ' kJ</div>';
+  const seaTop = top.length ? top.map(line).join('') + (th != null ? '<div class="kf-small tot">' + t('totalSea') + ' <b>' + th.toFixed(1) + ' m</b></div>' : '')
+    : th != null ? '<div class="kf-big">' + th.toFixed(1) + '<span> m</span>' + (tp != null ? '<span> · ' + Math.round(tp) + ' s</span>' : '') + '</div><div class="kf-small">' + t('waveWord') + (en != null ? '<br>' + t('energy') + ' ' + fEn(en) + ' kJ' : '') + '</div>' : '';
   const it = (ico, label, val, sub) => val ? '<div class="i">' + ico + '</div><div class="l">' + label + '</div><div class="v">' + val + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') : '';
   const hp = (h, p, d) => h == null ? '' : h.toFixed(1) + ' m' + (p != null ? ' · ' + Math.round(p) + ' s' : '') + (d != null ? ' · ' + compass(d) : '');
   const dot = c => '<span class="kf-dot ' + c + '"></span>';
   $('ov').innerHTML =
-    '<div class="kf-ovcard kf-ovmain"><div class="kf-ovtop">' + compassSVG(sp.facing, sdir != null ? sdir : (wv ? wv[2][k0] : null), wd) +
-      '<div>' + (th != null ? '<div class="kf-big">' + th.toFixed(1) + '<span> m</span>' + (tp != null ? '<span> · ' + Math.round(tp) + ' s</span>' : '') + '</div><div class="kf-small">' + t('waveWord') + (en != null ? '<br>' + t('energy') + ' ' + fEn(en) + ' kJ' : '') + '</div>' : '') + '</div></div>' +
+    '<div class="kf-ovcard kf-ovmain"><div class="kf-ovtop">' + compassSVG(sp.facing, mq ? mq.d : sdir != null ? sdir : (wv ? wv[2][k0] : null), wd) +
+      '<div class="kf-swells">' + seaTop + '</div></div>' +
       '<div class="kf-ovlist">' +
-        it(dot('sw') + '🌊', t('swellWord'), hp(sh, sper, sdir)) +
         (ws != null ? it(dot('wi') + '💨', wg != null ? t('windGust') : t('windW'), ws + (wg != null ? '/' + wg : '') + ' kn · ' + compass(wd), speedWord(ws) + (rel ? ', ' + t('rel')[rel[0]] : '')) : '') +
-        (s2h != null && s2h >= 0.3 ? it('<span style="letter-spacing:-2px">🥈🌊</span>', t('swell2Word'), hp(s2h, s2p, s2d)) : '') +
-        (wsh != null && wsh >= 0.2 ? it('<span style="letter-spacing:-2px">🌬️🌊</span>', t('windSeaWord'), hp(wsh, wsp, wsd)) : '') +
+        (sw2 && !top.includes(sw2) ? it('<span style="letter-spacing:-2px">🥈🌊</span>', t('swell2Word'), hp(s2h, s2p, s2d)) : '') +
+        (wsh != null && wsh >= 0.2 && !(top.length && mq.sea) ? it('<span style="letter-spacing:-2px">🌬️🌊</span>', t('windSeaWord'), hp(wsh, wsp, wsd)) : '') +
         it('<span style="letter-spacing:-2px">🌡️🌊</span>', t('airSea'), (air != null ? Math.round(air) + '°' : '–') + ' / ' + (sst != null ? Math.round(sst) + '°C' : '–')) +
         (tmax != null ? it('<span style="letter-spacing:-2px">🌡️🏖️</span>', t('maxMin'), Math.round(tmax) + '° / ' + Math.round(tmin) + '°', feels != null ? t('feels') + ' ' + Math.round(feels) + '°C' : '') : '') +
         (sk ? it(sk[0], sk[1], cloud != null ? t('clouds') + ' ' + Math.round(cloud) + '%' : '') : '') +
@@ -1529,7 +1574,7 @@ render();
 fetch(DATA_URL + '?' + Date.now())
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
   .then(j => {
-    D = j; X = j.extra || null; if (!j.snap) msg = 'nodata'; else usePeak(j.snap);
+    D = j; X = j.extra || null; if (!j.snap) msg = 'nodata'; else readyWaves(j.snap);
     try { render(); } catch (e) { console.error(e); }
     if (!j.snap) return;
     const ready = () => { if (!omReady) { omReady = true; render(); } };
@@ -1631,7 +1676,7 @@ async function liveModels(S0) {
   });
   const pkR = res[WIND_M.length + WAVE_M.length];
   if (pkR.status === 'fulfilled') { const pp = pkR.value.map(p => seriesOf(p.hourly, 'wave_peak_period', times)); if (anyData(pp)) S.wavePeak = pp; }
-  usePeak(S);
+  readyWaves(S);
   const wx = res[res.length - 2];   // GFS sky, clouds, feels-like, pressure; today's max/min
   if (wx.status === 'fulfilled') {
     S.wx = { h: wx.value.map(p => ['cloud_cover', 'weather_code', 'apparent_temperature', 'pressure_msl', 'cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high', 'precipitation'].map(v => seriesOf(p.hourly, v, times))),
