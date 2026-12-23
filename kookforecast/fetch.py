@@ -634,7 +634,11 @@ def log_wave_forecasts(now):
     """What each wave model says at the buoys, to compare later with what the buoys measured (buoys.csv).
     Only the log is written: nothing here reaches the page."""
     due = log_due(now)
-    if not due or last_logged_run("wave_forecasts.csv") >= due.timestamp():
+    if not due:
+        return
+    done = {o["model"] for o in read_csv(os.path.join(DATA, "log", "wave_forecasts.csv")) if from_iso(o["run_utc"]) >= due.timestamp()}
+    todo = [m for m in WAVE_MODELS if m not in done]   # a model that didn't answer (ECMWF often times out) is asked again in the next two hourly runs
+    if not todo:
         return
     buoys = {}   # latest known position of each buoy
     for o in read_csv(os.path.join(DATA, "log", "buoys.csv")):
@@ -648,7 +652,7 @@ def log_wave_forecasts(now):
     base_params = dict(om_points(list(buoys.values())), timeformat="unixtime", forecast_days=LOG_MAX_LEAD // 24 + 1)
     rows = []
     url, no_peak = "https://marine-api.open-meteo.com/v1/marine", [n for n in names if n != "wave_peak_period"]
-    for m in WAVE_MODELS:
+    for m in todo:
         try:
             arr = om_get(url, dict(base_params, models=m, hourly=",".join(no_peak)))
         except OMLimit:
