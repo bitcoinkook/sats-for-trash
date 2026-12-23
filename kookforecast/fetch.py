@@ -584,7 +584,9 @@ def _open_meteo(spots, stations, times, out, at_stations):
         except Exception as e:
             errors.append(f"wind {m}: {short(e)}")
     wave_vars = ["swell_wave_height", "swell_wave_period", "swell_wave_direction",
-                 "wave_height", "wave_period", "wave_direction", "wind_wave_height"]
+                 "wave_height", "wave_period", "wave_direction", "wind_wave_height",
+                 "wind_wave_period", "wind_wave_direction",
+                 "secondary_swell_wave_height", "secondary_swell_wave_period", "secondary_swell_wave_direction"]   # same order as the page
     for m in WAVE_MODELS:
         try:
             arr = om_get("https://marine-api.open-meteo.com/v1/marine", dict(common, **om_points(wave_pts), models=m,
@@ -601,7 +603,7 @@ def _open_meteo(spots, stations, times, out, at_stations):
             if total:
                 out.setdefault("labels", {})[m] = WAVE_MODELS[m] + " (total)"
             out["waveModels"].append(m)
-            out["wave"][m] = [[[r0(v) if k in (1, 2, 4, 5) else r(v) for v in s] for k, s in enumerate(a)] for a in per]
+            out["wave"][m] = [[[r0(v) if k in (1, 2, 4, 5, 7, 8, 10, 11) else r(v) for v in s] for k, s in enumerate(a)] for a in per]
         except OMLimit:
             raise
         except Exception as e:
