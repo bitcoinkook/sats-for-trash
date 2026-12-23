@@ -249,7 +249,15 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-box { position: relative; display: inline-flex; align-items: center; gap: 6px; flex: none; height: 28px; padding: 0 10px; border-radius: 999px; background: var(--brand-blue); color: #fff; font: 600 13.5px/1.35 var(--font-sans); white-space: nowrap; }
 .kook-trash .kf-box svg { width: 10px; height: 7px; flex: none; }
 .kook-trash .kf-box select { position: absolute; left: 0; top: -7px; width: 100%; height: 44px; margin: 0; opacity: 0; font-size: 16px; cursor: pointer; }
-.kook-trash .kf-box:focus-within { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
+.kook-trash .kf-box { cursor: pointer; -webkit-tap-highlight-color: transparent; user-select: none; } .kook-trash .kf-box select { pointer-events: none; }
+/* our own list for the pickers: Android's can't be made smaller */
+.kook-trash .kf-menu { position: fixed; inset: 0; z-index: 50; background: rgba(10,20,30,.45); display: flex; align-items: center; justify-content: center; padding: 8px; touch-action: none; }
+.kook-trash .kf-menu > div { background: #fff; border-radius: 12px; overflow-y: auto; max-height: 100%; min-width: min(240px, 100%); max-width: 100%; padding: 6px 0; box-shadow: 0 8px 30px rgba(0,0,0,.3); touch-action: pan-y; overscroll-behavior: contain; }
+.kook-trash .kf-menu button { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; height: var(--rh, 34px); padding: 0 16px; border: 0; border-top: 1px solid #eef2f5; background: none; color: #222; font: 500 14px/1.1 var(--font-sans); text-align: left; white-space: nowrap; cursor: pointer; }
+.kook-trash .kf-menu button:first-child { border-top: 0; }
+.kook-trash .kf-menu button[aria-selected=true] { background: var(--brand-blue-soft); color: var(--brand-blue); font-weight: 700; } .kook-trash .kf-menu button[aria-selected=true]::after { content: '✓'; }
+.kook-trash .kf-menu button:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: -2px; }
+.kook-trash .kf-box:focus-within, .kook-trash .kf-box:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
 .kook-trash .kf-ovpick { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 0 0 8px; }
 .kook-trash td.w { height: 62px; }
 .kook-trash .c small.en { display: block; font-size: 9.5px; opacity: .8; }
@@ -345,7 +353,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   </div>
 
   <h2><span>🧭 <span data-lang-es="">Vista General</span><span data-lang-en="">Overview</span></span></h2>
-  <div class="kf-pick kf-ovpick"><span class="kf-box"><span id="ovSelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="ovSel" aria-label="Spot"></select></span><span class="kf-box"><span id="daySelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="daySel" aria-label="Day"></select></span></div>
+  <div class="kf-pick kf-ovpick"><span class="kf-box"><span id="ovSelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="ovSel" aria-label="Spot"></select></span><span class="kf-box"><span id="daySelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="daySel" aria-label="Day"></select></span><span class="kf-box"><span id="timeSelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="timeSel" aria-label="Time"></select></span></div>
   <p class="kf-latest" id="latest" hidden></p>
   <p class="kook-meta kf-upd" id="meta">Loading…</p>
   <div class="kf-ov" id="ov"></div>
@@ -506,7 +514,7 @@ const t = k => TXT[currentLang][k];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let ovDay = 0, moreOpen = false, radioSpoken = '', speaking = false, radioMode = '', omReady = false, D = null, X = null, spot = 0, spotName = 'Majanicho', step = 3, msg = 'loading', msgExtra = '', liveAll = false, labelsOpen = false, labelsOpen2 = false;
+let ovDay = 0, ovHour = 0, moreOpen = false, radioSpoken = '', speaking = false, radioMode = '', omReady = false, D = null, X = null, spot = 0, spotName = 'Majanicho', step = 3, msg = 'loading', msgExtra = '', liveAll = false, labelsOpen = false, labelsOpen2 = false;
 try { spotName = localStorage.getItem('kf_spotname') || 'Majanicho'; step = +localStorage.getItem('kf_step') || 3;
       labelsOpen = localStorage.getItem('kf_labels') === '1'; labelsOpen2 = localStorage.getItem('kf_labels2') === '1'; } catch (e) {}
 
@@ -1009,7 +1017,6 @@ function render() {
   const sp = S.spots[spot], nowS = Date.now() / 1000;
   const k0 = S.times.findIndex(x => x <= nowS && nowS < x + 3600);
 
-  renderDayPicker(S);
   renderOverview(S, spot, k0, nowS);
   renderLive(S, spot, k0, nowS, L);
 
@@ -1261,22 +1268,34 @@ function render() {
 // Recommended pair for the overview, the report and the first table: wind ECMWF 9 km, waves Météo-France MFWAM
 const bestWind = S => ['ecmwf_ifs', 'ecmwf_ifs025', 'gfs_seamless'].find(m => S.wind[m]) || 'ecmwf_ifs';
 const bestWave = S => ['meteofrance_wave', 'ncep_gfswave016'].find(m => S.wave[m] && !/\(total\)$/.test((S.labels || {})[m] || '')) || 'meteofrance_wave';
-// The day picker: 0 = today (right now), else the midnight of the chosen day, shown at 10:00
-const DAY_H = 10;
-const ovDays = S => {   // the days after today that have waves and wind at 10:00
-  const m0 = localMidnight(Date.now()) / 1000, W = S.wind[bestWind(S)], V = S.wave[bestWave(S)], out = [];
-  for (let off = 1; off <= 7; off++) {
-    const mid = localMidnight((m0 + off * 86400 + 12 * 3600) * 1000) / 1000, k = S.times.indexOf(mid + DAY_H * 3600);
-    if (k >= 0 && W && V && W[spot][0][k] != null && (V[spot][3][k] != null || V[spot][0][k] != null)) out.push({ off, mid, k });
+// The day and time pickers. ovDay: 0 = today, else the midnight of the chosen day. ovHour: 0 = nothing chosen (today: right now; other days: 10:00)
+const DAY_H = 10, HOURS = [8, 10, 12, 14, 16, 18, 20];
+const ovDays = S => {   // today and the 7 days after it: { off, mid, slots: [{ h, k }] }, only the hours still to come that have waves and wind
+  const now = Date.now() / 1000, m0 = localMidnight(now * 1000) / 1000, W = S.wind[bestWind(S)], V = S.wave[bestWave(S)], out = [];
+  for (let off = 0; off <= 7; off++) {
+    const mid = localMidnight((m0 + off * 86400 + 12 * 3600) * 1000) / 1000;
+    const slots = HOURS.map(h => ({ h, k: S.times.findIndex(x => x > now && x >= mid && x < mid + 24 * 3600 && hourOf(x) === h) }))
+      .filter(({ k }) => k >= 0 && W && V && W[spot][0][k] != null && (V[spot][3][k] != null || V[spot][0][k] != null));
+    if (!off || slots.length) out.push({ off, mid, slots });
   }
   return out;
 };
-function renderDayPicker(S) {
-  const days = ovDays(S), es = currentLang === 'es', now = es ? 'Hoy' : 'Today';
-  const name = d => { const x = new Date((d.mid + 12 * 3600) * 1000), w = x.toLocaleDateString(es ? 'es-ES' : 'en-GB', { weekday: 'short', timeZone: TZ }).slice(0, 3); return w[0].toUpperCase() + w.slice(1) + ' ' + x.toLocaleDateString('en-GB', { day: 'numeric', timeZone: TZ }); };
-  const cur = days.find(d => d.mid === ovDay);
-  $('daySel').innerHTML = '<option value="0">' + now + '</option>' + days.map(d => '<option value="' + d.mid + '"' + (d === cur ? ' selected' : '') + '>' + name(d) + '</option>').join('');
-  $('daySelName').textContent = cur ? name(cur) : now;
+const ovChoice = S => {   // what the two pickers point to: { days, day, slot }; no slot = right now
+  const days = ovDays(S), day = days.find(d => d.off && d.mid === ovDay) || days[0];
+  const slot = day.slots.find(x => x.h === ovHour) || (day.off ? day.slots.find(x => x.h === DAY_H) || day.slots[0] : null);
+  return { days, day, slot };
+};
+function renderPickers(S) {
+  const { days, day, slot } = ovChoice(S), es = currentLang === 'es', now = es ? 'Ahora' : 'Now', hh = h => String(h).padStart(2, '0') + ':00';
+  const name = d => { if (!d.off) return es ? 'Hoy' : 'Today'; const x = new Date((d.mid + 12 * 3600) * 1000), w = x.toLocaleDateString(es ? 'es-ES' : 'en-GB', { weekday: 'short', timeZone: TZ }).slice(0, 3); return w[0].toUpperCase() + w.slice(1) + ' ' + x.toLocaleDateString('en-GB', { day: 'numeric', timeZone: TZ }); };
+  const fill = (id, list, label) => {   // redrawn only when something changed, so an open list doesn't close
+    const h = list.map(([v, txt, on]) => '<option value="' + v + '"' + (on ? ' selected' : '') + '>' + txt + '</option>').join('');
+    if ($(id).dataset.h !== h) { $(id).innerHTML = h; $(id).dataset.h = h; }
+    $(id).value = String(list.find(x => x[2])[0]); $(id + 'Name').textContent = label;
+  };
+  const long = d => { if (!d.off) return name(d); const x = new Date((d.mid + 12 * 3600) * 1000), w = x.toLocaleDateString(es ? 'es-ES' : 'en-GB', { weekday: 'long', timeZone: TZ }); return w[0].toUpperCase() + w.slice(1) + ' ' + x.toLocaleDateString('en-GB', { day: 'numeric', timeZone: TZ }); };   // whole names in the open list
+  fill('daySel', days.map(d => [d.off ? d.mid : 0, long(d), d === day]), name(day));
+  fill('timeSel', (day.off ? [] : [[0, now, !slot]]).concat(day.slots.map(x => [x.h, hh(x.h), x === slot])), slot ? hh(slot.h) : now);
 }
 // The models really on show in the overview and the first table: the name follows them when one is missing and another takes over
 const SHORT_M = { ecmwf_ifs: 'ECMWF 9 km', ecmwf_ifs025: 'ECMWF 25 km', gfs_seamless: 'GFS 13 km', meteofrance_wave: 'MFWAM', ncep_gfswave016: 'GFS-Wave' };
@@ -1287,11 +1306,12 @@ function updatedLines(S) {
   $('meta').textContent = upd(P.length ? Math.min(...P.map(m => (S.asof || {})[m] || S.generated)) : S.generated) + (P.length ? ' · ' + pairName(S) : '');
   $('fcMeta').textContent = upd(S.generated) + ' · ' + S.windModels.length + ' ' + t('wm') + ' · ' + S.waveModels.length + ' ' + t('vm');
 }
-function renderOverview(S, i, k0, nowS) {   // the overview for now and the report; then, if another day is chosen, the overview for that day
-  const day = omReady && ovDay ? ovDays(S).find(d => d.mid === ovDay) : null;
+function renderOverview(S, i, k0, nowS) {   // the overview for now and the report; then, if another day or time is chosen, the overview for it
+  const { day, slot } = omReady ? ovChoice(S) : {};
+  renderPickers(S);
   updatedLines(S);
   drawOverview(S, i, k0, nowS, null);
-  if (day) drawOverview(S, i, day.k, S.times[day.k], day);
+  if (slot) drawOverview(S, i, slot.k, S.times[slot.k], day);
 }
 function drawOverview(S, i, k0, nowS, day) {
   const sp = S.spots[i];
@@ -1317,7 +1337,7 @@ function drawOverview(S, i, k0, nowS, day) {
   let tides = '', curve = '';
   const tf = tideOf(S, i);
   if (tf) {
-    curve = tideDay(tf.t, tf.v, nowS, sun, !day);
+    curve = tideDay(tf.t, tf.v, nowS, sun, true);
     const d0 = localMidnight(nowS * 1000) / 1000;
     let turns = tideTurns(tf.t, tf.v, d0, d0 + 24 * 3600);
     if (turns.length > 3) {   // keep 3: drop a night-time one, a past one first
@@ -1329,8 +1349,8 @@ function drawOverview(S, i, k0, nowS, day) {
     const lv = tideNow(tf.t, tf.v, nowS), nxt = tideTurns(tf.t, tf.v, nowS, nowS + 14 * 3600)[0];
     const li = (ico, l, v, cls) => ['i', 'l', 'v'].map((c, n) => '<div class="' + c + (cls ? ' ' + cls : '') + '">' + [ico, l, v][n] + '</div>').join('');
     const row = (x, cls) => li(x.high ? '🔼' : '🔽', x.high ? t('high') : t('low'), hm(x.t * 1000) + ' · ' + tideM(x.v, 1) + ' m', cls);
-    const nowRow = lv == null || day ? '' : li('📍', t('nowWord'), hm(nowS * 1000) + ' · ' + tideM(lv, 1) + ' m' + (nxt ? ' ' + (nxt.high ? '↑' : '↓') : ''), 'now');
-    tides = turns.filter(x => x.t < nowS).map(x => row(x, day ? '' : 'past')).join('') + nowRow + turns.filter(x => x.t >= nowS).map(x => row(x)).join('');
+    const nowRow = lv == null ? '' : li('📍', day ? t('tide').split(' ·')[0] : t('nowWord'), hm(nowS * 1000) + ' · ' + tideM(lv, 1) + ' m' + (nxt ? ' ' + (nxt.high ? '↑' : '↓') : ''), 'now');
+    tides = turns.filter(x => x.t < nowS).map(x => row(x, x.t * 1000 < Date.now() ? 'past' : '')).join('') + nowRow + turns.filter(x => x.t >= nowS).map(x => row(x)).join('');
   }
   const sk = sky(code);
   const turnsNext = tf ? tideTurns(tf.t, tf.v, nowS, nowS + 14 * 3600).slice(0, 2) : [];
@@ -1624,6 +1644,34 @@ setInterval(() => {
   window.scrollBy(0, $(id).getBoundingClientRect().top - top);   // the picker stays under the finger
 }));
 $('daySel').addEventListener('change', e => { ovDay = +e.target.value; const n = e.target.selectedIndex; tally('day-' + n, n ? 'Day: ' + n + ' ahead' : 'Day: today'); if (D && D.snap) render(); });
+// Our own list for the pickers. The <select> stays underneath, holding the options and the value
+function openMenu(box) {
+  const sel = box.querySelector('select'), opts = [...sel.options]; if (!opts.length || document.querySelector('.kf-menu')) return;
+  const m = document.createElement('div'), p = document.createElement('div');
+  m.className = 'kf-menu'; p.setAttribute('role', 'listbox'); p.setAttribute('aria-label', sel.getAttribute('aria-label'));
+  p.style.setProperty('--rh', Math.max(28, Math.min(38, Math.floor((window.innerHeight - 30) / opts.length))) + 'px');   // all of them on one screen
+  const close = () => { m.remove(); document.removeEventListener('keydown', key); box.focus({ preventScroll: true }); };
+  const key = e => {
+    if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); close(); return; }
+    const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return;
+    e.preventDefault(); const b = [...p.children], i = b.indexOf(document.activeElement); b[(i + d + b.length) % b.length].focus();
+  };
+  opts.forEach(o => {
+    const b = document.createElement('button'), v = o.value; b.type = 'button'; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', o.selected); b.textContent = o.textContent;
+    b.addEventListener('click', () => { const was = sel.value; close(); sel.value = v; if (sel.value !== v) sel.value = was; else if (v !== was) sel.dispatchEvent(new Event('change')); });
+    p.appendChild(b);
+  });
+  m.addEventListener('click', e => { if (e.target === m) close(); });
+  m.appendChild(p); document.querySelector('.kook-trash').appendChild(m); document.addEventListener('keydown', key);
+  const on = p.querySelector('[aria-selected=true]'); if (on) { on.focus({ preventScroll: true }); on.scrollIntoView({ block: 'nearest' }); }
+}
+document.querySelectorAll('.kf-box').forEach(box => {
+  const sel = box.querySelector('select'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
+  box.tabIndex = 0; box.setAttribute('role', 'button'); box.setAttribute('aria-haspopup', 'listbox');
+  box.addEventListener('click', () => openMenu(box));
+  box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); openMenu(box); } });
+});
+$('timeSel').addEventListener('change', e => { ovHour = +e.target.value; tally('time-' + (ovHour || 'now'), 'Time: ' + (ovHour ? ovHour + ':00' : 'now')); if (D && D.snap) render(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('.kf-tog button'); if (!b) return;
   step = +b.dataset.s; try { localStorage.setItem('kf_step', step); } catch (x) {}
