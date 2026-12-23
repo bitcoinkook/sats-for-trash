@@ -106,7 +106,6 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-spark { display: flex; gap: 2px; }
 .kook-trash .kf-spark i { flex: 1; height: 22px; border-radius: 3px; font-style: normal; font-family: var(--font-mono); font-size: 10px; display: flex; align-items: center; justify-content: center; }
 .kook-trash .kf-spark i.gap { background: transparent; color: #b8c2c9; }
-.kook-trash .kf-coef { font-size: 0.8rem; color: #444; }
 .kook-trash .kf-hrs { display: flex; gap: 2px; margin-top: 2px; }
 .kook-trash .kf-hrs span { flex: 1; text-align: center; font-family: var(--font-mono); font-size: 9px; color: #8a959c; }
 
@@ -149,7 +148,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 /* Overview */
 .kook-trash .kf-ov { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
 .kook-trash .kf-ovcard { background: var(--brand-blue-soft); border-left: 4px solid var(--brand-blue); border-radius: 0 4px 4px 0; padding: 12px 14px; display: flex; gap: 12px; align-items: center; font-family: var(--font-sans); font-size: 0.85rem; line-height: 1.45; color: #333; }
-.kook-trash .kf-ovtide { flex-direction: column; align-items: stretch; gap: 6px; }
+.kook-trash .kf-ovtide { flex-direction: column; align-items: stretch; gap: 10px; }
 .kook-trash .kf-compass { width: 120px; height: 120px; flex: none; }
 .kook-trash .kf-ovtext { display: grid; gap: 4px; }
 .kook-trash .kf-big { font-family: var(--font-mono); font-size: 1.9rem; font-weight: 700; color: #111; line-height: 1.05; }
@@ -162,10 +161,6 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-dot.sw { background: #0b5c9e; } .kook-trash .kf-dot.no { background: transparent; } .kook-trash .kf-dot.wi { background: #e8590c; }
 .kook-trash .kf-tidehead { font-size: 0.75rem; color: #777; }
 .kook-trash .kf-tidesvg { width: 100%; height: 60px; display: block; }
-.kook-trash .kf-mini { border-collapse: collapse; font-size: 0.8rem; width: 100%; }
-.kook-trash .kf-mini td { height: auto; min-width: 0; padding: 2px 6px 2px 0; text-align: left; font-weight: 500; }
-.kook-trash .kf-mini td.m { font-family: var(--font-mono); color: #111; }
-.kook-trash .kf-sun { border-top: 1px solid #e3ecf3; margin-top: 4px; }
 /* Live: show all */
 .kook-trash .kf-more { font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; border: 1px solid #ddd; background: #fff; color: #444; border-radius: 999px; padding: 4px 12px; min-height: 32px; cursor: pointer; }
 /* Forecast */
@@ -181,14 +176,15 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-ovmain { flex-direction: column; align-items: stretch; gap: 10px; }
 .kook-trash .kf-ovtop { display: flex; align-items: center; gap: 14px; }
 .kook-trash .kf-ovtop .kf-compass { width: 104px; height: 104px; }
-.kook-trash .kf-ovlist { display: grid; grid-template-columns: 34px 1fr auto; column-gap: 6px; row-gap: 5px; align-items: baseline; border-top: 1px solid #dfe9f2; padding-top: 10px; }
+.kook-trash .kf-ovlist { font-size: 0.82rem; display: grid; grid-template-columns: 34px 1fr auto; column-gap: 6px; row-gap: 5px; align-items: baseline; border-top: 1px solid #dfe9f2; padding-top: 10px; }
 .kook-trash .kf-ovlist .i { white-space: nowrap; }
+.kook-trash .kf-ovlist div.past { color: #9aa5ad; } .kook-trash .kf-ovlist div.now { color: var(--brand-blue); font-weight: 700; }
+/* side by side (tablet, desktop): both cards the same height; the tide chart takes the space that is left */
+.kook-trash .kf-tidewrap { display: flex; flex-direction: column; flex: 1 0 auto; } .kook-trash .kf-tidebox { flex: 1 0 70px; }
 .kook-trash .kf-ovlist .i .kf-dot { width: 7px; height: 7px; margin-right: 2px; vertical-align: 1px; }
 .kook-trash .kf-ovlist .l { color: #444; }
 .kook-trash .kf-ovlist .v { font-family: var(--font-mono); font-weight: 700; color: #111; white-space: nowrap; text-align: right; word-spacing: -0.32em; }
 .kook-trash .kf-ovlist .s { grid-column: 2 / -1; margin-top: -4px; font-size: 0.75rem; color: #777; }
-.kook-trash .kf-grid { table-layout: fixed; }
-.kook-trash .kf-grid td { white-space: nowrap; overflow: hidden; }
 .kook-trash .kf-rmore { font-size: 0.78rem; min-height: 32px; padding: 4px 12px; font-family: var(--font-sans); }
 .kook-trash .kf-bar small { display: block; }
 .kook-trash .kf-bar > span:not(.kf-tog) { flex: 1; text-align: left; min-width: 0; }
@@ -252,15 +248,13 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-cams a:hover { border-color: var(--brand-blue); }
 .kook-trash .kf-cams { flex-wrap: nowrap; }
 .kook-trash .kf-cams a { flex: 1 1 0; justify-content: center; white-space: nowrap; padding: 9px 8px; }
-.kook-trash .kf-mini tr.past td { color: #9aa5ad; }
 .kook-trash .kf-support { background: var(--brand-blue-soft); border-left: 4px solid var(--brand-blue); border-radius: 0 4px 4px 0; padding: 20px 24px; margin: 28px 0 8px; text-align: center; }
 .kook-trash .kf-support p { margin: 0 0 0.6em; }
 .kook-trash .kf-support .addr { font-family: var(--font-mono); font-size: 1.1em; font-weight: bold; margin: 10px 0 16px; word-break: break-all; }
 .kook-trash .kf-support .addr a { color: var(--brand-blue); text-decoration: none; border-bottom: 1px dotted var(--brand-blue); }
 .kook-trash .kf-support .qr { display: inline-block; padding: 12px; background: #fff; border-radius: 8px; }
 .kook-trash .kf-support .qr svg { display: block; width: 200px; height: 200px; max-width: 100%; }
-.kook-trash .kf-mini tr.now td { color: #0b5c9e; font-weight: 700; }
-.kook-trash .kf-tidesvg { height: 70px; }
+.kook-trash .kf-tidesvg { position: absolute; inset: 0; height: 100%; }
 .kook-trash .kf-tidebox { position: relative; line-height: 0; }
 .kook-trash .kf-tidedot { position: absolute; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: #e8590c; border: 2px solid #fff; box-sizing: border-box; z-index: 1; }
 .kook-trash .kf-ticks { position: relative; height: 16px; font-family: var(--font-mono); font-size: 10px; color: #8a959c; }
@@ -389,11 +383,11 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <p class="kf-note" data-lang-es=""><b>Mar total</b>: todo el oleaje junto (swell principal, swell secundario y mar de viento). No se suman tal cual: se combinan (raíz de la suma de los cuadrados), por eso 2,9 m de swell y 2,5 m de mar de viento dan unos 3,8 m, no 5,4. Todas las alturas son <b>altura significativa (Hs)</b>: la media del tercio de olas más grandes, más o menos lo que aprecia el ojo. La mayoría de las olas miden la mitad de Hs, 1 de cada 7 la supera, y cada pocas horas entra alguna de casi el doble. Son datos de mar abierto: en la orilla cambian con la orientación y el fondo.</p>
   <p class="kf-note" data-lang-es=""><b>Combinado</b>: la media de los modelos. En las olas es la media del mar total, para comparar lo mismo con lo mismo. GFS-Wave también cuenta: a veces confunde el swell con el mar de viento, pero eso no cambia su mar total. Puertos cuenta en la altura pero no en el periodo, porque lo mide de otra forma y sale más corto. Si un modelo separa el swell principal, el secundario y el mar de viento, los tienes justo debajo de su fila.</p>
   <p class="kf-note" data-lang-es=""><b>Energía</b>: la de una ola con esa altura y ese periodo, por metro de frente (ρg²H²T²/16π), en una escala parecida a la de Surf-Forecast y Windguru. En la visión general y en las tablas es la del swell principal; en Todos los modelos, la de todo el mar junto. <b>Swell principal</b>: va primero el de periodo más largo, salvo que el otro lleve bastante más energía (1,7 veces). Si manda el mar de viento, lo decimos. <b>Periodo</b>: mostramos el de pico, el de las olas que mandan, como Surf-Forecast y Windguru. Météo-France solo da el medio, que sale más corto, así que ahí usamos el pico del ECMWF (o el de GFS si falta). Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite).</p>
-  <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Olas en metros con periodo y energía (kJ). Las flechas indican hacia dónde van el viento y el swell. Modelos: Open-Meteo, Puertos del Estado y AEMET (HARMONIE-AROME y previsión de La Oliva). Fuente de los datos de AEMET: © AEMET. Mareas: tablas oficiales © Instituto Hidrográfico de la Marina. Lecturas: estaciones de AEMET, METAR de aeropuertos, mareógrafo y boyas de Puertos del Estado.</p>
+  <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Olas en metros con periodo y energía (kJ). Las flechas indican hacia dónde van el viento y el swell. Modelos: Open-Meteo, Puertos del Estado y AEMET (HARMONIE-AROME y previsión de La Oliva). Fuente de los datos de AEMET: © AEMET. Mareas: tablas oficiales © Instituto Hidrográfico de la Marina. Lecturas: estaciones de AEMET, mareógrafo y boyas de Puertos del Estado.</p>
   <p class="kf-note" data-lang-en=""><b>Total sea</b>: all the waves together (primary swell, secondary swell and wind sea). They don't simply add up: they combine (square root of the sum of squares), so 2.9 m of swell and 2.5 m of wind sea make about 3.8 m, not 5.4. All heights are <b>significant height (Hs)</b>: the average of the highest third of the waves, roughly what the eye sees. Most waves are about half of Hs, 1 in 7 is bigger, and every few hours one of almost double comes through. These are open-water figures: at the shore they change with the coastline and the seabed.</p>
   <p class="kf-note" data-lang-en=""><b>Combined</b>: the average of the models. For waves it's the average of the total sea, so we compare like with like. GFS-Wave counts too: it sometimes mixes up swell and wind sea, but that doesn't change its total sea. Puertos counts for height but not for period, because it measures it differently and it comes out shorter. If a model splits out the primary swell, the secondary swell and the wind sea, you'll find them right below its row.</p>
   <p class="kf-note" data-lang-en=""><b>Energy</b>: what one wave of that height and period carries, per metre of crest (ρg²H²T²/16π), on a scale similar to Surf-Forecast's and Windguru's. In the overview and the tables it's the main swell's; in All models, the whole sea's. <b>Main swell</b>: the one with the longer period goes first, unless the other carries clearly more energy (1.7 times). If the wind sea is in charge, we say so. <b>Period</b>: we show the peak one, from the waves that dominate, like Surf-Forecast and Windguru. Météo-France only gives the average, which comes out shorter, so there we use ECMWF's peak (or GFS's if it's missing). Angle: on = onshore, cross = cross-shore, off = offshore (clean for surf, unsafe for kiting).</p>
-  <p class="kf-note" data-lang-en="">Wind in knots (big) with gusts (small). Waves in metres with period and energy (kJ). Arrows show where wind and swell are going. Models: Open-Meteo, Puertos del Estado and AEMET (HARMONIE-AROME and the La Oliva forecast). AEMET data source: © AEMET. Tides: official tables © Instituto Hidrográfico de la Marina. Readings: AEMET stations, airport METARs, Puertos del Estado tide gauge and buoys.</p>
+  <p class="kf-note" data-lang-en="">Wind in knots (big) with gusts (small). Waves in metres with period and energy (kJ). Arrows show where wind and swell are going. Models: Open-Meteo, Puertos del Estado and AEMET (HARMONIE-AROME and the La Oliva forecast). AEMET data source: © AEMET. Tides: official tables © Instituto Hidrográfico de la Marina. Readings: AEMET stations, Puertos del Estado tide gauge and buoys.</p>
   <p class="kf-note" data-lang-es=""><button type="button" class="kf-rlink" data-notes="0">Ver menos</button></p>
   <p class="kf-note" data-lang-en=""><button type="button" class="kf-rlink" data-notes="0">Show less</button></p>
   </div>
@@ -876,12 +870,13 @@ function tideSize(nowS) {
     if (R[k][1] === Math.max(...w) || R[k][1] === Math.min(...w)) e = k;
   }
   const u = new Date(nowS * 1000), c = o.coef && o.coef[u.toISOString().slice(0, 10)], cf = c && c[u.getUTCHours() < 12 ? 0 : 1];
-  const out = [cf != null ? '<b>' + t('coef') + ' ' + cf + '</b>' : '', t(R[n][1] >= o.spring ? 'springs' : R[n][1] <= o.neap ? 'neaps' : 'midTides')];
+  const out = [];
   if (e >= 0) {
     const top = R[e][1] >= R[Math.max(0, e - 3)][1];
     out.push(fDK.format(new Date(R[e][0] * 1000)) === fDK.format(u) ? t(top ? 'biggestToday' : 'smallestToday') : t(top ? 'growing' : 'shrinking') + ' ' + esc(fDay(R[e][0])));
   }
-  return '<div class="kf-coef">🌙 ' + out.filter(Boolean).join(' · ') + '</div>';
+  const name = t(R[n][1] >= o.spring ? 'springs' : R[n][1] <= o.neap ? 'neaps' : 'midTides');
+  return '<div class="i">🌙</div><div class="l">' + name.charAt(0).toUpperCase() + name.slice(1) + '</div><div class="v">' + (cf != null ? t('coef') + ' ' + cf : '') + '</div>' + (out.length ? '<div class="s">' + out[0] + '</div>' : '');
 }
 // Highs and lows from the hourly modelled tide (refined between hours with a parabola)
 function tideTurns(times, v, fromT, toT) {
@@ -955,7 +950,7 @@ function tideDay(times, v, nowS, sun) {
   const dot = lv == null ? '' : '<span class="kf-tidedot" style="left:' + (nx / W * 100).toFixed(2) + '%;top:' + (Y_(lv) / H * 100).toFixed(2) + '%"></span>';
   let ticks = '';
   for (let h = 3; h <= 24; h += 3) ticks += '<span style="left:' + ((h - 3) / 21 * 100).toFixed(2) + '%">' + String(h % 24).padStart(2, '0') + '</span>';
-  return '<div><div class="kf-tidebox">' + dot + '<svg viewBox="0 0 ' + W + ' ' + H + '" class="kf-tidesvg" preserveAspectRatio="none">' + night +
+  return '<div class="kf-tidewrap"><div class="kf-tidebox">' + dot + '<svg viewBox="0 0 ' + W + ' ' + H + '" class="kf-tidesvg" preserveAspectRatio="none">' + night +
     '<clipPath id="kfDay"><rect x="0" y="0" width="' + W + '" height="' + H + '"/></clipPath><g clip-path="url(#kfDay)">' +
     '<path d="' + line + ' L' + W + ' ' + H + ' L0 ' + H + ' Z" fill="#9fd0a8" fill-opacity=".75"/><path d="' + line + '" fill="none" stroke="#2f8a43" stroke-width="2" vector-effect="non-scaling-stroke"/></g>' +
     '<line x1="' + nx.toFixed(1) + '" y1="0" x2="' + nx.toFixed(1) + '" y2="' + H + '" stroke="#0b5c9e" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>' +
@@ -1289,8 +1284,9 @@ function renderOverview(S, i, k0, nowS) {
       turns = turns.filter(x => x !== drop);
     }
     const lv = tideNow(tf.t, tf.v, nowS), nxt = tideTurns(tf.t, tf.v, nowS, nowS + 14 * 3600)[0];
-    const row = (x, cls) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + (x.high ? '🔼 ' + t('high') : '🔽 ' + t('low')) + '</td><td class="m">' + hm(x.t * 1000) + '</td><td class="m" colspan="2">' + tideM(x.v, 1) + ' m</td></tr>';
-    const nowRow = lv == null ? '' : '<tr class="now"><td>📍 ' + t('nowWord') + '</td><td class="m">' + hm(nowS * 1000) + '</td><td class="m" colspan="2">' + tideM(lv, 1) + ' m ' + (nxt ? (nxt.high ? '↑' : '↓') : '') + '</td></tr>';
+    const li = (ico, l, v, cls) => ['i', 'l', 'v'].map((c, n) => '<div class="' + c + (cls ? ' ' + cls : '') + '">' + [ico, l, v][n] + '</div>').join('');
+    const row = (x, cls) => li(x.high ? '🔼' : '🔽', x.high ? t('high') : t('low'), hm(x.t * 1000) + ' · ' + tideM(x.v, 1) + ' m', cls);
+    const nowRow = lv == null ? '' : li('📍', t('nowWord'), hm(nowS * 1000) + ' · ' + tideM(lv, 1) + ' m' + (nxt ? ' ' + (nxt.high ? '↑' : '↓') : ''), 'now');
     tides = turns.filter(x => x.t < nowS).map(x => row(x, 'past')).join('') + nowRow + turns.filter(x => x.t >= nowS).map(x => row(x)).join('');
   }
   const sk = sky(code);
@@ -1351,11 +1347,10 @@ function renderOverview(S, i, k0, nowS) {
       '</div></div>' +
     '<div class="kf-ovcard kf-ovtide">' +
       curve +
-      (tides ? '<table class="kf-mini kf-grid"><colgroup><col style="width:34%"><col style="width:16%"><col style="width:34%"><col style="width:16%"></colgroup>' + tides + '</table>' : '') + tideSize(nowS) +
-      '<table class="kf-mini kf-grid kf-sun"><colgroup><col style="width:34%"><col style="width:16%"><col style="width:34%"><col style="width:16%"></colgroup>' +
-        '<tr><td>🌅 ' + t('firstLight') + '</td><td class="m">' + hm(sun.dawn) + '</td><td>☀️ ' + t('sunrise') + '</td><td class="m">' + hm(sun.rise) + '</td></tr>' +
-        '<tr><td>🌇 ' + t('sunset') + '</td><td class="m">' + hm(sun.set) + '</td><td>🌙 ' + t('lastLight') + '</td><td class="m">' + hm(sun.dusk) + '</td></tr>' +
-      '</table></div>';
+      '<div class="kf-ovlist">' + tides + tideSize(nowS) +
+        it('<span style="letter-spacing:-2px">🌅☀️</span>', t('firstLight') + ' / ' + t('sunrise'), hm(sun.dawn) + ' / ' + hm(sun.rise)) +
+        it('<span style="letter-spacing:-2px">🌇🌙</span>', t('sunset') + ' / ' + t('lastLight'), hm(sun.set) + ' / ' + hm(sun.dusk)) +
+      '</div></div>';
   $('report').innerHTML = radioBox(radio, { tom: radioT, we: radioWE }, isNight);
 }
 
@@ -1498,21 +1493,22 @@ function renderLive(S, i, k0, nowS, L) {
       '<div class="now">' + trend + '<b>' + tideM(last[1] - zero, 2) + '</b><span>m ' + t('measured').toLowerCase() + (lastFc != null ? ' · ' + t('expected').toLowerCase() + ' ' + tideM(lastFc, 2) : '') + '</span></div>' +
       hourStrip(rows, [box(1), box(2)]) + '</div>';
   };
-  const stations = (D.obs || []).filter(o => o.series.length && isFinite(o.lat)).map(o => Object.assign({ km: dist(sp, o) }, o)).sort((a, b) => a.km - b.km);
+  // Not shown (Bob, 23 Dec 2026), only logged: the airports' METAR (AEMET has a station at both) and C258K, inland by La Oliva, with much less wind than the coast
+  const stations = (D.obs || []).filter(o => o.src !== 'METAR' && o.id !== 'C258K' && o.series.length && isFinite(o.lat)).map(o => Object.assign({ km: dist(sp, o) }, o)).sort((a, b) => a.km - b.km);
   const buoys = (X && X.buoys || []).filter(b => b.series && b.series.length && b.series[b.series.length - 1][1] != null)
     .map(b => Object.assign({ km: dist(sp, b) }, b)).sort((a, b) => a.km - b.km);
   // Defaults: Puerto de Corralejo for wind, the open-ocean Gran Canaria buoy (facing north) for waves
   const mainSt = stations.find(o => /corralejo/i.test(o.name)) || stations[0];
   const mainBuoy = buoys.find(b => /gran canaria/i.test(b.id) && !/palmas/i.test(b.id)) || buoys[0];
   const tg = X && X.tide && X.tide.series && X.tide.series.length ? X.tide : null;
-  // Default: main station, main buoy, tide gauge. Show all: every station, then every buoy, then the tide gauge.
+  // Default: main station and main buoy. Show all: every station, then every buoy, then the tide gauge.
   const otherSt = stations.filter(o => o !== mainSt), otherBuoys = buoys.filter(b => b !== mainBuoy);
-  const rest = otherSt.concat(otherBuoys);
+  const rest = otherSt.concat(otherBuoys, tg ? [tg] : []);
   let html = mainSt ? windCard(mainSt) : '<div class="kf-st"><div class="top"><span>' + esc(t('noLive')) + '</span></div></div>';
   if (liveAll) html += otherSt.map(o => windCard(o)).join('');
   if (mainBuoy) html += buoyCard(mainBuoy);
   if (liveAll) html += otherBuoys.map(buoyCard).join('');
-  if (tg) html += tideCard(tg);
+  if (liveAll && tg) html += tideCard(tg);
   $('live').innerHTML = html;
   const btn = $('liveAll');
   btn.hidden = !rest.length;
