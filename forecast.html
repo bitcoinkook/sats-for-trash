@@ -1601,6 +1601,9 @@ function renderLive(S, i, k0, nowS, L) {
   btn.textContent = liveAll ? t('showLess') : t('showAll').replace('{n}', rest.length);
   btn.setAttribute('aria-expanded', liveAll);
 }
+// Visit counter (GoatCounter, no cookies): which buttons people use. If it's blocked or not loaded, nothing happens
+const tally = (path, title) => { try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch (x) {} };
+['Es', 'En'].forEach(l => { const b = $('btn' + l); if (b) b.addEventListener('click', () => tally('lang-' + l.toLowerCase(), 'Language: ' + l.toUpperCase())); });
 window.kfRender = render;
 setInterval(() => {
   const S = D && D.snap; if (!S) return;
@@ -1615,11 +1618,12 @@ setInterval(() => {
   if (speaking) { speechSynthesis.cancel(); speaking = false; }
   const top = $(id).getBoundingClientRect().top;
   spotName = D.snap.spots[+e.target.value].name; try { localStorage.setItem('kf_spotname', spotName); } catch (x) {}
+  tally('spot-' + showName(spotName).toLowerCase().replace(/\s+/g, '-'), 'Spot: ' + showName(spotName));
   render();   // sets the spot
   loadSpot();
   window.scrollBy(0, $(id).getBoundingClientRect().top - top);   // the picker stays under the finger
 }));
-$('daySel').addEventListener('change', e => { ovDay = +e.target.value; if (D && D.snap) render(); });
+$('daySel').addEventListener('change', e => { ovDay = +e.target.value; const n = e.target.selectedIndex; tally('day-' + n, n ? 'Day: ' + n + ' ahead' : 'Day: today'); if (D && D.snap) render(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('.kf-tog button'); if (!b) return;
   step = +b.dataset.s; try { localStorage.setItem('kf_step', step); } catch (x) {}
@@ -1631,7 +1635,7 @@ document.addEventListener('click', e => {   // notes under the tables: first wor
   $('notesFull').hidden = !open; $('notesShort').hidden = open;
   if (!open) $('notesShort').scrollIntoView({ block: 'center' });
 });
-$('moreBtn').addEventListener('click', () => { moreOpen = !moreOpen; render(); });
+$('moreBtn').addEventListener('click', () => { moreOpen = !moreOpen; if (moreOpen) tally('all-models', 'All models opened'); render(); });
 $('liveAll').addEventListener('click', () => { liveAll = !liveAll; render(); });
 $('report').addEventListener('click', e => {
   if (e.target.closest('[data-v]')) {   // read the open report aloud with the phone's own voice
@@ -1640,10 +1644,10 @@ $('report').addEventListener('click', e => {
     u.lang = currentLang === 'es' ? 'es-ES' : 'en-GB';
     if (currentLang !== 'es') u.text = u.text.replace(/ coma /g, '.');
     u.onend = u.onerror = () => { speaking = false; render(); };
-    speechSynthesis.cancel(); speechSynthesis.speak(u); speaking = true; render(); return;
+    speechSynthesis.cancel(); speechSynthesis.speak(u); speaking = true; tally('report-listen', 'Report: listen'); render(); return;
   }
   const b = e.target.closest('[data-r]');
-  if (b) { if (speaking) { speechSynthesis.cancel(); speaking = false; } radioMode = b.dataset.r; render(); }
+  if (b) { if (speaking) { speechSynthesis.cancel(); speaking = false; } radioMode = b.dataset.r; if (radioMode) tally('report-' + radioMode, 'Report: ' + { now: 'today', tom: 'tomorrow', we: 'weekend' }[radioMode]); render(); }
 });
 $('labBtn2').addEventListener('click', () => {
   labelsOpen2 = !labelsOpen2; try { localStorage.setItem('kf_labels2', labelsOpen2 ? '1' : '0'); } catch (x) {}
@@ -1816,5 +1820,6 @@ async function liveModels(S0, sp) {   // fresh models for spot sp; the other spo
 }
 }
 </script>
+<script data-goatcounter="https://kookforecast.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
