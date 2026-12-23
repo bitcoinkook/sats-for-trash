@@ -557,7 +557,9 @@ function meanDir(ds) {
 
 // ---------- small helpers
 const isMaja = n => /^maja(nicho)?$/i.test(String(n).trim());
-const showName = n => isMaja(n) ? 'Majanicho' : n;
+const showName = n => isMaja(n) ? 'Majanicho' : String(n).replace(/(^|\s)(\p{L})/gu, (m, a, b) => a + b.toUpperCase());   // every word with a capital
+const TAGS = [['☠️Only Locals☠️', ['bristol', 'caleta outside', 'bunker', 'la derecha']], ['🤙Kook Friendly🤙', ['generoso', 'punta elena', 'punta blanca', 'cotillo playa']]];
+const menuName = n => { const g = TAGS.find(x => x[1].includes(String(n).trim().toLowerCase())); return showName(n) + (g ? ' ' + g[0] : ''); };   // only in the open list
 const TIDE_S = [[0.2,'#f0c987'],[1,'#e6dfa8'],[1.8,'#9ed8b0'],[2.8,'#4fb477']];   // tide: sand at low, green at high
 const PS = [[5,'#fdf3f3'],[9,'#fbdcdc'],[12,'#f7c0c0'],[15,'#ef8f8f'],[18,'#e65c5c'],[21,'#cc2e2e']];
 const ES = [[0,'#f4f8fb'],[200,'#d6ebff'],[500,'#a8d0ff'],[1000,'#78b0ff'],[2000,'#5a8cff'],[4000,'#8a5cff'],[8000,'#c945d6']];
@@ -998,8 +1000,8 @@ function render() {
   const errs = (S.errors || []).concat(X && X.errors ? X.errors : []);
   $('err').textContent = errs.length ? t('skipped') + errs.join(' · ') : '';
   const order = S.spots.map((x, i) => i).sort((a, b) => (isMaja(S.spots[b].name) - isMaja(S.spots[a].name)));
-  $('spotSel').innerHTML = order.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(showName(S.spots[i].name)) + '</option>').join('');
-  $('ovSel').innerHTML = order.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(showName(S.spots[i].name)) + '</option>').join('');   // same spot as the forecast's picker
+  $('spotSel').innerHTML = order.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(menuName(S.spots[i].name)) + '</option>').join('');
+  $('ovSel').innerHTML = order.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(menuName(S.spots[i].name)) + '</option>').join('');   // same spot as the forecast's picker
   $('spotSelName').textContent = showName(S.spots[spot].name);
   $('ovSelName').textContent = showName(S.spots[spot].name);
   document.querySelectorAll('.kf-tog button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === step));
