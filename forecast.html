@@ -210,7 +210,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-camcard .kf-cams { margin: 8px 0 2px; }
 .kook-trash .kf-camcard .kf-cams a { background: #fff; }
 .kook-trash .kf-upd { margin: 0 0 10px; }
-.kook-trash .kf-latest { margin: 0 0 10px; font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.45; color: #333; } .kook-trash .kf-latest[hidden] { display: none; }
+.kook-trash .kf-latest { margin: 0 0 6px; font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.45; color: #333; } .kook-trash .kf-latest[hidden] { display: none; }
 .kook-trash .kf-latest b { color: #111; white-space: nowrap; }
 .kook-trash .kf-rlink { font: inherit; color: var(--brand-blue); background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
 .kook-trash tr.rng td { font-size: 8.5px; letter-spacing: -0.05em; white-space: nowrap; }
@@ -305,7 +305,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
     <div class="kook-manifesto-content" id="newEs">
       <div class="kook-hook" style="margin-top:10px;">
         <p>Esto es una previsión al estilo de Windguru o Surf-Forecast, pero solo del norte de Fuerteventura, de momento.</p>
-        <p><strong>Vista General</strong>: cómo está ahora el spot que elijas. Olas, viento y mareas. Si vas con prisa, con eso te vale.</p>
+        <p><strong>Vista General</strong>: cómo está el spot que elijas, hoy o cualquiera de los 7 días siguientes. Olas, viento y mareas. Si vas con prisa, con eso te vale.</p>
         <p><strong>Surf Report</strong>: lo mismo contado con palabras, para hoy, mañana y el finde.</p>
         <p><strong>Previsión</strong>: las dos primeras tablas son las que te recomiendo. En la primera, el viento es del modelo europeo (ECMWF), que suele ser el que más acierta, y las olas son de Météo-France, que separa bien cada swell. La segunda es HARMONIE, de AEMET. Solo llega a 48 horas, pero es mucho más fino y nota mejor las islas.</p>
         <p><strong>Los demás modelos</strong> están detrás de un botón, para comparar. Si todos dicen lo mismo, buena señal. Si cada uno va por su lado, no te fíes mucho.</p>
@@ -328,7 +328,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
     <div class="kook-manifesto-content" id="newEn">
       <div class="kook-hook" style="margin-top:10px;">
         <p>This is a forecast in the style of Windguru or Surf-Forecast, but only for the north of Fuerteventura, for now.</p>
-        <p><strong>Overview</strong>: what the spot you pick is doing right now. Waves, wind and tides. If you're in a hurry, that's all you need.</p>
+        <p><strong>Overview</strong>: what the spot you pick is doing, today or any of the next 7 days. Waves, wind and tides. If you're in a hurry, that's all you need.</p>
         <p><strong>Surf Report</strong>: the same thing in words, for today, tomorrow and the weekend.</p>
         <p><strong>Forecast</strong>: the first two tables are the ones I'd go with. In the first one, the wind comes from the European model (ECMWF), usually the one that gets it right most often, and the waves from Météo-France, which does a good job of splitting up the swells. The second is HARMONIE, from AEMET, the Spanish met office. It only goes 48 hours out, but it's much finer and picks up the islands better.</p>
         <p><strong>The other models</strong> are behind a button, so you can compare. If they all agree, good sign. If they're all over the place, don't trust it too much.</p>
@@ -347,8 +347,8 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   </div>
 
   <h2><span>🧭 <span data-lang-es="">Vista General</span><span data-lang-en="">Overview</span></span></h2>
+  <div class="kf-pick kf-ovpick"><span class="kf-box"><span id="ovSelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="ovSel" aria-label="Spot"></select></span><span class="kf-box"><span id="daySelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="daySel" aria-label="Day"></select></span><span class="kook-meta" id="ovMeta"></span></div>
   <p class="kf-latest" id="latest" hidden></p>
-  <div class="kf-pick kf-ovpick"><span class="kf-box"><span id="ovSelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="ovSel" aria-label="Spot"></select></span><span class="kook-meta" id="ovMeta"></span></div>
   <p class="kook-meta kf-upd" id="meta">Loading…</p>
   <div class="kf-ov" id="ov"></div>
 
@@ -507,7 +507,7 @@ const t = k => TXT[currentLang][k];
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-let moreOpen = false, radioSpoken = '', speaking = false, radioMode = '', omReady = false, D = null, X = null, spot = 0, spotName = 'Majanicho', step = 3, msg = 'loading', msgExtra = '', liveAll = false, labelsOpen = false, labelsOpen2 = false;
+let ovDay = 0, moreOpen = false, radioSpoken = '', speaking = false, radioMode = '', omReady = false, D = null, X = null, spot = 0, spotName = 'Majanicho', step = 3, msg = 'loading', msgExtra = '', liveAll = false, labelsOpen = false, labelsOpen2 = false;
 try { spotName = localStorage.getItem('kf_spotname') || 'Majanicho'; step = +localStorage.getItem('kf_step') || 3;
       labelsOpen = localStorage.getItem('kf_labels') === '1'; labelsOpen2 = localStorage.getItem('kf_labels2') === '1'; } catch (e) {}
 
@@ -1008,6 +1008,7 @@ function render() {
   const sp = S.spots[spot], nowS = Date.now() / 1000;
   const k0 = S.times.findIndex(x => x <= nowS && nowS < x + 3600);
 
+  renderDayPicker(S);
   renderOverview(S, spot, k0, nowS);
   renderLive(S, spot, k0, nowS, L);
 
@@ -1259,20 +1260,45 @@ function render() {
 // Recommended pair for the overview, the report and the first table: wind ECMWF 9 km, waves Météo-France MFWAM
 // "now · ECMWF…" beside the spot's box: as big as fits in one line
 function fitMeta() {
-  const m = $('ovMeta'), box = m.parentNode;
-  for (let px = 15.5; px >= 11; px -= 0.5) { m.style.fontSize = px + 'px'; if (m.getBoundingClientRect().right <= box.getBoundingClientRect().right + 0.5) break; }
+  const m = $('ovMeta'), box = m.parentNode, full = m.dataset.full || '';
+  for (const txt of [full, full.replace(' 9 km', '')]) {   // a long spot name: smaller, then without the "9 km"
+    m.textContent = txt;
+    for (let px = 15.5; px >= 11; px -= 0.5) { m.style.fontSize = px + 'px'; if (m.getBoundingClientRect().right <= box.getBoundingClientRect().right + 0.5) return; }
+  }
 }
 window.addEventListener('resize', fitMeta);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMeta);
 const bestWind = S => ['ecmwf_ifs', 'ecmwf_ifs025', 'gfs_seamless'].find(m => S.wind[m]) || 'ecmwf_ifs';
 const bestWave = S => ['meteofrance_wave', 'ncep_gfswave016'].find(m => S.wave[m] && !/\(total\)$/.test((S.labels || {})[m] || '')) || 'meteofrance_wave';
-function renderOverview(S, i, k0, nowS) {
+// The day picker: 0 = today (right now), else the midnight of the chosen day, shown at 10:00
+const DAY_H = 10;
+const ovDays = S => {   // the days after today that have waves and wind at 10:00
+  const m0 = localMidnight(Date.now()) / 1000, W = S.wind[bestWind(S)], V = S.wave[bestWave(S)], out = [];
+  for (let off = 1; off <= 7; off++) {
+    const mid = localMidnight((m0 + off * 86400 + 12 * 3600) * 1000) / 1000, k = S.times.indexOf(mid + DAY_H * 3600);
+    if (k >= 0 && W && V && W[spot][0][k] != null && (V[spot][3][k] != null || V[spot][0][k] != null)) out.push({ off, mid, k });
+  }
+  return out;
+};
+function renderDayPicker(S) {
+  const days = ovDays(S), es = currentLang === 'es', now = es ? 'Hoy' : 'Today';
+  const name = d => { const x = new Date((d.mid + 12 * 3600) * 1000), w = x.toLocaleDateString(es ? 'es-ES' : 'en-GB', { weekday: 'short', timeZone: TZ }).slice(0, 3); return w[0].toUpperCase() + w.slice(1) + ' ' + x.toLocaleDateString('en-GB', { day: 'numeric', timeZone: TZ }); };
+  const cur = days.find(d => d.mid === ovDay);
+  $('daySel').innerHTML = '<option value="0">' + now + '</option>' + days.map(d => '<option value="' + d.mid + '"' + (d === cur ? ' selected' : '') + '>' + name(d) + '</option>').join('');
+  $('daySelName').textContent = cur ? name(cur) : now;
+}
+function renderOverview(S, i, k0, nowS) {   // the overview for now and the report; then, if another day is chosen, the overview for that day
+  const day = omReady && ovDay ? ovDays(S).find(d => d.mid === ovDay) : null;
+  drawOverview(S, i, k0, nowS, null);
+  if (day) drawOverview(S, i, day.k, S.times[day.k], day);
+  $('ovMeta').dataset.full = day ? (currentLang === 'es' ? 'a las ' : 'at ') + DAY_H + ':00' : t('fromModel');
+  fitMeta();
+}
+function drawOverview(S, i, k0, nowS, day) {
   const sp = S.spots[i];
   const gW = S.wind[bestWind(S)] ? S.wind[bestWind(S)][i] : null;
   const gV = S.wave[bestWave(S)] ? S.wave[bestWave(S)][i] : null;
   const wv = gV ? (gV[3] && gV[3].some(v => v != null) ? [gV[3], gV[4], gV[5]] : [gV[0], gV[1], gV[2]]) : null;
-  $('ovMeta').textContent = t('nowWord').toLowerCase() + ' · ' + t('fromModel');
-  fitMeta();
   if (!omReady) { $('ov').innerHTML = '<div class="kf-ovcard kf-wait">' + esc(t('loading')) + '</div>'; $('report').innerHTML = '<div class="kf-radio">' + esc(t('loading')) + '</div>'; return; }   // draw once, with the fresh models
   if (k0 < 0) { $('ov').innerHTML = $('report').innerHTML = ''; return; }
   const at = (arr, i) => arr && arr[i] ? arr[i][k0] : null;
@@ -1283,7 +1309,8 @@ function renderOverview(S, i, k0, nowS) {
   const code = W ? W[1][k0] : null, cloud = W ? W[0][k0] : null, feels = W ? W[2][k0] : null, pres = W ? W[3][k0] : null;
   const PT = S.wx && S.wx.pres ? presTrend(S.wx.pres[i], nowS) : null;
   const ptr = pres != null && PT ? PT.level : null;
-  const tmax = S.wx && S.wx.max ? S.wx.max[i] : null, tmin = S.wx && S.wx.min ? S.wx.min[i] : null;
+  const DD = day && S.wx && S.wx.daily ? S.wx.daily[i] : null;
+  const tmax = day ? today(DD, 'temperature_2m_max', day.off) : S.wx && S.wx.max ? S.wx.max[i] : null, tmin = day ? today(DD, 'temperature_2m_min', day.off) : S.wx && S.wx.min ? S.wx.min[i] : null;
   const th = wv ? wv[0][k0] : null, tp = wv ? wv[1][k0] : null;
   const sst = S.sst && S.sst[i] ? S.sst[i][k0] : null;
   const rel = angle(sp.facing, wd), en = gV && th != null ? seaEnergy(S, bestWave(S), gV, i, k0) : null;
@@ -1303,8 +1330,8 @@ function renderOverview(S, i, k0, nowS) {
     const lv = tideNow(tf.t, tf.v, nowS), nxt = tideTurns(tf.t, tf.v, nowS, nowS + 14 * 3600)[0];
     const li = (ico, l, v, cls) => ['i', 'l', 'v'].map((c, n) => '<div class="' + c + (cls ? ' ' + cls : '') + '">' + [ico, l, v][n] + '</div>').join('');
     const row = (x, cls) => li(x.high ? '🔼' : '🔽', x.high ? t('high') : t('low'), hm(x.t * 1000) + ' · ' + tideM(x.v, 1) + ' m', cls);
-    const nowRow = lv == null ? '' : li('📍', t('nowWord'), hm(nowS * 1000) + ' · ' + tideM(lv, 1) + ' m' + (nxt ? ' ' + (nxt.high ? '↑' : '↓') : ''), 'now');
-    tides = turns.filter(x => x.t < nowS).map(x => row(x, 'past')).join('') + nowRow + turns.filter(x => x.t >= nowS).map(x => row(x)).join('');
+    const nowRow = lv == null ? '' : li('📍', day ? (currentLang === 'es' ? 'A esa hora' : 'At that time') : t('nowWord'), hm(nowS * 1000) + ' · ' + tideM(lv, 1) + ' m' + (nxt ? ' ' + (nxt.high ? '↑' : '↓') : ''), 'now');
+    tides = turns.filter(x => x.t < nowS).map(x => row(x, day ? '' : 'past')).join('') + nowRow + turns.filter(x => x.t >= nowS).map(x => row(x)).join('');
   }
   const sk = sky(code);
   const turnsNext = tf ? tideTurns(tf.t, tf.v, nowS, nowS + 14 * 3600).slice(0, 2) : [];
@@ -1350,20 +1377,21 @@ function renderOverview(S, i, k0, nowS) {
   const it = (ico, label, val, sub) => val ? '<div class="i">' + ico + '</div><div class="l">' + label + '</div><div class="v">' + val + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') : '';
   const hp = (h, p, d) => h == null ? '' : h.toFixed(1) + ' m' + (p != null ? ' · ' + Math.round(p) + ' s' : '') + (d != null ? ' · ' + compass(d) : '');
   const dot = c => '<span class="kf-dot ' + c + '"></span>';
-  // third box: the days ahead at 6, 12 and 18 h, same numbers as the first table (total sea, period of the main swell)
+  // third box: the days ahead at 6, 12 and 18 h, the main swell (height and period of the same wave, as at the top of the first box); no split in the model: total sea
   const weekBox = () => {
     if (!wv || !gW) return '';
+    const mid0 = localMidnight(Date.now()) / 1000;   // always from today
     const es = currentLang === 'es', days = [], H = [6, 12, 18];
     for (let off = 0; off < 9; off++) {
       const noon = mid0 + off * 86400 + 12 * 3600, d = new Date(noon * 1000), wk = d.toLocaleDateString('en-GB', { weekday: 'short', timeZone: TZ });
       const q = H.map(h => { const k = S.times.indexOf(mid0 + off * 86400 + h * 3600); if (k < 0 || wv[0][k] == null) return null;
-        const m = gV.main && gV.main[k]; return { h: wv[0][k], p: m ? m.p : wv[1][k], w: gW[0][k], g: gW[1][k], d: gW[2][k] }; });
+        const m = gV.main && gV.main[k]; return { h: m ? m.h : wv[0][k], p: m ? m.p : wv[1][k], w: gW[0][k], g: gW[1][k], d: gW[2][k] }; });
       if (q.filter(Boolean).length > (off ? 1 : 0)) days.push({ q, we: wk === 'Sat' || wk === 'Sun', wd: d.toLocaleDateString(es ? 'es-ES' : 'en-GB', { weekday: 'short', timeZone: TZ }).slice(0, 3), dt: d.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', timeZone: TZ }) });
     }
     if (!days.length) return '';
     const top = Math.max(2, ...days.flatMap(x => x.q.filter(Boolean).map(q => q.h)));
     const three = (cls, q, f) => '<div class="kf-w3 ' + cls + '">' + q.map(f).join('') + '</div>';
-    return '<div class="kf-ovcard kf-ovweek"><div class="kf-small">' + (es ? '💨 viento y racha (kn) · 🌊 mar total (m) y periodo' : '💨 wind and gust (kn) · 🌊 total sea (m) and period') + '</div><div class="kf-week" id="week" tabindex="0" role="group" aria-label="' + (es ? 'Los próximos días' : 'The days ahead') + '">' + days.map(x => {
+    return '<div class="kf-ovcard kf-ovweek"><div class="kf-small">' + (es ? '💨 viento y racha (kn) · 🌊 ' + (gV.main && gV.main.some(Boolean) ? 'swell principal' : 'mar total') + ' (m, s)' : '💨 wind and gust (kn) · 🌊 ' + (gV.main && gV.main.some(Boolean) ? 'main swell' : 'total sea') + ' (m, s)') + '</div><div class="kf-week" id="week" tabindex="0" role="group" aria-label="' + (es ? 'Los próximos días' : 'The days ahead') + '">' + days.map(x => {
       const hs = x.q.filter(Boolean).map(q => q.h.toFixed(1)).sort((a, b) => a - b), lo = hs[0], hi = hs[hs.length - 1];
       return '<div class="kf-wd' + (x.we ? ' we' : '') + '"><div class="d">' + x.wd + '<small>' + x.dt + '</small></div>' +
         three('h', H, h => '<span>' + h + 'h</span>') +
@@ -1381,7 +1409,7 @@ function renderOverview(S, i, k0, nowS) {
         (sw2 && !top.includes(sw2) ? it('<span style="letter-spacing:-2px">🥈🌊</span>', t('swell2Word'), hp(s2h, s2p, s2d)) : '') +
         (wsh != null && wsh >= 0.2 && !(top.length && mq.sea) ? it('<span style="letter-spacing:-2px">🌬️🌊</span>', t('windSeaWord'), hp(wsh, wsp, wsd)) : '') +
         it('<span style="letter-spacing:-2px">🌡️🌊</span>', t('airSea'), (air != null ? Math.round(air) + '°' : '–') + ' / ' + (sst != null ? Math.round(sst) + '°C' : '–')) +
-        (tmax != null ? it('<span style="letter-spacing:-2px">🌡️🏖️</span>', t('maxMin'), Math.round(tmax) + '° / ' + Math.round(tmin) + '°', feels != null ? t('feels') + ' ' + Math.round(feels) + '°C' : '') : '') +
+        (tmax != null && tmin != null ? it('<span style="letter-spacing:-2px">🌡️🏖️</span>', t('maxMin'), Math.round(tmax) + '° / ' + Math.round(tmin) + '°', feels != null ? t('feels') + ' ' + Math.round(feels) + '°C' : '') : '') +
         (sk ? it(sk[0], sk[1], cloud != null ? t('clouds') + ' ' + Math.round(cloud) + '%' : '') : '') +
         (pres != null ? it('⏲️', t('pressure'), Math.round(pres) + ' hPa' + (ptr != null ? ' ' + ['↘↘', '↘', '→', '↗'][ptr + 2] : ''), ptr != null ? t('presTrend')[ptr + 2] + ' (' + (PT.slope >= 0 ? '+' : '−') + Math.abs(PT.slope).toFixed(0) + ' hPa' + t('perDay') + ')' : '') : '') +
       '</div></div>' +
@@ -1392,7 +1420,7 @@ function renderOverview(S, i, k0, nowS) {
         it('🌇', t('sunset') + ' / <span style="white-space:nowrap">🌙 ' + t('lastLight') + '</span>', hm(sun.set) + ' / ' + hm(sun.dusk)) +
       '</div></div>' + weekBox();
   if ($('week')) $('week').scrollLeft = weekAt;
-  $('report').innerHTML = radioBox(radio, { tom: radioT, we: radioWE }, isNight);
+  if (!day) $('report').innerHTML = radioBox(radio, { tom: radioT, we: radioWE }, isNight);
 }
 
 // Weekend: first whether it looks good and which day is better (wind counts most, then swell), then each day, then the rest
@@ -1591,6 +1619,7 @@ setInterval(() => {
   render();
   window.scrollBy(0, $(id).getBoundingClientRect().top - top);   // the picker stays under the finger
 }));
+$('daySel').addEventListener('change', e => { ovDay = +e.target.value; if (D && D.snap) render(); });
 document.addEventListener('click', e => {
   const b = e.target.closest('.kf-tog button'); if (!b) return;
   step = +b.dataset.s; try { localStorage.setItem('kf_step', step); } catch (x) {}
@@ -1690,7 +1719,7 @@ function presTrend(P, nowS) {   // hPa per day from the same hour now, 24, 48 an
 }
 async function liveModels(S0) {
   const spots = S0.spots, nowH = Math.floor(Date.now() / 3600e3) * 3600, start = nowH - 3 * 3600;
-  const times = []; for (let t = start; t < start + 7 * 24 * 3600; t += 3600) times.push(t);
+  const times = []; for (let t = start, end = (Math.floor(nowH / 86400) + 8) * 86400; t < end; t += 3600) times.push(t);   // to the end of the 7th day after today
   const windPts = spots.map(s => [s.lat, s.lon]), wavePts = spots.map(seaPoint);
   const F = 'https://api.open-meteo.com/v1/forecast', M = 'https://marine-api.open-meteo.com/v1/marine';
   const jobs = WIND_M.map(m => omGet(omURL(F, windPts, 'models=' + m + '&wind_speed_unit=kn&hourly=wind_speed_10m,wind_gusts_10m,wind_direction_10m,temperature_2m')))
