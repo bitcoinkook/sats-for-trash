@@ -1460,15 +1460,21 @@ function hourStrip(series, rows, step) {
   return rows.map(strip).join('') + '<div class="kf-hrs">' + slots.map(t0 => '<span>' + fH.format(new Date(t0 * 1000)) + '</span>').join('') + '</div>';
 }
 
-// One line under the Overview title: the newest measured wind and waves (the main station and buoy of Latest readings).
-// One "ago" when both have the same age, else one each. Older than 12 h: left out
+// One line under the Overview title: measured wind and waves (the main station and buoy of Latest Readings) from the same hour,
+// the newest one that both have. If one is over 3 h behind the other, only the newer is shown. Older than 12 h: left out
 function latestLine(st, buoy, nowS) {
-  const es = currentLang === 'es', last = o => { const p = o && o.series[o.series.length - 1]; return p && nowS - p[0] < 12 * 3600 ? p : null; };
-  const w = last(st), b = last(buoy), when = p => es ? 'hace ' + ago(p[0] * 1000) : ago(p[0] * 1000) + ' ago';
-  const W = w && '<b>' + Math.round(w[1]) + (w[2] != null ? '/' + Math.round(w[2]) : '') + ' kn</b>', B = b && '<b>' + b[1].toFixed(1) + ' m' + (b[2] != null ? ' / ' + Math.round(b[2]) + ' s' : '') + '</b>';
+  const es = currentLang === 'es', upTo = (o, x) => o ? o.series.filter(p => p[0] <= x && p[1] != null && nowS - p[0] < 12 * 3600).pop() : null;
+  let w = upTo(st, nowS), b = upTo(buoy, nowS);
+  if (w && b) {
+    if (w[0] - b[0] > 3 * 3600) b = null;
+    else if (b[0] - w[0] > 3 * 3600) w = null;
+    else { const both = Math.min(w[0], b[0]) + 1200; w = upTo(st, both); b = upTo(buoy, both); }
+  }
   const el = $('latest'); el.hidden = !w && !b;
-  el.innerHTML = w && b && when(w) === when(b) ? (es ? 'Última lectura de viento/olas ' : 'Latest wind/wave reading ') + when(w) + ': ' + W + ', ' + B
-    : (es ? 'Última lectura: ' : 'Latest reading: ') + [w && (es ? 'viento ' : 'wind ') + W + ' ' + when(w), b && (es ? 'olas ' : 'waves ') + B + ' ' + when(b)].filter(Boolean).join(', ');
+  if (el.hidden) return;
+  const a = ago(Math.min(w ? w[0] : Infinity, b ? b[0] : Infinity) * 1000);
+  el.innerHTML = (es ? 'Última lectura hace ' + a : 'Latest reading ' + a + ' ago') + ': ' + [w && '<b>' + Math.round(w[1]) + (w[2] != null ? '/' + Math.round(w[2]) : '') + ' kn</b>',
+    b && '<b>' + b[1].toFixed(1) + ' m' + (b[2] != null ? ' / ' + Math.round(b[2]) + ' s' : '') + '</b>'].filter(Boolean).join(', ');
 }
 
 function renderLive(S, i, k0, nowS, L) {
