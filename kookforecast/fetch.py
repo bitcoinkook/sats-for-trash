@@ -20,6 +20,7 @@ Writes into the data folder (published to the kook-data branch by the workflow):
   log/forecasts.csv        model forecasts at the stations, twice a day (for calibration)
   log/wave_forecasts.csv   wave model forecasts at the buoys, 3 times a day (for calibration, against buoys.csv)
   tides/ptorosario_YYYY.json   official highs and lows for the year; tides/coef_YYYY.json   tide coefficients
+  log/wave_parts.csv       total sea, both swells and wind sea of every wave model, at the buoys and three spots, 3 times a day
   log/tidegauge.csv        tide gauge readings (10-min means), to find its fixed zero against the official tables
   log/sessions.csv         copy of the Sessions tab
   log/buoys.csv            every buoy reading, appended
@@ -706,6 +707,62 @@ def log_wave_forecasts(now):
     log("wave forecast log: +", len(rows), wave_log)
 
 
+PARTS_MAX_LEAD = 72
+PARTS_COLS = ["run_utc", "model", "place", "valid_utc", "lead_h", "total_m", "total_s", "total_dir", "swell1_m", "swell1_s", "swell1_dir",
+              "swell2_m", "swell2_s", "swell2_dir", "windsea_m", "windsea_s", "windsea_dir"]
+PARTS_ORDER = [3, 4, 5, 0, 1, 2, 9, 10, 11, 6, 7, 8]     # from the page's order (swell 1, total, wind sea, swell 2) to the columns above
+
+
+def log_wave_parts(now, spots, om, times, puertos):
+    """Everything each wave model says (total sea, both swells, wind sea), 3 times a day: at the two buoys, to check with real data
+    which swell to show first and whose period to trust; and at three spots (north, west, east), to compare with other sites and what we see."""
+    due = log_due(now)
+    if not due or last_logged_run("wave_parts.csv") >= due.timestamp():
+        return
+    base = int(now.replace(minute=0, second=0, microsecond=0).timestamp())
+    leads = [h for h in range(0, PARTS_MAX_LEAD + 1, LOG_STEP) if h <= 24 or h % 6 == 0]
+    rows = []
+
+    def add(model, place, tms, series_):
+        idx = {t: i for i, t in enumerate(tms)}
+        for h in leads:
+            i = idx.get(base + h * 3600)
+            if i is None:
+                continue
+            vals = [series_[j][i] if j < len(series_) else None for j in PARTS_ORDER]
+            if any(v is not None for v in vals):
+                rows.append([iso(base), model, place, iso(base + h * 3600), h] + ["" if v is None else v for v in vals])
+    names = [s["name"] for s in spots]
+    picked = [i for i, n in enumerate(names) if any(w in n.lower() for w in ("maja", "cotillo", "burro"))] or list(range(min(3, len(names))))
+    for i in picked:
+        for m, per in (om.get("wave") or {}).items():
+            if i < len(per):
+                add(m, names[i], times, per[i])
+        if puertos and i < len(puertos.get("spots", [])):
+            add("puertos", names[i], puertos["times"], puertos["spots"][i])
+    buoys = {}
+    for o in read_csv(os.path.join(DATA, "log", "buoys.csv")):
+        buoys[o["station_id"]] = (float(o["lat"]), float(o["lon"]))
+    kinds = ("swell_wave", "wave", "wind_wave", "secondary_swell_wave")
+    names12 = [f"{k}_{v}" for k in kinds for v in ("height", "period", "direction")]
+    for m in ("meteofrance_wave", "ncep_gfswave016"):     # the ones that split the sea; ECMWF's total is in wave_forecasts.csv
+        if not buoys:
+            break
+        try:
+            arr = om_get("https://marine-api.open-meteo.com/v1/marine", dict(om_points(list(buoys.values())), timeformat="unixtime",
+                         forecast_days=PARTS_MAX_LEAD // 24 + 1, models=m, hourly=",".join(names12)))
+            tms = [base + h * 3600 for h in leads]
+            for sid, p in zip(buoys, arr):
+                add(m, "buoy " + sid, tms, [[r(v, 0 if "direction" in n else 2) for v in series(p.get("hourly"), n, tms)] for n in names12])
+        except Exception as e:
+            wave_log.append(f"parts {m}: {e!r}"[:300])
+            if isinstance(e, OMLimit):
+                break
+    if rows:
+        append_csv(os.path.join(DATA, "log", "wave_parts.csv"), PARTS_COLS, rows)
+    log("wave parts log: +", len(rows))
+
+
 # ---------------------------------------------------------------- netCDF helpers
 
 def download(path_or_url, timeout=40, tries=2):
@@ -1283,6 +1340,7 @@ def main():
     run("buoys", fetch_buoys)
     extra["buoys"] = buoy_series()
     run("wave forecast log", log_wave_forecasts, now)
+    run("wave parts log", log_wave_parts, now, spots, om, times, extra["wave"])
     extra["waveLog"] = {"t": int(now.timestamp()), "msg": wave_log} if wave_log else (prev.get("extra") or {}).get("waveLog")
     harm = run("HARMONIE", harmonie, spots, now, prev.get("extra"))
     if harm is None:
