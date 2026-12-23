@@ -162,8 +162,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-tidehead { font-size: 0.75rem; color: #777; }
 .kook-trash .kf-tidesvg { width: 100%; height: 60px; display: block; }
 /* The week: one column per day, three bars each (6, 12 and 18 h); swipe sideways */
-.kook-trash .kf-ovweek { grid-column: 1 / -1; min-width: 0; flex-direction: column; align-items: stretch; gap: 8px; padding: 12px 0 0; overflow: hidden; }
-.kook-trash .kf-ovweek .kf-small { margin: 0; padding: 0 14px; }
+.kook-trash .kf-ovweek { grid-column: 1 / -1; min-width: 0; flex-direction: column; align-items: stretch; padding: 4px 0 0; overflow: hidden; }
 .kook-trash .kf-week { display: flex; overflow-x: auto; scroll-snap-type: x proximity; -webkit-overflow-scrolling: touch; }
 .kook-trash .kf-wd { flex: 1 0 97px; scroll-snap-align: start; text-align: center; border-left: 1px solid #dfe9f2; } .kook-trash .kf-wd:first-child { border-left: 0; }
 .kook-trash .kf-wd.we { background: #e1edf8; }
@@ -712,6 +711,8 @@ function surfMean(hrs) {
   return o;
 }
 // "Radio" report for the North Shore, written from the data. Phrases vary by day, not by minute.
+// The report is also read aloud: whole words for metres and seconds
+const sayUnits = a => a && a.map(x => { const es = currentLang === 'es'; return x.replace(/(\d) m(?![\p{L}\d])/gu, '$1 ' + (es ? 'metros' : 'meters')).replace(/(\d) s(?![\p{L}\d])/gu, '$1 ' + (es ? 'segundos' : 'seconds')); });
 function radioText(o) {
   const es = currentLang === 'es', day = Math.floor(o.nowS / 86400);
   const pick = (a, n) => a[(day + (n || 0)) % a.length];
@@ -1261,10 +1262,12 @@ function render() {
 // "now · ECMWF…" beside the spot's box: as big as fits in one line
 function fitMeta() {
   const m = $('ovMeta'), box = m.parentNode, full = m.dataset.full || '';
+  box.style.flexWrap = '';
   for (const txt of [full, full.replace(' 9 km', '')]) {   // a long spot name: smaller, then without the "9 km"
     m.textContent = txt;
     for (let px = 15.5; px >= 11; px -= 0.5) { m.style.fontSize = px + 'px'; if (m.getBoundingClientRect().right <= box.getBoundingClientRect().right + 0.5) return; }
   }
+  box.style.flexWrap = 'wrap'; m.textContent = full; m.style.fontSize = '14px';   // the longest names: on its own line
 }
 window.addEventListener('resize', fitMeta);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMeta);
@@ -1391,7 +1394,7 @@ function drawOverview(S, i, k0, nowS, day) {
     if (!days.length) return '';
     const top = Math.max(2, ...days.flatMap(x => x.q.filter(Boolean).map(q => q.h)));
     const three = (cls, q, f) => '<div class="kf-w3 ' + cls + '">' + q.map(f).join('') + '</div>';
-    return '<div class="kf-ovcard kf-ovweek"><div class="kf-small">' + (es ? '💨 viento y racha (kn) · 🌊 ' + (gV.main && gV.main.some(Boolean) ? 'swell principal' : 'mar total') + ' (m, s)' : '💨 wind and gust (kn) · 🌊 ' + (gV.main && gV.main.some(Boolean) ? 'main swell' : 'total sea') + ' (m, s)') + '</div><div class="kf-week" id="week" tabindex="0" role="group" aria-label="' + (es ? 'Los próximos días' : 'The days ahead') + '">' + days.map(x => {
+    return '<div class="kf-ovcard kf-ovweek"><div class="kf-week" id="week" tabindex="0" role="group" aria-label="' + (es ? 'Los próximos días' : 'The days ahead') + '">' + days.map(x => {
       const hs = x.q.filter(Boolean).map(q => q.h.toFixed(1)).sort((a, b) => a - b), lo = hs[0], hi = hs[hs.length - 1];
       return '<div class="kf-wd' + (x.we ? ' we' : '') + '"><div class="d">' + x.wd + '<small>' + x.dt + '</small></div>' +
         three('h', H, h => '<span>' + h + 'h</span>') +
@@ -1420,7 +1423,7 @@ function drawOverview(S, i, k0, nowS, day) {
         it('🌇', t('sunset') + ' / <span style="white-space:nowrap">🌙 ' + t('lastLight') + '</span>', hm(sun.set) + ' / ' + hm(sun.dusk)) +
       '</div></div>' + weekBox();
   if ($('week')) $('week').scrollLeft = weekAt;
-  if (!day) $('report').innerHTML = radioBox(radio, { tom: radioT, we: radioWE }, isNight);
+  if (!day) $('report').innerHTML = radioBox(sayUnits(radio), { tom: sayUnits(radioT), we: sayUnits(radioWE) }, isNight);
 }
 
 // Weekend: first whether it looks good and which day is better (wind counts most, then swell), then each day, then the rest
@@ -1616,7 +1619,8 @@ setInterval(() => {
   if (speaking) { speechSynthesis.cancel(); speaking = false; }
   const top = $(id).getBoundingClientRect().top;
   spotName = D.snap.spots[+e.target.value].name; try { localStorage.setItem('kf_spotname', spotName); } catch (x) {}
-  render();
+  render();   // sets the spot
+  loadSpot();
   window.scrollBy(0, $(id).getBoundingClientRect().top - top);   // the picker stays under the finger
 }));
 $('daySel').addEventListener('change', e => { ovDay = +e.target.value; if (D && D.snap) render(); });
@@ -1654,16 +1658,31 @@ $('labBtn2').addEventListener('click', () => {
   render();
 }));
 
+// Only the chosen spot's models are asked from Open-Meteo (fewer calls for each visitor), and kept for an hour
+let RAW = null, loadNo = 0;   // RAW = the Action's copy, untouched
+const LIVE = {};
+function loadSpot() {
+  const no = ++loadNo, name = RAW.spots[spot].name, had = LIVE[name];
+  if (had && Date.now() - had.generated < 3600e3) { omReady = true; D = Object.assign({}, D, { snap: had }); render(); return; }
+  ['ov', 'report'].forEach(id => { $(id).style.minHeight = $(id).offsetHeight + 'px'; });   // no jump while it loads
+  omReady = false; render();
+  const ready = S => {
+    if (no !== loadNo) return;   // another spot was chosen meanwhile
+    if (S) D = Object.assign({}, D, { snap: S });
+    if (!omReady || S) { omReady = true; render(); }
+    ['ov', 'report'].forEach(id => { $(id).style.minHeight = ''; });
+  };
+  setTimeout(() => { if (!omReady) ready(); }, 4000);   // models slow or blocked: show the Action's copy
+  liveModels(RAW, spot).then(S => { if (S) LIVE[name] = S; ready(S); }).catch(e => { console.error(e); ready(); });
+}
+
 render();
 fetch(DATA_URL + '?' + Date.now())
   .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
   .then(j => {
-    D = j; X = j.extra || null; if (!j.snap) msg = 'nodata'; else readyWaves(j.snap);
+    D = j; X = j.extra || null; if (!j.snap) msg = 'nodata'; else { RAW = JSON.parse(JSON.stringify(j.snap)); readyWaves(j.snap); }
     try { render(); } catch (e) { console.error(e); }
-    if (!j.snap) return;
-    const ready = () => { if (!omReady) { omReady = true; render(); } };
-    setTimeout(ready, 4000);   // models slow or blocked: show the Action's copy
-    liveModels(j.snap).catch(() => {}).finally(ready);
+    if (j.snap) loadSpot();
   })
   .catch(e => { msg = 'fail'; msgExtra = e.message; render(); });
 
@@ -1674,20 +1693,28 @@ const WAVE_M = ['ecmwf_wam', 'ecmwf_wam025', 'meteofrance_wave', 'ncep_gfswave01
 const WAVE_V = ['swell_wave_height', 'swell_wave_period', 'swell_wave_direction', 'wave_height', 'wave_period', 'wave_direction', 'wind_wave_height',
   'wind_wave_period', 'wind_wave_direction', 'secondary_swell_wave_height', 'secondary_swell_wave_period', 'secondary_swell_wave_direction'];
 function seaPoint(s) {   // ~4 km out to sea along the spot's facing
-  if (s.facing == null) return [s.lat, s.lon];
-  const a = s.facing * Math.PI / 180, d = 0.035;
+  const f = s.sea != null ? s.sea : s.facing;   // sea: where the open water is, when it isn't straight ahead (Lobos)
+  if (f == null) return [s.lat, s.lon];
+  const a = f * Math.PI / 180, d = 0.035;
   return [s.lat + d * Math.cos(a), s.lon + d * Math.sin(a) / Math.cos(s.lat * Math.PI / 180)];
 }
 function omURL(base, pts, extra) {
   return base + '?latitude=' + pts.map(p => p[0].toFixed(4)).join(',') + '&longitude=' + pts.map(p => p[1].toFixed(4)).join(',') +
     '&timeformat=unixtime&forecast_days=8&' + extra;
 }
-async function omGet(url) {
+async function omGet(url) {   // an answer is kept on this device for an hour
+  const key = 'kf_om|' + url;
+  try { const c = JSON.parse(localStorage.getItem(key)); if (c && Date.now() - c.t < 3600e3) return Object.assign(c.j, { at: c.t }); } catch (x) {}
   const r = await fetch(url);
   const j = await r.json();
   if (!r.ok || j.error) throw new Error(j.reason || 'HTTP ' + r.status);
-  return Array.isArray(j) ? j : [j];
+  const a = Array.isArray(j) ? j : [j], now = Date.now();
+  try { localStorage.setItem(key, JSON.stringify({ t: now, j: a })); } catch (x) {}
+  return Object.assign(a, { at: now });
 }
+try {   // clear the old answers
+  Object.keys(localStorage).filter(k => k.indexOf('kf_om|') === 0).forEach(k => { let t = 0; try { t = JSON.parse(localStorage.getItem(k)).t; } catch (x) {} if (!(Date.now() - t < 3600e3)) localStorage.removeItem(k); });
+} catch (x) {}
 function seriesOf(h, name, times) {
   if (!h || !h.time) return times.map(() => null);
   let s = h[name];
@@ -1717,8 +1744,8 @@ function presTrend(P, nowS) {   // hPa per day from the same hour now, 24, 48 an
   const sl = pts.reduce((a, p) => a + (p[0] - mx) * (p[1] - my), 0) / pts.reduce((a, p) => a + (p[0] - mx) ** 2, 0);
   return { slope: sl, level: sl < -5 ? -2 : sl < -2 ? -1 : sl > 2 ? 1 : 0 };
 }
-async function liveModels(S0) {
-  const spots = S0.spots, nowH = Math.floor(Date.now() / 3600e3) * 3600, start = nowH - 3 * 3600;
+async function liveModels(S0, sp) {   // fresh models for spot sp; the other spots keep the Action's copy
+  const spots = [S0.spots[sp]], nowH = Math.floor(Date.now() / 3600e3) * 3600, start = nowH - 3 * 3600;
   const times = []; for (let t = start, end = (Math.floor(nowH / 86400) + 8) * 86400; t < end; t += 3600) times.push(t);   // to the end of the 7th day after today
   const windPts = spots.map(s => [s.lat, s.lon]), wavePts = spots.map(seaPoint);
   const F = 'https://api.open-meteo.com/v1/forecast', M = 'https://marine-api.open-meteo.com/v1/marine';
@@ -1728,21 +1755,24 @@ async function liveModels(S0) {
     .concat([omGet(omURL(F, windPts, 'models=ecmwf_ifs&hourly=cloud_cover,weather_code,apparent_temperature,pressure_msl,cloud_cover_low,cloud_cover_mid,cloud_cover_high,precipitation&daily=temperature_2m_max,temperature_2m_min&timezone=Atlantic%2FCanary&past_days=3'))])
     .concat([omGet(omURL(M, wavePts, 'hourly=sea_level_height_msl,sea_surface_temperature&past_days=1'))]);
   const res = await Promise.allSettled(jobs);
-  if (!res.some(r => r.status === 'fulfilled')) return;   // Open-Meteo unreachable: keep the Action's copy
-  const now = Date.now(), S = Object.assign({}, S0, { times: times, asof: {}, labels: Object.assign({ ecmwf_ifs: 'ECMWF 9 km', ecmwf_wam: 'ECMWF WAM 9 km' }, S0.labels),
+  const got = res.filter(r => r.status === 'fulfilled');
+  if (!got.length) return;   // Open-Meteo unreachable: keep the Action's copy
+  const now = Math.min(...got.map(r => r.value.at)), none = n => Array.from({ length: n }, () => times.map(() => null));
+  const S = Object.assign({}, S0, { times: times, asof: {}, labels: Object.assign({ ecmwf_ifs: 'ECMWF 9 km', ecmwf_wam: 'ECMWF WAM 9 km' }, S0.labels),
     wind: {}, wave: {}, windModels: [], waveModels: [], tide: null });
-  const keep = (kind, m) => {   // this model failed here: keep the Action's copy, moved onto the new hours
-    if (!S0[kind] || !S0[kind][m]) return;
-    S[kind][m] = S0[kind][m].map(a => a.map(sr => realignTo(sr, S0.times, times)));
+  const keep = (kind, m) => {   // the Action's copy, moved onto the new hours
+    const old = S0[kind] && S0[kind][m];
+    S[kind][m] = S0.spots.map((x, i) => old && old[i] ? old[i].map(sr => realignTo(sr, S0.times, times)) : none(kind === 'wind' ? 4 : 12));
     S.asof[m] = (S0.asof || {})[m] || S0.generated;
   };
+  const one = v => { const a = S0.spots.map(() => null); a[sp] = v; return a; };
+  WIND_M.forEach(m => keep('wind', m)); WAVE_M.forEach(m => keep('wave', m));
   WIND_M.forEach((m, i) => {
     const r = res[i];
     if (r.status === 'fulfilled') {
       const per = r.value.map(p => ['wind_speed_10m', 'wind_gusts_10m', 'wind_direction_10m', 'temperature_2m'].map((v, i) => seriesOf(p.hourly, v, times).map(x => rnd(x, i === 3 ? 1 : 0))));
-      if (anyData(per)) { S.wind[m] = per; S.asof[m] = now; return; }
+      if (anyData(per)) { S.wind[m][sp] = per[0]; S.asof[m] = now; }
     }
-    keep('wind', m);
   });
   WAVE_M.forEach((m, j) => {
     const r = res[WIND_M.length + j];
@@ -1752,40 +1782,41 @@ async function liveModels(S0) {
         let total = false;   // ECMWF has no swell split: use total sea and say so
         per.forEach(a => { if (!anyData(a[0]) && anyData(a[3])) { a[0] = a[3]; a[1] = a[4]; a[2] = a[5]; total = true; } });
         if (total) S.labels[m] = (S.labels[m] || m).replace(/ \(total\)$/, '') + ' (total)';
-        S.wave[m] = per.map(a => a.map((sr, k) => sr.map(x => rnd(x, [1, 2, 4, 5, 7, 8, 10, 11].includes(k) ? 0 : 1))));
-        S.asof[m] = now; return;
+        S.wave[m][sp] = per[0].map((sr, k) => sr.map(x => rnd(x, [1, 2, 4, 5, 7, 8, 10, 11].includes(k) ? 0 : 1)));
+        S.asof[m] = now;
       }
     }
-    keep('wave', m);
   });
   const pkR = res[WIND_M.length + WAVE_M.length];
-  if (pkR.status === 'fulfilled') { const pp = pkR.value.map(p => seriesOf(p.hourly, 'wave_peak_period', times)); if (anyData(pp)) S.wavePeak = pp; }
-  readyWaves(S);
+  if (pkR.status === 'fulfilled') { const pp = pkR.value.map(p => seriesOf(p.hourly, 'wave_peak_period', times)); if (anyData(pp)) S.wavePeak = one(pp[0]); }
   const wx = res[res.length - 2];   // GFS sky, clouds, feels-like, pressure; today's max/min
   if (wx.status === 'fulfilled') {
-    S.wx = { h: wx.value.map(p => ['cloud_cover', 'weather_code', 'apparent_temperature', 'pressure_msl', 'cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high', 'precipitation'].map(v => seriesOf(p.hourly, v, times))),
+    const w = { h: wx.value.map(p => ['cloud_cover', 'weather_code', 'apparent_temperature', 'pressure_msl', 'cloud_cover_low', 'cloud_cover_mid', 'cloud_cover_high', 'precipitation'].map(v => seriesOf(p.hourly, v, times))),
              pres: wx.value.map(p => ({ t: p.hourly.time, v: p.hourly.pressure_msl })),
              max: wx.value.map(p => today(p.daily, 'temperature_2m_max')), min: wx.value.map(p => today(p.daily, 'temperature_2m_min')),
              maxT: wx.value.map(p => today(p.daily, 'temperature_2m_max', 1)), minT: wx.value.map(p => today(p.daily, 'temperature_2m_min', 1)),
              daily: wx.value.map(p => p.daily || null) };
+    S.wx = {}; Object.keys(w).forEach(k => { S.wx[k] = one(w[k][0]); });
   }
   const tr = res[res.length - 1];
   if (tr.status === 'fulfilled' && anyData(tr.value.map(p => seriesOf(p.hourly, 'sea_level_height_msl', times)))) {
-    S.tide = tr.value.map(p => seriesOf(p.hourly, 'sea_level_height_msl', times).map(x => rnd(x, 2)));
-    S.sst = tr.value.map(p => seriesOf(p.hourly, 'sea_surface_temperature', times).map(x => rnd(x, 1)));
-    const ft = tr.value[0].hourly.time;   // full axis, from yesterday: the overview draws the whole day
-    S.tideFull = { times: ft, v: tr.value.map(p => seriesOf(p.hourly, 'sea_level_height_msl', ft).map(x => rnd(x, 2))) };
+    const p0 = tr.value[0].hourly, ft = p0.time;   // tideFull: full axis, from yesterday, for the whole day's curve
+    S.tide = S0.spots.map((x, i) => S0.tide && S0.tide[i] ? realignTo(S0.tide[i], S0.times, times) : null);
+    S.tide[sp] = seriesOf(p0, 'sea_level_height_msl', times).map(x => rnd(x, 2));
+    S.sst = one(seriesOf(p0, 'sea_surface_temperature', times).map(x => rnd(x, 1)));
+    S.tideFull = { times: ft, v: one(seriesOf(p0, 'sea_level_height_msl', ft).map(x => rnd(x, 2))) };
     S.asof.tide = now;
   } else if (S0.tide) {
     S.tide = S0.tide.map(sr => realignTo(sr, S0.times, times));
   }
+  WIND_M.forEach(m => { if (!anyData(S.wind[m][sp])) delete S.wind[m]; }); WAVE_M.forEach(m => { if (!anyData(S.wave[m][sp])) delete S.wave[m]; });
+  readyWaves(S);
   S.windModels = WIND_M.filter(m => S.wind[m]);
   S.waveModels = WAVE_M.filter(m => S.wave[m]);
   // Open-Meteo errors from the Action no longer apply when the browser got the models itself
   S.errors = (S0.errors || []).filter(e => !/^(wind|wave|tide model|Open-Meteo)/.test(e));
   S.generated = now; S.live = true;
-  D = Object.assign({}, D, { snap: S });
-  render();
+  return S;
 }
 }
 </script>
