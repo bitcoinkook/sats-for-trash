@@ -7,7 +7,7 @@ Reads (only things Bob types by hand live in Google Sheets):
 
 Fetches:
   - Open-Meteo wind models, wave models and modelled tide, per spot
-  - Live wind: AEMET stations (env AEMET_API_KEY) and airport METARs
+  - Live wind: AEMET stations (env AEMET_API_KEY)
   - Puertos del Estado Canary Islands wave model, Fuerteventura tide gauge
   - Wave buoys near the eastern Canaries (Puertos del Estado, Portus)
   - AEMET HARMONIE-AROME 2.5 km (Canarias): wind, gusts, direction, rain, lightning, cloud per spot (in bands)
@@ -74,7 +74,7 @@ WAVE_MODELS = {
 
 AEMET_EXTRA_IDS = ["C249I"]                 # Fuerteventura airport, always included
 OBS_BOX = (28.55, -14.20, 29.00, -13.40)    # AEMET stations in this box: south, west, north, east
-METAR_IDS = "GCFV,GCRR"                     # Fuerteventura and Lanzarote airports
+DROPPED_IDS = {"C258K", "GCFV", "GCRR"}     # not used (Bob, 23 Dec 2026): La Oliva is inland and sheltered; the airports' METARs repeat AEMET's own stations
 LOG_RUN_HOURS_UTC = (8, 14, 20)             # when model forecasts at the stations are saved (models published ~5-7 h after 00/06/12 UTC)
 LOG_MAX_LEAD, LOG_STEP = 48, 3
 
@@ -414,7 +414,7 @@ def aemet():
     out = []
     for o in data:
         inbox = s <= o.get("lat", 0) <= n and w <= o.get("lon", 0) <= e
-        if not (inbox or o.get("idema") in AEMET_EXTRA_IDS) or o.get("vv") is None:
+        if not (inbox or o.get("idema") in AEMET_EXTRA_IDS) or o.get("idema") in DROPPED_IDS or o.get("vv") is None:
             continue
         t = str(o["fint"])
         if len(t) >= 5 and t[-5] in "+-" and t[-4:].isdigit():
@@ -427,22 +427,6 @@ def aemet():
                     "gust": o["vmax"] * KN_PER_MS if o.get("vmax") is not None else None,
                     "dir": o.get("dv")})
     return out
-
-
-def metar():
-    resp = None
-    for url in (f"https://aviationweather.gov/api/data/metar?format=json&hours=6&ids={METAR_IDS}",
-                f"https://aviationweather.gov/api/site/metar?format=json&ids={METAR_IDS}"):
-        resp = requests.get(url, headers=UA, timeout=60)
-        if resp.status_code in (200, 204):
-            break
-    if resp.status_code == 204 or not resp.text.strip():
-        return []
-    resp.raise_for_status()
-    return [{"t": float(o["obsTime"]), "src": "METAR", "id": o["icaoId"], "name": o.get("name") or o["icaoId"],
-             "lat": o["lat"], "lon": o["lon"], "kn": o["wspd"], "gust": o.get("wgst"),
-             "dir": o["wdir"] if isinstance(o.get("wdir"), (int, float)) else None}
-            for o in resp.json() if o.get("wspd") is not None]
 
 
 def read_csv(path):
@@ -484,7 +468,7 @@ def recent_obs(all_rows, hours=36):
     groups = {}
     for o in all_rows:
         t = from_iso(o["time_utc"])
-        if t < cut:
+        if t < cut or o["station_id"] in DROPPED_IDS:
             continue
         g = groups.setdefault((o["source"], o["station_id"]), {
             "src": o["source"], "id": o["station_id"], "name": o["station"],
@@ -500,7 +484,7 @@ def stations_from(all_rows, days=7):
     cut = dt.datetime.now(UTC).timestamp() - days * 86400
     st = {}
     for o in all_rows:
-        if from_iso(o["time_utc"]) >= cut:
+        if from_iso(o["time_utc"]) >= cut and o["station_id"] not in DROPPED_IDS:
             st[(o["source"], o["station_id"])] = {"src": o["source"], "id": o["station_id"],
                                                   "lat": num(o["lat"]), "lon": num(o["lon"])}
     return [s for s in st.values() if np.isfinite(s["lat"]) and np.isfinite(s["lon"])]
@@ -1308,7 +1292,7 @@ def main():
     names = [s["name"] for s in spots]
     run("sessions", copy_sessions)
 
-    obs = (run("AEMET", aemet) or []) + (run("METAR", metar) or [])
+    obs = run("AEMET", aemet) or []
     all_obs = run("observations log", save_observations, obs) or []
     stations = stations_from(all_obs)
 
