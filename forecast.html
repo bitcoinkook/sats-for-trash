@@ -250,8 +250,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-box svg { width: 10px; height: 7px; flex: none; }
 .kook-trash .kf-box select { position: absolute; left: 0; top: -7px; width: 100%; height: 44px; margin: 0; opacity: 0; font-size: 16px; cursor: pointer; }
 .kook-trash .kf-box:focus-within { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
-.kook-trash .kf-ovpick { display: flex; align-items: center; gap: 7px; padding: 0 0 8px; }
-.kook-trash .kf-ovpick .kook-meta { flex: none; font-size: 15.5px; font-weight: 600; letter-spacing: -0.01em; white-space: nowrap; }
+.kook-trash .kf-ovpick { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 0 0 8px; }
 .kook-trash td.w { height: 62px; }
 .kook-trash .c small.en { display: block; font-size: 9.5px; opacity: .8; }
 .kook-trash tr.sep td { text-align: left; padding-left: 6px; }
@@ -346,7 +345,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   </div>
 
   <h2><span>🧭 <span data-lang-es="">Vista General</span><span data-lang-en="">Overview</span></span></h2>
-  <div class="kf-pick kf-ovpick"><span class="kf-box"><span id="ovSelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="ovSel" aria-label="Spot"></select></span><span class="kf-box"><span id="daySelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="daySel" aria-label="Day"></select></span><span class="kook-meta" id="ovMeta"></span></div>
+  <div class="kf-pick kf-ovpick"><span class="kf-box"><span id="ovSelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="ovSel" aria-label="Spot"></select></span><span class="kf-box"><span id="daySelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="daySel" aria-label="Day"></select></span></div>
   <p class="kf-latest" id="latest" hidden></p>
   <p class="kook-meta kf-upd" id="meta">Loading…</p>
   <div class="kf-ov" id="ov"></div>
@@ -372,6 +371,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <h2><span>📈 <span data-lang-es="">Previsión</span><span data-lang-en="">Forecast</span></span>
   </h2>
   <div class="kf-pick"><span class="kf-box"><span id="spotSelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="spotSel" aria-label="Spot"></select></span></div>
+  <p class="kook-meta kf-upd" id="fcMeta"></p>
   <div class="kf-bar"><button type="button" class="kf-labtog" id="labBtn" aria-label="labels"></button><span><b id="mainTitle"></b><small id="mainUpd"></small></span><span class="kf-tog"><button data-s="1" aria-pressed="false">1h</button> <button data-s="3" aria-pressed="true">3h</button></span></div>
   <div class="kf-wrap kf-main" id="mainWrap"><table id="tblMain"></table></div>
   <div id="hmBox" hidden>
@@ -950,7 +950,7 @@ function localMidnight(ms) {
   return guess - (wall - guess);
 }
 // Tide chart for the whole day (like MSW): the dashed line and the dot move with the clock
-function tideDay(times, v, nowS, sun) {
+function tideDay(times, v, nowS, sun, mark) {   // mark: the line and dot of right now
   const d0 = localMidnight(nowS * 1000) / 1000 + 3 * 3600, d1 = d0 + 21 * 3600;   // 03:00 → 24:00
   const pts = [];
   times.forEach((x, k) => { if (v[k] != null && x >= d0 - 3600 && x <= d1 + 3600) pts.push([x, v[k]]); });
@@ -965,13 +965,13 @@ function tideDay(times, v, nowS, sun) {
     '<rect x="' + xs(sun.set).toFixed(1) + '" y="0" width="' + (xs(sun.dusk) - xs(sun.set)).toFixed(1) + '" height="' + H + '" fill="#ebeff2"/>' +
     '<rect x="' + xs(sun.dusk).toFixed(1) + '" y="0" width="' + (W - xs(sun.dusk)).toFixed(1) + '" height="' + H + '" fill="#dde3e7"/>';
   const nx = X_(nowS), lv = tideNow(times, v, nowS);
-  const dot = lv == null ? '' : '<span class="kf-tidedot" style="left:' + (nx / W * 100).toFixed(2) + '%;top:' + (Y_(lv) / H * 100).toFixed(2) + '%"></span>';
+  const dot = lv == null || !mark ? '' : '<span class="kf-tidedot" style="left:' + (nx / W * 100).toFixed(2) + '%;top:' + (Y_(lv) / H * 100).toFixed(2) + '%"></span>';
   let ticks = '';
   for (let h = 3; h <= 24; h += 3) ticks += '<span style="left:' + ((h - 3) / 21 * 100).toFixed(2) + '%">' + String(h % 24).padStart(2, '0') + '</span>';
   return '<div class="kf-tidewrap"><div class="kf-tidebox">' + dot + '<svg viewBox="0 0 ' + W + ' ' + H + '" class="kf-tidesvg" preserveAspectRatio="none">' + night +
     '<clipPath id="kfDay"><rect x="0" y="0" width="' + W + '" height="' + H + '"/></clipPath><g clip-path="url(#kfDay)">' +
     '<path d="' + line + ' L' + W + ' ' + H + ' L0 ' + H + ' Z" fill="#9fd0a8" fill-opacity=".75"/><path d="' + line + '" fill="none" stroke="#2f8a43" stroke-width="2" vector-effect="non-scaling-stroke"/></g>' +
-    '<line x1="' + nx.toFixed(1) + '" y1="0" x2="' + nx.toFixed(1) + '" y2="' + H + '" stroke="#0b5c9e" stroke-width="2" vector-effect="non-scaling-stroke"/></svg></div>' +
+    (!mark ? '' : '<line x1="' + nx.toFixed(1) + '" y1="0" x2="' + nx.toFixed(1) + '" y2="' + H + '" stroke="#0b5c9e" stroke-width="2" vector-effect="non-scaling-stroke"/>') + '</svg></div>' +
     '<div class="kf-ticks">' + ticks + '</div></div>';
 }
 function tideNow(times, v, nowS) {   // level now, interpolated between the hours
@@ -995,8 +995,6 @@ function render() {
     const a = S.asof && S.asof[m];
     return a && S.generated - a > 3.5 * 3600e3 ? ' <small class="kf-age">· ' + ago(a) + '</small>' : '';
   };
-  $('meta').textContent = t('updated') + ' ' + ago(S.generated) + (t('ago') ? ' ' + t('ago') : '') + ' · ' +
-    S.windModels.length + ' ' + t('wm') + ' · ' + S.waveModels.length + ' ' + t('vm');
   const errs = (S.errors || []).concat(X && X.errors ? X.errors : []);
   $('err').textContent = errs.length ? t('skipped') + errs.join(' · ') : '';
   const order = S.spots.map((x, i) => i).sort((a, b) => (isMaja(S.spots[b].name) - isMaja(S.spots[a].name)));
@@ -1153,7 +1151,7 @@ function render() {
    ['tblGFS', 'gfsWrap', 'gfsTitle', 'gfsUpd', 'gfs_seamless', 'ncep_gfswave016', true, 'tgg'],
    ['tblMF', 'mfWrap', 'mfTitle', 'mfUpd', 'meteofrance_seamless', 'meteofrance_wave', true, 'tgf'],
    ['tblEC', 'ecWrap', 'ecTitle', 'ecUpd', 'ecmwf_ifs025', 'ecmwf_wam025', false, 'tge']].forEach(([tb, wr, ti, up, wm, vm, comps, id]) => {
-    $(ti).textContent = ti === 'ec9Title' && wam9 !== 'ecmwf_wam' ? t('ec9Title').replace('WAM 9 km', 'WAM 25 km') : t(ti);
+    $(ti).textContent = ti === 'mainTitle' && pairName(S) ? t(ti).split('·')[0] + '· ' + pairName(S) : ti === 'ec9Title' && wam9 !== 'ecmwf_wam' ? t('ec9Title').replace('WAM 9 km', 'WAM 25 km') : t(ti);
     $(up).textContent = upd(S.asof && (S.asof[wm] || S.asof[vm]));
     $(tb).innerHTML = modelTable(wm, vm, comps, id);
     $(wr).classList.toggle('kf-collapsed', !labelsOpen);
@@ -1259,18 +1257,6 @@ function render() {
 }
 
 // Recommended pair for the overview, the report and the first table: wind ECMWF 9 km, waves Météo-France MFWAM
-// "now · ECMWF…" beside the spot's box: as big as fits in one line
-function fitMeta() {
-  const m = $('ovMeta'), box = m.parentNode, full = m.dataset.full || '';
-  box.style.flexWrap = '';
-  for (const txt of [full, full.replace(' 9 km', '')]) {   // a long spot name: smaller, then without the "9 km"
-    m.textContent = txt;
-    for (let px = 15.5; px >= 11; px -= 0.5) { m.style.fontSize = px + 'px'; if (m.getBoundingClientRect().right <= box.getBoundingClientRect().right + 0.5) return; }
-  }
-  box.style.flexWrap = 'wrap'; m.textContent = full; m.style.fontSize = '14px';   // the longest names: on its own line
-}
-window.addEventListener('resize', fitMeta);
-if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMeta);
 const bestWind = S => ['ecmwf_ifs', 'ecmwf_ifs025', 'gfs_seamless'].find(m => S.wind[m]) || 'ecmwf_ifs';
 const bestWave = S => ['meteofrance_wave', 'ncep_gfswave016'].find(m => S.wave[m] && !/\(total\)$/.test((S.labels || {})[m] || '')) || 'meteofrance_wave';
 // The day picker: 0 = today (right now), else the midnight of the chosen day, shown at 10:00
@@ -1290,12 +1276,20 @@ function renderDayPicker(S) {
   $('daySel').innerHTML = '<option value="0">' + now + '</option>' + days.map(d => '<option value="' + d.mid + '"' + (d === cur ? ' selected' : '') + '>' + name(d) + '</option>').join('');
   $('daySelName').textContent = cur ? name(cur) : now;
 }
+// The models really on show in the overview and the first table: the name follows them when one is missing and another takes over
+const SHORT_M = { ecmwf_ifs: 'ECMWF 9 km', ecmwf_ifs025: 'ECMWF 25 km', gfs_seamless: 'GFS 13 km', meteofrance_wave: 'MFWAM', ncep_gfswave016: 'GFS-Wave' };
+const pairOf = S => [S.wind[bestWind(S)] && bestWind(S), S.wave[bestWave(S)] && bestWave(S)].filter(Boolean);
+const pairName = S => pairOf(S).map(m => SHORT_M[m]).join(' + ');
+function updatedLines(S) {
+  const upd = ms => t('updated') + ' ' + ago(ms) + (t('ago') ? ' ' + t('ago') : ''), P = pairOf(S);
+  $('meta').textContent = upd(P.length ? Math.min(...P.map(m => (S.asof || {})[m] || S.generated)) : S.generated) + (P.length ? ' · ' + pairName(S) : '');
+  $('fcMeta').textContent = upd(S.generated) + ' · ' + S.windModels.length + ' ' + t('wm') + ' · ' + S.waveModels.length + ' ' + t('vm');
+}
 function renderOverview(S, i, k0, nowS) {   // the overview for now and the report; then, if another day is chosen, the overview for that day
   const day = omReady && ovDay ? ovDays(S).find(d => d.mid === ovDay) : null;
+  updatedLines(S);
   drawOverview(S, i, k0, nowS, null);
   if (day) drawOverview(S, i, day.k, S.times[day.k], day);
-  $('ovMeta').dataset.full = day ? (currentLang === 'es' ? 'a las ' : 'at ') + DAY_H + ':00' : t('fromModel');
-  fitMeta();
 }
 function drawOverview(S, i, k0, nowS, day) {
   const sp = S.spots[i];
@@ -1321,7 +1315,7 @@ function drawOverview(S, i, k0, nowS, day) {
   let tides = '', curve = '';
   const tf = tideOf(S, i);
   if (tf) {
-    curve = tideDay(tf.t, tf.v, nowS, sun);
+    curve = tideDay(tf.t, tf.v, nowS, sun, !day);
     const d0 = localMidnight(nowS * 1000) / 1000;
     let turns = tideTurns(tf.t, tf.v, d0, d0 + 24 * 3600);
     if (turns.length > 3) {   // keep 3: drop a night-time one, a past one first
@@ -1333,7 +1327,7 @@ function drawOverview(S, i, k0, nowS, day) {
     const lv = tideNow(tf.t, tf.v, nowS), nxt = tideTurns(tf.t, tf.v, nowS, nowS + 14 * 3600)[0];
     const li = (ico, l, v, cls) => ['i', 'l', 'v'].map((c, n) => '<div class="' + c + (cls ? ' ' + cls : '') + '">' + [ico, l, v][n] + '</div>').join('');
     const row = (x, cls) => li(x.high ? '🔼' : '🔽', x.high ? t('high') : t('low'), hm(x.t * 1000) + ' · ' + tideM(x.v, 1) + ' m', cls);
-    const nowRow = lv == null ? '' : li('📍', day ? (currentLang === 'es' ? 'A esa hora' : 'At that time') : t('nowWord'), hm(nowS * 1000) + ' · ' + tideM(lv, 1) + ' m' + (nxt ? ' ' + (nxt.high ? '↑' : '↓') : ''), 'now');
+    const nowRow = lv == null || day ? '' : li('📍', t('nowWord'), hm(nowS * 1000) + ' · ' + tideM(lv, 1) + ' m' + (nxt ? ' ' + (nxt.high ? '↑' : '↓') : ''), 'now');
     tides = turns.filter(x => x.t < nowS).map(x => row(x, day ? '' : 'past')).join('') + nowRow + turns.filter(x => x.t >= nowS).map(x => row(x)).join('');
   }
   const sk = sky(code);
