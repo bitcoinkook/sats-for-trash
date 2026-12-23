@@ -101,6 +101,7 @@ FC_COLS = ["run_utc", "model", "source", "station_id", "valid_utc", "lead_h", "w
 WFC_COLS = ["run_utc", "model", "station_id", "valid_utc", "lead_h", "hs_m", "period_s", "peak_period_s", "dir"]
 
 errors = []
+wave_log = []    # what went wrong in the last wave forecast log; kept in forecast.json, not shown on the page
 
 
 def log(*a):
@@ -673,28 +674,34 @@ def log_wave_forecasts(now):
     names = ["wave_height", "wave_period", "wave_peak_period", "wave_direction"]
     base_params = dict(om_points(list(buoys.values())), timeformat="unixtime", forecast_days=LOG_MAX_LEAD // 24 + 1)
     rows = []
+    url, no_peak = "https://marine-api.open-meteo.com/v1/marine", [n for n in names if n != "wave_peak_period"]
     for m in WAVE_MODELS:
         try:
-            try:
-                arr = om_get("https://marine-api.open-meteo.com/v1/marine", dict(base_params, models=m, hourly=",".join(names)))
-            except RuntimeError:   # no peak period for this model
-                arr = om_get("https://marine-api.open-meteo.com/v1/marine",
-                             dict(base_params, models=m, hourly=",".join(n for n in names if n != "wave_peak_period")))
+            arr = om_get(url, dict(base_params, models=m, hourly=",".join(no_peak)))
         except OMLimit:
-            log("wave forecast log: Open-Meteo daily limit reached")
+            wave_log.append(f"{m}: daily limit")
             break
         except Exception as e:
-            log("wave forecast log:", m, "failed:", repr(e))
+            wave_log.append(f"{m}: {e!r}"[:300])
             continue
+        if m.startswith("ecmwf"):   # only ECMWF has the peak period. Asked on its own, so it can't spoil the rest
+            try:
+                for p, q in zip(arr, om_get(url, dict(base_params, models=m, hourly="wave_peak_period"))):
+                    p["hourly"]["wave_peak_period"] = series(q.get("hourly"), "wave_peak_period", p["hourly"]["time"])
+            except Exception as e:
+                wave_log.append(f"{m} peak: {e!r}"[:300])
+        before = len(rows)
         for sid, p in zip(buoys, arr):
             hs, per, peak, d = (series(p.get("hourly"), n, times) for n in names)
             for k, t in enumerate(times):
                 if hs[k] is not None:
                     rows.append([iso(base), m, sid, iso(t), (t - base) // 3600, r(hs[k], 2)]
                                 + ["" if x[k] is None else r(x[k]) for x in (per, peak)] + ["" if d[k] is None else r0(d[k])])
+        if len(rows) == before:
+            wave_log.append(f"{m}: no data at the buoys")
     if rows:
         append_csv(os.path.join(DATA, "log", "wave_forecasts.csv"), WFC_COLS, rows)
-    log("wave forecast log: +", len(rows))
+    log("wave forecast log: +", len(rows), wave_log)
 
 
 # ---------------------------------------------------------------- netCDF helpers
@@ -1274,6 +1281,7 @@ def main():
     run("buoys", fetch_buoys)
     extra["buoys"] = buoy_series()
     run("wave forecast log", log_wave_forecasts, now)
+    extra["waveLog"] = {"t": int(now.timestamp()), "msg": wave_log} if wave_log else (prev.get("extra") or {}).get("waveLog")
     harm = run("HARMONIE", harmonie, spots, now, prev.get("extra"))
     if harm is None:
         old = (prev.get("extra") or {}).get("harmonie")
