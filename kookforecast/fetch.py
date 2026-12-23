@@ -105,6 +105,7 @@ SPOTS = [
     ("Alemanes", 28.7392, -13.9553, 345, "position from Wannasurf, ok Bob"),
     ("El Hierro", 28.7440, -13.9580, 345, "ok, Bob"),
     ("Punta Blanca", 28.7254, -13.9899, 340, "position from mondo.surf, ok Bob"),
+    ("Punta Gorda", 28.71975, -13.99808, 315, "Bob's coordinates"),
     ("Cotillo playa", 28.6800, -14.0130, 270, "ok, Bob"),
     ("Esquinzo", 28.63514, -14.02638, 292.5, "Bob's coordinates"),
 ]
