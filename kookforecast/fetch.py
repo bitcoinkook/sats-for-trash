@@ -2,7 +2,6 @@
 Kook Forecast: data fetcher, run by GitHub Actions every hour.
 
 Reads (only things Bob types by hand live in Google Sheets):
-  - Spots tab    (published CSV, env KOOK_SPOTS_CSV)     name, lat, lon, facing, notes
   - Sessions tab (published CSV, env KOOK_SESSIONS_CSV)  copied into the log as-is
 
 Fetches:
@@ -88,14 +87,28 @@ TIDE_NAME = "Fuerteventura (Puerto del Rosario)"
 TIDE_INVERT = True
 TIDE_POS = (28.49, -13.86)
 
-# Used until the Spots tab is published. Positions are approximate.
-DEFAULT_SPOTS = [
-    ("El Burro", 28.7060, -13.8365, 80), ("Bunker", 28.7290, -13.8520, 30),
-    ("Muelle", 28.7395, -13.8645, 20), ("Bristol", 28.7440, -13.8790, 350),
-    ("Mejillones", 28.7520, -13.9030, 0), ("Caleta outside", 28.7480, -13.9180, 0),
-    ("Majanicho", 28.7445, -13.9370, 0), ("El Hierro", 28.7440, -13.9580, 345),
-    ("Esquinzo", 28.7250, -14.0000, 300), ("Cotillo playa", 28.6800, -14.0130, 270),
+# The spots, from east to west: name, lat, lon, the way it faces (degrees), notes. Kept here since 23 Dec 2026; the Sheet's Spots tab is no longer read.
+SPOTS = [
+    ("Puerto Lajas", 28.5388, -13.8371, 90, "position from mondo.surf, ok Bob"),
+    ("El Burro", 28.7060, -13.8365, 80, "ok, Bob"),
+    ("Entubadera", 28.7170, -13.8374, 60, "position from mondo.surf, ok Bob"),
+    ("Punta Elena", 28.7335, -13.8558, 30, "position from Wannasurf, ok Bob"),
+    ("Bunker", 28.7290, -13.8520, 30, "ok, Bob"),
+    ("Lobos", 28.7488, -13.8357, 247.5, "ok, Bob"),
+    ("Muelle", 28.7395, -13.8645, 20, "ok, Bob"),
+    ("Bristol", 28.7440, -13.8790, 350, "ok, Bob"),
+    ("Generoso", 28.7547, -13.8856, 0, "position from Wannasurf, ok Bob"),
+    ("Mejillones", 28.7520, -13.9030, 0, "ok, Bob"),
+    ("Caleta outside", 28.7480, -13.9180, 0, "ok, Bob"),
+    ("Majanicho", 28.7445, -13.9370, 0, "ok, Bob"),
+    ("La Derecha", 28.7421, -13.9515, 345, "The Bubble; position from Wannasurf, ok Bob"),
+    ("Alemanes", 28.7392, -13.9553, 345, "position from Wannasurf, ok Bob"),
+    ("El Hierro", 28.7440, -13.9580, 345, "ok, Bob"),
+    ("Punta Blanca", 28.7254, -13.9899, 340, "position from mondo.surf, ok Bob"),
+    ("Cotillo playa", 28.6800, -14.0130, 270, "ok, Bob"),
+    ("Esquinzo", 28.63514, -14.02638, 292.5, "Bob's coordinates"),
 ]
+SEA_SIDE = {"Lobos": 315}   # where the open water is, when it isn't straight ahead: 4 km WSW of Lobos is Corralejo
 
 OBS_COLS = ["time_utc", "source", "station_id", "station", "lat", "lon", "wind_kn", "gust_kn", "dir"]
 FC_COLS = ["run_utc", "model", "source", "station_id", "valid_utc", "lead_h", "wind_kn", "gust_kn", "dir"]
@@ -145,35 +158,7 @@ def sheet_csv(url):
 
 
 def load_spots():
-    url = os.environ.get("KOOK_SPOTS_CSV", "").strip()
-    if not url:
-        log("KOOK_SPOTS_CSV not set: using default spots")
-        return [{"name": n, "lat": la, "lon": lo, "facing": f, "notes": "default position"} for n, la, lo, f in DEFAULT_SPOTS]
-    rows = sheet_csv(url)
-    head = [h.strip().lower() for h in rows[0]]
-
-    def col(*names):
-        for n in names:
-            for i, h in enumerate(head):
-                if h.startswith(n):
-                    return i
-        return None
-    iN, iLa, iLo, iF, iNo = col("name", "spot", "nombre"), col("lat"), col("lon"), col("facing", "orient"), col("notes", "notas")
-    if None in (iN, iLa, iLo):
-        raise RuntimeError("Spots tab needs Name, Lat, Lon columns; found: " + ", ".join(rows[0]))
-    spots = []
-    for row in rows[1:]:
-        row += [""] * (len(head) - len(row))
-        la, lo = num(row[iLa]), num(row[iLo])
-        if not row[iN].strip() or not (np.isfinite(la) and np.isfinite(lo)):
-            continue
-        f = num(row[iF]) if iF is not None else float("nan")
-        spots.append({"name": row[iN].strip(), "lat": la, "lon": lo,
-                      "facing": f if np.isfinite(f) else None,
-                      "notes": row[iNo].strip() if iNo is not None else ""})
-    if not spots:
-        raise RuntimeError("no valid rows in the Spots tab")
-    return spots
+    return [dict({"name": n, "lat": la, "lon": lo, "facing": float(d), "notes": no}, **({"sea": SEA_SIDE[n]} if n in SEA_SIDE else {})) for n, la, lo, d, no in SPOTS]
 
 
 def copy_sessions():
@@ -189,9 +174,10 @@ def copy_sessions():
 
 def sea_point(s):
     """~4 km out to sea along the spot's facing: wave models need open water."""
-    if s.get("facing") is None:
+    f = s.get("sea", s.get("facing"))
+    if f is None:
         return s["lat"], s["lon"]
-    a = math.radians(s["facing"])
+    a = math.radians(f)
     d = 0.035
     return s["lat"] + d * math.cos(a), s["lon"] + d * math.sin(a) / math.cos(math.radians(s["lat"]))
 
@@ -1227,9 +1213,17 @@ def realign(seq, old_times, new_times):
     return [seq[idx[t]] if t in idx else None for t in new_times]
 
 
-def carry_models(snap, prev_snap, now_ms, spot_names):
+def spot_key(s):
+    return s["name"], round(s["lat"], 3), round(s["lon"], 3)
+
+
+def carry_models(snap, prev_snap, now_ms):
     """Models that failed this run keep their previous values (up to KEEP_HOURS old)."""
-    if not prev_snap or [s["name"] for s in prev_snap.get("spots", [])] != spot_names:
+    if not prev_snap:
+        return
+    where = {spot_key(s): i for i, s in enumerate(prev_snap.get("spots", []))}
+    was = [where.get(spot_key(s)) for s in snap["spots"]]   # a new or moved spot has no earlier values
+    if all(i is None for i in was):
         return
     old_t, asof_prev = prev_snap.get("times", []), prev_snap.get("asof", {})
     kept = []
@@ -1241,7 +1235,9 @@ def carry_models(snap, prev_snap, now_ms, spot_names):
             asof = asof_prev.get(m, prev_snap.get("generated", 0))
             if now_ms - asof > KEEP_HOURS * 3600e3:
                 continue
-            snap[kind][m] = [[realign(sr, old_t, snap["times"]) for sr in a] for a in prev_snap[kind][m]]
+            old = prev_snap[kind][m]
+            blank = [[None] * len(snap["times"]) for _ in old[0]]
+            snap[kind][m] = [blank if i is None else [realign(sr, old_t, snap["times"]) for sr in old[i]] for i in was]
             snap["asof"][m] = asof
             if m in prev_snap.get("labels", {}):
                 snap["labels"][m] = prev_snap["labels"][m]
@@ -1250,7 +1246,7 @@ def carry_models(snap, prev_snap, now_ms, spot_names):
     if snap.get("tide") is None and prev_snap.get("tide"):
         asof = asof_prev.get("tide", prev_snap.get("generated", 0))
         if now_ms - asof <= KEEP_HOURS * 3600e3:
-            snap["tide"] = [realign(sr, old_t, snap["times"]) for sr in prev_snap["tide"]]
+            snap["tide"] = [[None] * len(snap["times"]) if i is None else realign(prev_snap["tide"][i], old_t, snap["times"]) for i in was]
             snap["asof"]["tide"] = asof
     if kept:
         log("kept from earlier runs:", kept)
@@ -1287,8 +1283,7 @@ def main():
     os.makedirs(os.path.join(DATA, "log"), exist_ok=True)
     prev = load_previous()
 
-    spots = run("spots", load_spots) or [{"name": n, "lat": la, "lon": lo, "facing": f, "notes": "default position"}
-                                         for n, la, lo, f in DEFAULT_SPOTS]
+    spots = load_spots()
     names = [s["name"] for s in spots]
     run("sessions", copy_sessions)
 
@@ -1303,7 +1298,8 @@ def main():
     # hits Open-Meteo's daily limit, so ask as little as possible.
     due = log_due(now)
     have_prev = bool((prev.get("snap") or {}).get("windModels"))
-    if (due and last_logged_run() < due.timestamp()) or not have_prev:
+    new_spots = {spot_key(s) for s in spots} != {spot_key(s) for s in (prev.get("snap") or {}).get("spots", [])}
+    if (due and last_logged_run() < due.timestamp()) or not have_prev or new_spots:
         om, at_stations = open_meteo(spots, stations, times)
         run("forecast log", log_forecasts, at_stations, stations, times, now)
     else:
@@ -1344,7 +1340,7 @@ def main():
         snap["asof"][m] = now_ms
     if snap["tide"] is not None:
         snap["asof"]["tide"] = now_ms
-    carry_models(snap, prev.get("snap"), now_ms, names)
+    carry_models(snap, prev.get("snap"), now_ms)
     snap["errors"] = errors
     with open(os.path.join(DATA, "forecast.json"), "w", encoding="utf-8") as f:
         json.dump({"snap": snap, "obs": recent_obs(all_obs), "extra": extra}, f, separators=(",", ":"), allow_nan=False)
