@@ -173,7 +173,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-w3 .w .ar { font-size: 14px; font-weight: 800; }
 .kook-trash .kf-w3.b { height: 92px; align-items: end; margin-top: 4px; font-weight: 700; } .kook-trash .kf-w3.b i { display: block; background: #3a8fd0; border-radius: 2px 2px 0 0; }
 .kook-trash .kf-wd .r { background: var(--brand-blue); color: #fff; padding: 3px 0 6px; } .kook-trash .kf-wd.we .r { background: #094a80; }
-.kook-trash .kf-wd .r .kf-w3 { color: #dcebf8; } .kook-trash .kf-wd .r b { font-size: 0.82rem; white-space: nowrap; }
+.kook-trash .kf-wd .r .kf-w3 { color: #dcebf8; } .kook-trash .kf-wd .r .kf-w3.v { color: #fff; height: 19px; align-items: center; } .kook-trash .kf-wd .r .ar { font-size: 15px; font-weight: 800; } .kook-trash .kf-wd .r b { font-size: 0.82rem; white-space: nowrap; }
 /* Live: show all */
 .kook-trash .kf-more { font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; border: 1px solid #ddd; background: #fff; color: #444; border-radius: 999px; padding: 4px 12px; min-height: 32px; cursor: pointer; }
 /* Forecast */
@@ -1404,7 +1404,7 @@ function drawOverview(S, i, k0, nowS, day) {
     for (let off = 0; off < 9; off++) {
       const noon = mid0 + off * 86400 + 12 * 3600, d = new Date(noon * 1000), wk = d.toLocaleDateString('en-GB', { weekday: 'short', timeZone: TZ });
       const q = H.map(h => { const k = S.times.indexOf(mid0 + off * 86400 + h * 3600); if (k < 0 || wv[0][k] == null) return null;
-        const m = gV.main && gV.main[k]; return { h: m ? m.h : wv[0][k], p: m ? m.p : wv[1][k], w: gW[0][k], g: gW[1][k], d: gW[2][k] }; });
+        const m = gV.main && gV.main[k]; return { h: m ? m.h : wv[0][k], p: m ? m.p : wv[1][k], v: m ? m.d : wv[2][k], w: gW[0][k], g: gW[1][k], d: gW[2][k] }; });
       if (q.filter(Boolean).length > (off ? 1 : 0)) days.push({ q, we: wk === 'Sat' || wk === 'Sun', wd: d.toLocaleDateString(es ? 'es-ES' : 'en-GB', { weekday: 'short', timeZone: TZ }).slice(0, 3), dt: d.toLocaleDateString('en-GB', { day: '2-digit', month: '2-digit', timeZone: TZ }) });
     }
     if (!days.length) return '';
@@ -1416,7 +1416,7 @@ function drawOverview(S, i, k0, nowS, day) {
         three('h', H, h => '<span>' + h + 'h</span>') +
         three('', x.q, q => !q || q.w == null ? '<span></span>' : '<span class="w" style="background:' + col(WS, q.w) + ';color:' + ink(q.w, 28) + '">' + arrow(q.d) + '<b>' + Math.round(q.w) + '</b><small>' + (q.g == null ? '' : Math.round(q.g)) + '</small></span>') +
         three('b', x.q, q => q ? '<span>' + q.h.toFixed(1) + '<i style="height:' + Math.max(3, Math.round(q.h / top * 74)) + 'px"></i></span>' : '<span></span>') +
-        '<div class="r">' + three('', x.q, q => '<span>' + (q && q.p != null ? Math.round(q.p) + 's' : '') + '</span>') + '<b>' + (lo === hi ? lo : lo + '–' + hi) + ' m</b></div></div>';
+        '<div class="r">' + three('v', x.q, q => '<span>' + (q ? arrow(q.v) : '') + '</span>') + three('', x.q, q => '<span>' + (q && q.p != null ? Math.round(q.p) + 's' : '') + '</span>') + '<b>' + (lo === hi ? lo : lo + '–' + hi) + ' m</b></div></div>';
     }).join('') + '</div></div>';
   };
   const weekAt = $('week') ? $('week').scrollLeft : 0;   // the box is redrawn every minute: stay on the same day
