@@ -283,6 +283,15 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-ticks span { position: absolute; transform: translateX(-50%); top: 2px; }
 .kook-trash .kf-ticks span:first-child { transform: none; } .kook-trash .kf-ticks span:last-child { transform: translateX(-100%); }
 .kook-trash .kf-tidedot { background: #0b5c9e; }
+/* Five tabs and the language buttons on one line, also on small phones */
+.kook-trash .kook-nav { flex-wrap: nowrap; white-space: nowrap; }
+.kook-trash .kook-lang { flex: none; }
+@media (max-width: 480px) {
+  .kook-trash .kook-header { gap: 8px; }
+  .kook-trash .kook-nav { column-gap: clamp(6px, 2.1vw, 11px); font-size: clamp(9.5px, 2.75vw, 12px); letter-spacing: 0.01em; }
+  .kook-trash .kook-lang { gap: 3px; }
+  .kook-trash .kook-lang button { padding: 3px 5px; font-size: clamp(9.5px, 2.75vw, 12px); letter-spacing: 0.02em; }
+}
 </style>
 </head>
 <body>
@@ -294,6 +303,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
       <a href="log.html"><span data-lang-es="">Registro</span><span data-lang-en="">Log</span></a>
       <a href="about.html"><span data-lang-es="">Sobre</span><span data-lang-en="">About</span></a>
       <a href="forecast.html" class="active" aria-current="page"><span data-lang-es="">Previsión</span><span data-lang-en="">Forecast</span></a>
+      <a href="game.html"><span data-lang-es="">Juego</span><span data-lang-en="">Game</span></a>
     </nav>
     <div class="kook-lang">
       <button class="active" id="btnEn" onclick="setLang('en')">EN</button>
