@@ -561,7 +561,7 @@ function surfer(t,dt){
  ez('turn',dead?0:cl(G.om/1.5,-1,1)*ss(3,4.4,G.S)*(n<5?1:.3),7);ez('flair',n>=4?1:0,3);
  // angulation: the legs lean into the turn, the torso stays over the board, the shoulders lead
  const tu=pose.turn,bt=max(0,tu),tt=max(0,-tu),Yw=[0,1,0];
- const up=nrm(add(mx(u,Yw,.66),r,bt*.46-tt*.34)),fw=nrm(sub(f,mul(up,dot(f,up)))),toe=cross(up,fw),Y=pose.yaw,fc=nrm(add(mul(toe,(1-Y)*g-.25*tube),fw,Y-.2*tube)),ax=cross(fc,up),c=min(1.2,max(0,G.cmp+.12*bk_+.18*tube+.10*(1-pose.sk)+.045*drift(t,1.5,1)+.16*pose.wb*(1-ss(.1,.4,pose.B.r))));
+ const up=nrm(add(mx(u,Yw,.66),r,bt*.46-tt*.34)),fw=nrm(sub(f,mul(up,dot(f,up)))),toe=cross(up,fw),Y=pose.yaw,fc=nrm(add(mul(toe,(1-Y)*g-.25*tube),fw,Y-.2*tube)),ax=cross(fc,up),c=min(1.2,max(0,G.cmp+.12*bk_+.62*tube+.10*(1-pose.sk)+.045*drift(t,1.5,1)+.16*pose.wb*(1-ss(.1,.4,pose.B.r))));
  // arm gestures. Bottom turn: hands low, the back arm sweeps open behind, then swings through.
  // Top turn: the cup goes behind him, then the back hand punches through. Once started they play out.
  const B=pose.B,Tg=pose.T;if(!dead){
@@ -583,8 +583,8 @@ function surfer(t,dt){
   wt_=(F?1:-1)*.24*(sin(q1*PI)+sin(q3*PI)-sin(q2*PI))} // his weight goes over the foot that stays down
  const wob=G.w*sin(t*15)*.09,pv=pose.pelv,mid=mx(fa,fb,mix(.5,n===7?.5:.22,pv)+wt_);
  const arch=(pose.back*.6+pose.up*.45)*(1-c);
- let hip=add(add(mid,up,RK*mix(.83,.6,c)+.02*sin((1-abs(g))*PI*.5)),fw,(n===7?.21:.15)*pv+wob*.5);hip=add(add(hip,toe,wob+.12*G.arm+(.022*drift(t,1.1,4)-.05*sw_*g)*loose),fc,-.09*c);hip=add(hip,fw,.02*drift(t,.9,7)*loose+(lb?.03*sin(e*PI):0));
- let ch=add(add(hip,uT,RK*mix(.46,.41,c)),fT,.30*c-.07*arch-.03*(1-c));ch=add(ch,fw,.05*c+.05*bt-.04*pose.flair*(1-pv)-(n===7?.36:.33)*pv+(n===0?-.06:0)-G.p*.12);ch=add(ch,toe,-wob+cl(G.th)*.06+.14*G.arm+(-.02*drift(t,1.1,3.4)+.03*sw_*g)*loose);ch=add(ch,fw,-.035*sw_);
+ let hip=add(add(mid,up,RK*mix(.83,.6,c)+.02*sin((1-abs(g))*PI*.5)),fw,(n===7?.21:.15)*pv+wob*.5);hip=add(add(hip,toe,wob+.12*G.arm+(.022*drift(t,1.1,4)-.05*sw_*g)*loose),fc,-.09*c);hip=add(hip,fw,.02*drift(t,.9,7)*loose+(lb?.03*sin(e*PI):0));hip=add(add(hip,r,-.15*tube),up,-.05*tube);
+ let ch=add(add(hip,uT,RK*mix(.46,.41,c)),fT,.30*c-.07*arch-.03*(1-c));ch=add(ch,fw,.05*c+.05*bt-.04*pose.flair*(1-pv)-(n===7?.36:.33)*pv+(n===0?-.06:0)-G.p*.12);ch=add(ch,toe,-wob+cl(G.th)*.06+.14*G.arm+(-.02*drift(t,1.1,3.4)+.03*sw_*g)*loose);ch=add(ch,fw,-.035*sw_);ch=add(add(add(ch,r,-.24*tube),fw,-.02*tube),up,-.21*tube);
  let hd=add(add(ch,uT,.27*RK),lk,.05-.01*pv);
  if(dead){const k=ss(0,1,ft),dn=[ .5*k,-1.7*k*k+.3*sin(k*PI),.9*k];hip=add(hip,dn);fa=add(fa,dn,.9);fb=add(fb,add(dn,[-.3*k,.5*k,0]),.9);ch=add(ch,add(dn,[.35*k,-.25*k,.2*k]));hd=add(hd,add(dn,[.6*k,-.5*k,.3*k]))}
  gl.useProgram(pL.p);gl.uniformMatrix4fv(pL.u.m,false,M);gl.uniform3fv(pL.u.ey,eyeD);gl.bindVertexArray(vL);gl.bindTexture(gl.TEXTURE_2D,tatT);gl.uniform1f(pL.u.tw,0);gl.uniform3fv(pL.u.to,add(ch,uT,-.09));gl.uniform3fv(pL.u.ta,aT);gl.uniform3fv(pL.u.tu,uT);gl.uniform3fv(pL.u.tb,mul(fT,-1));
@@ -633,9 +633,11 @@ function surfer(t,dt){
    pun=(1-lead)*pose.wt*ss(.25,.3,Tg.t)*(1-t2),om=mix(7.5,8.5,lead)+7*pun+3.5*(1-lead)*max(pose.wb,pose.wt),ze=mix(.48,.85,lead);
   for(let k=0,h=min(dt,.05)/4;k<4;k++)for(let m=0;m<3;m++){A.v[m]+=((W3[m]-A.p[m])*om*om-2*ze*om*A.v[m])*h;A.p[m]+=A.v[m]*h}
   let T=o(...A.p);const s=q,vel=add(add(mul(aT,A.v[0]*q),uT,A.v[1]),fT,A.v[2]);
-  // backside in the tube: front hand on the rail, back hand in the wall; braking: the back hand in the face
-  if(tube>.02&&lead>.02)T=mx(T,add(add(add(O,f,xa+.12),r,-.27),u,.08),tube*lead);
-  if(lead<.98&&max(G.arm,tube)>.05){const gg=add(add(add(sh,toe,.3+.14*bk_),fw,.10-.42*bk_),up,-.25+.1*bk_);let bd=9,bp=gg;for(let z=ii;z<7;z+=.2){const c2=surf(G.x+.05-.4*bk_,z),d2=hypot(...sub(c2,gg));if(d2<bd){bd=d2;bp=c2}}wet=lead<.5&&hypot(...sub(bp,sh))<.66*RK;T=mx(T,bp,max(G.arm,tube)*(1-lead))}
+  // backside, in the tube or braking: the back hand grabs the beach-side rail and the front hand drags in the wall.
+  // frontside, braking: the back hand goes in the face
+  const grab=tube*(1-lead),wall=max(tube*lead,G.arm*(1-bk_)*(1-lead));
+  if(grab>.02)T=mx(T,add(add(add(O,f,mix(xb,xa,.42)),r,-.28),u,.07),grab);
+  if(wall>.05){const F=lead*bk_,gg=add(add(add(sh,toe,.3+.14*F),fw,.10+.10*F),up,-.25+.12*F);let bd=9,bp=gg;for(let z=ii;z<7;z+=.2){const c2=surf(G.x+.05+.12*F,z),d2=hypot(...sub(c2,gg));if(d2<bd){bd=d2;bp=c2}}wet=hypot(...sub(bp,sh))<.66*RK;T=mx(T,bp,wall)}
   T=mx(T,o(.17+.07*drift(t,.9,s),.49+.03*drift(t,1.2,s*2),-.10+.10*drift(t,.75,s*3+1)),pose.up);
   const bk=add(add(add(hip,fc,-.17),up,.09),ax,.03*s);T=mx(T,bk,pose.back);
   if(dead)T=o(.4,.35*sin(ft*9+s),.1);
