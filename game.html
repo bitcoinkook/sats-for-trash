@@ -25,6 +25,7 @@ h1,.pts,#trick b{font-family:Shrikhand,Georgia,serif;font-weight:400}
 #next{position:absolute;right:18px;top:14px;text-align:right;font-size:15px;line-height:1.25}#next span,#next b{display:block}#next b{font-size:20px}#next i{display:block;width:120px;height:6px;margin:5px 0 0 auto;border-radius:3px;background:#0b3d4433;overflow:hidden}#next u{display:block;height:100%;margin-left:auto;background:var(--red)}
 #note{position:absolute;left:16px;right:16px;bottom:228px;text-align:center;color:var(--cream);font-weight:700;opacity:0;transition:opacity .3s;text-shadow:0 1px 4px #063a40}
 #warn{position:absolute;left:8px;top:0;width:38px;margin-top:-19px;opacity:0;transition:opacity .25s}
+#snd{position:absolute;right:12px;top:74px;width:44px;height:44px;min-height:44px;padding:10px;border-radius:50%;background:#0b3d4466;color:var(--cream);z-index:3}#snd[aria-pressed=true] .off,#snd[aria-pressed=false] .on{display:none}
 #feet{position:absolute;left:14px;bottom:26px;width:230px;max-width:46%;transform:scaleX(-1)}
 #spd{position:absolute;left:14px;bottom:88px;width:112px;fill:var(--cream);filter:drop-shadow(0 1px 3px #063a4099)}#kmh{font:400 36px Shrikhand,Georgia,serif}#spd .u{font:700 13px Outfit,system-ui,sans-serif}
 #steer{position:absolute;right:24px;bottom:22px;width:84px}
@@ -84,6 +85,7 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 <svg id="steer" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#0b3d4455" stroke="#fff4dc" stroke-width="2"/>
 <path d="M34 16l8-8 8 8M34 68l8 8 8-8M16 34l-8 8 8 8M68 34l8 8-8 8" fill="none" stroke="#fff4dc" stroke-width="3"/><circle id="knob" cx="42" cy="42" r="13" fill="#fff4dc"/></svg>
 </div>
+<button id="snd" aria-label="Sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
 <div id="panel"><div>
 <h1 id="ttl">True Kook</h1><p id="msg">Stay near the pocket, walk the board, hang ten. Read the sections ahead.</p>
 <dl id="how"><dt>Left thumb</dt><dd>Swipe left to walk to the nose, right to walk back. One swipe is one half step. Double tap to switch stance.</dd>
@@ -133,11 +135,17 @@ const ES={
  "Too far from the pocket": "Demasiado lejos del pocket",
  "Kook ahead": "Kook delante",
  "Pier ahead": "Muelle delante",
+ "Dolphin ahead": "Delfín delante",
+ "Shark ahead": "Tiburón delante",
+ "Dolphin dodged": "Delfín esquivado",
+ "Shark dodged": "Tiburón esquivado",
  "Kook dodged": "Kook esquivado",
  "Pier shot": "Por el muelle",
  "Barrel": "Tubo",
  " in the barrel": " en el tubo",
  "Bottom turn": "Bottom turn",
+ "You hit a dolphin. Go high or low when it jumps.": "Chocaste con un delfín. Pasa alto o bajo cuando salte.",
+ "The shark got you. Change your line when it opens its mouth.": "Te pilló el tiburón. Cambia de línea cuando abra la boca.",
  "You ran into a kook. Go high or low around them.": "Chocaste con un kook. Pásalo por arriba o por abajo.",
  "You hit the pier. Go high or low between the pillars.": "Chocaste con el muelle. Pasa alto o bajo entre los pilares.",
  "You kicked out over the back.": "Saliste por detrás de la ola.",
@@ -250,27 +258,45 @@ const fallsAt=(X)=>{const x=X-W.xc,H=W.H;const hi=max(.9,G.x+1.7),lo=max(4,hi+3)
 const pierZ=(x,l)=>{x=cl(x,-3,14);return l?surf(x,faceI(.2))[2]:surf(x,faceI(.85))[2]-.12*W.H};const pillarZ=(h,c,m)=>h.z[c]+m*h.gap;
 const splash=(p,n)=>{for(;n--;){const v=[(random()-.5)*3.4,1+random()*3.2,(random()-.3)*3];(random()<.5?emitX:flingX)(add(p,[random()-.5,random()*.3,random()-.4]),v,.4+random()*.6)}},emitX=(...a)=>window.__emit&&window.__emit(...a),flingX=(...a)=>window.__fling&&window.__fling(...a);
 const dodge=(n,p)=>{G.tr=n;G.trX='';G.trP=p;G.trT=1.7;G.score+=p};
+// ---- sea life. Both come swimming towards you ----
+const JUMP=1.25; // seconds in the air
+const dolphinAt=h=>{const x=h.X-W.xc,k=4*h.u*(1-h.u),p=kookAt(h.X,h.i);return h.u>0&&h.u<1?[p[0],p[1]+k*(.75+.35*W.H)-.1,p[2]+k*.25]:add(p,[0,-.13+.07*sin(h.t*4+h.s),0])};
+const riderHit=(q,rad,ii)=>{const b=surf(G.x,ii);for(const y of[.1,.55,1])if(hypot(...sub(q,add(b,[0,y,0])))<rad)return 1;return 0};
+function sea(h,dt,d,ii){const Xs=h.X-d;if(h.px!==undefined&&dt>0)h.vs+=((Xs-h.px)/dt-h.vs)*min(1,dt*6);h.px=Xs;
+ const rad=.62*min(1,W.H/1.5),v=h.k==='shark'?1.8:2.1;h.X-=v*dt;
+ if(h.k==='dolphin'){h.i+=(h.to-h.i)*min(1,dt*1.4);
+  if(!h.u&&d<(h.vs+v)*JUMP*.5&&d>-1){h.u=.001;snd('dolphin');splash(kookAt(h.X,h.i),16)}
+  if(h.u){const was=h.u;h.u+=dt/JUMP;if(h.u<1){const p=dolphinAt(h);for(const e of[-.6,0,.6])if(!G.fl&&riderHit(add(p,[e,0,0]),rad,ii))return fall('You hit a dolphin. Go high or low when it jumps.',1)}else if(was<1){splash(kookAt(h.X,h.i),34);snd('splash',.5);h.gone=1}}}
+ else{const eta=d/max(3,h.vs+v);if(eta>1.05&&!h.lock)h.i+=cl(cl(ii,1.6,6)-h.i,-2.4*dt,2.4*dt);else if(!h.lock){h.lock=1;snd('shark')} // it follows your line, then commits: that is the moment to change it
+  h.to=h.i;h.open+=((h.lock&&d>-.6?1:0)-h.open)*min(1,dt*(d>-.6?5:12));
+  if(!h.bit&&d<1.1&&d>-.9){const p=add(kookAt(h.X,h.i),[-.9,.25,0]);if(!G.fl&&hypot(...sub(p,add(surf(G.x,ii),[0,.25,0])))<rad+.12+abs(p[0]-G.x)*.5){h.bit=1;return fall('The shark got you. Change your line when it opens its mouth.',2)}}
+  if(d<-2.6)h.gone=1}
+ if(!h.done&&d<-1.6&&mode==='ride'){h.done=1;dodge(h.k==='shark'?'Shark dodged':'Dolphin dodged',h.k==='shark'?300:200)}
+ if(h.X-W.xc<.7)h.gone=1}
 function hazards(dt,Xs,SP){
  G.hzT-=dt;
- if(G.hzT<0){const kinds=['sit','paddle','drop','pier'].filter(k=>k!==G.hzLast),k=any(kinds),X=Xs+(k==='pier'?40:32),
+ if(G.hzT<0){const kinds=['sit','paddle','drop','pier','dolphin','dolphin','shark'].filter(k=>k!==G.hzLast),k=any(kinds),X=Xs+(k==='pier'?40:32),
    clear=(a,b)=>!W.secs.some(c=>(c.k==='close'||c.k==='barrel')&&c.a<b&&c.b>a)&&!W.hz.some(h=>abs(h.X-X)<26);
   if(!clear(X-5,X+(k==='pier'?21:9)))G.hzT=.8;
   else{G.hzLast=k;G.hzT=CFG.hazGap[0]+random()*(CFG.hazGap[1]-CFG.hazGap[0]);
    if(k==='pier'){// a slalom: the first pillar stands on the ocean side (go under it off the bottom), the second on the beach side
    // (go over it off the top). The next pier is the other way round.
    const w=13,low=G.pierLow?1:0,lo=[low,1-low],zt=lo.map((l,j)=>pierZ(X+j*w-W.xc,l));G.pierLow=1-low;W.hz.push({k,X,cols:[0,w],z:zt.slice(),zt,lo,gap:6.4,t:0,near:9,done:0})}
+   else if(k==='dolphin')W.hz.push({k,X,to:random()<.5?3:4.4,i:0,t:0,u:0,flip:random()<.5,vs:G.S*SP,s:random()*9});
+   else if(k==='shark')W.hz.push({k,X,to:4,i:1.5,t:0,u:0,open:0,vs:G.S*SP,s:random()*9});
    else{const h=mkKook(k,X);h.to=random()<.5?2.2+random()*.5:5+random()*.5;h.rate=k==='paddle'?.75:.5;if(k==='drop')h.i=6.35;else h.i=h.to-h.rate*32/(G.S*SP);W.hz.push(h)}}}
  const ii=rideI();
  for(const h of W.hz){h.t+=dt;const d=h.X-Xs,x=h.X-W.xc,eta=max(0,d)/(max(3,G.S)*SP);
   if(h.k==='pier'){h.cols.forEach((o,c)=>{const q=d+o;h.zt[c]=pierZ(h.X+o-W.xc,h.lo[c]);h.z[c]=h.zt[c]+.3*(max(0,q-1.6)-max(0,-q-1.6)); // the wave carries him towards the beach, but while he passes the line stays put
    
-    const dx=d+o;if(!G.fl&&abs(dx)<1.45){const rz=surf(G.x+dx,ii)[2];for(let m=-2;m<3;m++)if(abs(pillarZ(h,c,m)-rz)<.42)return fall('You hit the pier. Go high or low between the pillars.')}});
+    const dx=d+o;if(!G.fl&&abs(dx)<1.45){const rz=surf(G.x+dx,ii)[2];for(let m=-2;m<3;m++)if(abs(pillarZ(h,c,m)-rz)<.42)return fall('You hit the pier. Go high or low between the pillars.',1)}});
    if(!h.done&&d+h.cols[1]<-1.7&&mode==='ride'){h.done=1;dodge('Pier shot',250)}
    continue}
+  if(h.k==='dolphin'||h.k==='shark'){sea(h,dt,d,ii);if(mode!=='ride')return;continue}
   if(h.k==='falls'){if(x<-1.55&&!h.done){h.done=1;splash(fallsAt(h.X).p,46)}continue}
   if(h.k==='drop'){if(d<11&&!h.go)h.go=.001;if(h.go){h.go+=dt;h.i=h.go<1.5?mix(6.35,2.5,ss(0,1.5,h.go)):h.i+(2.35-h.i)*dt;h.X+=(h.go<.7?1.2:d<-3?.5:3.1)*SP*dt}else h.i=6.35+.1*sin(h.t*3)}
   else{const want=h.to-h.rate*eta;h.i+=(h.rate+(d>1?(want-h.i)*.8:0))*dt;if(h.k==='paddle')h.X+=.45*dt}
-  if(!G.fl&&!G.inB&&d>-1.5&&d<1.6&&h.i<7){const a=surf(G.x+d,ii),b=kookAt(h.X,h.i),gap=hypot(...sub(a,b));h.near=min(h.near,gap);if(gap<.58*min(1,W.H/1.6))return fall('You ran into a kook. Go high or low around them.')}
+  if(!G.fl&&!G.inB&&d>-1.5&&d<1.6&&h.i<7){const a=surf(G.x+d,ii),b=kookAt(h.X,h.i),gap=hypot(...sub(a,b));h.near=min(h.near,gap);if(gap<.58*min(1,W.H/1.6))return fall('You ran into a kook. Go high or low around them.',1)}
   if(!h.done&&d<-1.8&&mode==='ride'){h.done=1;dodge('Kook dodged',150)}
   if(x<.7&&h.i<7&&!h.gone){h.gone=1;splash(kookAt(h.X,max(1.5,h.i)),30)}
  }
@@ -309,7 +335,8 @@ const fit=()=>{const w=innerWidth,h=innerHeight,R=$('root'),tall=h>w;rot=side&&t
  R.classList.toggle('low',VH<480);R.classList.toggle('rot',!!rot);$('turn').hidden=!tall;put($('turn'),side?'Play upright':'Play horizontal')};
 const at=e=>rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
 addEventListener('resize',fit);$('turn').onclick=()=>{side=side?0:1;try{localStorage.setItem('lb-side',side)}catch(e){}fit()};fit();
-const start=()=>{G={t:0,x:2.8,y:.74,S:4.8,th:-.35,om:0,n:2,from:2,st:1,q:0,cross:0,p:0,w:0,arm:0,lock:0,score:0,tr:'',trX:'',trT:0,trP:0,clean:0,barT:0,inB:0,fl:0,fz:0,flT:0,rail:0,noseT:0,load:0,sw:0,qf:0,oa:0,ob:0,oaF:0,obF:0,hzT:CFG.hazFirst+random()*10,hzLast:'',deep:0,arc:0,arcS:0,arcM:0,holdT:0,fallT:0,why:'',cmp:0};
+const snd=(k,v)=>window.__snd&&window.__snd(k,v);
+const start=()=>{G={t:0,x:2.8,y:.74,S:4.8,th:-.35,om:0,n:2,from:2,st:1,q:0,cross:0,p:0,w:0,arm:0,lock:0,score:0,tr:'',trX:'',trT:0,trP:0,clean:0,barT:0,inB:0,fl:0,fz:0,flT:0,rail:0,noseT:0,load:0,blood:0,sw:0,qf:0,oa:0,ob:0,oaF:0,obF:0,hzT:CFG.hazFirst+random()*10,hzLast:'',deep:0,arc:0,arcS:0,arcM:0,holdT:0,fallT:0,why:'',cmp:0};
  W={H:CFG.sizes[size][0],xc:W.xc,vp:CFG.peel,D:1,h:0,jump:0,hz:[],secs:[{k:'normal',a:W.xc-300,b:W.xc+38,q:1}]};lay()};
 let goofy=0;try{goofy=+localStorage.getItem('lb-goofy')||0}catch(e){}
 // Changing stance is footwork, three little steps:
@@ -323,7 +350,7 @@ const feetX=()=>{const e=ss(0,1,G.st),w=G.sw;let a=mix(A_[G.from]+G.oaF,A_[G.n]+
 const swDone=()=>{const w=G.sw,[a,b]=feetX(),fr=w.fwd?b:a>b?a:b,ba=w.fwd?a:min(a,b);let n=G.n;n=n===7?6:n===6?4:fr-A_[n]>.5&&n<4?n+2:fr-A_[n]<-.4&&n>0?n-2:n;
  G.n=G.from=n;G.oa=G.oaF=fr-A_[n];G.ob=G.obF=ba-B_[n];G.sw=0;goofy=goofy?0:1;try{localStorage.setItem('lb-goofy',goofy)}catch(e){}if(G.q){const q=G.q;G.q=0;step(q)}};
 const step=d=>{if(mode!=='ride')return;if(G.st<1||G.sw){G.q=d;return}const n=G.n+d;if(n<0||n>7)return;G.from=G.n;G.n=n;G.st=0;G.w+=.09;const kp=n>=6||n===0?0:.5;G.oaF=G.oa;G.obF=G.ob;if(A_[G.from]!==A_[n])G.oa*=kp;if(B_[G.from]!==B_[n])G.ob*=kp;hints.l=1};
-const fall=why=>{if(mode!=='ride'||G.t<1.5)return;mode='fall';G.fallT=0;G.why=why;burst(70)};
+const fall=(why,hurt)=>{if(mode!=='ride'||G.t<1.5)return;mode='fall';G.fallT=0;G.why=why;burst(70);snd('wipe',hurt?1:0);if(hurt){const p=surf(G.x,faceI(G.y));G.blood={X:G.x+W.xc,y:p[1],z:p[2],t:0};window.__bleed&&window.__bleed(add(p,[0,.5,.1]),46*hurt)}};
 const kick=()=>{if(mode!=='ride')return;mode='fall';G.fallT=.6;G.why='You kicked out over the back.';G.kick=1};
 const pocket=x=>x<1?1:.35+.65*exp(-(((x-1)/4)**2));
 function sim(dt){
@@ -418,7 +445,7 @@ float m=.030*smoothstep(.62,.0,abs(a+.05))*(1.+.35*sin(a*9.))+.045*smoothstep(.2
 float m2=.05*smoothstep(.5,.04,abs(a+.95))+.02*smoothstep(1.,.2,abs(a+.9));
 c=mix(c,vec3(.86,.55,.44),smoothstep(m2+.002,m2,d.y));c=mix(c,vec3(.55,.33,.34),smoothstep(m+.002,m,d.y));o=vec4(c,1.);}`);
 const pW=prog(`in vec3 a;in vec3 n;in vec4 b;in float k;uniform mat4 m;out vec3 P,N;out vec4 B;out float K;void main(){K=k;P=a;N=n;B=b;gl_Position=m*vec4(a,1.);}`,
-`in vec3 P,N;in vec4 B;in float K;out vec4 o;uniform sampler2D wt;uniform vec3 eye,bo,bf;uniform float t,xc,see;${SKY}
+`in vec3 P,N;in vec4 B;in float K;out vec4 o;uniform sampler2D wt;uniform vec3 eye,bo,bf;uniform vec4 bl;uniform float t,xc,see;${SKY}
 // wt holds tiling noise: r soft clouds, g foam lace, b and a ripple slopes
 void main(){vec3 V=normalize(eye-P),n=normalize(N);if(dot(n,V)<0.)n=-n;
 float X=P.x+xc,A=B.x-t*3.4,foam=B.y,st=B.z,i=B.w,dist=length(eye-P),near=smoothstep(90.,6.,dist);
@@ -451,6 +478,7 @@ vec4 a4=texture(wt,w*vec2(.9,.62)+.2);float lump=a1.r*.35+a2.r*.35+a4.r*.3,lit=c
 vec3 fc=mix(vec3(.42,.58,.63),vec3(1.,.965,.89),lit);fc+=vec3(.16,.09,.02)*pow(max(dot(-V,SUN),0.),3.)*smoothstep(.45,.8,lump);
 fc=mix(fc,vec3(.45,.78,.74),(1.-smoothstep(.3,.9,cov))*.35);
 c=mix(c,fc,fm*(.72+.28*smoothstep(.4,.9,foam)));
+if(bl.w>0.){float bd=length((P-bl.xyz)*vec3(.7,1.,1.))+(a1.r-.5)*1.1+(a2.r-.5)*.5;c=mix(c,vec3(.42,.02,.04)*(.7+.6*a2.r),bl.w*smoothstep(1.5,.2,bd/(.35+1.1*bl.w)));}
 float g=smoothstep(35.,210.,dist);c=mix(c,vec3(.90,.70,.54),g*.62);
 float al=1.-see*.66*(1.-fm*.45)*smoothstep(7.1,7.8,i)*(1.-smoothstep(10.2,10.9,i))*smoothstep(.1,-.8,P.x);o=vec4(c,al);}`);
 // tiling noise, made once at start: cheaper on a phone than computing it for every pixel
@@ -471,8 +499,8 @@ const artT=gl.createTexture(),paint=()=>{const k=document.createElement('canvas'
  g.fillStyle='#12366b';g.font='400 104px Shrikhand,Georgia,serif';g.textBaseline='middle';g.fillText('Kookstorm',210,168,520);
  gl.bindTexture(gl.TEXTURE_2D,artT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)};
 paint();document.fonts&&document.fonts.load('400 118px Shrikhand','Kookstorm').then(paint,()=>{});
-const pP=prog(`in vec4 a;in float z;uniform mat4 m;uniform float s;out float A,Z;void main(){A=a.w;Z=z;gl_Position=m*vec4(a.xyz,1.);gl_PointSize=max(1.5,s*z*(.45+.9*(1.-a.w))/gl_Position.w);}`,
-`in float A,Z;out vec4 o;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float k=smoothstep(.5,0.,d);o=vec4(1.,.97,.91,Z>1.2?k*k*A*.30:smoothstep(.5,.2,d)*min(1.,A*1.8)*.8);}`);
+const pP=prog(`in vec4 a;in float z;uniform mat4 m;uniform float s;out float A,Z;void main(){A=a.w;Z=z;gl_Position=m*vec4(a.xyz,1.);gl_PointSize=max(1.5,s*abs(z)*(.45+.9*(1.-a.w))/gl_Position.w);}`,
+`in float A,Z;out vec4 o;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float k=smoothstep(.5,0.,d);if(Z<0.){o=vec4(mix(vec3(.78,.05,.06),vec3(.52,.01,.03),d*2.),-Z>1.2?k*A*.5:smoothstep(.5,.3,d)*min(1.,A*2.));return;}o=vec4(1.,.97,.91,Z>1.2?k*k*A*.30:smoothstep(.5,.2,d)*min(1.,A*1.8)*.8);}`);
 const pT=prog(`in vec4 a;in vec2 uv;uniform mat4 m;out float A;out vec2 T;void main(){A=a.w;T=uv;gl_Position=m*vec4(a.xyz,1.);}`,
 `in float A;in vec2 T;out vec4 o;uniform sampler2D wt;void main(){float s=abs(T.y),l=texture(wt,vec2(T.x*.33,T.y*.16)).g*.6+texture(wt,vec2(T.x*.8,T.y*.4+.3)).g*.4;float e=smoothstep(1.,.62,s),rim=smoothstep(.35,.85,s)*e;float f=smoothstep(1.05-A,1.35-A,l+rim*.28+(1.-s)*A*.35)*e;o=vec4(1.,.975,.92,f*min(1.,A*1.7));}`);
 const pS=prog(`in vec4 a;uniform mat4 m;out float A;void main(){A=a.w;gl_Position=m*vec4(a.xyz,1.);}`,`in float A;out vec4 o;void main(){o=vec4(1.,.98,.93,A);}`);
@@ -524,6 +552,7 @@ const MP=900,pd=new Float32Array(MP*5),parts=[];let ppb,tb;const td=new Float32A
 const fling=(p,v,l)=>{if(strk.length<MS)strk.push({p,v,l,m:l})};
 const vP=vao(()=>{ppb=buf(pd,gl.DYNAMIC_DRAW);att(pP,'a',4,5,0);att(pP,'z',1,5,4)}),vT=vao(()=>{tb=buf(td,gl.DYNAMIC_DRAW);att(pT,'a',4,6,0);att(pT,'uv',2,6,4)}),vS=vao(()=>{sb=buf(sd,gl.DYNAMIC_DRAW);att(pS,'a',4,4,0)});
 const emit=(p,v,l)=>{if(parts.length<MP)parts.push({p,v,l,m:l,z:random()<.34?2.2+random()*2.6:.3+random()*.45})};
+window.__bleed=(p,n)=>{for(;n--;)if(parts.length<MP)parts.push({p:add(p,[(random()-.5)*.4,(random()-.5)*.5,(random()-.5)*.3]),v:[(random()-.5)*2.6,.4+random()*2.6,(random()-.2)*2.2],l:.7+random()*.8,m:1.4,z:random()<.3?-(1.5+random()*1.4):-(.3+random()*.5)})};
 window.__burst=k=>{const p=surf(G.x,faceI(G.y));for(;k--;)emit(add(p,[random()-.5,random()*.5,random()-.3]),[(random()-.5)*4,1+random()*4,(random()-.2)*4],.6+random()*.8)};
 const trail=[],board={o:[0,0,0],f:[1,0,0]};
 
@@ -708,7 +737,46 @@ function pierDraw(h){
    if(z<3&&z>-1.5&&random()<.8){const p=surf(x,mix(6,2,cl(z/(1.1*W.H))));fling(add(p,[.2,0,.1]),[1+random()*1.6,1+random()*2,.4-random()],.3+random()*.2)}}});
  for(let j=0;j<16;j++){const x=x0-.9+j*(h.cols[1]+1.8)/15,z=pillarZ(h,0,0)%h.gap;L([x,top+.22,2.6+z*.1],[x,top+.22,-60],.34,DECK)}
  for(const e of[-1,h.cols[1]+1])L([x0+e,top+1.15,2.6],[x0+e,top+1.15,-60],.05,WOOD)}
-const kooksDraw=t=>{for(const h of W.hz){const x=h.X-W.xc;if(h.k==='pier')pierDraw(h);else if(x<46&&x>-1.7&&!h.gone)kookDraw(h,t)}};
+/* ---- dolphin, shark, birds ---- */
+const pB=prog(`in vec3 a,n,c;in float w;uniform mat4 m;uniform vec3 o,f,u,r;uniform vec4 k;uniform float s,jaw;out vec3 N,C;
+void main(){vec3 q=a,nn=n;if(w>.5&&w<1.5){float g=-jaw*.62,x=q.x-.52,y=q.y+.02;q.x=.52+x*cos(g)-y*sin(g);q.y=-.02+x*sin(g)+y*cos(g);}
+if(w>1.5)q=mix(vec3(.66,-.02,0.),q,smoothstep(.15,.7,jaw));
+float b=k.x*sin(k.y+q.x*2.6)*smoothstep(.45,-1.,q.x);if(k.w>.5)q.z+=b;else q.y+=b;q.y-=k.z*q.x*q.x;q*=s;N=f*nn.x+u*nn.y+r*nn.z;C=c;gl_Position=m*vec4(o+f*q.x+u*q.y+r*q.z,1.);}`,
+`in vec3 N,C;out vec4 o;void main(){vec3 n=normalize(N);float l=dot(n,normalize(vec3(-.35,.75,.35)))*.5+.5;o=vec4(C*mix(.55,1.12,smoothstep(.2,.85,l))+vec3(.10,.06,.03)*pow(l,6.),1.);}`);
+const beast=(prof,top,mid,belly,line,fins,extra)=>{const v=[],ix=[],put=(p,n,c,w=0)=>(v.push(...p,...n,...c,w),v.length/10-1),R=14;
+ const loft=(P,col,w)=>P.forEach(([x,ry,rz,y0],i)=>{const a=P[max(0,i-1)],b=P[min(P.length-1,i+1)],sl=-(b[1]-a[1])/((b[0]-a[0])||1);for(let j=0;j<=R;j++){const t=j/R*2*PI,c=cos(t),z=sin(t);put([x,y0+c*ry,z*rz],nrm([sl,c,z]),col(c,x),w);if(i&&j){const q=v.length/10-1;ix.push(q,q-1,q-R-1,q-1,q-R-2,q-R-1)}}});
+ loft(prof,(c)=>c>line?top:c>line-.35?mid:belly,0);
+ const fin=(P,col,ax,w=0)=>{for(const g of[1,-1]){const n=[0,0,0];n[ax]=g;const id=P.map(p=>{const q=p.slice();q[ax]+=g*.012;return put(q,n,col,w)});for(let i=2;i<id.length;i++)ix.push(id[0],id[i-1],id[i])}};
+ fins(fin);if(extra)extra(loft,fin,put,ix);const n=ix.length;return{v:vao(()=>{buf(new Float32Array(v));att(pB,'a',3,10,0);att(pB,'n',3,10,3);att(pB,'c',3,10,6);att(pB,'w',1,10,9);buf(new Uint16Array(ix),gl.STATIC_DRAW,gl.ELEMENT_ARRAY_BUFFER)}),n}};
+const dTop=[.27,.38,.47],dMid=[.52,.63,.69],dBel=[.95,.92,.88],sTop=[.33,.38,.42],sBel=[.92,.90,.86],GUM=[.62,.10,.12];
+const dolphinM=beast([[1,.012,.014,-.035],[.96,.032,.036,-.035],[.84,.046,.05,-.03],[.775,.062,.066,-.02],[.735,.105,.10,0],[.64,.15,.14,.005],[.48,.185,.17,0],[.25,.205,.185,0],[0,.20,.175,0],[-.25,.165,.14,.008],[-.5,.115,.09,.015],[-.72,.07,.045,.02],[-.9,.04,.022,.02],[-.98,.01,.01,.02]],dTop,dMid,dBel,.12,
+ fin=>{fin([[.10,.17,0],[-.02,.33,0],[-.17,.42,0],[-.13,.27,0],[-.16,.16,0]],dTop,2);for(const z of[1,-1]){fin([[-.82,.02,0],[-.95,.02,.17*z],[-1.10,.02,.33*z],[-1.04,.02,.12*z],[-.98,.02,0]],dTop,1);fin([[.46,-.09,.13*z],[.30,-.16,.30*z],[.13,-.22,.38*z],[.22,-.15,.22*z],[.30,-.10,.14*z]],dTop,1)}});
+const sharkM=beast([[1,.012,.02,.03],[.95,.05,.075,.028],[.86,.085,.115,.022],[.72,.125,.145,.012],[.52,.165,.17,0],[.28,.195,.185,0],[0,.185,.165,0],[-.3,.14,.115,.005],[-.6,.085,.065,.012],[-.84,.045,.035,.02],[-.95,.012,.012,.02]],sTop,sTop,sBel,-.12,
+ fin=>{fin([[.20,.17,0],[.02,.37,0],[-.13,.50,0],[-.11,.30,0],[-.13,.15,0]],sTop,2);fin([[-.80,.03,0],[-.98,.25,0],[-1.15,.45,0],[-1.02,.13,0],[-.96,.02,0]],sTop,2);fin([[-.80,.02,0],[-.96,.02,0],[-1.07,-.20,0]],sTop,2);for(const z of[1,-1]){fin([[.42,-.08,.14*z],[.22,-.14,.38*z],[0,-.20,.56*z],[.10,-.13,.30*z],[.14,-.08,.15*z]],sTop,1);for(const x of[.44,.40,.36])fin([[x,.05,.176*z],[x-.012,.05,.178*z],[x-.03,-.06,.178*z],[x-.018,-.06,.176*z]],[.18,.20,.22],2)}},
+ (loft,fin,put,ix)=>{loft([[.90,.012,.03,-.075],[.86,.028,.075,-.078],[.72,.045,.11,-.09],[.52,.055,.13,-.10]],c=>c>.35?GUM:sBel,1); // lower jaw
+  loft([[.90,.02,.05,-.03],[.76,.05,.10,-.05],[.56,.06,.11,-.06]],()=>[.40,.05,.07],2);                     // inside of the mouth
+  for(let j=-4;j<5;j++){const a=j/4.6,x=.89-.20*a*a,z=.105*a;for(const[y,h,w]of[[-.045,-.055,2],[-.06,.05,1]])fin([[x+.012,y,z-.012],[x+.004,y+h,z],[x-.012,y,z+.012]],[1,.99,.95],2,w)}});
+const beastDraw=(B,o,f,u,s,k,jaw=0)=>{f=nrm(f);u=nrm(sub(u,mul(f,dot(u,f))));gl.useProgram(pB.p);gl.uniformMatrix4fv(pB.u.m,false,M);gl.uniform3fv(pB.u.o,o);gl.uniform3fv(pB.u.f,f);gl.uniform3fv(pB.u.u,u);gl.uniform3fv(pB.u.r,cross(u,f));gl.uniform4fv(pB.u.k,k);gl.uniform1f(pB.u.s,s);gl.uniform1f(pB.u.jaw,jaw);gl.bindVertexArray(B.v);gl.drawElements(gl.TRIANGLES,B.n,gl.UNSIGNED_SHORT,0)};
+const eyes=(o,f,u,s,x,y,z)=>{const r=nrm(cross(u,f));gl.useProgram(pL.p);gl.uniformMatrix4fv(pL.u.m,false,M);gl.uniform3fv(pL.u.ey,eyeD);gl.uniform1f(pL.u.tw,0);gl.bindVertexArray(vL);for(const g of[1,-1]){const p=add(add(add(o,f,x*s),u,y*s),r,z*s*g);limb(p,add(p,f,.004),.016*s/RK,.016*s/RK,INK)}};
+function seaDraw(h,t){const x=h.X-W.xc,q=cl(h.i,.6,6.4),tx=nrm(sub(surf(x+.6,q),surf(x-.6,q))),ty=nrm(sub(surf(x,q+.35),surf(x,q-.35))),U=nrm(cross(tx,ty)),fw=mul(tx,-1);
+ if(h.k==='dolphin'){const o=dolphinAt(h),air=h.u>0&&h.u<1;let f=fw,u=nrm(add(U,[0,1,0],.8));
+  if(air){const a=(.5-h.u)*2.3+(h.flip?2*PI*ss(.18,.86,h.u):0),b=nrm(sub(u,mul(f,dot(u,f))));f=add(mul(fw,cos(a)),b,sin(a));u=add(mul(b,cos(a)),fw,-sin(a));if(random()<.8)emit(add(o,f,-.9),[random()-.5,-.3,random()*.6],.5);if(random()<.5)fling(add(o,f,-.6),[random()-.2,-.5,random()*.5],.35)}
+  else{const a=.22*cos(h.t*4+h.s),b=nrm(sub(u,mul(f,dot(u,f))));f=add(mul(fw,cos(a)),b,sin(a));if(random()<.5)emit(add(o,[0,.15,0]),[.6,.5+random()*.6,.3],.3)}
+  beastDraw(dolphinM,o,f,u,1.12,[.07,h.t*9,air?.10:0,0]);eyes(o,nrm(f),nrm(u),1.12,.62,.015,.135)}
+ else{const o=add(add(kookAt(h.X,h.i),U,-.34+.62*h.open),[0,.02*sin(h.t*3),0]),b=nrm(add(U,[0,1,0],.5)),a=.34*h.open;let f=nrm(add(mul(fw,cos(a)),b,sin(a)));
+  if(random()<.35+h.open)emit(add(o,[-.5*h.open,.36,0]),[.8+random(),.4+random()*(.8+1.6*h.open),random()*.8],.35);
+  beastDraw(sharkM,o,f,b,1.45,[.06+.03*h.open,h.t*(6+6*h.open),0,1],h.open);eyes(o,f,nrm(sub(b,mul(f,dot(b,f)))),1.45,.74,.05,.128)}}
+// birds just pass by
+let birds=[],birdT=6;
+function birdsDraw(t,dt){birdT-=dt;if(birdT<0&&birds.length<1){birdT=16+random()*22;const n=1+floor(random()*random()*5),low=n===1&&random()<.5,dir=random()<.6?1:-1,z=low?-2.2:-9-random()*16,y=low?W.H+1.0:4.5+random()*4,v=(low?8.6:7+random()*2.5);
+   for(let j=0;j<n;j++)birds.push({x:-dir*(low?16:16-z*.9)-dir*j*1.3+cam.p[0],y:y+(j%2?.25:0)-j*.1,z:z-(j%2?1:-1)*ceil_(j/2)*1.1,v:dir*(v-(dir>0?0:3)),s:random()*9,g:low?.35:1});snd('gull')}
+ gl.useProgram(pL.p);gl.uniformMatrix4fv(pL.u.m,false,M);gl.uniform3fv(pL.u.ey,eyeD);gl.uniform1f(pL.u.tw,0);gl.bindVertexArray(vL);
+ for(const b of birds){b.x+=(b.v-(mode==='ride'?W.vp*0:0))*dt;const D=Math.sign(b.v),fl=ss(-.35,.5,sin(t*.7+b.s))*b.g,a=sin(t*9+b.s)*.75*fl+.12,o=[b.x,b.y+.10*sin(t*1.3+b.s)-.05*a,b.z],P=(x,y,z)=>add(o,[x*D,y,z]),W_=[.95,.93,.88],Gy=[.55,.58,.60],K_=[.16,.16,.18];
+  limb(P(-.20,0,0),P(.10,.01,0),.045,.085,W_);limb(P(.10,.01,0),P(.24,.05,0),.07,.052,W_);limb(P(.25,.05,0),P(.36,.03,0),.018,.008,[.95,.62,.15]);limb(P(-.18,0,0),P(-.34,.01,0),.04,.05,W_);
+  for(const g of[1,-1]){const e=P(.05,.03+.30*sin(a),.34*g*cos(a)),h=P(-.10,.03+.30*sin(a)+.34*sin(a*.5-.12),(.34*cos(a)+.38)*g);for(const k of[0,-.07,-.13]){limb(P(.05+k,.04,.05*g),add(e,[k*D,0,0]),.030,.026,Gy);limb(add(e,[k*D,0,0]),add(h,[k*.35*D,0,0]),.026,.010,k?Gy:K_)}}}
+ birds=birds.filter(b=>abs(b.x-cam.p[0])<34+abs(b.z)*1.2)}
+const ceil_=Math.ceil;
+const kooksDraw=t=>{for(const h of W.hz){const x=h.X-W.xc;if(h.k==='pier')pierDraw(h);else if(h.k==='dolphin'||h.k==='shark'){if(!h.gone&&x<46)seaDraw(h,t)}else if(x<46&&x>-1.7&&!h.gone)kookDraw(h,t)}};
 
 /* ---- camera ---- */
 const persp=(fy,a,n,f)=>{const t=1/Math.tan(fy/2);return[-t/a,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]};
@@ -725,9 +793,9 @@ function frame(t,dt){
  M=mm(persp(fy,asp,.15,700),[r[0],u[0],-f[0],0,r[1],u[1],-f[1],0,r[2],u[2],-f[2],0,-dot(r,e),-dot(u,e),dot(f,e),1]);window.__M=M;
  gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.useProgram(pSky.p);gl.uniform3fv(pSky.u.r,r);gl.uniform3fv(pSky.u.u,u);gl.uniform3fv(pSky.u.f,f);gl.uniform2f(pSky.u.k,-Math.tan(fy/2)*asp,Math.tan(fy/2));gl.bindVertexArray(vSky);gl.drawArrays(gl.TRIANGLES,0,3);
  gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);water(t);
- surfer(t,dt);kooksDraw(t);
+ surfer(t,dt);kooksDraw(t);birdsDraw(t,dt);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
- gl.useProgram(pW.p);gl.bindTexture(gl.TEXTURE_2D,waterT);gl.uniform3fv(pW.u.bo,board.o);gl.uniform3fv(pW.u.bf,board.f);gl.uniformMatrix4fv(pW.u.m,false,M);gl.uniform3fv(pW.u.eye,e);gl.uniform1f(pW.u.t,t%1000);gl.uniform1f(pW.u.xc,W.xc%4000);gl.uniform1f(pW.u.see,bar);
+ gl.useProgram(pW.p);gl.bindTexture(gl.TEXTURE_2D,waterT);gl.uniform3fv(pW.u.bo,board.o);gl.uniform3fv(pW.u.bf,board.f);gl.uniformMatrix4fv(pW.u.m,false,M);gl.uniform3fv(pW.u.eye,e);gl.uniform1f(pW.u.t,t%1000);gl.uniform1f(pW.u.xc,W.xc%4000);gl.uniform1f(pW.u.see,bar);{const b=G.blood;let q=[0,0,0];if(b){b.t+=dt;q=surf(G.x-.25*b.t,faceI(max(.12,G.y)));if(b.t<1.6&&random()<.6)window.__bleed(add(q,[0,.1,.05]),1)}gl.uniform4f(pW.u.bl,...q,b?ss(0,.8,b.t)*(1-ss(6,11,b.t))*.9:0)}
  gl.bindVertexArray(vW);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0);
  // wake: left on the water, so it drifts back and is drawn up the face
  if(mode!=='menu'){trail.unshift([G.x-1.3*cos(G.th)+W.xc,cl(G.y-.46*sin(G.th),0,1),.6+.9*min(1,abs(G.om))]);if(trail.length>60)trail.length=60}
@@ -740,12 +808,61 @@ function frame(t,dt){
  for(let j=0;j<3;j++){const p=surf(-W.D-1-random()*7,5+random()*4);fling(p,[(random()-.5)*1.6,1+random()*2,(random()-.3)*1.5],.25+random()*.35)}
  // spray where the lip lands and along the foam
  for(let j=0;j<6;j++){const x=-random()*(W.D+3)-.3+(random()<.3&&W.secs.some(c=>c.k==='close'&&c.q>.2&&c.q<1)?6*random():0),p=surf(x,x<-W.D?4+random()*4:random()<.6?1.8:9);emit(p,[-random()*1.5,.8+random()*2.4*(.5+W.h*.8),random()*1.6],.45+random()*.5)}
- for(let j=parts.length;j--;){const q=parts[j];q.l-=dt;if(q.l<0){parts[j]=parts[parts.length-1];parts.pop();continue}q.v[1]-=(q.z>1.2?2.2:6)*dt;q.p=add(q.p,q.v,dt)}
+ for(let j=parts.length;j--;){const q=parts[j];q.l-=dt;if(q.l<0){parts[j]=parts[parts.length-1];parts.pop();continue}q.v[1]-=(abs(q.z)>1.2?2.2:6)*dt;q.p=add(q.p,q.v,dt)}
  parts.forEach((q,j)=>pd.set([...q.p,q.l/q.m,q.z],j*5));gl.useProgram(pP.p);gl.uniformMatrix4fv(pP.u.m,false,M);gl.uniform1f(pP.u.s,h*.16);gl.bindVertexArray(vP);gl.bindBuffer(gl.ARRAY_BUFFER,ppb);gl.bufferSubData(gl.ARRAY_BUFFER,0,pd);gl.drawArrays(gl.POINTS,0,parts.length);
  // drops thrown fast are drawn as streaks along their path
  for(let j=strk.length;j--;){const q=strk[j];q.l-=dt;if(q.l<0){strk[j]=strk[strk.length-1];strk.pop();continue}q.v[1]-=7*dt;q.p=add(q.p,q.v,dt)}
  strk.forEach((q,j)=>{const b=add(q.p,q.v,-.05),k=min(1,q.l/q.m*1.5);sd.set([...q.p,k*.95,...b,k*.25],j*8)});gl.useProgram(pS.p);gl.uniformMatrix4fv(pS.u.m,false,M);gl.bindVertexArray(vS);gl.bindBuffer(gl.ARRAY_BUFFER,sb);gl.bufferSubData(gl.ARRAY_BUFFER,0,sd);gl.drawArrays(gl.LINES,0,strk.length*2);gl.depthMask(true)}
 window.__frame=frame}
+
+/* ============ SOUND ============ all of it is made here by the phone: no recordings, and the tune is original */
+{const SR=22050;let ac=null,on=1,N=null,gM,gN,fM,tuneB=null;try{on=+(localStorage.getItem('lb-sound')??1)}catch(e){}
+const btn=$('snd'),show=()=>btn.setAttribute('aria-pressed',on?'true':'false');show();
+// ---- the tune: a slow surf guitar in D, 32 bars, then round again ----
+const tune=()=>{const bpm=108,b=60/bpm*SR,L=Math.round(b*4*32),o=new Float32Array(L),wet=new Float32Array(L);
+ const hz=n=>440*2**((n-69)/12),put=(i,v)=>{o[i%L]+=v};
+ // plucked string
+ const pluck=(at,n,len,amp,bright,rev=0,trem=0)=>{const P=SR/hz(n)-.5,D=Math.ceil(P)-1,fr=D+1-P,buf=new Float32Array(D+1);let lp=0;for(let i=0;i<=D;i++){lp+=((random()*2-1)-lp)*bright;buf[i]=lp}const M=min(floor(len*b),SR*2.2),a=floor(at*b),dec=n<50?.9975:.9955;let k=0,y1=0;
+  for(let i=0;i<M;i++){const j=(k+1)%(D+1),v=buf[k]*(1-fr)+buf[j]*fr;buf[k]=dec*(.5*v+.5*y1);y1=v;k=j;const e=min(1,i/40)*min(1,(M-i)/900)*amp*(trem?1-.28*(1+sin(i/SR*2*PI*5.4)):1);o[(a+i)%L]+=v*e;if(rev)wet[(a+i)%L]+=v*e*rev}};
+ // soft whistle
+ const whistle=(at,n,len,amp)=>{const M=floor(len*b*.96),a=floor(at*b);let ph=0;for(let i=0;i<M;i++){const t=i/SR,f=hz(n)*(1+.006*sin(t*2*PI*5.2)*min(1,t*3));ph+=2*PI*f/SR;const e=min(1,i/1300)*min(1,(M-i)/1800)*amp,v=(sin(ph)+.12*sin(2*ph)+(random()-.5)*.05)*e;o[(a+i)%L]+=v;wet[(a+i)%L]+=v*.5}};
+ const Ch={D:[50,57,62,66,69],Bm:[47,54,59,62,66],G:[43,50,59,62,67],A:[45,52,57,61,64],Em:[40,52,55,59,64],Fm:[42,54,57,61,66]},Bars=['D','Bm','G','A','D','Bm','G','A','Em','A','Fm','Bm','G','A','D','D'];
+ const Mel=[[[66,1.5],[69,.5],[74,2]],[[73,1],[71,1],[66,2]],[[67,1.5],[71,.5],[74,1],[71,1]],[[69,3],[0,1]],[[66,1.5],[69,.5],[76,2]],[[74,1],[73,.5],[71,.5],[66,2]],[[71,1],[69,.5],[67,.5],[64,1],[67,1]],[[69,3],[0,1]],
+  [[67,.5],[71,.5],[76,2],[74,1]],[[73,1.5],[71,.5],[69,2]],[[69,.5],[73,.5],[78,2],[76,1]],[[74,1.5],[73,.5],[71,2]],[[71,1],[74,1],[79,1.5],[78,.5]],[[76,1],[73,1],[69,2]],[[74,4]],[[0,4]]];
+ for(let r=0;r<2;r++)Bars.forEach((c,i)=>{const B=(r*16+i)*4,k=Ch[c];
+  pluck(B,k[0]-(k[0]>47?12:0),1.4,.50,.10);pluck(B+1.5,k[0]-(k[0]>47?12:0),.5,.34,.10);pluck(B+2,k[1]-12,1.2,.42,.10);pluck(B+3.5,k[1]-12,.5,.26,.10);   // bass
+  [0,2,3,4,3,2,4,3].forEach((q,j)=>pluck(B+j*.5+(j%2?.03:0),k[q]+(q===0?12:0),1.3,j%4?.075:.10,.34,.25));                                     // picked chords
+  [1,3].forEach(q=>k.slice(1).forEach((n,j)=>pluck(B+q+j*.012,n+12,.35,.045,.5,.2)));                                                   // off-beat strum
+  let at=B;Mel[i].forEach(([n,l])=>{if(n){if(r)whistle(at,n,l,.115);pluck(at,r?n-12:n,l+.35,r?.10:.36,.62,.55,1)}at+=l});
+  for(let q=0;q<4;q++){const a=floor((B+q)*b);if(q%2===0)for(let t=0;t<2600;t++)put(a+t,sin(2*PI*(92*t-.0095*t*t)/SR)*.30*(1-t/2600)**2);else{let l=0;for(let t=0;t<2800;t++){const w=random()*2-1;l+=(w-l)*.5;put(a+t,(w-l)*.10*(1-t/2800)**2*min(1,t/160))}}} // soft kick, brushed snare
+  for(let q=0;q<8;q++){const a=floor((B+q*.5+(q%2?.04:0))*b);let l=0;for(let t=0;t<900;t++){const w=random()*2-1;l+=(w-l)*.75;put(a+t,(w-l)*(q%2?.055:.03)*(1-t/900)**2)}}}); // shaker
+ // a small springy echo room for the lead
+ for(const[d,g]of[[1187,.42],[1571,.38],[1913,.33],[2741,.28]]){const c=new Float32Array(L);for(let p=0;p<2;p++)for(let i=0;i<L;i++){c[i]=wet[i]+c[(i-d+L)%L]*.62}for(let i=0;i<L;i++)o[i]+=c[(i-300+L)%L]*g*.34}
+ let mx=0;for(const v of o)mx=max(mx,abs(v));for(let i=0;i<L;i++)o[i]=Math.tanh(o[i]/mx*1.5)*.8;return o};
+window.__tune=tune;let raw=null;setTimeout(()=>{if(!raw)raw=tune()},900); // worked out while the menu is showing
+const gain=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g},filt=(t,f,q,to)=>{const n=ac.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q;n.connect(to);return n};
+let roar,hiss,wind,rail,fR,fRail;
+const build=()=>{ac=new(window.AudioContext||window.webkitAudioContext)();const out=ac.createDynamicsCompressor();out.connect(ac.destination);const m=gain(.9,out);gM=gain(0,m);fM=filt('lowpass',9000,.5,gM);gN=gain(1,m);
+ N=ac.createBuffer(1,SR*5,SR);{const d=N.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=random()*2-1;for(let i=0;i<2000;i++)d[i]=mix(d[d.length-2000+i],d[i],i/2000)}
+ const loop=(to,rate=1)=>{const s=ac.createBufferSource();s.buffer=N;s.loop=true;s.playbackRate.value=rate;s.connect(to);s.start(0,random()*4)};
+ roar=gain(0,gN);fR=filt('lowpass',420,.4,roar);loop(fR,.8);hiss=gain(0,gN);loop(filt('bandpass',3600,.5,hiss));wind=gain(0,gN);loop(filt('bandpass',520,1.1,wind),.6);rail=gain(0,gN);fRail=filt('bandpass',1500,.8,rail);loop(fRail,1.1);
+ if(!raw)raw=tune();tuneB=ac.createBuffer(1,raw.length,SR);tuneB.getChannelData(0).set(raw);const s=ac.createBufferSource();s.buffer=tuneB;s.loop=true;s.connect(fM);s.start();gM.gain.setTargetAtTime(.42,ac.currentTime,1.2)};
+const wake=()=>{if(!on)return;try{if(!ac)build();else if(ac.state!=='running')ac.resume()}catch(e){on=0;show()}};window.__wake=wake;
+btn.onclick=()=>{on=on?0:1;try{localStorage.setItem('lb-sound',on)}catch(e){}show();if(on)wake();else if(ac)ac.suspend();btn.blur()};
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(on)ac.resume()});
+const tone=(type,f,t0,d,a,to=gN)=>{const o=ac.createOscillator(),g=gain(0,to),T=ac.currentTime+t0;o.type=type;f.forEach(([x,h],i)=>i?o.frequency.exponentialRampToValueAtTime(h,T+x*d):o.frequency.setValueAtTime(h,T));g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(a,T+min(.03,d*.25));g.gain.setTargetAtTime(0,T+d*.7,d*.12);o.connect(g);o.start(T);o.stop(T+d+.3);return o};
+const wash=(f0,f1,d,a,t0=0,type='lowpass')=>{const s=ac.createBufferSource(),g=gain(0,gN),q=filt(type,f0,.6,g),T=ac.currentTime+t0;s.buffer=N;q.frequency.setValueAtTime(f0,T);q.frequency.exponentialRampToValueAtTime(f1,T+d);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(a,T+.015);g.gain.setTargetAtTime(0,T+.05,d*.3);s.connect(q);s.start(T,random()*3);s.stop(T+d*1.6)};
+const FX={gull:()=>{const q=filt('bandpass',2100,1.2,gN),n=3+floor(random()*3);for(let i=0;i<n;i++){const f=1250+random()*200;tone('sawtooth',[[0,f*.8],[.25,f*1.28],[1,f*.72]],.2+i*.34,.26,.045*(1-i/n*.5),q)}},
+ dolphin:()=>{for(let i=0;i<14;i++)tone('square',[[0,2600],[1,1900]],i*.028,.008,.02);tone('sine',[[0,3200],[.35,5600],[.6,4300],[1,6400]],.36,.38,.05);tone('sine',[[0,4200],[.5,6200],[1,3900]],.80,.26,.035)},
+ shark:()=>{const o=tone('sawtooth',[[0,46],[1,74]],0,1.0,.34,filt('lowpass',190,1,gN));wash(900,300,.8,.30)},
+ splash:v=>{wash(3800,420,.7,.5*(v||1))},
+ wipe:v=>{wash(2600,160,1.7,.75);wash(6000,900,.8,.28);if(v){tone('sine',[[0,150],[1,46]],0,.24,.7);wash(700,200,.18,.5)}},
+ trick:()=>{}};
+window.__snd=(k,v)=>{if(ac&&on&&ac.state==='running'&&FX[k])FX[k](v)};
+// the sea follows what is happening: louder near the curl, hollow inside the tube, hissing with speed
+setInterval(()=>{if(!ac||!on||ac.state!=='running')return;const t=ac.currentTime,S=(g,v,k=.18)=>g.setTargetAtTime(v,t,k),ride=mode==='ride',near=1-ss(0,9,G.x),tube=G.inB?1:0,sp=ride?ss(2,8,G.S):0;
+ S(roar.gain,(.16+.34*near*(.5+.5*W.H/1.85)+.22*tube)*(.85+.15*sin(t*.7)));S(fR.frequency,tube?240:380+260*near);S(hiss.gain,.018+.05*near+.03*sp);S(wind.gain,(.05+.07*sp)*(1+.6*sin(t*.43)+.3*sin(t*1.1)));S(rail.gain,ride?.20*sp*ss(.15,1.3,abs(G.om))+.05*G.arm:0,.08);S(fRail.frequency,1000+900*ss(0,1.5,abs(G.om)));
+ S(fM.frequency,tube?700:9000,.25);S(gM.gain,ride?.34:.42,.6)},90)}
 
 /* ============ INPUT ============ */
 const hints={l:0,r:0},burst=k=>window.__burst&&window.__burst(k);
@@ -772,10 +889,11 @@ addEventListener('keyup',e=>{if(e.key.startsWith('Arrow')){keys[e.key]=0;ks()}})
 /* ============ SCREENS AND LOOP ============ */
 const pick=v=>{size=v;W.H=CFG.sizes[v][0];try{localStorage.setItem('lb-size',v)}catch(e){}getBest();document.querySelectorAll('#sizes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===v))};
 $('sizes').onclick=e=>{const v=e.target.dataset.s;if(v)pick(v)};
-const begin=()=>{start();mode='ride';L=R=null;inp.steer=inp.arm=inp.free=inp.pow=0;$('panel').hidden=true;$('go').blur()};$('go').onclick=begin;
+const begin=()=>{start();mode='ride';L=R=null;inp.steer=inp.arm=inp.free=inp.pow=0;$('panel').hidden=true;$('go').blur()};$('go').onclick=()=>{window.__wake&&window.__wake();begin()};
 let last_=null;const result=()=>{const[s,w,nb]=last_;$('ttl').textContent=s.toLocaleString(LG)+' '+say('points');$('msg').textContent=say(w)+(nb?' '+say('Your best ride so far.'):'')};
 const over=()=>{mode='menu';const s=Math.round(G.score),nb=s>best;if(nb){best=s;try{localStorage.setItem(bk(),s)}catch(e){}}
  last_=[s,G.why,nb];result();$('how').hidden=true;$('how').style.display='none';put($('go'),'Paddle back out');$('panel').hidden=false};
+const AHEAD={pier:'Pier ahead',dolphin:'Dolphin ahead',shark:'Shark ahead'};
 const NAME={normal:'open',flat:'flat',steep:'steep',barrel:'barrel',close:'close-out'},
  CLUE={normal:'Open section next',flat:'Flat section next',steep:'Steep section next',barrel:'Barrel section next',close:'Close-out section next'};
 const hud=()=>{$('score').textContent=Math.round(G.score).toLocaleString(LG);$('score').style.opacity=mode==='menu'?0:1;$('best').style.top=mode==='menu'?(rot?'14px':'54px'):'';$('best').style.left=mode==='menu'&&rot?'62px':'';$('best').textContent=best?say('Best')+' '+best.toLocaleString(LG):'';
@@ -793,14 +911,14 @@ const hud=()=>{$('score').textContent=Math.round(G.score).toLocaleString(LG);$('
   let i=P?0:hzN.k==='drop'?2.4:hzN.to;if(P){let b=99;for(let j=0;j<6.6;j+=.2){const d=abs(surf(G.x+1.5,j)[2]-hzN.zt[pc_]);if(d<b){b=d;i=j}}}
   const at=pj(kookAt(hzN.X+(P?hzN.cols[pc_]:0),P?i:hzN.i));if(at[2]<0||at[0]<-.96){wa=1;$('warn').style.top=(.5-.5*pj(surf(G.x+1.5,i))[1])*VH+'px'}}
  $('warn').style.opacity=wa;
- let m='';if(mode==='ride'){if(G.deep>.08)m='Too deep';else if(G.p>.3)m='Nose sinking: step back';else if(G.w>.55)m=G.cross?'Finish the step':'Losing balance';else if(hzN)m=hzN.k==='pier'?'Pier ahead':'Kook ahead';else if(nx&&away<26)m=CLUE[nx.k];
+ let m='';if(mode==='ride'){if(G.deep>.08)m='Too deep';else if(G.p>.3)m='Nose sinking: step back';else if(G.w>.55)m=G.cross?'Finish the step':'Losing balance';else if(hzN)m=AHEAD[hzN.k]||'Kook ahead';else if(nx&&away<26)m=CLUE[nx.k];
   if(!m&&G.x>7)m='Too far from the pocket'}
  const N=$('note');N.style.opacity=m?1:0;if(m)N.textContent=say(m);$('kookTrash').classList.toggle('away',mode==='ride'||mode==='fall');$('feet').style.opacity=$('steer').style.opacity=mode==='ride'?1:0};
 start();G.t=3;pick(size);{let v=null;try{v=localStorage.getItem('sats4trash-lang')}catch(e){}if(v!=='es'&&v!=='en')v=(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en';setLang(v)}let last=0,clock=0;
 const tick=dt=>{clock+=dt;if(inp.free){inp.since+=dt;if(inp.since>CFG.swipeHold){inp.steer*=max(0,1-dt*5);if(abs(inp.steer)<.03)inp.steer=0}}inp.pow=max(0,inp.pow-dt*(inp.free&&inp.since>CFG.swipeHold?2.2:.5));if(mode==='ride'){for(let k=0;k<2;k++)if(mode==='ride')sim(dt/2)}else{W.xc+=W.vp*dt;if(mode==='menu'&&G.why!=='')G.fallT+=dt;if(G.why!==''){G.y+=(-.12-G.y)*min(1,dt*1.6);G.th+=(.25*sin(clock*.9)-G.th)*min(1,dt*1.5);G.om=0;G.fz*=.95}if(mode==='fall'){G.fallT+=dt;G.x-=dt*1.2;if(G.fallT>1.5)over()}}
  if(mode==='menu'&&!$('panel').hidden&&G.why===''){G.y=.6;G.th=0;G.x=1.9;G.n=G.from=7;G.st=1;G.clean=5}
  hud()};
-window.game={tick,begin,step,flip,mkKook,hazards,get goofy(){return goofy},set goofy(v){goofy=v},inp,get G(){return G},get W(){return W},get mode(){return mode},frame:(t,d)=>window.__frame(t,d),get clock(){return clock}};
+window.game={tick,begin,step,flip,mkKook,hazards,fall,get goofy(){return goofy},set goofy(v){goofy=v},inp,get G(){return G},get W(){return W},get mode(){return mode},frame:(t,d)=>window.__frame(t,d),get clock(){return clock}};
 // if the phone can't hold a smooth frame rate, draw at a slightly lower sharpness instead of stuttering
 let slow=0;window.SHARP=2;
 const loop=t=>{const raw=(t-last)/1000;if(last&&raw<.25){slow=max(0,slow+(raw>.0225?1:-.6));if(slow>50&&window.SHARP>1){window.SHARP-=.25;slow=0}}
