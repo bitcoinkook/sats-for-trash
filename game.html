@@ -557,7 +557,7 @@ const trail=[],board={o:[0,0,0],f:[1,0,0]};
 
 /* ---- surfer ---- */
 const SK=[.60,.36,.22],HR=[.20,.12,.09],TR=[.88,.30,.22];
-let cam={p:[6,3,9],t:[3,1,0]},M,eyeD;const pose={up:0,back:0,yaw:.4,walk:0,roll:0,pelv:0,turn:0,flair:0,leg:0,g:1,sk:1,sw:0,sv:0,wb:0,wt:0,arm:{}};
+let cam={p:[6,3,9],t:[3,1,0]},M,eyeD;const pose={up:0,bite:0,back:0,yaw:.4,walk:0,roll:0,pelv:0,turn:0,flair:0,leg:0,g:1,sk:1,sw:0,sv:0,wb:0,wt:0,arm:{}};
 // ---- trim poses traced from film (hand from its own shoulder, metres: out, up, ahead of the chest) ----
 const armB={low:[-.04,-.44,.24],water:[.30,-.44,-.04],trail:[.36,-.24,-.02],walkF:[.25,-.26,.08],walkB:[-.09,-.13,.36],knee:[.05,-.49,.13],cup:[-.13,-.25,.38],chest:[-.12,-.14,.36],fold:[-.01,.01,.17],up:[.07,.47,.06],head:[-.08,.31,.13],wing:[.44,.02,-.08],ahead:[-.16,-.17,.45]},
  armF={low:[.09,-.54,.12],over:[.10,.50,.05],arc:[-.10,.40,.14],walkF:[.24,-.32,.25],walkB:[.03,-.17,.38],rest:[.15,-.49,.14],soft:[.21,-.42,.22],reach:[.20,-.33,.32],level:[.31,.05,.33],high:[.27,.22,.33]};
@@ -584,10 +584,10 @@ function limb(p,q,r1,r2,c){gl.uniform3fv(pL.u.p,p);gl.uniform3fv(pL.u.q,q);gl.un
 function surfer(t,dt){
  const ii=rideI(),P=surf(G.x,ii),i0=surf(G.x,ii-.35),i1=surf(G.x,ii+.35),mpi=max(.2,hypot(...sub(i1,i0))/.7),tx=nrm(sub(surf(G.x+1,ii),surf(G.x-1,ii))),ty=nrm(sub(i1,i0)),vis=G.th-(.1+.24*pose.pelv)*cos(G.th)*(1-G.fz),
   hl=mix(1.5,1.05,abs(sin(vis))),nosP=surf(G.x+hl*cos(vis),cl(ii+hl*sin(vis)/mpi,.6,7.4)),talP=surf(G.x-hl*cos(vis),cl(ii-hl*sin(vis)/mpi,.6,7.4));
- const U=nrm(cross(tx,ty));
+ const U=nrm(cross(tx,ty)),dead0=mode!=='ride';
  const e=ss(0,1,G.st),n=G.n,roll=pose.roll+=(cl(G.om*.3,-.55,.6)*ss(3,4.6,G.S)-pose.roll)*min(1,dt*8);let f=nrm(sub(nosP,talP));
  const pit=-min(1,G.p)*.2+(n===0?mix(.11,.03,ss(3.4,4.8,G.S))*e:0)+sin(t*2.1)*.008;f=nrm(add(f,U,pit));let u=nrm(sub(U,mul(f,dot(U,f))));
- u=nrm(add(u,[0,1,0],.6));u=nrm(sub(u,mul(f,dot(u,f))));u=nrm(add(u,cross(u,f),Math.tan(roll)));const r=cross(u,f);
+ u=nrm(add(u,[0,1,0],.6));u=nrm(sub(u,mul(f,dot(u,f))));pose.bite+=((dead0?0:max(G.inB?1:0,.75*G.arm)*(goofy?.62:.34))-pose.bite)*min(1,dt*5);u=nrm(add(u,cross(u,f),Math.tan(roll+pose.bite)));const r=cross(u,f);
  let O=add(P,U,.08+.8*max(0,dot(sub(mx(talP,nosP,.5),P),U)));const dead=mode==='fall'||(mode==='menu'&&G.why!==''),ft=G.fallT;
  if(dead){O=add(O,U,.35*ss(0,.4,ft)*(1-ss(.7,1.4,ft)));if(G.kick)O=add(O,[0,-.2,-ft])}
  gl.useProgram(pD.p);gl.bindTexture(gl.TEXTURE_2D,artT);gl.uniform4f(pD.u.tint,0,0,0,0);gl.uniformMatrix4fv(pD.u.m,false,M);board.o=O;board.f=f;gl.uniform3fv(pD.u.o,O);gl.uniform3fv(pD.u.f,f);gl.uniform3fv(pD.u.u,u);gl.uniform3fv(pD.u.r,r);
@@ -600,7 +600,7 @@ function surfer(t,dt){
  ez('turn',dead?0:cl(G.om/1.5,-1,1)*ss(3,4.4,G.S)*(n<5?1:.3),7);ez('flair',n>=4?1:0,3);
  // angulation: the legs lean into the turn, the torso stays over the board, the shoulders lead
  const tu=pose.turn,bt=max(0,tu),tt=max(0,-tu),Yw=[0,1,0];
- const up=nrm(add(mx(u,Yw,.66),r,bt*.46-tt*.34)),fw=nrm(sub(f,mul(up,dot(f,up)))),toe=cross(up,fw),Y=pose.yaw,fc=nrm(add(mul(toe,(1-Y)*g-.25*tube),fw,Y-.2*tube)),ax=cross(fc,up),c=min(1.2,max(0,G.cmp+.12*bk_+.62*tube+.10*(1-pose.sk)+pose.leg+.045*drift(t,1.5,1)+.22*pose.wb+.12*pose.wt*trimS.hard));
+ const up=nrm(add(mx(u,Yw,.66),r,bt*.46-tt*.34+.20*tube)),fw=nrm(sub(f,mul(up,dot(f,up)))),toe=cross(up,fw),Y=pose.yaw,fc=nrm(add(mul(toe,(1-Y)*g-.10*tube),fw,Y+.1*tube)),ax=cross(fc,up),c=min(1.2,max(0,G.cmp+.12*bk_+.62*tube+.10*(1-pose.sk)+pose.leg+.045*drift(t,1.5,1)+.22*pose.wb+.12*pose.wt*trimS.hard));
  ez('leg',dead||n>5?0:.20*ss(.15,.6,-sin(G.th))-.20*ss(.12,.55,sin(G.th)),4);
  // Turns. How far each one has gone decides where the arms are, and they get there at their own slow pace.
  // wb: bottom turn, wt: cutback. They fade out slowly, so the arms float down after the turn instead of snapping back.
@@ -611,7 +611,7 @@ function surfer(t,dt){
  const cp=trimS.cp,hard=trimS.hard,loose=1-max(pose.back,pose.up*.6),dk=pose.wt*hard*(1-ss(.75,1.1,cp))*mix(.35,1,bk_); // dk: drop knee, mostly a backside thing
  {const want=.22*pose.wb+pose.wt*mix(.55,-.30,ss(.3,.95,cp))+.16*drift(t,.8,2);for(let k=0,h=min(dt,.05)/3;k<3;k++){pose.sv+=((want-pose.sw)*36-pose.sv*11)*h;pose.sw+=pose.sv*h}} // the shoulders lead, softly
  const sw_=cl(pose.sw,-1.3,1.3)*loose*(1-tube);
- const uT=nrm(mx(up,Yw,.22*max(bt,tt))),Yt=cl(Y+.14-.16*bt+.1*tt,.1,1),ck=(1-Yt)*g+bk_*(.62*bt-.12*tt-.5*tube)+g*.42*sw_-bk_*.26*(1-max(pose.wb,pose.wt))*(1-pose.pelv),f0=nrm(add(mul(toe,ck),fw,max(.25,1-abs(ck)*.75))),fT=nrm(sub(f0,mul(uT,dot(f0,uT)))),aT=cross(fT,uT),lk=nrm(add(add(fw,fT,.35-.2*bk_),r,tu*(.5+.35*bk_)));
+ const uT=nrm(mx(up,Yw,.22*max(bt,tt))),Yt=cl(Y+.14-.16*bt+.1*tt,.1,1),ck=(1-Yt)*g+bk_*(.62*bt-.12*tt-.16*tube)+g*.42*sw_-bk_*.26*(1-max(pose.wb,pose.wt))*(1-pose.pelv),f0=nrm(add(mul(toe,ck),fw,max(.25,1-abs(ck)*.75))),fT=nrm(sub(f0,mul(uT,dot(f0,uT)))),aT=cross(fT,uT),lk=nrm(add(add(fw,fT,.35-.2*bk_),r,tu*(.5+.35*bk_)));
  const rk=x=>.036+.10*max(0,x/HB)**3+.05*max(0,-x/HB)**3,[xa_,xb_]=feetX(),la=A_[G.from]!==A_[n]?sin(e*PI)*.13:0,lb=B_[G.from]!==B_[n]?sin(e*PI)*.13:0;
  const wd=(n>0&&n<4?1:0)*max(bt,tt)*pose.sk,xa=xa_-.05*wd,xb=xb_-.34*wd,side=k=>(n===7?e*k:G.from===7?(1-e)*k:0)*g;
  const pt=(x,l,s)=>add(add(add(O,f,x),u,rk(x)+.05+l),r,s);let fa=pt(xa-.02,la,side(-.09)-.02),fb=pt(xb-.02,lb,side(.09)+(lb?.10*sin(e*PI)*g:0));
@@ -623,15 +623,15 @@ function surfer(t,dt){
   wt_=(F?1:-1)*.24*(sin(q1*PI)+sin(q3*PI)-sin(q2*PI))} // his weight goes over the foot that stays down
  const wob=G.w*sin(t*15)*.09,pv=pose.pelv,mid=mx(fa,fb,mix(.5,n===7?.5:.22,pv)+wt_);
  const arch=(pose.back*.6+pose.up*.45)*(1-c);
- let hip=add(add(mid,up,RK*mix(.83,.6,c)+.02*sin((1-abs(g))*PI*.5)),fw,(n===7?.21:.15)*pv+wob*.5);hip=add(add(hip,toe,wob+.12*G.arm+(.022*drift(t,1.1,4)-.05*sw_*g)*loose),fc,-.09*c);hip=add(hip,fw,.02*drift(t,.9,7)*loose+(lb?.03*sin(e*PI):0));hip=add(add(hip,r,-.15*tube),up,-.05*tube);hip=add(add(hip,fw,-.035*(1-pv)-.10*dk),up,-.07*dk);
- let ch=add(add(hip,uT,RK*mix(.46,.41,c)),fT,.30*c-.07*arch-.03*(1-c));ch=add(ch,fw,.05*c+.05*bt-.04*pose.flair*(1-pv)-(n===7?.36:.33)*pv+(n===0?-.06:0)-G.p*.12);ch=add(ch,toe,-wob+cl(G.th)*.06+.14*G.arm+(-.02*drift(t,1.1,3.4)+.03*sw_*g)*loose);ch=add(ch,fw,-.035*sw_+.055*(1-pv)-.04*dk);ch=add(add(add(ch,r,-.24*tube),fw,-.02*tube),up,-.21*tube);
+ let hip=add(add(mid,up,RK*mix(.83,.6,c)+.02*sin((1-abs(g))*PI*.5)),fw,(n===7?.21:.15)*pv+wob*.5);hip=add(add(hip,toe,wob+.12*G.arm+(.022*drift(t,1.1,4)-.05*sw_*g)*loose),fc,-.09*c);hip=add(hip,fw,.02*drift(t,.9,7)*loose+(lb?.03*sin(e*PI):0));hip=add(add(add(hip,r,.10*tube),up,-.13*tube),fw,-.10*tube);hip=add(add(hip,fw,-.035*(1-pv)-.10*dk),up,-.07*dk);
+ let ch=add(add(hip,uT,RK*mix(.46,.41,c)),fT,.30*c-.07*arch-.03*(1-c));ch=add(ch,fw,.05*c+.05*bt-.04*pose.flair*(1-pv)-(n===7?.36:.33)*pv+(n===0?-.06:0)-G.p*.12);ch=add(ch,toe,-wob+cl(G.th)*.06+.14*G.arm+(-.02*drift(t,1.1,3.4)+.03*sw_*g)*loose);ch=add(ch,fw,-.035*sw_+.055*(1-pv)-.04*dk);ch=add(add(add(ch,r,-.10*tube),fw,.10*tube),up,-.20*tube);
  let hd=add(add(ch,uT,.27*RK),lk,.05-.01*pv);
  if(dead){const k=ss(0,1,ft),dn=[ .5*k,-1.7*k*k+.3*sin(k*PI),.9*k];hip=add(hip,dn);fa=add(fa,dn,.9);fb=add(fb,add(dn,[-.3*k,.5*k,0]),.9);ch=add(ch,add(dn,[.35*k,-.25*k,.2*k]));hd=add(hd,add(dn,[.6*k,-.5*k,.3*k]))}
  gl.useProgram(pL.p);gl.uniformMatrix4fv(pL.u.m,false,M);gl.uniform3fv(pL.u.ey,eyeD);gl.bindVertexArray(vL);gl.bindTexture(gl.TEXTURE_2D,tatT);gl.uniform1f(pL.u.tw,0);gl.uniform3fv(pL.u.to,add(ch,uT,-.09));gl.uniform3fv(pL.u.ta,aT);gl.uniform3fv(pL.u.tu,uT);gl.uniform3fv(pL.u.tb,mul(fT,-1));
  
  [[fa,da,ha_,ka],[fb,db,hb_,kb]].forEach(([q,td2,hs_,i])=>{const h=add(hip,ax,.085*hs_),td_=nrm(add(mul(r,td2[0]),f,td2[1]));
   // lunge: the back knee tucks in towards the front one
-  const pole=add(add(mul(fc,mix(1,.6,i)),fw,mix(.25,.95,i)+.5*dk*i),up,-.05-1.3*dk*i),[k,an]=ik(h,add(q,u,.04),.44*RK,.44*RK,pole);
+  const pole=add(add(mul(fc,mix(1,.6,i)),fw,mix(.25,.95,i)+(.5*dk+.35*tube)*i),up,-.05-(1.3*dk+.7*tube)*i),[k,an]=ik(h,add(q,u,.04),.44*RK,.44*RK,pole);
   limb(h,mx(h,k,.8),.088,.078,TR);limb(mx(h,k,.6),k,.066,.054,SK);const cf=mx(k,an,.32);limb(k,cf,.053,.057,SK);limb(cf,an,.057,.031,SK);
   const fs=cross(u,td_),inn=hs_<0?-1:1,sole=add(an,u,-.03),bl=add(sole,td_,.105);
   limb(add(sole,td_,-.045),add(sole,td_,.02),.031,.030,SK);limb(add(an,u,.005),add(bl,fs,.012*inn),.031,.021,SK);limb(add(sole,td_,.01),add(bl,fs,-.020*inn),.024,.018,SK);
@@ -683,7 +683,7 @@ function surfer(t,dt){
   // frontside, braking: the back hand goes in the face
   const grab=tube*(1-lead),wall=max(tube*lead,G.arm*(1-bk_)*(1-lead));
   if(grab>.02)T=mx(T,add(add(add(O,f,mix(xb,xa,.42)),r,-.28),u,.07),grab);
-  if(wall>.05){const F=lead*bk_,gg=add(add(add(sh,toe,.3+.14*F),fw,.10+.10*F),up,-.25+.12*F);let bd=9,bp=gg;for(let z=ii;z<7;z+=.2){const c2=surf(G.x+.05+.12*F,z),d2=hypot(...sub(c2,gg));if(d2<bd){bd=d2;bp=c2}}wet=hypot(...sub(bp,sh))<.66*RK;T=mx(T,bp,wall)}
+  if(wall>.05){const F=lead*bk_,gg=add(add(add(sh,toe,.3+.14*F),fw,.10+.26*F),up,-.25+.20*F);let bd=9,bp=gg;for(let z=ii;z<7;z+=.2){const c2=surf(G.x+.05+.34*F,z),d2=hypot(...sub(c2,gg));if(d2<bd){bd=d2;bp=c2}}wet=hypot(...sub(bp,sh))<.66*RK;T=mx(T,bp,wall)}
   T=mx(T,o(.17+.07*drift(t,.9,s),.49+.03*drift(t,1.2,s*2),-.10+.10*drift(t,.75,s*3+1)),pose.up);
   const bk=add(add(add(hip,fc,-.17),up,.09),ax,.03*s);T=mx(T,bk,pose.back);
   if(dead)T=o(.4,.35*sin(ft*9+s),.1);
@@ -839,28 +839,40 @@ const tune=()=>{const bpm=108,b=60/bpm*SR,L=Math.round(b*4*32),o=new Float32Arra
  for(const[d,g]of[[1187,.42],[1571,.38],[1913,.33],[2741,.28]]){const c=new Float32Array(L);for(let p=0;p<2;p++)for(let i=0;i<L;i++){c[i]=wet[i]+c[(i-d+L)%L]*.62}for(let i=0;i<L;i++)o[i]+=c[(i-300+L)%L]*g*.34}
  let mx=0;for(const v of o)mx=max(mx,abs(v));for(let i=0;i<L;i++)o[i]=Math.tanh(o[i]/mx*1.5)*.8;return o};
 window.__tune=tune;let raw=null;setTimeout(()=>{if(!raw)raw=tune()},900); // worked out while the menu is showing
+// water, drop by drop: every bubble is a tiny ringing tone that rises as it bursts
+const bub=(o,at,f,dec,amp,wrap)=>{const n=min(floor(dec*6*SR),SR),a=floor(at*SR);let ph=0;for(let i=0;i<n;i++){const t=i/SR;ph+=2*PI*f*(1+.55*t/dec*.35)/SR;const v=sin(ph)*Math.exp(-t/dec)*min(1,i/24)*amp,k=a+i;if(wrap)o[k%o.length]+=v;else if(k<o.length)o[k]+=v}};
+const level=(o,to)=>{let m=0;for(const v of o)m=max(m,abs(v));for(let i=0;i<o.length;i++)o[i]=Math.tanh(o[i]/m*1.6)*to;return o};
+const streamS=()=>{const o=new Float32Array(SR*4),T=4;for(let k=0;k<3000;k++){const u=random(),f=260*2**(u*u*4.1);bub(o,random()*T,f,.0022+1.7/f*(1+random()*2),(.25+random())*(f<700?.9:.55)*(.6+.4*sin(k)),1)}
+ let l=0,h=0;for(let i=0;i<o.length;i++){l+=((random()*2-1)-l)*.10;h+=(l-h)*.02;o[i]+=(l-h)*1.1*(.75+.25*sin(i/SR*2*PI*.75))}return level(o,.7)}; // running water, loops
+const splashS=()=>{const o=new Float32Array(floor(SR*2.8));let a=0,b=0,fz=0;for(let i=0;i<o.length;i++){const t=i/SR,w=random()*2-1,e=min(1,t/.02)*Math.exp(-t/.16)+.55*ss(.10,.34,t)*Math.exp(-max(0,t-.34)/.42),k=mix(.50,.09,ss(0,.8,t));a+=(w-a)*k;b+=(a-b)*k;fz+=(w-fz)*.45;o[i]=b*e*1.5+(w-fz)*.10*ss(.1,.5,t)*Math.exp(-t/.75)*(.7+.3*random())+b*.5*ss(.4,.9,t)*Math.exp(-t/.8)}
+ [[.03,190,.10,.9],[.12,270,.08,.7],[.21,160,.13,.7],[.36,340,.06,.45]].forEach(q=>bub(o,...q));                       // the body of water closing over him
+ for(let k=0;k<800;k++){const t=.06+2.3*random()**2.1;bub(o,t,600*2**(random()*2.7),.003+random()*.007,.24*Math.exp(-t/1.0)*random())}  // drops falling back
+ for(let k=0;k<70;k++){const t=.25+1.9*random();bub(o,t,170*2**(random()*1.7),.012+random()*.02,.20*Math.exp(-t/1.1)*random())}     // gurgle
+ return level(o,.85)};
+window.__water=()=>[streamS(),splashS()];
 const gain=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g},filt=(t,f,q,to)=>{const n=ac.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q;n.connect(to);return n};
-let roar,hiss,wind,rail,fR,fRail;
+let roar,hiss,wind,rail,fR,fRail,stream,splashB;
 const build=()=>{ac=new(window.AudioContext||window.webkitAudioContext)();const out=ac.createDynamicsCompressor();out.connect(ac.destination);const m=gain(.9,out);gM=gain(0,m);fM=filt('lowpass',9000,.5,gM);gN=gain(amb,m);
  N=ac.createBuffer(1,SR*5,SR);{const d=N.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=random()*2-1;for(let i=0;i<2000;i++)d[i]=mix(d[d.length-2000+i],d[i],i/2000)}
  const loop=(to,rate=1)=>{const s=ac.createBufferSource();s.buffer=N;s.loop=true;s.playbackRate.value=rate;s.connect(to);s.start(0,random()*4)};
- roar=gain(0,gN);fR=filt('lowpass',420,.4,roar);loop(fR,.8);hiss=gain(0,gN);loop(filt('bandpass',3600,.5,hiss));wind=gain(0,gN);loop(filt('bandpass',520,1.1,wind),.6);rail=gain(0,gN);fRail=filt('bandpass',1500,.8,rail);loop(fRail,1.1);
+ roar=gain(0,gN);fR=filt('lowpass',420,.4,roar);loop(fR,.8);hiss=gain(0,gN);loop(filt('bandpass',3600,.5,hiss));wind=gain(0,gN);loop(filt('bandpass',520,1.1,wind),.6);rail=gain(0,gN);fRail=filt('lowpass',1500,.3,rail);{const mk=d=>{const b=ac.createBuffer(1,d.length,SR);b.getChannelData(0).set(d);return b};splashB=mk(splashS());stream=ac.createBufferSource();stream.buffer=mk(streamS());stream.loop=true;stream.connect(fRail);stream.start()}
  if(!raw)raw=tune();tuneB=ac.createBuffer(1,raw.length,SR);tuneB.getChannelData(0).set(raw);const s=ac.createBufferSource();s.buffer=tuneB;s.loop=true;s.connect(fM);s.start();gM.gain.setTargetAtTime(mus*.42,ac.currentTime,1.2)};
 const wake=()=>{if(!amb&&!mus)return;try{if(!ac)build();else if(ac.state!=='running')ac.resume()}catch(e){amb=mus=0;show()}};window.__wake=wake;
 const flick=k=>()=>{if(k==='amb')amb=amb?0:1;else mus=mus?0:1;try{localStorage.setItem('lb-'+k,k==='amb'?amb:mus)}catch(e){}show();if(amb||mus)wake();else if(ac)ac.suspend();if(ac){const t=ac.currentTime;gN.gain.setTargetAtTime(amb,t,.08);gM.gain.setTargetAtTime(mus*.38,t,.08)}$(k).blur()};$('amb').onclick=flick('amb');$('mus').onclick=flick('mus');
 document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(amb||mus)ac.resume()});
 const tone=(type,f,t0,d,a,to=gN)=>{const o=ac.createOscillator(),g=gain(0,to),T=ac.currentTime+t0;o.type=type;f.forEach(([x,h],i)=>i?o.frequency.exponentialRampToValueAtTime(h,T+x*d):o.frequency.setValueAtTime(h,T));g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(a,T+min(.03,d*.25));g.gain.setTargetAtTime(0,T+d*.7,d*.12);o.connect(g);o.start(T);o.stop(T+d+.3);return o};
 const wash=(f0,f1,d,a,t0=0,type='lowpass')=>{const s=ac.createBufferSource(),g=gain(0,gN),q=filt(type,f0,.6,g),T=ac.currentTime+t0;s.buffer=N;q.frequency.setValueAtTime(f0,T);q.frequency.exponentialRampToValueAtTime(f1,T+d);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(a,T+.015);g.gain.setTargetAtTime(0,T+.05,d*.3);s.connect(q);s.start(T,random()*3);s.stop(T+d*1.6)};
+const pour=(a,rate,t0=0)=>{const q=ac.createBufferSource();q.buffer=splashB;q.playbackRate.value=rate;q.connect(gain(a,gN));q.start(ac.currentTime+t0)}; // a splash; slower is bigger
 const FX={gull:()=>{const q=filt('bandpass',2100,1.2,gN),n=3+floor(random()*3);for(let i=0;i<n;i++){const f=1250+random()*200;tone('sawtooth',[[0,f*.8],[.25,f*1.28],[1,f*.72]],.2+i*.34,.26,.045*(1-i/n*.5),q)}},
  dolphin:()=>{for(let i=0;i<14;i++)tone('square',[[0,2600],[1,1900]],i*.028,.008,.02);tone('sine',[[0,3200],[.35,5600],[.6,4300],[1,6400]],.36,.38,.05);tone('sine',[[0,4200],[.5,6200],[1,3900]],.80,.26,.035)},
  shark:()=>{const o=tone('sawtooth',[[0,46],[1,74]],0,1.0,.34,filt('lowpass',190,1,gN));wash(900,300,.8,.30)},
- splash:v=>{wash(3800,420,.7,.5*(v||1))},
- wipe:v=>{wash(2600,160,1.7,.75);wash(6000,900,.8,.28);if(v){tone('sine',[[0,150],[1,46]],0,.24,.7);wash(700,200,.18,.5)}},
+ splash:v=>pour(.42*(v||1)+.15,1.25+random()*.2),
+ wipe:()=>{pour(1.05,.86+random()*.08);pour(.5,1.1+random()*.15,.22)},
  trick:()=>{}};
 window.__snd=(k,v)=>{if(ac&&amb&&ac.state==='running'&&FX[k])FX[k](v)};
 // the sea follows what is happening: louder near the curl, hollow inside the tube, hissing with speed
 setInterval(()=>{if(!ac||ac.state!=='running')return;const t=ac.currentTime,S=(g,v,k=.18)=>g.setTargetAtTime(v,t,k),ride=mode==='ride',near=1-ss(0,9,G.x),tube=G.inB?1:0,sp=ride?ss(2,8,G.S):0;
- S(roar.gain,(.16+.34*near*(.5+.5*W.H/1.85)+.22*tube)*(.85+.15*sin(t*.7)));S(fR.frequency,tube?240:380+260*near);S(hiss.gain,.018+.05*near+.03*sp);S(wind.gain,(.05+.07*sp)*(1+.6*sin(t*.43)+.3*sin(t*1.1)));S(rail.gain,ride?.20*sp*ss(.15,1.3,abs(G.om))+.05*G.arm:0,.08);S(fRail.frequency,1000+900*ss(0,1.5,abs(G.om)));
+ S(roar.gain,(.16+.34*near*(.5+.5*W.H/1.85)+.22*tube)*(.85+.15*sin(t*.7)));S(fR.frequency,tube?240:380+260*near);S(hiss.gain,.018+.05*near+.03*sp);S(wind.gain,(.05+.07*sp)*(1+.6*sin(t*.43)+.3*sin(t*1.1)));{const tn_=ss(.12,1.4,abs(G.om));S(rail.gain,ride?.05*sp+.42*sp*tn_+.16*G.arm:0,.12);S(fRail.frequency,700+3000*tn_+900*G.arm,.12);S(stream.playbackRate,.85+.35*tn_,.15)}
  S(fM.frequency,tube?700:9000,.25);S(gM.gain,mus*(ride?.34:.42),mus?.6:.08)},90)}
 
 /* ============ INPUT ============ */
