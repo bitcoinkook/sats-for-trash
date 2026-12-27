@@ -25,7 +25,7 @@ h1,.pts,#trick b{font-family:Shrikhand,Georgia,serif;font-weight:400}
 #next{position:absolute;right:18px;top:14px;text-align:right;font-size:15px;line-height:1.25}#next span,#next b{display:block}#next b{font-size:20px}#next i{display:block;width:120px;height:6px;margin:5px 0 0 auto;border-radius:3px;background:#0b3d4433;overflow:hidden}#next u{display:block;height:100%;margin-left:auto;background:var(--red)}
 #note{position:absolute;left:16px;right:16px;bottom:228px;text-align:center;color:var(--cream);font-weight:700;opacity:0;transition:opacity .3s;text-shadow:0 1px 4px #063a40}
 #warn{position:absolute;left:8px;top:0;width:38px;margin-top:-19px;opacity:0;transition:opacity .25s}
-#snd{position:absolute;right:12px;top:74px;width:44px;height:44px;min-height:44px;padding:10px;border-radius:50%;background:#0b3d4466;color:var(--cream);z-index:3}#snd[aria-pressed=true] .off,#snd[aria-pressed=false] .on{display:none}
+.snd{position:absolute;right:12px;top:74px;width:44px;height:44px;min-height:44px;padding:10px;border-radius:50%;background:#0b3d4480;color:var(--cream);z-index:3}#amb{right:64px}.snd[aria-pressed=true] .off{display:none}.snd[aria-pressed=false]{background:#0b3d4440;color:#fff4dcb0}
 #feet{position:absolute;left:14px;bottom:26px;width:230px;max-width:46%;transform:scaleX(-1)}
 #spd{position:absolute;left:14px;bottom:88px;width:112px;fill:var(--cream);filter:drop-shadow(0 1px 3px #063a4099)}#kmh{font:400 36px Shrikhand,Georgia,serif}#spd .u{font:700 13px Outfit,system-ui,sans-serif}
 #steer{position:absolute;right:24px;bottom:22px;width:84px}
@@ -42,7 +42,6 @@ button{font:700 19px Outfit,system-ui,sans-serif;color:var(--cream);background:v
 button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 #btns{display:flex;flex-direction:column;gap:10px}#btns button[hidden]{display:none}
 #sizes{display:flex;gap:0;border-radius:28px;box-shadow:inset 0 0 0 2px var(--cream);overflow:hidden}#sizes button{flex:1;border-radius:0;background:none;font-size:16px;padding:0 6px;white-space:nowrap}#sizes button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
-#turn{background:#0b3d44;box-shadow:inset 0 0 0 2px var(--cream)}
 .low .hint{bottom:114px;width:34%}.low #h1{left:140px;width:30%}.low #spd{width:104px;bottom:86px}.low #trick{top:12px}.low #note{bottom:34px;left:260px;right:130px}#root.rot #panel{padding-left:62px}.low h1{font-size:30px;margin-bottom:4px}.low p{margin-bottom:8px}
 .low dl{font-size:14px;margin-bottom:10px;gap:2px 12px}.low .kb{display:none}.low #panel>div{max-width:660px}.low #btns{flex-flow:row wrap}.low #btns>*{flex:1 1 45%}.low #btns button{min-height:48px}.low #panel{padding:12px 20px 16px;background:linear-gradient(#0b3d4433,#0b3d44e8 55%)}
 
@@ -75,7 +74,7 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 <div id="note"></div><svg id="warn" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#ee5c45" stroke="#fff4dc" stroke-width="2.5"/><path d="M23 12l-8 8 8 8" fill="none" stroke="#fff4dc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <div id="next"><span></span><b></b><i><u></u></i></div>
 <div class="hint" id="h1">Left thumb: swipe left to step to the nose, right to step back</div>
-<div class="hint" id="h2">Right thumb: swipe up or down to turn, again to turn harder, sideways to brake</div>
+<div class="hint" id="h2">Right thumb: swipe up or down to turn, again to turn harder, right to brake</div>
 <svg id="spd" viewBox="0 0 132 82" aria-hidden="true"><path d="M12 72A54 54 0 0 1 120 72" fill="none" stroke="#fff4dc" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/><path id="arc" d="M12 72A54 54 0 0 1 120 72" fill="none" stroke="#ffd27a" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 200"/>
 <path id="tick" d="M2 72H22" stroke="#fff4dc" stroke-width="3.5" stroke-linecap="round"/><text id="kmh" x="66" y="64" text-anchor="middle">0</text><text x="66" y="79" text-anchor="middle" class="u">km/h</text></svg>
 <svg id="feet" viewBox="0 0 230 56" aria-hidden="true"><clipPath id="bc"><path d="M6 14Q2 28 6 42Q60 54 130 52Q222 48 226 28Q222 8 130 4Q60 2 6 14Z"/></clipPath>
@@ -83,35 +82,35 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 <path clip-path="url(#bc)" d="M0 17Q110 9 230 17V23H0Z" fill="#1c63b7"/><path clip-path="url(#bc)" d="M0 25H230" stroke="#58b4e6" stroke-width="2.5"/>
 <ellipse id="fA" rx="6" ry="13" fill="#ee5c45" stroke="#0b3d44" stroke-width="2"/><ellipse id="fB" rx="6" ry="13" fill="#fff4dc" stroke="#0b3d44" stroke-width="2"/></svg>
 <svg id="steer" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#0b3d4455" stroke="#fff4dc" stroke-width="2"/>
-<path d="M34 16l8-8 8 8M34 68l8 8 8-8M16 34l-8 8 8 8M68 34l8 8-8 8" fill="none" stroke="#fff4dc" stroke-width="3"/><circle id="knob" cx="42" cy="42" r="13" fill="#fff4dc"/></svg>
+<path d="M34 16l8-8 8 8M34 68l8 8 8-8M68 34l8 8-8 8" fill="none" stroke="#fff4dc" stroke-width="3"/><circle id="knob" cx="42" cy="42" r="13" fill="#fff4dc"/></svg>
 </div>
-<button id="snd" aria-label="Sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path class="on" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.8 7.8 0 0 1 0 11"/><path class="off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<button id="amb" class="snd" aria-label="Ambient sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0M3 15.5c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0"/><path class="off" d="M4 3.5l16 17"/></svg></button><button id="mus" class="snd" aria-label="Music"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 17.5V5.5l9.5-2v12"/><ellipse cx="7" cy="17.5" rx="2.6" ry="2.2" fill="currentColor"/><ellipse cx="16.500" cy="15.500" rx="2.6" ry="2.2" fill="currentColor"/><path class="off" d="M4 3.5l16 17"/></svg></button>
 <div id="panel"><div>
 <h1 id="ttl">True Kook</h1><p id="msg">Stay near the pocket, walk the board, hang ten. Read the sections ahead.</p>
 <dl id="how"><dt>Left thumb</dt><dd>Swipe left to walk to the nose, right to walk back. One swipe is one half step. Double tap to switch stance.</dd>
-<dt>Right thumb</dt><dd>Swipe up or down to turn, keep swiping to turn harder. Slide sideways to drag your arm.</dd>
-<dt class="kb">Keyboard</dt><dd class="kb">A steps to the nose, D steps back, G switches stance. Arrow keys steer and stall.</dd></dl>
-<div id="btns"><div id="sizes" role="group" aria-label="Wave size"><button data-s="waist">Waist</button><button data-s="chest">Chest</button><button data-s="head">Head high</button></div><button id="go">Paddle in</button><button id="turn">Play horizontal</button></div></div></div></div>
+<dt>Right thumb</dt><dd>Swipe up or down to turn, keep swiping to turn harder. Swipe right to brake with your arm in the wave.</dd>
+<dt class="kb">Keyboard</dt><dd class="kb">A steps to the nose, D steps back, G switches stance. Up and down arrows steer, right arrow brakes.</dd></dl>
+<div id="btns"><div id="sizes" role="group" aria-label="Wave size"><button data-s="waist">Waist</button><button data-s="chest">Chest</button><button data-s="head">Head high</button></div><button id="go">Paddle in</button></div></div></div></div>
 <script>
 {
 /* ============ LANGUAGE: English in the code, Spanish from this list ============ */
 const ES={
  "Left thumb: swipe left to step to the nose, right to step back": "Pulgar izquierdo: desliza a la izquierda para ir a la punta, a la derecha para volver",
- "Right thumb: swipe up or down to turn, again to turn harder, sideways to brake": "Pulgar derecho: desliza arriba o abajo para girar, repite para girar más, de lado para frenar",
+ "Right thumb: swipe up or down to turn, again to turn harder, right to brake": "Pulgar derecho: desliza arriba o abajo para girar, repite para girar más, a la derecha para frenar",
  "Stay near the pocket, walk the board, hang ten. Read the sections ahead.": "Quédate cerca del pocket, camina la tabla, haz un hang ten. Lee las secciones que vienen.",
  "Left thumb": "Pulgar izquierdo",
  "Right thumb": "Pulgar derecho",
  "Keyboard": "Teclado",
  "Swipe left to walk to the nose, right to walk back. One swipe is one half step. Double tap to switch stance.": "Desliza a la izquierda para ir a la punta, a la derecha para volver. Cada gesto es medio paso. Doble toque para cambiar de pie.",
- "Swipe up or down to turn, keep swiping to turn harder. Slide sideways to drag your arm.": "Desliza arriba o abajo para girar, repite para girar más. De lado, frenas con el brazo.",
- "A steps to the nose, D steps back, G switches stance. Arrow keys steer and stall.": "A va a la punta, D vuelve, G cambia de pie. Las flechas giran y frenan.",
+ "Swipe up or down to turn, keep swiping to turn harder. Swipe right to brake with your arm in the wave.": "Desliza arriba o abajo para girar, repite para girar más. A la derecha, frenas con el brazo en la ola.",
+ "A steps to the nose, D steps back, G switches stance. Up and down arrows steer, right arrow brakes.": "A va a la punta, D vuelve, G cambia de pie. Las flechas arriba y abajo giran, la derecha frena.",
  "Waist": "Cintura",
  "Chest": "Pecho",
  "Head high": "Cabeza",
  "Paddle in": "A remar",
  "Paddle back out": "Otra ola",
- "Play upright": "Jugar en vertical",
- "Play horizontal": "Jugar en horizontal",
+ "Ambient sound": "Sonido ambiente",
+ "Music": "Música",
  "points": "puntos",
  "Best": "Récord",
  "Your best ride so far.": "Tu mejor ola hasta ahora.",
@@ -180,8 +179,8 @@ const CFG={
   lipPush:.22,        // how hard the breaking lip shoves you down behind the pocket
   switchStep:.35,     // seconds for each of the three little steps that change stance
   armPace:[2.2,2.4],  // fastest the front and back hand may move, m/s, from film: arms flow, never punch
-  hazFirst:25,        // seconds before the first kook or pier can show up
-  hazGap:[36,62],     // seconds between them after that: rare on purpose
+  hazFirst:21,        // seconds before the first kook or pier can show up
+  hazGap:[27,48],     // seconds between them after that: rare on purpose
   hazBarrel:.25,      // share of barrel sections where a kook goes over the falls
   floatDrag:.9,       // speed lost per second while floating over a closed section
   tubeEdge:1.5,       // metres behind the lip where the foam ball starts to pull at you
@@ -329,12 +328,12 @@ const faceI=y=>1.9+y*3.5; // face position 0 (trough) to 1 (lip) -> curve index
 let G,mode='menu',best=0;
 const bk=()=>size==='head'?'lb-best':'lb-best-'+size,getBest=()=>{best=0;try{best=+localStorage.getItem(bk())||0}catch(e){}};getBest();
 const inp={steer:0,arm:0,sd:1,free:0,since:0,pow:0}; // pow: how hard repeated quick swipes are driving the turn
-// the stage: when "horizontal" is on and the screen is upright, turn the whole game a quarter turn
-let side=0,VW=1,VH=1,rot=0;try{side=+localStorage.getItem('lb-side')||0}catch(e){}
-const fit=()=>{const w=innerWidth,h=innerHeight,R=$('root'),tall=h>w;rot=side&&tall;VW=rot?h:w;VH=rot?w:h;R.style.width=VW+'px';R.style.height=VH+'px';R.style.transform=rot?`translate(${w}px,0) rotate(90deg)`:'none';
- R.classList.toggle('low',VH<480);R.classList.toggle('rot',!!rot);$('turn').hidden=!tall;put($('turn'),side?'Play upright':'Play horizontal')};
+// the stage: always horizontal. On an upright screen the whole game is turned a quarter turn
+let VW=1,VH=1,rot=0;
+const fit=()=>{const w=innerWidth,h=innerHeight,R=$('root'),tall=h>w;rot=tall?1:0;VW=rot?h:w;VH=rot?w:h;R.style.width=VW+'px';R.style.height=VH+'px';R.style.transform=rot?`translate(${w}px,0) rotate(90deg)`:'none';
+ R.classList.toggle('low',VH<480);R.classList.toggle('rot',!!rot)};
 const at=e=>rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
-addEventListener('resize',fit);$('turn').onclick=()=>{side=side?0:1;try{localStorage.setItem('lb-side',side)}catch(e){}fit()};fit();
+addEventListener('resize',fit);fit();
 const snd=(k,v)=>window.__snd&&window.__snd(k,v);
 const start=()=>{G={t:0,x:2.8,y:.74,S:4.8,th:-.35,om:0,n:2,from:2,st:1,q:0,cross:0,p:0,w:0,arm:0,lock:0,score:0,tr:'',trX:'',trT:0,trP:0,clean:0,barT:0,inB:0,fl:0,fz:0,flT:0,rail:0,noseT:0,load:0,blood:0,sw:0,qf:0,oa:0,ob:0,oaF:0,obF:0,hzT:CFG.hazFirst+random()*10,hzLast:'',deep:0,arc:0,arcS:0,arcM:0,holdT:0,fallT:0,why:'',cmp:0};
  W={H:CFG.sizes[size][0],xc:W.xc,vp:CFG.peel,D:1,h:0,jump:0,hz:[],secs:[{k:'normal',a:W.xc-300,b:W.xc+38,q:1}]};lay()};
@@ -816,8 +815,8 @@ function frame(t,dt){
 window.__frame=frame}
 
 /* ============ SOUND ============ all of it is made here by the phone: no recordings, and the tune is original */
-{const SR=22050;let ac=null,on=1,N=null,gM,gN,fM,tuneB=null;try{on=+(localStorage.getItem('lb-sound')??1)}catch(e){}
-const btn=$('snd'),show=()=>btn.setAttribute('aria-pressed',on?'true':'false');show();
+{const SR=22050;let ac=null,amb=1,mus=1,N=null,gM,gN,fM,tuneB=null;try{const o=localStorage.getItem('lb-sound')??1;amb=+(localStorage.getItem('lb-amb')??o);mus=+(localStorage.getItem('lb-mus')??o)}catch(e){}
+const show=()=>{$('amb').setAttribute('aria-pressed',amb?'true':'false');$('mus').setAttribute('aria-pressed',mus?'true':'false')};show();
 // ---- the tune: a slow surf guitar in D, 32 bars, then round again ----
 const tune=()=>{const bpm=108,b=60/bpm*SR,L=Math.round(b*4*32),o=new Float32Array(L),wet=new Float32Array(L);
  const hz=n=>440*2**((n-69)/12),put=(i,v)=>{o[i%L]+=v};
@@ -842,14 +841,14 @@ const tune=()=>{const bpm=108,b=60/bpm*SR,L=Math.round(b*4*32),o=new Float32Arra
 window.__tune=tune;let raw=null;setTimeout(()=>{if(!raw)raw=tune()},900); // worked out while the menu is showing
 const gain=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g},filt=(t,f,q,to)=>{const n=ac.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q;n.connect(to);return n};
 let roar,hiss,wind,rail,fR,fRail;
-const build=()=>{ac=new(window.AudioContext||window.webkitAudioContext)();const out=ac.createDynamicsCompressor();out.connect(ac.destination);const m=gain(.9,out);gM=gain(0,m);fM=filt('lowpass',9000,.5,gM);gN=gain(1,m);
+const build=()=>{ac=new(window.AudioContext||window.webkitAudioContext)();const out=ac.createDynamicsCompressor();out.connect(ac.destination);const m=gain(.9,out);gM=gain(0,m);fM=filt('lowpass',9000,.5,gM);gN=gain(amb,m);
  N=ac.createBuffer(1,SR*5,SR);{const d=N.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=random()*2-1;for(let i=0;i<2000;i++)d[i]=mix(d[d.length-2000+i],d[i],i/2000)}
  const loop=(to,rate=1)=>{const s=ac.createBufferSource();s.buffer=N;s.loop=true;s.playbackRate.value=rate;s.connect(to);s.start(0,random()*4)};
  roar=gain(0,gN);fR=filt('lowpass',420,.4,roar);loop(fR,.8);hiss=gain(0,gN);loop(filt('bandpass',3600,.5,hiss));wind=gain(0,gN);loop(filt('bandpass',520,1.1,wind),.6);rail=gain(0,gN);fRail=filt('bandpass',1500,.8,rail);loop(fRail,1.1);
- if(!raw)raw=tune();tuneB=ac.createBuffer(1,raw.length,SR);tuneB.getChannelData(0).set(raw);const s=ac.createBufferSource();s.buffer=tuneB;s.loop=true;s.connect(fM);s.start();gM.gain.setTargetAtTime(.42,ac.currentTime,1.2)};
-const wake=()=>{if(!on)return;try{if(!ac)build();else if(ac.state!=='running')ac.resume()}catch(e){on=0;show()}};window.__wake=wake;
-btn.onclick=()=>{on=on?0:1;try{localStorage.setItem('lb-sound',on)}catch(e){}show();if(on)wake();else if(ac)ac.suspend();btn.blur()};
-document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(on)ac.resume()});
+ if(!raw)raw=tune();tuneB=ac.createBuffer(1,raw.length,SR);tuneB.getChannelData(0).set(raw);const s=ac.createBufferSource();s.buffer=tuneB;s.loop=true;s.connect(fM);s.start();gM.gain.setTargetAtTime(mus*.42,ac.currentTime,1.2)};
+const wake=()=>{if(!amb&&!mus)return;try{if(!ac)build();else if(ac.state!=='running')ac.resume()}catch(e){amb=mus=0;show()}};window.__wake=wake;
+const flick=k=>()=>{if(k==='amb')amb=amb?0:1;else mus=mus?0:1;try{localStorage.setItem('lb-'+k,k==='amb'?amb:mus)}catch(e){}show();if(amb||mus)wake();else if(ac)ac.suspend();if(ac){const t=ac.currentTime;gN.gain.setTargetAtTime(amb,t,.08);gM.gain.setTargetAtTime(mus*.38,t,.08)}$(k).blur()};$('amb').onclick=flick('amb');$('mus').onclick=flick('mus');
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(amb||mus)ac.resume()});
 const tone=(type,f,t0,d,a,to=gN)=>{const o=ac.createOscillator(),g=gain(0,to),T=ac.currentTime+t0;o.type=type;f.forEach(([x,h],i)=>i?o.frequency.exponentialRampToValueAtTime(h,T+x*d):o.frequency.setValueAtTime(h,T));g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(a,T+min(.03,d*.25));g.gain.setTargetAtTime(0,T+d*.7,d*.12);o.connect(g);o.start(T);o.stop(T+d+.3);return o};
 const wash=(f0,f1,d,a,t0=0,type='lowpass')=>{const s=ac.createBufferSource(),g=gain(0,gN),q=filt(type,f0,.6,g),T=ac.currentTime+t0;s.buffer=N;q.frequency.setValueAtTime(f0,T);q.frequency.exponentialRampToValueAtTime(f1,T+d);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(a,T+.015);g.gain.setTargetAtTime(0,T+.05,d*.3);s.connect(q);s.start(T,random()*3);s.stop(T+d*1.6)};
 const FX={gull:()=>{const q=filt('bandpass',2100,1.2,gN),n=3+floor(random()*3);for(let i=0;i<n;i++){const f=1250+random()*200;tone('sawtooth',[[0,f*.8],[.25,f*1.28],[1,f*.72]],.2+i*.34,.26,.045*(1-i/n*.5),q)}},
@@ -858,31 +857,31 @@ const FX={gull:()=>{const q=filt('bandpass',2100,1.2,gN),n=3+floor(random()*3);f
  splash:v=>{wash(3800,420,.7,.5*(v||1))},
  wipe:v=>{wash(2600,160,1.7,.75);wash(6000,900,.8,.28);if(v){tone('sine',[[0,150],[1,46]],0,.24,.7);wash(700,200,.18,.5)}},
  trick:()=>{}};
-window.__snd=(k,v)=>{if(ac&&on&&ac.state==='running'&&FX[k])FX[k](v)};
+window.__snd=(k,v)=>{if(ac&&amb&&ac.state==='running'&&FX[k])FX[k](v)};
 // the sea follows what is happening: louder near the curl, hollow inside the tube, hissing with speed
-setInterval(()=>{if(!ac||!on||ac.state!=='running')return;const t=ac.currentTime,S=(g,v,k=.18)=>g.setTargetAtTime(v,t,k),ride=mode==='ride',near=1-ss(0,9,G.x),tube=G.inB?1:0,sp=ride?ss(2,8,G.S):0;
+setInterval(()=>{if(!ac||ac.state!=='running')return;const t=ac.currentTime,S=(g,v,k=.18)=>g.setTargetAtTime(v,t,k),ride=mode==='ride',near=1-ss(0,9,G.x),tube=G.inB?1:0,sp=ride?ss(2,8,G.S):0;
  S(roar.gain,(.16+.34*near*(.5+.5*W.H/1.85)+.22*tube)*(.85+.15*sin(t*.7)));S(fR.frequency,tube?240:380+260*near);S(hiss.gain,.018+.05*near+.03*sp);S(wind.gain,(.05+.07*sp)*(1+.6*sin(t*.43)+.3*sin(t*1.1)));S(rail.gain,ride?.20*sp*ss(.15,1.3,abs(G.om))+.05*G.arm:0,.08);S(fRail.frequency,1000+900*ss(0,1.5,abs(G.om)));
- S(fM.frequency,tube?700:9000,.25);S(gM.gain,ride?.34:.42,.6)},90)}
+ S(fM.frequency,tube?700:9000,.25);S(gM.gain,mus*(ride?.34:.42),mus?.6:.08)},90)}
 
 /* ============ INPUT ============ */
 const hints={l:0,r:0},burst=k=>window.__burst&&window.__burst(k);
 let L=null,R=null;
 addEventListener('pointerdown',e=>{if(mode!=='ride'||e.target.closest('button,a'))return;const[x,y]=at(e),o={id:e.pointerId,x,y,done:0};if(x<VW/2){if(!L)L=o}else if(!R){R=o;o.base=inp.free?inp.steer:0;o.t=e.timeStamp;o.kick=0;o.brake=0}});
 addEventListener('pointermove',e=>{const[x,y]=at(e);if(L&&e.pointerId===L.id&&!L.done){const dx=L.x-x,dy=L.y-y,d=abs(dx)>=abs(dy)?dx:dy;if(abs(d)>22){step(d>0?1:-1);L.done=1}}
- if(R&&e.pointerId===R.id){const dy=(R.y-y)/85,dx=abs(R.x-x);
+ if(R&&e.pointerId===R.id){const dy=(R.y-y)/85,dx=max(0,x-R.x);
   // a new swipe the same way adds to the turn already running; the other way starts a new turn at once
   inp.steer=cl(dy*R.base<0?dy:R.base+dy,-1,1);inp.free=0;
   if(!R.kick&&abs(R.y-y)>24&&abs(R.y-y)>dx){R.kick=1;if(e.timeStamp-R.t<260){const d=Math.sign(dy);inp.pow=inp.dir===d?min(1,inp.pow+CFG.swipePower):.2;inp.dir=d}}
-  if(dx>abs(R.y-y)*1.1)R.brake=1; // sideways brakes; a slanted up or down swipe does not
-  inp.sd=x<R.x?-1:1;inp.arm=R.brake?cl((dx-20)/50):0;if(abs(inp.steer)>.4)hints.r=1}});
+  if(dx>abs(R.y-y)*1.1)R.brake=1; // swiping right brakes; a slanted up or down swipe does not
+  inp.arm=R.brake?cl((dx-20)/50):0;if(abs(inp.steer)>.4)hints.r=1}});
 let tap=null;const up=e=>{if(L&&e.pointerId===L.id){const[x,y]=at(e);if(!L.done&&e.type==='pointerup'&&hypot(x-L.x,y-L.y)<16){if(tap&&e.timeStamp-tap.t<340&&hypot(x-tap.x,y-tap.y)<60){flip();tap=null}else tap={t:e.timeStamp,x,y}}else tap=null;L=null}if(R&&e.pointerId===R.id){R=null;inp.arm=0;inp.free=1;inp.since=0}};addEventListener('pointerup',up);addEventListener('pointercancel',up);
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});document.addEventListener('contextmenu',e=>e.preventDefault());
 // language buttons, shared with the rest of the site
 document.querySelectorAll('.hint,#how dt,#how dd,#msg,#sizes button,#go').forEach(e=>e._en=e.textContent);
 const setLang=l=>{LG=l;$('kookTrash').classList.toggle('lang-en',l==='en');document.documentElement.lang=l;$('btnEs').classList.toggle('active',l==='es');$('btnEn').classList.toggle('active',l==='en');
- document.querySelectorAll('.hint,#how dt,#how dd,#msg,#sizes button,#go,#turn').forEach(e=>{if(e._en)e.textContent=say(e._en)});if(last_&&mode==='menu')result()};
+ document.querySelectorAll('.hint,#how dt,#how dd,#msg,#sizes button,#go').forEach(e=>{if(e._en)e.textContent=say(e._en)});$('amb').setAttribute('aria-label',say('Ambient sound'));$('mus').setAttribute('aria-label',say('Music'));if(last_&&mode==='menu')result()};
 const chose=l=>{setLang(l);try{localStorage.setItem('sats4trash-lang',l)}catch(e){}};$('btnEn').onclick=()=>chose('en');$('btnEs').onclick=()=>chose('es');
-const keys={},ks=()=>{inp.free=0;inp.steer=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0);inp.arm=keys.ArrowLeft||keys.ArrowRight?1:0;inp.sd=keys.ArrowLeft?-1:1;if(inp.steer)hints.r=1};
+const keys={},ks=()=>{inp.free=0;inp.steer=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0);inp.arm=keys.ArrowRight?1:0;if(inp.steer)hints.r=1};
 addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')){e.preventDefault();keys[e.key]=1;ks()}if(!e.repeat){const k=e.key.toLowerCase();if(k==='a')step(1);if(k==='d')step(-1);if(k==='g')flip()}});
 addEventListener('keyup',e=>{if(e.key.startsWith('Arrow')){keys[e.key]=0;ks()}});
 
