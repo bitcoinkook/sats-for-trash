@@ -25,7 +25,7 @@ h1,.pts,#trick b{font-family:Shrikhand,Georgia,serif;font-weight:400}
 #next{position:absolute;left:20px;top:14px;text-align:left;font-size:15px;line-height:1.25}#next span,#next b{display:block}#next b{font-size:20px}#next i{display:block;width:120px;height:6px;margin:5px 0 0;border-radius:3px;background:#0b3d4433;overflow:hidden}#next u{display:block;height:100%;background:var(--red)}
 #note{position:absolute;left:16px;right:16px;bottom:228px;text-align:center;color:var(--cream);font-weight:700;opacity:0;transition:opacity .3s;text-shadow:0 1px 4px #063a40}
 #warn{position:absolute;left:8px;top:0;width:38px;margin-top:-19px;opacity:0;transition:opacity .25s}
-.snd{position:absolute;right:12px;top:74px;width:44px;height:44px;min-height:44px;padding:10px;border-radius:50%;background:#0b3d4480;color:var(--cream);z-index:3}#amb{right:64px}.snd[aria-pressed=true] .off{display:none}.snd[aria-pressed=false]{background:#0b3d4440;color:#fff4dcb0}
+.snd{position:absolute;right:12px;top:74px;width:44px;height:44px;min-height:44px;padding:10px;border-radius:50%;background:#0b3d4480;color:var(--cream);z-index:3}#amb{right:64px}#inf{left:20px;right:auto;top:80px}#root.rot #inf{left:62px;top:40px}#inf[hidden]{display:none}.snd[aria-pressed=true] .off{display:none}.snd[aria-pressed=false]{background:#0b3d4440;color:#fff4dcb0}
 #feet{position:absolute;left:14px;bottom:26px;width:230px;max-width:46%;transform:scaleX(-1)}
 #spd{position:absolute;left:14px;bottom:88px;width:112px;fill:var(--cream);filter:drop-shadow(0 1px 3px #063a4099)}#kmh{font:400 36px Shrikhand,Georgia,serif}#spd .u{font:700 13px Outfit,system-ui,sans-serif}
 #steer{position:absolute;right:24px;bottom:22px;width:84px}
@@ -86,7 +86,7 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 <svg id="steer" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#0b3d4455" stroke="#fff4dc" stroke-width="2"/>
 <path d="M34 16l8-8 8 8M34 68l8 8 8-8M68 34l8 8-8 8" fill="none" stroke="#fff4dc" stroke-width="3"/><circle id="knob" cx="42" cy="42" r="13" fill="#fff4dc"/></svg>
 </div>
-<button id="amb" class="snd" aria-label="Ambient sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0M3 15.5c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0"/><path class="off" d="M4 3.5l16 17"/></svg></button><button id="mus" class="snd" aria-label="Music"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 17.5V5.5l9.5-2v12"/><ellipse cx="7" cy="17.5" rx="2.6" ry="2.2" fill="currentColor"/><ellipse cx="16.500" cy="15.500" rx="2.6" ry="2.2" fill="currentColor"/><path class="off" d="M4 3.5l16 17"/></svg></button>
+<button id="inf" class="snd" aria-label="Instructions" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 11v7.5M12 5.6v.1"/></svg></button><button id="amb" class="snd" aria-label="Ambient sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0M3 15.5c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0"/><path class="off" d="M4 3.5l16 17"/></svg></button><button id="mus" class="snd" aria-label="Music"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 17.5V5.5l9.5-2v12"/><ellipse cx="7" cy="17.5" rx="2.6" ry="2.2" fill="currentColor"/><ellipse cx="16.500" cy="15.500" rx="2.6" ry="2.2" fill="currentColor"/><path class="off" d="M4 3.5l16 17"/></svg></button>
 <div id="panel">
 <div id="lft"><h1 id="ttl">Real Kook</h1><p id="msg">Stay near the pocket, walk the board, hang ten.</p>
 <dl id="how"><dt>Left thumb</dt><dd>Swipe left to walk to the nose, right to walk back. Double tap to switch stance.</dd></dl></div>
@@ -115,6 +115,7 @@ const ES={
  "Swipe left to walk to the nose, right to walk back. Double tap to switch stance.": "Desliza a la izquierda para caminar hacia la punta y a la derecha para volver. Doble toque para cambiar de pie.",
  "Paddle in": "A remar",
  "Paddle back out": "Otra ola",
+ "Instructions": "Instrucciones",
  "Ambient sound": "Sonido ambiente",
  "Music": "Música",
  "points": "puntos",
@@ -144,16 +145,16 @@ const ES={
  "Pier ahead": "Muelle delante",
  "Reef ahead": "Arrecife delante",
  "Over the reef": "Por encima del arrecife",
- "Dolphin ahead": "Delfín delante",
+ "Dolphin: go under it": "Delfín: pasa por debajo",
  "Shark ahead": "Tiburón delante",
- "Dolphin dodged": "Delfín esquivado",
+ "Under the dolphin": "Por debajo del delfín",
  "Shark dodged": "Tiburón esquivado",
  "Kook dodged": "Kook esquivado",
  "Pier shot": "Por el muelle",
  "Barrel": "Tubo",
  " in the barrel": " en el tubo",
  "Bottom turn": "Bottom turn",
- "The dolphin knocked you off. Change your line when it jumps.": "El delfín te tiró al agua. Cambia de línea cuando salte.",
+ "The dolphin knocked you off. Bottom turn and go under it.": "El delfín te tiró al agua. Haz un bottom turn y pasa por debajo.",
  "The shark got you. Change your line when it opens its mouth.": "Te pilló el tiburón. Cambia de línea cuando abra la boca.",
  "You ran into a kook. Go high or low around them.": "Chocaste con un kook. Pásalo por arriba o por abajo.",
  "You hit the pier. Go high or low between the pillars.": "Chocaste con el muelle. Pasa alto o bajo entre los pilares.",
@@ -283,29 +284,33 @@ function sea(h,dt,d,ii){const Xs=h.X-d;if(h.px!==undefined&&dt>0)h.vs+=((Xs-h.px
 }
  if(!h.done&&d<-1.6&&mode==='ride'){h.done=1;dodge('Shark dodged',300)}
 }
-// ---- the dolphin drops in, rides down the face at you and jumps at your chest ----
-const AIR=1.5, // whole jump, against the time it needs to reach you
- dolAt=h=>{const x=h.X-W.xc,i=cl(h.i,.9,6.4),q=surf(x,i),tx=nrm(sub(surf(x+.6,i),surf(x-.6,i))),ty=nrm(sub(surf(x,i+.35),surf(x,i-.35))),U=nrm(cross(tx,ty)),fw=mul(tx,-1);
-  if(!h.u){const f=nrm(add(fw,ty,-.75*h.go*(1-ss(0,1.1,h.gt||0)*.7)));let u=nrm(add(U,[0,1,0],.35));u=nrm(sub(u,mul(f,dot(u,f))));return{o:add(q,U,-.45+.40*ss(0,.5,h.gt||0)+.03*sin(h.t*5)),f,u}}
-  const k=h.ut/AIR,a=k<1?(.5-k)*2.3:-1.15,y=k<1?4*k*(1-k)*1.2:-1.5*(k-1)*AIR-.9*(k-1)**2,g=nrm([fw[0],0,fw[2]*.4]);
-  return{o:add(add(q,U,.05),[0,y,0]),f:add(mul(g,cos(a)),[0,1,0],sin(a)),u:add([0,cos(a),0],g,-sin(a))}},
- dolMove=(h,dt)=>{h.X-=1.5*dt;if(h.go&&!h.u)h.gt=(h.gt||0)+dt;if(h.u){const was=h.ut;h.ut+=dt;h.i+=(h.aim-h.i)*min(1,dt*3.2);if(was<AIR&&h.ut>=AIR){splash(dolAt(h).o,22);snd('splash',.35)}if(h.ut>AIR)h.dive+=dt*1.6}};
-function jumper(h,dt,d,ii){const Xs=h.X-d;if(h.px!==undefined&&dt>0)h.vs+=((Xs-h.px)/dt-h.vs)*min(1,dt*6);h.px=Xs;dolMove(h,dt);h.to=h.i;
- if(!h.go&&d<17){h.go=1;snd('dolphin',.7)}
- if(h.go&&!h.u){h.i+=cl(cl(ii,1.9,5.6)-h.i,-2.1*dt,2.1*dt);if((d-.9)/max(3,h.vs+1.5)<1){h.u=1;h.aim=cl(ii,1.6,6);splash(dolAt(h).o,16);snd('dolphin',.9)}} // it aims at the line you are on when it takes off
- if(h.u&&!h.bit&&!G.fl&&h.ut<AIR&&d<2&&d>-1){const p=dolAt(h),c=add(surf(G.x,ii),[0,1,0]),v=sub(c,p.o),m=cl(dot(v,p.f),-.3,1);if(hypot(...sub(v,mul(p.f,m)))<.50+.12*min(1,W.H/1.6)){h.bit=1;G.knock=1;return fall('The dolphin knocked you off. Change your line when it jumps.',0)}}
- if(!h.done&&d<-1.4&&mode==='ride'){h.done=1;dodge('Dolphin dodged',300)}}
+// ---- the dolphin comes from behind, surfs inside the wave past you, climbs and jumps off the lip: go under it ----
+// everything is measured from the rider (h.rx along the wave) so it always passes him, whatever his speed
+const DOL={swim:2.5,ahead:2.9,cross:1,land:1.62}; // seconds in the water | metres ahead when it jumps | seconds until it is over you | and until it lands
+const dolRel=h=>h.ph?mix(DOL.ahead,-.1,h.ut/DOL.cross):mix(-8,DOL.ahead,ss(-.12,1.08,h.sw/DOL.swim)),
+ dolSwimI=h=>{const q=h.sw/DOL.swim;return mix(mix(4.6,3.1,ss(0,.5,q)),6.7,ss(.55,1,q))},
+ dolAir=(h,u)=>{const L=surf(h.rx+DOL.ahead,6.8),y0=L[1]-.1,y1=h.cy,y2=-.25,c=DOL.land/DOL.cross,A=((y2-y0)/c-(y1-y0))/(c-1),B=y1-y0-A;return[h.rx+mix(DOL.ahead,-.1,u),y0+B*u+A*u*u,mix(L[2],h.cz,u)]};
+const dolAt=h=>{if(h.ph){const u=h.ut/DOL.cross,o=dolAir(h,u),v=sub(dolAir(h,u+.04),dolAir(h,u-.04)),f=nrm([.85,v[1]*4.2,max(.35,v[2]*4)]),sd=nrm(cross(f,[0,1,0]));return{o,f,u:nrm(cross(sd,f))}}
+ const x=h.rx+dolRel(h),i=dolSwimI(h),q=surf(x,i),tx=nrm(sub(surf(x+.6,i),surf(x-.6,i))),ty=nrm(sub(surf(x,i+.35),surf(x,i-.35))),U=nrm(cross(tx,ty)),di=(dolSwimI({sw:h.sw+.05})-dolSwimI({sw:h.sw-.05}))*10;
+ return{o:add(q,U,.10),f:nrm(add(tx,ty,cl(di*.16,-.5,1.1))),u:nrm(add(mul(ty,1),U,.25))}}, // lying on its side to the wall, back towards the lip
+ dolMove=(h,dt)=>{if(!h.ph){const w=h.sw;h.sw+=dt;if(w<.5&&h.sw>=.5)snd('dolphin',.8);if(h.sw>=DOL.swim){h.ph=1;h.ut=0;splash(surf(h.rx+DOL.ahead,6.6),30);snd('dolphin',.9);snd('splash',.25)}}
+  else{const w=h.ut;h.ut+=dt;if(w<DOL.land&&h.ut>=DOL.land){splash(add(dolAir(h,DOL.land),[0,.3,0]),46);snd('splash',.5)}if(h.ut>DOL.land)h.dive+=dt*2}
+  h.X=W.xc+h.rx+dolRel(h)};
+function jumper(h,dt){const p=surf(G.x,rideI()),w=h.ut||0;h.rx=G.x;
+ if(w<DOL.cross){const k=h.ph?min(1,dt*5):1,ty=max(2.1,p[1]+1.05);h.cy+=(ty-h.cy)*k;h.cz+=(p[2]+.1-h.cz)*k} // it aims at your chest, but it can't get lower than this
+ dolMove(h,dt);
+ if(h.ph&&!h.done&&h.ut>=DOL.cross-.08){h.done=1;if(G.y>.38&&!G.fl){h.bit=1;G.knock=1;return fall('The dolphin knocked you off. Bottom turn and go under it.',0)}dodge('Under the dolphin',300)}}
 function hazards(dt,Xs,SP){
  G.hzT-=dt;
- if(G.hzT<0){const kinds=['sit','sit','sit','paddle','paddle','paddle','drop','drop','drop','pier','pier','pier','shark','dolphin'].filter(k=>k!==G.hzLast),k=any(kinds),X=Xs+(k==='pier'?40:32),
-   clear=(a,b)=>!W.secs.some(c=>(c.k==='close'||c.k==='barrel')&&c.a<b&&c.b>a)&&!W.hz.some(h=>abs(h.X-X)<26);
-  if(!clear(X-5,X+(k==='pier'?21:9)))G.hzT=.8;
-  else{G.hzLast=k;G.hzT=CFG.hazGap[0]+random()*(CFG.hazGap[1]-CFG.hazGap[0]);
+ if(G.hzT<0){const kinds=['sit','sit','sit','paddle','paddle','paddle','drop','drop','drop','pier','pier','pier','shark','dolphin'].filter(k=>k!==G.hzLast),k=G.hzP||any(kinds),X=Xs+(k==='pier'?40:k==='dolphin'?6:32),
+   clear=(a,b)=>!W.secs.some(c=>(c.k==='close'||c.k==='barrel')&&c.a<b&&c.b>a)&&!W.hz.some(h=>abs(h.X-X)<(k==='dolphin'?17:26));
+  if(!clear(k==='dolphin'?Xs-1:X-5,X+(k==='pier'?21:k==='dolphin'?14:9))){G.hzT=.4;G.hzP=G.hzPn-->0?k:0;if(!G.hzP)G.hzPn=30} // whatever was drawn waits for a clear stretch, so the odds stay as set
+  else{G.hzLast=k;G.hzP=0;G.hzPn=24;G.hzT=CFG.hazGap[0]+random()*(CFG.hazGap[1]-CFG.hazGap[0]);
    if(k==='pier'){// a slalom: the first pillar stands on the ocean side (go under it off the bottom), the second on the beach side
    // (go over it off the top). The next pier is the other way round.
    const w=13,low=G.pierLow?1:0,lo=[low,1-low],zt=lo.map((l,j)=>pierZ(X+j*w-W.xc,l));G.pierLow=1-low;W.hz.push({k,X,cols:[0,w],z:zt.slice(),zt,lo,gap:6.4,t:0,near:9,done:0})}
    else if(k==='shark')W.hz.push({k,X,to:4,i:1.5,t:0,u:0,open:0,vs:G.S*SP,s:random()*9});
-   else if(k==='dolphin')W.hz.push({k,X,to:6.2,i:6.2,t:0,go:0,u:0,ut:0,dive:0,vs:G.S*SP,s:random()*9});
+   else if(k==='dolphin')W.hz.push({k,X:Xs-8,to:4,i:4,t:0,ph:0,sw:0,ut:0,dive:0,rx:G.x,cy:2.1,cz:1});
    else{const h=mkKook(k,X);h.to=random()<.5?2.2+random()*.5:5+random()*.5;h.rate=k==='paddle'?.75:.5;if(k==='drop')h.i=6.35;else h.i=h.to-h.rate*32/(G.S*SP);W.hz.push(h)}}}
  const ii=rideI();
  for(const h of W.hz){h.t+=dt;const d=h.X-Xs,x=h.X-W.xc,eta=max(0,d)/(max(3,G.S)*SP);
@@ -318,7 +323,7 @@ function hazards(dt,Xs,SP){
    if(G.fl&&d<1.2&&d>-1.2&&!h.near_){h.near_=1;snd('splash',.35)}
    if(!h.done&&d<-1.4&&!G.fl&&mode==='ride'){h.done=1;dodge('Over the reef',400)}
    continue}
-  if(h.k==='dolphin'){jumper(h,dt,d,ii);if(mode!=='ride')return;continue}
+  if(h.k==='dolphin'){jumper(h,dt);if(mode!=='ride')return;continue}
   if(h.k==='shark'){sea(h,dt,d,ii);if(mode!=='ride')return;continue}
   if(h.tm||h.k==='falls')continue;
   if(h.k==='drop'){if(d<11&&!h.go)h.go=.001;if(h.go){h.go+=dt;h.i=h.go<1.5?mix(6.35,2.5,ss(0,1.5,h.go)):h.i+(2.35-h.i)*dt;h.X+=(h.go<.7?1.2:d<-3?.5:3.1)*SP*dt}else h.i=6.35+.1*sin(h.t*3)}
@@ -372,7 +377,7 @@ const fit=()=>{const w=innerWidth,h=innerHeight,R=$('root'),tall=h>w;rot=tall?1:
 const at=e=>rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
 addEventListener('resize',fit);fit();
 const snd=(k,v)=>window.__snd&&window.__snd(k,v);
-const start=()=>{G={t:0,x:2.8,y:.74,S:4.8,th:-.35,om:0,n:2,from:2,st:1,q:0,cross:0,p:0,w:0,arm:0,lock:0,score:0,tr:'',trX:'',trT:0,trP:0,clean:0,barT:0,inB:0,fl:0,fz:0,flT:0,rail:0,noseT:0,load:0,claim:0,made:0,bd:0,blood:0,sw:0,qf:0,oa:0,ob:0,oaF:0,obF:0,hzT:CFG.hazFirst+random()*10,hzLast:'',deep:0,knock:0,arc:0,arcS:0,arcM:0,holdT:0,fallT:0,why:'',cmp:0};
+const start=()=>{G={t:0,x:2.8,y:.74,S:4.8,th:-.35,om:0,n:2,from:2,st:1,q:0,cross:0,p:0,w:0,arm:0,lock:0,score:0,tr:'',trX:'',trT:0,trP:0,clean:0,barT:0,inB:0,fl:0,fz:0,flT:0,rail:0,noseT:0,load:0,claim:0,made:0,bd:0,blood:0,sw:0,qf:0,oa:0,ob:0,oaF:0,obF:0,hzT:CFG.hazFirst+random()*10,hzLast:'',hzP:0,hzPn:24,deep:0,knock:0,spl:0,arc:0,arcS:0,arcM:0,holdT:0,fallT:0,why:'',cmp:0};
  W={H:CFG.sizes[size][0],xc:W.xc,vp:CFG.peel,D:1,h:0,jump:0,hz:[],secs:[{k:'normal',a:W.xc-300,b:W.xc+38,q:1}]};lay()};
 let goofy=0;try{goofy=+localStorage.getItem('lb-goofy')||0}catch(e){}
 // Changing stance is footwork, three little steps:
@@ -601,6 +606,12 @@ const MP=900,pd=new Float32Array(MP*5),parts=[];let ppb,tb;const td=new Float32A
 const fling=(p,v,l)=>{if(strk.length<MS)strk.push({p,v,l,m:l})};
 const vP=vao(()=>{ppb=buf(pd,gl.DYNAMIC_DRAW);att(pP,'a',4,5,0);att(pP,'z',1,5,4)}),vT=vao(()=>{tb=buf(td,gl.DYNAMIC_DRAW);att(pT,'a',4,6,0);att(pT,'uv',2,6,4)}),vS=vao(()=>{sb=buf(sd,gl.DYNAMIC_DRAW);att(pS,'a',4,4,0)});
 const emit=(p,v,l)=>{if(parts.length<MP)parts.push({p,v,l,m:l,z:random()<.34?2.2+random()*2.6:.3+random()*.45})};
+// a body hitting the water: a ring thrown outwards, a column that shoots up after it, and mist
+window.__crown=p=>{const put=(a,r,v,l,z)=>{if(parts.length<MP)parts.push({p:[p[0]+cos(a)*r,p[1],p[2]+sin(a)*r*.8],v,l,m:l,z})};
+ for(let j=0;j<170;j++){const a=random()*2*PI,o=1.3+random()*1.5;put(a,.3+random()*.12,[cos(a)*o,1.7+random()*2.1,sin(a)*o*.7+.25],.45+random()*.5,.34+random()**2*.7)}
+ for(let j=0;j<130;j++){const a=random()*2*PI;put(a,random()*.18,[(random()-.5)*1.1,1.6+random()*3.6,(random()-.5)*.8+.2],.5+random()*.6,.34+random()**2*.8)}
+ for(let j=0;j<30;j++){const a=random()*2*PI;put(a,random()*.5,[cos(a)*.7,.9+random()*1.2,.4],.7+random()*.6,2+random()*1.8)}
+ for(let j=0;j<40;j++){const a=random()*2*PI;fling([p[0]+cos(a)*.25,p[1],p[2]+sin(a)*.2],[cos(a)*2,2.5+random()*3,sin(a)*1.4+.3],.35+random()*.4)}};
 window.__bleed=(p,n)=>{for(;n--;)if(parts.length<MP)parts.push({p:add(p,[(random()-.5)*.4,(random()-.5)*.5,(random()-.5)*.3]),v:[(random()-.5)*2.6,.4+random()*2.6,(random()-.2)*2.2],l:.7+random()*.8,m:1.4,z:random()<.3?-(1.5+random()*1.4):-(.3+random()*.5)})};
 window.__burst=k=>{const p=surf(G.x,faceI(G.y));for(;k--;)emit(add(p,[random()-.5,random()*.5,random()-.3]),[(random()-.5)*4,1+random()*4,(random()-.2)*4],.6+random()*.8)};
 const trail=[],board={o:[0,0,0],f:[1,0,0]};
@@ -703,7 +714,8 @@ function body(t,dt){
  let ch=add(add(hip,uT,RK*mix(.46,.41,c)),fT,.30*c-.07*arch-.03*(1-c));ch=add(ch,fw,.05*c+.05*bt-.04*pose.flair*(1-pv)-(n===7?.36:.33)*pv+(n===0?-.06:0)-G.p*.12);ch=add(ch,toe,-wob+cl(G.th)*.06+.14*G.arm+(-.02*drift(t,1.1,3.4)+.03*sw_*g)*loose);ch=add(ch,fw,-.035*sw_+.055*(1-pv)-.04*dk);ch=add(add(add(ch,r,-.10*tube),fw,.10*tube),up,-.20*tube);
  let hd=add(add(ch,uT,.25*RK),lk,.05-.01*pv);
  if(dead&&!FL){const k=ss(0,1,ft),dn=G.knock?[-1.5*k,-1.7*k*k+.75*sin(k*PI),.7*k]:[ .5*k,-1.7*k*k+.3*sin(k*PI),.9*k]; // hit in the chest, he flies backwards
-  hip=add(hip,dn);fa=add(fa,dn,.9);fb=add(fb,add(dn,[-.3*k,.5*k,0]),.9);ch=add(ch,add(dn,[.35*k,-.25*k,.2*k]));hd=add(hd,add(dn,[.6*k,-.5*k,.3*k]))}
+  hip=add(hip,dn);fa=add(fa,dn,.9);fb=add(fb,add(dn,[-.3*k,.5*k,0]),.9);ch=add(ch,add(dn,[.35*k,-.25*k,.2*k]));hd=add(hd,add(dn,[.6*k,-.5*k,.3*k]));
+  if(!G.spl&&!G.kick&&ft>(G.knock?.86:.70)){G.spl=1;snd('splash',.8);let wy=0,b=9;for(let j=0;j<6.5;j+=.1){const q=surf(ch[0],j),e=abs(q[2]-ch[2]);if(e<b){b=e;wy=q[1]}}window.__crown([ch[0],wy+.04,ch[2]+.1])}}
  if(FL){const a=fq.t*5;ch=FL;hip=add(add(ch,uT,-.45*RK),fT,-.06);hd=add(add(ch,uT,.25*RK),lk,.035);fa=add(add(add(hip,uT,-.72*RK),fT,.16*sin(a)),aT,.12);fb=add(add(add(hip,uT,-.72*RK),fT,-.16*sin(a)),aT,-.12);ha_=1;hb_=-1;ka=kb=0}
  if(SHOW){const b=.004*sin(t*1.7);hip=[.035*sd_,.925*RK,0];ch=add(add(hip,uT,.45*RK+b),fT,.01);hd=add(add(ch,uT,.25*RK),lk,.035);
   fa=[-.10,.015,sd_>0?.05:-.01];fb=[.12,.015,sd_>0?-.01:.05];da=[-1,-.30];db=[-1,.30];ha_=1;hb_=-1;ka=kb=0}
@@ -924,7 +936,11 @@ function reefDraw(h,t){const x=h.X-W.xc,z=reefZ(x),H=max(1.35,W.H),q0=.5+.5*sin(
   if(random()<.55*c+.2){const g=random()*2*PI,e=[o[0]+cos(g)*R,.04,o[2]+abs(sin(g))*R];emit(e,[cos(g)*.5,.35+random()*(.5+q0),.3+random()*.4],.35+random()*.45)}
   if(j<3&&random()<.35)fling([o[0]+(random()-.5)*R,c*H*(.5+.4*random()),o[2]+R*.7],[(random()-.5)*.3,-.2,.35],.25+random()*.2)});
  if(x<7&&x>-6&&random()<.8)splash([x+(random()-.5)*2.4*H,.5*H,z-.3*H],2)}
-const kooksDraw=t=>{for(const h of W.hz){const x=h.X-W.xc;if(h.k==='pier')pierDraw(h);else if(h.k==='reef'){if(x<60)reefDraw(h,t)}else if(h.k==='dolphin'){if(x<46&&(h.go||x<30)){const p=dolAt(h);beastDraw(dolphinM,p.o,p.f,p.u,1.15,[.07,t*9,.06,0]);eyes(p.o,nrm(p.f),nrm(p.u),1.15,.62,.015,.135);if(h.u?h.ut<AIR&&random()<.7:h.go)(h.u?fling:emit)(add(p.o,p.f,-.7),[random()-.2,.3+random()*.7,random()*.7],.35)}}else if(h.k==='shark'){if(x<46)seaDraw(h,t)}else if(x<46&&x>-15)kookDraw(h,t)}};
+const dolGhost=t=>{for(const h of W.hz)if(h.k==='dolphin'&&!h.ph&&h.sw>0){const p=dolAt(h),q=h.sw/DOL.swim,x=h.rx+dolRel(h);if(x<-1.5)continue;
+ const dr=()=>beastDraw(dolphinM,p.o,p.f,p.u,1.2,[.10,t*11,0,0]);gl.colorMask(false,false,false,false);dr();gl.colorMask(true,true,true,true);gl.depthFunc(gl.LEQUAL);
+ gl.blendColor(0,0,0,mix(.44,.70,ss(.6,1,q))*ss(-1.5,.3,x));gl.blendFunc(gl.CONSTANT_ALPHA,gl.ONE_MINUS_CONSTANT_ALPHA);dr();gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);gl.depthFunc(gl.LESS);
+ if(random()<.5)emit(add(p.o,p.u,.24),[1.5+random(),.5+random()*.7,.3],.3+random()*.2)}};
+const kooksDraw=t=>{for(const h of W.hz){const x=h.X-W.xc;if(h.k==='pier')pierDraw(h);else if(h.k==='reef'){if(x<60)reefDraw(h,t)}else if(h.k==='dolphin'){if(h.ph&&h.dive<2){const p=dolAt(h);beastDraw(dolphinM,p.o,p.f,p.u,1.2,[.07,t*9,.10,0]);eyes(p.o,nrm(p.f),nrm(p.u),1.2,.62,.015,.135);if(h.ut<DOL.land&&random()<.8)fling(add(p.o,nrm(p.f),-.8),[(random()-.5)*.6,-.3,random()*.6],.35)}}else if(h.k==='shark'){if(x<46)seaDraw(h,t)}else if(x<46&&x>-15)kookDraw(h,t)}};
 
 /* ---- camera ---- */
 const persp=(fy,a,n,f)=>{const t=1/Math.tan(fy/2);return[-t/a,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]};
@@ -953,7 +969,7 @@ function frame(t,dt){
  const intro=mode==='menu'&&!$('panel').hidden;if(!intro||G.why!=='')surfer(t,dt);kooksDraw(t);birdsDraw(t,dt);dolphinsDraw(t,dt);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  gl.useProgram(pW.p);gl.bindTexture(gl.TEXTURE_2D,waterT);gl.uniform3fv(pW.u.bo,board.o);gl.uniform3fv(pW.u.bf,board.f);gl.uniformMatrix4fv(pW.u.m,false,M);gl.uniform3fv(pW.u.eye,e);gl.uniform1f(pW.u.t,t%1000);gl.uniform1f(pW.u.xc,W.xc%4000);gl.uniform1f(pW.u.see,bar);{const b=G.blood;let q=[0,0,0];if(b){b.t+=dt;q=surf(G.x-.25*b.t,faceI(max(.12,G.y)));if(b.t<1.6&&random()<.6)window.__bleed(add(q,[0,.1,.05]),1)}gl.uniform4f(pW.u.bl,...q,b?ss(0,.8,b.t)*(1-ss(6,11,b.t))*.9:0)}
- gl.bindVertexArray(vW);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0);
+ gl.bindVertexArray(vW);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0);dolGhost(t);
  // wake: left on the water, so it drifts back and is drawn up the face
  if(mode!=='menu'){trail.unshift([G.x-1.3*cos(G.th)+W.xc,cl(G.y-.46*sin(G.th),0,1),.6+.9*min(1,abs(G.om))]);if(trail.length>60)trail.length=60}
  for(const q of trail)q[1]+=dt*.30;let o=0;trail.forEach((q,j)=>{const x=q[0]-W.xc,y=min(1.02,q[1]),n0=trail[max(0,j-1)],n1=trail[min(trail.length-1,j+1)];
@@ -1057,7 +1073,7 @@ document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});doc
 // language buttons, shared with the rest of the site
 document.querySelectorAll('.hint,#panel dt,#panel dd,#msg,#who b,#sizes button,#go').forEach(e=>e._en=e.textContent);
 const setLang=l=>{LG=l;$('kookTrash').classList.toggle('lang-en',l==='en');document.documentElement.lang=l;$('btnEs').classList.toggle('active',l==='es');$('btnEn').classList.toggle('active',l==='en');
- document.querySelectorAll('.hint,#panel dt,#panel dd,#msg,#who b,#sizes button,#go').forEach(e=>{if(e._en)e.textContent=say(e._en)});$('amb').setAttribute('aria-label',say('Ambient sound'));$('mus').setAttribute('aria-label',say('Music'));if(last_&&mode==='menu')result()};
+ document.querySelectorAll('.hint,#panel dt,#panel dd,#msg,#who b,#sizes button,#go').forEach(e=>{if(e._en)e.textContent=say(e._en)});$('amb').setAttribute('aria-label',say('Ambient sound'));$('mus').setAttribute('aria-label',say('Music'));$('inf').setAttribute('aria-label',say('Instructions'));if(last_&&mode==='menu')result()};
 const chose=l=>{setLang(l);try{localStorage.setItem('sats4trash-lang',l)}catch(e){}};$('btnEn').onclick=()=>chose('en');$('btnEs').onclick=()=>chose('es');
 const keys={},ks=()=>{inp.free=0;inp.steer=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0);inp.arm=keys.ArrowRight?1:0;if(inp.steer)hints.r=1};
 addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')){e.preventDefault();keys[e.key]=1;ks()}if(!e.repeat){const k=e.key.toLowerCase();if(k==='a')step(1);if(k==='d')step(-1);if(k==='g')flip()}});
@@ -1076,10 +1092,12 @@ addEventListener('pointerup',e=>{if(!topT||e.pointerId!==topT.id)return;const[x,
 let last_=null;const result=()=>{const[s,w,nb]=last_;$('ttl').textContent=s.toLocaleString(LG)+' '+say('points');$('msg').textContent=say(w)+(nb?' '+say('Your best ride so far.'):'')};
 const over=()=>{mode='menu';const s=Math.round(G.score),nb=s>best;if(nb){best=s;try{localStorage.setItem(bk(),s)}catch(e){}}
  last_=[s,G.why,nb];result();$('how').hidden=$('how2').hidden=true;put($('go'),'Paddle back out');$('panel').hidden=false};
-const AHEAD={dolphin:'Dolphin ahead',reef:'Reef ahead',pier:'Pier ahead',shark:'Shark ahead'};
+// back to the first screen, as if the page had just loaded
+$('inf').onclick=()=>{if(mode!=='menu')return;start();G.t=3;$('ttl').textContent='Real Kook';last_=null;put($('msg'),'Stay near the pocket, walk the board, hang ten.');put($('go'),'Paddle in');$('how').hidden=$('how2').hidden=false;$('inf').blur()};
+const AHEAD={dolphin:'Dolphin: go under it',reef:'Reef ahead',pier:'Pier ahead',shark:'Shark ahead'};
 const NAME={normal:'open',flat:'flat',steep:'steep',barrel:'barrel',close:'close-out'},
  CLUE={normal:'Open section next',flat:'Flat section next',steep:'Steep section next',barrel:'Barrel section next',close:'Close-out section next'};
-const hud=()=>{$('best').classList.toggle('menu',mode==='menu');$('score').textContent=Math.round(G.score).toLocaleString(LG);$('score').style.opacity=mode==='menu'?0:1;$('best').style.top=mode==='menu'?(rot?'14px':'54px'):'';$('best').style.left=mode==='menu'&&rot?'62px':'';$('best').textContent=best?say('Best')+' '+best.toLocaleString(LG):'';
+const hud=()=>{$('inf').hidden=mode!=='menu'||!$('how').hidden;$('best').style.opacity=mode==='menu'&&!$('how').hidden&&VH<370?0:1;$('best').classList.toggle('menu',mode==='menu');$('score').textContent=Math.round(G.score).toLocaleString(LG);$('score').style.opacity=mode==='menu'?0:1;$('best').style.top=mode==='menu'?(rot?'14px':'54px'):'';$('best').style.left=mode==='menu'&&rot?'62px':'';$('best').textContent=best?say('Best')+' '+best.toLocaleString(LG):'';
  const T=$('trick');T.style.opacity=G.tr&&mode!=='menu'?1:0;if(G.tr){T.children[0].textContent=say(G.tr);T.children[1].textContent='+'+Math.round(G.trP).toLocaleString(LG)+(G.trX?'  ·  '+(LG==='es'?G.trX.replace('.',','):G.trX):'')}
  const kv=G.S*CFG.sizes[size][1]*3.6,wv=W.vp*CFG.sizes[size][1]*3.6,pc=v=>cl(v/36),gain=G.S-W.vp;G.kv=G.kv===undefined?kv:G.kv+(kv-G.kv)*.25;
  $('spd').style.opacity=mode==='ride'?1:0;$('kmh').textContent=Math.round(G.kv);$('arc').setAttribute('stroke-dasharray',pc(G.kv)*100+' 200');$('arc').setAttribute('stroke',gain<-.35?'#ff6a4d':gain>.9?'#8ff0c4':'#ffd27a');$('tick').setAttribute('transform',`rotate(${pc(wv)*180} 66 72)`)
@@ -1088,9 +1106,9 @@ const hud=()=>{$('best').classList.toggle('menu',mode==='menu');$('score').textC
  $('h1').style.opacity=hints.l||mode!=='ride'||G.t>9?0:1;$('h2').style.opacity=hints.r||mode!=='ride'||G.t>9?0:1;
  const sx=G.x+W.xc,nx=W.secs.find(q=>q.a>sx),now=W.secs.find(q=>sx<q.b),away=nx?max(0,nx.a-sx):99,Q=$('next');Q.style.opacity=mode==='ride'?1:0;
  if(nx&&now){Q.children[0].textContent=say('Now')+': '+say(NAME[(away?now:nx).k]);Q.children[1].textContent=say('Next')+': '+say(NAME[nx.k])+(away?' '+say('in')+' '+Math.round(away)+' m':'');Q.querySelector('u').style.width=cl(away/40)*100+'%'}
- const hzN=W.hz.find(h=>h.k!=='falls'&&h.X-sx>(h.k==='pier'?-h.cols[1]-1:-1)&&h.X-sx<30);
+ const hzN=W.hz.find(h=>h.k==='dolphin'&&!h.done)||W.hz.find(h=>h.k!=='falls'&&h.k!=='dolphin'&&h.X-sx>(h.k==='pier'?-h.cols[1]-1:-1)&&h.X-sx<30);
  // while it is still outside the picture, a marker on the edge shows how high on the wave it will be
- let wa=0;if(hzN&&mode==='ride'&&window.__M){const M=window.__M;const pj=q=>{const w=M[3]*q[0]+M[7]*q[1]+M[11]*q[2]+M[15];return[(M[0]*q[0]+M[4]*q[1]+M[8]*q[2]+M[12])/w,(M[1]*q[0]+M[5]*q[1]+M[9]*q[2]+M[13])/w,w]},P=hzN.k==='pier',pc_=P&&hzN.X-sx<-1.5?1:0;
+ let wa=0;if(hzN&&hzN.k!=='dolphin'&&mode==='ride'&&window.__M){const M=window.__M;const pj=q=>{const w=M[3]*q[0]+M[7]*q[1]+M[11]*q[2]+M[15];return[(M[0]*q[0]+M[4]*q[1]+M[8]*q[2]+M[12])/w,(M[1]*q[0]+M[5]*q[1]+M[9]*q[2]+M[13])/w,w]},P=hzN.k==='pier',pc_=P&&hzN.X-sx<-1.5?1:0;
   let i=P?0:hzN.k==='drop'?2.4:hzN.to;if(P){let b=99;for(let j=0;j<6.6;j+=.2){const d=abs(surf(G.x+1.5,j)[2]-hzN.zt[pc_]);if(d<b){b=d;i=j}}}
   const at=pj(kookAt(hzN.X+(P?hzN.cols[pc_]:0),P?i:hzN.i));if(at[2]<0||at[0]<-.96){wa=1;$('warn').style.top=(.5-.5*pj(surf(G.x+1.5,i))[1])*VH+'px'}}
  $('warn').style.opacity=wa;
