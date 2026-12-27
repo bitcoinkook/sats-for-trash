@@ -102,6 +102,8 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-st { background: var(--brand-blue-soft); border-left: 4px solid var(--brand-blue); border-radius: 0 4px 4px 0; padding: 10px 14px; }
 .kook-trash .kf-st .top { display: flex; justify-content: space-between; gap: 8px; font-family: var(--font-sans); font-size: 0.75rem; color: #777; line-height: 1.4; }
 .kook-trash .kf-st .now { display: flex; align-items: baseline; gap: 8px; margin: 2px 0 8px; font-family: var(--font-sans); font-size: 0.85rem; color: #555; }
+.kook-trash .kf-st .now .bigar { width: 1.6rem; height: 1.6rem; flex: none; align-self: center; fill: none; stroke: #111; stroke-width: 3.4; stroke-linejoin: miter; }
+.kook-trash .kf-st .kf-dirs { margin: 0 0 2px; } .kook-trash .kf-st .kf-dirs .ar { font-size: 14px; font-weight: 800; color: #10212b; }
 .kook-trash .kf-st .now b { font-family: var(--font-mono); font-size: 1.9rem; color: #111; line-height: 1.1; }
 .kook-trash .kf-spark { display: flex; gap: 2px; }
 .kook-trash .kf-spark i { flex: 1; height: 22px; border-radius: 3px; font-style: normal; font-family: var(--font-mono); font-size: 10px; display: flex; align-items: center; justify-content: center; }
@@ -433,11 +435,9 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   </div>
   <p class="kook-meta"><span data-lang-es="">Mapas oficiales de alta resolución (2,5 km) · © AEMET</span><span data-lang-en="">Official high-resolution maps (2.5 km) · © AEMET</span></p>
   <div class="kf-cams" style="margin-top:16px">
-    <a style="text-transform:uppercase" href="https://www.windy.com/?28.700,-13.950,9" target="_blank" rel="noopener">🌀 <span data-lang-es="">Mapas animados de Windy</span><span data-lang-en="">Windy animated maps</span></a>
+    <a style="text-transform:uppercase" href="https://www.windy.com/?28.700,-13.950,9" target="_blank" rel="noopener">🌀 <span data-lang-es="">Mapas animados de <span style="text-transform:none">Windy</span></span><span data-lang-en=""><span style="text-transform:none">Windy</span> animated maps</span></a>
   </div>
   <p class="kook-meta"><span data-lang-es="">Modelo europeo ECMWF (9 km) · Windy.com</span><span data-lang-en="">European ECMWF model (9 km) · Windy.com</span></p>
-  <div class="kf-map" style="margin-top:10px"><iframe id="windyMap" title="Windy" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-    src="https://embed.windy.com/embed2.html?lat=28.70&lon=-13.95&detailLat=28.745&detailLon=-13.94&zoom=9&level=surface&overlay=wind&product=ecmwf&menu=&message=true&marker=true&calendar=now&pressure=&type=map&location=coordinates&detail=&metricWind=kt&metricTemp=%C2%B0C&radarRange=-1"></iframe></div>
 
   <h2 data-lang-es="">🤙 Apoya Este Proyecto</h2>
   <h2 data-lang-en="">🤙 Support This Project</h2>
@@ -1539,7 +1539,9 @@ function radioBox(now, more, isNight) {
 // 12 boxes ending at the newest reading, with the hour under each box; '–' = no reading in that slot.
 // step 1 = one box per hour (wind); step 2 = one box per 2 hours on even hours (buoys)
 // rows = [{ pick, colour, inkMax, fmt }]: wind over gusts, or height over period
-function hourStrip(series, rows, step) {
+// The big arrow beside the number in Latest Readings, as heavy as the digits. d = where it comes from; it points where it goes
+const bigArrow = d => d == null ? '' : '<svg class="bigar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5V3.5M4.5 11 12 3.5 19.5 11" transform="rotate(' + ((d + 180) % 360) + ' 12 12)"/></svg>';
+function hourStrip(series, rows, step, dir) {   // dir: which column has the direction, for a row of small arrows on top
   step = step || 1;
   let end = Math.floor(series[series.length - 1][0] / 3600) * 3600;
   if (step === 2 && +fH.format(new Date(end * 1000)) % 2) end -= 3600;
@@ -1552,7 +1554,12 @@ function hourStrip(series, rows, step) {
       return v == null ? '<i class="gap">–</i>' : '<i style="background:' + col(r.scale, v) + ';color:' + ink(v, r.inkMax) + '">' + r.fmt(v) + '</i>';
     }).join('') + '</div>';
   };
-  return rows.map(strip).join('') + '<div class="kf-hrs">' + slots.map(t0 => '<span>' + fH.format(new Date(t0 * 1000)) + '</span>').join('') + '</div>';
+  let dirs = '';
+  if (dir) {
+    const at = slots.map(t0 => { const hit = series.filter(p => p[0] >= t0 && p[0] < t0 + step * 3600 && rows[0].pick(p) != null).pop(); return hit ? hit[dir] : null; });   // same reading as the box below
+    if (at.some(d => d != null)) dirs = '<div class="kf-hrs kf-dirs">' + at.map(d => '<span>' + arrow(d) + '</span>').join('') + '</div>';
+  }
+  return dirs + rows.map(strip).join('') + '<div class="kf-hrs">' + slots.map(t0 => '<span>' + fH.format(new Date(t0 * 1000)) + '</span>').join('') + '</div>';
 }
 
 // One line under the Overview title: measured wind and waves (the main station and buoy of Latest Readings) from the same hour,
@@ -1578,22 +1585,22 @@ function renderLive(S, i, k0, nowS, L) {
     const last = o.series[o.series.length - 1];
     return '<div class="kf-st"><div class="top"><span>💨 ' + esc(nice(o.name)) + ' · ' + esc(o.src) + '</span><span>' +
       o.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
-      '<div class="now">' + arrow(last[3]) + '<b>' + Math.round(last[1]) + '</b><span>kn' +
+      '<div class="now">' + bigArrow(last[3]) + '<b>' + Math.round(last[1]) + '</b><span>kn' +
       (last[2] != null ? ' · ' + t('gusts') + ' ' + Math.round(last[2]) : '') + '</span></div>' +
-      hourStrip(o.series, [1, 2].map(j => ({ pick: p => p[j] == null ? null : Math.round(p[j]), scale: WS, inkMax: 28, fmt: v => v }))) + '</div>';
+      hourStrip(o.series, [1, 2].map(j => ({ pick: p => p[j] == null ? null : Math.round(p[j]), scale: WS, inkMax: 28, fmt: v => v })), 1, 3) + '</div>';
   };
   const buoyCard = b => {
     const last = b.series[b.series.length - 1];
     return '<div class="kf-st"><div class="top"><span>🌊 ' + (/boya|buoy/i.test(b.id) ? '' : esc(t('buoy')) + ' ') + esc(b.id) + ' · ' + esc(b.src) + '</span><span>' +
       b.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
-      '<div class="now">' + arrow(last[3]) + '<b>' + last[1].toFixed(1) + '</b><span>m' + (last[2] != null ? ' · ' + Math.round(last[2]) + 's' : '') +
+      '<div class="now">' + bigArrow(last[3]) + '<b>' + last[1].toFixed(1) + '</b><span>m' + (last[2] != null ? ' · ' + Math.round(last[2]) + 's' : '') +
       (last[2] != null && last[1] != null ? ' · ' + fEn(energy(last[1], last[2])) + ' kJ' : '') + '</span></div>' + hourStrip(b.series, [{ pick: p => p[1], scale: SW, inkMax: 2.5, fmt: v => v.toFixed(1) },
-        { pick: p => p[2], scale: PS, inkMax: 18, fmt: v => Math.round(v) + 's' }], 2) + '</div>';
+        { pick: p => p[2], scale: PS, inkMax: 18, fmt: v => Math.round(v) + 's' }], 2, 3) + '</div>';
   };
   const tideCard = tg => {   // same look as wind and waves: measured over forecast, one box per hour
     const G = tg.series, last = G[G.length - 1], tf = tideOf(S, i, true), fc = x => tf ? tideNow(tf.t, tf.v, x) : null;
     const prev = G.filter(p => p[0] <= last[0] - 3600).pop();
-    const trend = prev ? '<span class="ar">' + (last[1] > prev[1] ? '↑' : '↓') + '</span>' : '';
+    const trend = prev ? bigArrow(last[1] > prev[1] ? 180 : 0) : '';
     // The gauge counts from another zero: bring it to the tables' with the readings that have a forecast (else its own mean)
     const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
     const both = G.map(p => [p[1], fc(p[0])]).filter(p => p[1] != null), zero = both.length >= 36 ? avg(both.map(p => p[0] - p[1])) : avg(G.map(p => p[1])) - TIDE_MID;
