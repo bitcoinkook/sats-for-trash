@@ -514,7 +514,9 @@ const trail=[],board={o:[0,0,0],f:[1,0,0]};
 
 /* ---- surfer ---- */
 const SK=[.60,.36,.22],HR=[.20,.12,.09],TR=[.88,.30,.22];
-let cam={p:[6,3,9],t:[3,1,0]},M,eyeD;const pose={up:0,back:0,yaw:.4,walk:0,roll:0,pelv:0,turn:0,flair:0,g:1};
+let cam={p:[6,3,9],t:[3,1,0]},M,eyeD;const pose={up:0,back:0,yaw:.4,walk:0,roll:0,pelv:0,turn:0,flair:0,g:1,sw:0,sv:0,wb:0,wt:0,B:{on:0,t:0,r:0},T:{on:0,t:0},arm:{}};
+// slow, never repeating drift in -1..1
+const drift=(t,a,b)=>(sin(t*a+b)+.7*sin(t*a*1.63+b*2.1)+.4*sin(t*a*.41+b))/2.1;
 const ik=(a,b,l1,l2,pole)=>{let d=sub(b,a),L=hypot(...d);const m=(l1+l2)*.995;if(L>m){b=add(a,d,m/L);L=m;d=sub(b,a)}const u=mul(d,1/(L||1)),k=(l1*l1-l2*l2+L*L)/(2*L||1),h=Math.sqrt(max(0,l1*l1-k*k)),q=nrm(sub(pole,mul(u,dot(pole,u))));return[add(add(a,u,k),q,h),b]};
 const tatT=(()=>{const k=document.createElement('canvas'),g=k.getContext('2d');k.width=k.height=256;const ink='#10212b';
  g.fillStyle='#ff9d2e';g.beginPath();g.arc(128,150,62,PI,0);g.fill();g.fillStyle='#ffd34d';g.beginPath();g.arc(128,150,40,PI,0);g.fill();
@@ -545,15 +547,24 @@ function surfer(t,dt){
  ez('turn',dead?0:cl(G.om/1.5,-1,1)*ss(3,4.4,G.S)*(n<5?1:.3),7);ez('flair',n>=4?1:0,3);
  // angulation: the legs lean into the turn, the torso stays over the board, the shoulders lead
  const tu=pose.turn,bt=max(0,tu),tt=max(0,-tu),Yw=[0,1,0];
- const up=nrm(add(mx(u,Yw,.66),r,bt*.46-tt*.34)),fw=nrm(sub(f,mul(up,dot(f,up)))),toe=cross(up,fw),Y=pose.yaw,fc=nrm(add(mul(toe,(1-Y)*g-.25*tube),fw,Y-.2*tube)),ax=cross(fc,up),c=min(1.2,G.cmp+.12*bk_+.18*tube);
- const uT=nrm(mx(up,Yw,.22*max(bt,tt))),Yt=cl(Y+.14-.16*bt+.1*tt,.1,1),ck=(1-Yt)*g+bk_*(.62*bt-.12*tt-.5*tube),f0=nrm(add(mul(toe,ck),fw,max(.25,1-abs(ck)*.75))),fT=nrm(sub(f0,mul(uT,dot(f0,uT)))),aT=cross(fT,uT),lk=nrm(add(add(fw,fT,.35-.2*bk_),r,tu*(.5+.35*bk_)));
+ const up=nrm(add(mx(u,Yw,.66),r,bt*.46-tt*.34)),fw=nrm(sub(f,mul(up,dot(f,up)))),toe=cross(up,fw),Y=pose.yaw,fc=nrm(add(mul(toe,(1-Y)*g-.25*tube),fw,Y-.2*tube)),ax=cross(fc,up),c=min(1.2,max(0,G.cmp+.12*bk_+.18*tube+.045*drift(t,1.5,1)+.16*pose.wb*(1-ss(.1,.4,pose.B.r))));
+ // arm gestures. Bottom turn: hands low, the back arm sweeps open behind, then swings through.
+ // Top turn: the cup goes behind him, then the back hand punches through. Once started they play out.
+ const B=pose.B,Tg=pose.T;if(!dead){
+  if(!B.on&&tu>.3){B.on=1;B.t=B.r=0}if(B.on){B.t+=dt;if((tu<.3&&B.t>.24)||tt>.2)B.r+=dt;else if(B.r>.2&&tu>.4){B.t=.1;B.r=0}if(B.r>.55)B.on=0}
+  if(!Tg.on&&tt>.3){Tg.on=1;Tg.t=0}if(Tg.on){Tg.t+=dt;if(Tg.t>.95&&tt<.25)Tg.on=0}}else B.on=Tg.on=0;
+ ez('wt',Tg.on&&Tg.t<.85?1:0,Tg.on?16:4.5);ez('wb',B.on&&B.r<.34?1-pose.wt:0,B.on?11:5);
+ const b1=ss(.10,.30,B.t),b2=ss(0,.18,B.r),t1=ss(.27,.40,Tg.t),t2=ss(.62,.95,Tg.t),loose=1-max(pose.back,pose.up*.6);
+ {const want=pose.wb*mix(mix(-.2,1,b1),-.7,b2)+pose.wt*mix(mix(.95,-1.05,t1),-.35,t2)+.16*drift(t,.8,2);for(let k=0,h=min(dt,.05)/3;k<3;k++){pose.sv+=((want-pose.sw)*85-pose.sv*11)*h;pose.sw+=pose.sv*h}} // the shoulders follow on a spring
+ const sw_=cl(pose.sw,-1.3,1.3)*loose*(1-tube);
+ const uT=nrm(mx(up,Yw,.22*max(bt,tt))),Yt=cl(Y+.14-.16*bt+.1*tt,.1,1),ck=(1-Yt)*g+bk_*(.62*bt-.12*tt-.5*tube)+g*.42*sw_-bk_*.26*(1-max(pose.wb,pose.wt))*(1-pose.pelv),f0=nrm(add(mul(toe,ck),fw,max(.25,1-abs(ck)*.75))),fT=nrm(sub(f0,mul(uT,dot(f0,uT)))),aT=cross(fT,uT),lk=nrm(add(add(fw,fT,.35-.2*bk_),r,tu*(.5+.35*bk_)));
  const fx=(T,lift)=>{const a=T[G.from],b=T[G.n];return[mix(a,b,e),a!==b?sin(e*PI)*lift:0]},rk=x=>.036+.10*max(0,x/HB)**3+.05*max(0,-x/HB)**3;
  const wd=(n>0&&n<4?1:0)*max(bt,tt),[xa_,la]=fx(A_,.13),[xb_,lb]=fx(B_,.13),xa=xa_-.05*wd,xb=xb_-.34*wd,side=k=>(n===7?e*k:G.from===7?(1-e)*k:0)*g;
  const pt=(x,l,s)=>add(add(add(O,f,x),u,rk(x)+.05+l),r,s);let fa=pt(xa-.02,la,side(-.09)-.02),fb=pt(xb-.02,lb,side(.09)+(lb?.10*sin(e*PI)*g:0));
  const wob=G.w*sin(t*15)*.09,pv=pose.pelv,mid=mx(fa,fb,mix(.5,n===7?.5:.22,pv));
  const arch=(pose.back*.6+pose.up*.45)*(1-c);
- let hip=add(add(mid,up,RK*mix(.83,.6,c)+.05*sin((1-abs(g))*PI*.5)),fw,(n===7?.21:.15)*pv+wob*.5);hip=add(add(hip,toe,wob+.12*G.arm),fc,-.09*c);
- let ch=add(add(hip,uT,RK*mix(.46,.41,c)),fT,.30*c-.07*arch-.03*(1-c));ch=add(ch,fw,.05*c+.05*bt-.04*pose.flair*(1-pv)-(n===7?.36:.33)*pv+(n===0?-.06:0)-G.p*.12);ch=add(ch,toe,-wob+cl(G.th)*.06+.14*G.arm);
+ let hip=add(add(mid,up,RK*mix(.83,.6,c)+.05*sin((1-abs(g))*PI*.5)),fw,(n===7?.21:.15)*pv+wob*.5);hip=add(add(hip,toe,wob+.12*G.arm+(.022*drift(t,1.1,4)-.05*sw_*g)*loose),fc,-.09*c);hip=add(hip,fw,.02*drift(t,.9,7)*loose+(lb?.03*sin(e*PI):0));
+ let ch=add(add(hip,uT,RK*mix(.46,.41,c)),fT,.30*c-.07*arch-.03*(1-c));ch=add(ch,fw,.05*c+.05*bt-.04*pose.flair*(1-pv)-(n===7?.36:.33)*pv+(n===0?-.06:0)-G.p*.12);ch=add(ch,toe,-wob+cl(G.th)*.06+.14*G.arm+(-.02*drift(t,1.1,3.4)+.03*sw_*g)*loose);ch=add(ch,fw,-.035*sw_);
  let hd=add(add(ch,uT,.27*RK),lk,.05-.01*pv);
  if(dead){const k=ss(0,1,ft),dn=[ .5*k,-1.7*k*k+.3*sin(k*PI),.9*k];hip=add(hip,dn);fa=add(fa,dn,.9);fb=add(fb,add(dn,[-.3*k,.5*k,0]),.9);ch=add(ch,add(dn,[.35*k,-.25*k,.2*k]));hd=add(hd,add(dn,[.6*k,-.5*k,.3*k]))}
  gl.useProgram(pL.p);gl.uniformMatrix4fv(pL.u.m,false,M);gl.uniform3fv(pL.u.ey,eyeD);gl.bindVertexArray(vL);gl.bindTexture(gl.TEXTURE_2D,tatT);gl.uniform1f(pL.u.tw,0);gl.uniform3fv(pL.u.to,add(ch,uT,-.09));gl.uniform3fv(pL.u.ta,aT);gl.uniform3fv(pL.u.tu,uT);gl.uniform3fv(pL.u.tb,mul(fT,-1));
@@ -579,27 +590,38 @@ function surfer(t,dt){
   limb(H(.016*s,.074,.085),H(.049*s,.075,.071),.0065,.005,HR);                                         // brow
   limb(H(0,-.013,.0935),H(.025*s,-.006,.082),.0068,.0045,LIP);                                           // a small smile
   limb(H(.088*s,.056,-.004),H(.086*s,.026,.002),.019,.013,SK)}                                         // ear
- // arms: relaxed, walking, compressed, arm in the face, lifted, hands behind the back
- [1,-1].forEach(q=>{const sh=add(add(ch,aT,.19*RK*q),uT,.03),o=(a,b,d)=>add(add(add(sh,aT,a*q*RK),uT,b*RK),fT,d*RK),lead=(1+q*g)/2;let wet=0;
-  const aim=s=>{const sw=.02*sin(t*1.7+s*1.3);
-   // the coffee cup: the back arm is always bent in front of the chest; the front arm leads
-   let T=s>0?o(.13,-.33+sw,.38):o(-.02,-.25-sw*.6,.22);                            // trim: front hand down the line
-   T=mx(T,s>0?o(.17,-.25+sw,.42):o(.01,-.21-sw*.6,.23),pose.flair);                 // forward trim
-   T=mx(T,s>0?o(.24,-.10+.10*sin(t*5)*G.w,.36):o(.12,-.13+.10*sin(t*5+2)*G.w,.31),pose.walk*(1-.75*max(bt,tt))*.85); // cross-step: a little wider, still in front
-   T=mx(T,s>0?o(.08,-.12,.48):o(-.04,-.25,.27),cl(c*1.2-.3)*(1-pose.walk)*(1-max(bt,tt)));      // crouched: reach forward
-   T=mx(T,s>0?o(.08,.10+.14*bk_,.48-.05*bk_):o(-.02,-.10+.06*bk_,.34),min(1,bt*1.3));             // bottom turn: front hand points where he is going, higher on the backhand
-   T=mx(T,s>0?o(.40,-.16+.16*bk_,.26):o(-.02,.16,.42),min(1,tt*1.3));                       // top turn: front arm opens into the turn, the cup lifts and passes across
-   // backside in the tube: front hand on the rail, back hand in the wall
-   if(s>0&&tube>.02)T=mx(T,add(add(add(O,f,xa+.12),r,-.27),u,.08),tube);
-   if(s<0&&G.arm>.05||s<0&&tube>.05){const gg=add(add(add(sh,toe,.3+.14*bk_),fw,.10-.42*bk_),up,-.25+.1*bk_);let bd=9,bp=gg;for(let z=ii;z<7;z+=.2){const c2=surf(G.x+.05-.4*bk_,z),d2=hypot(...sub(c2,gg));if(d2<bd){bd=d2;bp=c2}}wet=hypot(...sub(bp,sh))<.66*RK;T=mx(T,bp,max(G.arm,tube))}
+ // arms: every target is [out, up, forward] from the shoulder, and the hand gets there on a spring.
+ // The front arm is calm. The back arm is loose, like a cat's tail: it wanders, lags, overshoots.
+ const step_=sin(e*PI)*(G.st<1?1:0),tail=cl(.5+.85*drift(t,1.25,5)),lvl=cl(.36+.5*drift(t,.8,1)-.45*(tail-.5)),L3=(a,b,k)=>[mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k)];
+ [1,-1].forEach(q=>{const sh=add(add(add(ch,aT,.19*RK*q),uT,.03),fT,.02),o=(a,b,d)=>add(add(add(sh,aT,a*q*RK),uT,b*RK),fT,d*RK),lead=(1+q*g)/2;let wet=0;
+  const aim=s=>{let T;const w=sin(t*5+(s>0?0:2))*G.w,tn=max(pose.wb,pose.wt);
+   if(s>0){T=L3([.19,-.41,.22],[mix(.24,.36,bk_),-.05,mix(.44,.32,bk_)],.08+.8*lvl);{const k=(.535+.025*drift(t,1.3,3))/hypot(...T);T=T.map(v=>v*k)}                          // trim: from hanging low to pointing down the line
+    T=L3(T,[.27,.0+.10*drift(t,.7,1),.42],pose.flair*.75);                             // forward trim: the arm floats up
+    T=L3(T,[.30,-.10+.14*w+.10*step_,.33],pose.walk*(1-tn)*.8);
+    T=L3(T,[.08,-.16+.05*drift(t,.9,1),.47],cl(c*1.35-.55)*(1-pose.walk)*(1-tn));
+    T=L3(T,L3([.10,-.40,.36],[.10,mix(-.06,.24,bk_)+.12*b2,.48],b1),pose.wb);        // bottom turn: low, then it shows the way
+    T=L3(T,L3([.34,-.02,.36],[.42,-.18+.14*bk_,.20],t1),pose.wt)}                    // top turn: it opens to make room for the punch
+   else{const lo=[.18,-.42,.06],cup=[-.05,-.12,.27],hi=[.33,.06,.13];                 // hip, coffee cup, wing
+    T=tail<.45?L3(lo,cup,ss(0,.45,tail)):L3(cup,hi,ss(.45,1.05,tail));
+    T=L3(T,L3(cup,[.34,.10,.14],.25+.6*tail),pose.flair*.7);
+    T=L3(T,[.36,.02-.14*w-.16*step_,.10+.12*step_],pose.walk*(1-tn)*.8);
+    T=L3(T,[.05+.16*tail,-.27+.16*tail,.26],cl(c*1.35-.55)*(1-pose.walk)*(1-tn));
+    T=L3(T,L3(L3([.03,-.43,.33],[.47,mix(-.02,-.12,bk_),-.20],b1),[-.05,.10,.50],b2),pose.wb);   // hands by the knee, sweep behind, swing through
+    T=L3(T,L3(L3([.44,.16,-.26],[-.17,.05,.56],t1),[-.02,-.16,.36],t2),pose.wt)}                 // cup behind, punch, let it fall
    return T};
-  let T=lead>.98?aim(1):lead<.02?aim(-1):mx(aim(-1),aim(1),lead);const s=q;
-  T=mx(T,o(.16,.50+.015*sin(t*1.6+s),-.12),pose.up);
+  const W3=lead>.98?aim(1):lead<.02?aim(-1):L3(aim(-1),aim(1),lead),A=pose.arm[q]||(pose.arm[q]={p:W3.slice(),v:[0,0,0]}),
+   pun=(1-lead)*pose.wt*ss(.25,.3,Tg.t)*(1-t2),om=mix(7.5,8.5,lead)+7*pun+3.5*(1-lead)*max(pose.wb,pose.wt),ze=mix(.48,.85,lead);
+  for(let k=0,h=min(dt,.05)/4;k<4;k++)for(let m=0;m<3;m++){A.v[m]+=((W3[m]-A.p[m])*om*om-2*ze*om*A.v[m])*h;A.p[m]+=A.v[m]*h}
+  let T=o(...A.p);const s=q,vel=add(add(mul(aT,A.v[0]*q),uT,A.v[1]),fT,A.v[2]);
+  // backside in the tube: front hand on the rail, back hand in the wall; braking: the back hand in the face
+  if(tube>.02&&lead>.02)T=mx(T,add(add(add(O,f,xa+.12),r,-.27),u,.08),tube*lead);
+  if(lead<.98&&max(G.arm,tube)>.05){const gg=add(add(add(sh,toe,.3+.14*bk_),fw,.10-.42*bk_),up,-.25+.1*bk_);let bd=9,bp=gg;for(let z=ii;z<7;z+=.2){const c2=surf(G.x+.05-.4*bk_,z),d2=hypot(...sub(c2,gg));if(d2<bd){bd=d2;bp=c2}}wet=lead<.5&&hypot(...sub(bp,sh))<.66*RK;T=mx(T,bp,max(G.arm,tube)*(1-lead))}
+  T=mx(T,o(.17+.07*drift(t,.9,s),.49+.03*drift(t,1.2,s*2),-.10+.10*drift(t,.75,s*3+1)),pose.up);
   const bk=add(add(add(hip,fc,-.17),up,.09),ax,.03*s);T=mx(T,bk,pose.back);
   if(dead)T=o(.4,.35*sin(ft*9+s),.1);
-  let pole=add(add(mul(uT,-.7),aT,s*.35),fT,-.12);pole=mx(pole,add(mul(fc,-.7),ax,s*.9),pose.back);
+  const wing=(1-lead)*tail*(1-max(pose.wb,pose.wt)*.6);let pole=add(add(mul(uT,mix(-.7,.05,wing)),aT,s*mix(.35,1,wing)),fT,-.12);pole=mx(pole,add(mul(fc,-.7),ax,s*.9),pose.back);
   const[el,ha]=ik(sh,T,.29*RK,.28*RK,pole);limb(sh,el,.05,.04,SK);limb(el,ha,.04,.03,SK);
-  const d=nrm(sub(ha,el)),v0=add(mul(fT,1),uT,.55),la=nrm(sub(v0,mul(d,dot(v0,d)))),pn=mul(cross(d,la),s),cu=pose.back>.5?.045:.014;
+  const flop=(1-max(pose.back,G.arm,dead?1:0)),d=nrm(add(add(nrm(sub(ha,el)),vel,-.13*flop),uT,-.16*flop*(1-pose.up))),v0=add(mul(fT,1),uT,.55),la=nrm(sub(v0,mul(d,dot(v0,d)))),pn=mul(cross(d,la),s),cu=pose.back>.5?.045:.014;
   for(const w of[-.015,.015])limb(add(ha,la,w*.6),add(add(ha,d,.058),la,w),.024,.021,SK);
   for(let j=0;j<4;j++){const w=.029-.0193*j,L=[.050,.058,.054,.042][j],a=add(add(ha,d,.066),la,w),m1=add(add(a,d,L*.55),la,w*.18),e1=add(add(m1,d,L*.5),pn,cu);limb(a,m1,.0115,.0105,SK);limb(m1,e1,.0105,.0085,SK)}
   limb(add(add(ha,d,.012),la,.022),add(add(ha,d,.052),la,.056),.014,.010,SK);
