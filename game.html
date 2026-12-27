@@ -246,20 +246,23 @@ const kookAt=(X,i)=>{const p=surf(X-W.xc,max(0,i));if(i<0)p[2]-=i*.55*W.H;return
 // the over-the-falls kook is tied to the curl: sucked up the face, over the top, down with the lip
 const fallsAt=(X)=>{const x=X-W.xc,H=W.H;const hi=max(.9,G.x+1.7),lo=max(4,hi+3);if(x>.9)return{p:kookAt(X,x>lo?2-(x-lo)*.42:mix(6.5,2,ss(hi,lo,x))),ph:0,q:ss(lo,hi,x)};
  const a=surf(x,6.6),b=surf(x,mix(11.4,9.15,ss(-.1,-1.5,x))),q=ss(.9,.1,x);const p=mx(a,b,q);p[1]+=.05*sin(q*PI)*H;p[2]+=.12*H*q;return{p,ph:x>-.1?1:2,q:ss(.9,-1.5,x)}};
-const pillarZ=(h,c,m)=>h.z[c]+m*h.gap;
+const pierZ=(x,l)=>{x=cl(x,-3,14);return l?surf(x,faceI(.2))[2]:surf(x,faceI(.85))[2]-.12*W.H};const pillarZ=(h,c,m)=>h.z[c]+m*h.gap;
 const splash=(p,n)=>{for(;n--;){const v=[(random()-.5)*3.4,1+random()*3.2,(random()-.3)*3];(random()<.5?emitX:flingX)(add(p,[random()-.5,random()*.3,random()-.4]),v,.4+random()*.6)}},emitX=(...a)=>window.__emit&&window.__emit(...a),flingX=(...a)=>window.__fling&&window.__fling(...a);
 const dodge=(n,p)=>{G.tr=n;G.trX='';G.trP=p;G.trT=1.7;G.score+=p};
 function hazards(dt,Xs,SP){
  G.hzT-=dt;
  if(G.hzT<0){const kinds=['sit','paddle','drop','pier'].filter(k=>k!==G.hzLast),k=any(kinds),X=Xs+(k==='pier'?40:32),
    clear=(a,b)=>!W.secs.some(c=>(c.k==='close'||c.k==='barrel')&&c.a<b&&c.b>a)&&!W.hz.some(h=>abs(h.X-X)<26);
-  if(!clear(X-5,X+(k==='pier'?13:9)))G.hzT=.8;
+  if(!clear(X-5,X+(k==='pier'?21:9)))G.hzT=.8;
   else{G.hzLast=k;G.hzT=CFG.hazGap[0]+random()*(CFG.hazGap[1]-CFG.hazGap[0]);
-   if(k==='pier'){const low=random()<.5,zt=(low?1.02:.10)*W.H,eta=(X-Xs)/(G.S*SP),c=1.7;W.hz.push({k,X,cols:[0,5.2],z:[zt+c*eta,zt+c*(eta+5.2/(G.S*SP))],zt,c,gap:6.4,t:0,near:9,done:0})}
+   if(k==='pier'){// a slalom: the first pillar stands on the ocean side (go under it off the bottom), the second on the beach side
+   // (go over it off the top). The next pier is the other way round.
+   const w=13,low=G.pierLow?1:0,lo=[low,1-low],zt=lo.map((l,j)=>pierZ(X+j*w-W.xc,l));G.pierLow=1-low;W.hz.push({k,X,cols:[0,w],z:zt.slice(),zt,lo,gap:6.4,t:0,near:9,done:0})}
    else{const h=mkKook(k,X);h.to=random()<.5?2.2+random()*.5:5+random()*.5;h.rate=k==='paddle'?.75:.5;if(k==='drop')h.i=6.35;else h.i=h.to-h.rate*32/(G.S*SP);W.hz.push(h)}}}
  const ii=rideI();
  for(const h of W.hz){h.t+=dt;const d=h.X-Xs,x=h.X-W.xc,eta=max(0,d)/(max(3,G.S)*SP);
-  if(h.k==='pier'){h.cols.forEach((o,c)=>{const e2=max(0,d+o)/(max(3,G.S)*SP),want=h.zt+h.c*e2;h.z[c]-=h.c*dt;if(d+o>1.5)h.z[c]+=(want-h.z[c])*dt*.7;
+  if(h.k==='pier'){h.cols.forEach((o,c)=>{const q=d+o;h.zt[c]=pierZ(h.X+o-W.xc,h.lo[c]);h.z[c]=h.zt[c]+.3*(max(0,q-1.6)-max(0,-q-1.6)); // the wave carries him towards the beach, but while he passes the line stays put
+   
     const dx=d+o;if(!G.fl&&abs(dx)<1.45){const rz=surf(G.x+dx,ii)[2];for(let m=-2;m<3;m++)if(abs(pillarZ(h,c,m)-rz)<.42)return fall('You hit the pier. Go high or low between the pillars.')}});
    if(!h.done&&d+h.cols[1]<-1.7&&mode==='ride'){h.done=1;dodge('Pier shot',250)}
    continue}
@@ -683,7 +686,7 @@ function pierDraw(h){
  const L=(a,b,w,c)=>limb(a,b,w/RK,w/RK,c),top=6.1;gl.useProgram(pL.p);gl.uniformMatrix4fv(pL.u.m,false,M);gl.uniform3fv(pL.u.ey,eyeD);gl.uniform1f(pL.u.tw,0);gl.bindVertexArray(vL);const x0=h.X-W.xc;
  h.cols.forEach((o,c)=>{const x=x0+o;for(let m=-9;m<3;m++){const z=pillarZ(h,c,m);if(z>4.6||z<-62)continue;L([x,-4,z],[x,top,z],.21,WOOD);if(c===0){const z2=pillarZ(h,1,m);L([x,top-.25,z],[x+h.cols[1],top-.25,z2],.17,DECK);L([x,2.9,z],[x+h.cols[1],top-.6,z2],.075,DECK)}
    if(z<3&&z>-1.5&&random()<.8){const p=surf(x,mix(6,2,cl(z/(1.1*W.H))));fling(add(p,[.2,0,.1]),[1+random()*1.6,1+random()*2,.4-random()],.3+random()*.2)}}});
- for(let j=0;j<8;j++){const x=x0-.9+j*(h.cols[1]+1.8)/7,z=pillarZ(h,0,0)%h.gap;L([x,top+.22,2.6+z*.1],[x,top+.22,-60],.34,DECK)}
+ for(let j=0;j<16;j++){const x=x0-.9+j*(h.cols[1]+1.8)/15,z=pillarZ(h,0,0)%h.gap;L([x,top+.22,2.6+z*.1],[x,top+.22,-60],.34,DECK)}
  for(const e of[-1,h.cols[1]+1])L([x0+e,top+1.15,2.6],[x0+e,top+1.15,-60],.05,WOOD)}
 const kooksDraw=t=>{for(const h of W.hz){const x=h.X-W.xc;if(h.k==='pier')pierDraw(h);else if(x<46&&x>-1.7&&!h.gone)kookDraw(h,t)}};
 
@@ -764,11 +767,11 @@ const hud=()=>{$('score').textContent=Math.round(G.score).toLocaleString(LG);$('
  $('h1').style.opacity=hints.l||mode!=='ride'||G.t>9?0:1;$('h2').style.opacity=hints.r||mode!=='ride'||G.t>9?0:1;
  const sx=G.x+W.xc,nx=W.secs.find(q=>q.a>sx),now=W.secs.find(q=>sx<q.b),away=nx?max(0,nx.a-sx):99,Q=$('next');Q.style.opacity=mode==='ride'?1:0;
  if(nx&&now){Q.children[0].textContent=say('Now')+': '+say(NAME[(away?now:nx).k]);Q.children[1].textContent=say('Next')+': '+say(NAME[nx.k])+(away?' '+say('in')+' '+Math.round(away)+' m':'');Q.querySelector('u').style.width=cl(away/40)*100+'%'}
- const hzN=W.hz.find(h=>h.k!=='falls'&&h.X-sx>-1&&h.X-sx<30);
+ const hzN=W.hz.find(h=>h.k!=='falls'&&h.X-sx>(h.k==='pier'?-h.cols[1]-1:-1)&&h.X-sx<30);
  // while it is still outside the picture, a marker on the edge shows how high on the wave it will be
- let wa=0;if(hzN&&mode==='ride'&&window.__M){const M=window.__M;const pj=q=>{const w=M[3]*q[0]+M[7]*q[1]+M[11]*q[2]+M[15];return[(M[0]*q[0]+M[4]*q[1]+M[8]*q[2]+M[12])/w,(M[1]*q[0]+M[5]*q[1]+M[9]*q[2]+M[13])/w,w]},P=hzN.k==='pier';
-  let i=P?0:hzN.k==='drop'?2.4:hzN.to;if(P){let b=99;for(let j=0;j<6.6;j+=.2){const d=abs(surf(G.x+1.5,j)[2]-hzN.zt);if(d<b){b=d;i=j}}}
-  const at=pj(kookAt(hzN.X,P?i:hzN.i));if(at[2]<0||at[0]<-.96){wa=1;$('warn').style.top=(.5-.5*pj(surf(G.x+1.5,i))[1])*VH+'px'}}
+ let wa=0;if(hzN&&mode==='ride'&&window.__M){const M=window.__M;const pj=q=>{const w=M[3]*q[0]+M[7]*q[1]+M[11]*q[2]+M[15];return[(M[0]*q[0]+M[4]*q[1]+M[8]*q[2]+M[12])/w,(M[1]*q[0]+M[5]*q[1]+M[9]*q[2]+M[13])/w,w]},P=hzN.k==='pier',pc_=P&&hzN.X-sx<-1.5?1:0;
+  let i=P?0:hzN.k==='drop'?2.4:hzN.to;if(P){let b=99;for(let j=0;j<6.6;j+=.2){const d=abs(surf(G.x+1.5,j)[2]-hzN.zt[pc_]);if(d<b){b=d;i=j}}}
+  const at=pj(kookAt(hzN.X+(P?hzN.cols[pc_]:0),P?i:hzN.i));if(at[2]<0||at[0]<-.96){wa=1;$('warn').style.top=(.5-.5*pj(surf(G.x+1.5,i))[1])*VH+'px'}}
  $('warn').style.opacity=wa;
  let m='';if(mode==='ride'){if(G.deep>.08)m='Too deep';else if(G.p>.3)m='Nose sinking: step back';else if(G.w>.55)m=G.cross?'Finish the step':'Losing balance';else if(hzN)m=hzN.k==='pier'?'Pier ahead':'Kook ahead';else if(nx&&away<26)m=CLUE[nx.k];
   if(!m&&G.x>7)m='Too far from the pocket'}
