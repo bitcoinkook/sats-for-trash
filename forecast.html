@@ -1574,10 +1574,20 @@ function latestLine(st, buoy, nowS) {
   }
   const el = $('latest'); el.hidden = !w && !b;
   if (el.hidden) return;
+  const from = d => d == null ? '' : ' ' + compass(d);
   const a = ago(Math.min(w ? w[0] : Infinity, b ? b[0] : Infinity) * 1000);
-  el.innerHTML = (es ? 'Última lectura hace ' + a : 'Latest reading ' + a + ' ago') + ': ' + [w && '<b>' + Math.round(w[1]) + (w[2] != null ? '/' + Math.round(w[2]) : '') + ' kn</b>',
-    b && '<b>' + b[1].toFixed(1) + ' m' + (b[2] != null ? ' / ' + Math.round(b[2]) + ' s' : '') + '</b>'].filter(Boolean).join(', ');
+  el.innerHTML = (es ? 'Última lectura hace ' + a : 'Latest reading ' + a + ' ago') + ': ' + [w && '<b>' + Math.round(w[1]) + (w[2] != null ? '/' + Math.round(w[2]) : '') + ' kn' + from(w[3]) + '</b>',
+    b && '<b>' + b[1].toFixed(1) + ' m' + (b[2] != null ? ' / ' + Math.round(b[2]) + ' s' : '') + from(b[3]) + '</b>'].filter(Boolean).join(', ');
+  fitLatest();
 }
+function fitLatest() {   // one line: the letters get a little smaller only when it doesn't fit
+  const el = $('latest'); if (el.hidden) return;
+  el.style.whiteSpace = 'nowrap'; el.style.fontSize = '';
+  for (let px = 14; el.scrollWidth > el.clientWidth && px >= 11.5; px -= 0.5) el.style.fontSize = px + 'px';
+  if (el.scrollWidth > el.clientWidth) { el.style.whiteSpace = ''; el.style.fontSize = ''; }
+}
+window.addEventListener('resize', fitLatest);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLatest);
 
 function renderLive(S, i, k0, nowS, L) {
   const sp = S.spots[i];
