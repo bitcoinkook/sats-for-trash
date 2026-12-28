@@ -136,10 +136,10 @@ const ES={
  "Swipe left to walk to the nose, right to walk back. One swipe is one half step. Double tap to switch stance.": "Desliza a la izquierda para ir a la punta, a la derecha para volver. Cada gesto es medio paso. Doble toque para cambiar de pie.",
  "Swipe up or down to turn, again to turn harder. Turn back to level out. Swipe right to brake.": "Arriba o abajo para girar, repite para girar más. Gira de vuelta para enderezar. A la derecha, frenas.",
  "A steps to the nose, D steps back, G switches stance. Up and down arrows steer, right arrow brakes.": "A va a la punta, D vuelve, G cambia de pie. Las flechas arriba y abajo giran, la derecha frena.",
- "Waist": "Ni medio metro",
- "Chest": "Medio metrito",
- "Head high": "Medio metro",
- "Overhead": "Medio metro bueno",
+ "Waist": "Cintura",
+ "Chest": "Pecho",
+ "Head high": "Cabeza",
+ "Overhead": "Más de una cabeza",
  "Stay near the pocket, walk the board, hang ten.": "Quédate cerca del pocket, camina la tabla, haz un hang ten.",
  "Swipe left to walk to the nose, right to walk back. Double tap to switch stance.": "Desliza a la izquierda para caminar hacia la punta y a la derecha para volver. Doble toque para cambiar de pie.",
  "Paddle in": "A remar",
@@ -176,7 +176,7 @@ const ES={
  "Goal": "Meta",
  "Your goal": "Tu meta",
  "Coach": "Coach",
- "(Chest high or bigger.)": "(Desde medio metrito.)",
+ "(Chest high or bigger.)": "(Desde pecho.)",
  "Ride for 20 seconds.": "Surfea 20 segundos.",
  "Stay close to the breaking part, halfway up the face.": "Quédate cerca de donde rompe, a media pared.",
  "Do a bottom turn.": "Haz un bottom turn.",
@@ -227,7 +227,9 @@ const ES={
  "Too high! Turn down.": "¡Muy alto! Baja.",
  "Finish the step. Never stay cross-footed.": "Termina el paso. No te quedes con los pies cruzados.",
  "Too far out. Cut back to the pocket.": "Muy lejos. Haz un cutback al pocket.",
- "Too slow. Step forward.": "Muy lento. Un paso adelante.",
+ "Too slow. Pump! Up from low, down from high.": "Muy lento. ¡Bombea! Sube desde abajo, baja desde arriba.",
+ "Too slow. Step back and pump!": "Muy lento. ¡Un paso atrás y bombea!",
+ "The foam carries you. Feet back, then pump to get out.": "La espuma te lleva. Pies atrás y bombea para salir.",
  "Too low, no push there. Turn up.": "Muy abajo, ahí no hay empuje. Sube.",
  "Right thumb: swipe up to turn up the wave.": "Pulgar derecho: desliza arriba para subir por la ola.",
  "Now swipe down to go back down.": "Ahora desliza abajo para bajar.",
@@ -278,7 +280,8 @@ const ES={
  "Too deep in the barrel. The foam ball took you.": "Demasiado dentro del tubo. Te llevó la espuma.",
  "You lost balance with your feet crossed.": "Perdiste el equilibrio con los pies cruzados.",
  "You lost balance on the foam.": "Perdiste el equilibrio en la espuma.",
- "The whitewater caught you. You were too slow.": "Te pilló la espuma. Ibas demasiado lento."
+ "The whitewater caught you. Pump for speed before it gets there.": "Te pilló la espuma. Bombea para coger velocidad antes de que llegue.",
+ "The barrel section was too strong to ride the foam.": "El tubo venía demasiado fuerte para ir en la espuma."
 };
 let LG='en';const say=t=>LG==='es'&&t?(ES[t]??(t.endsWith(' in the barrel')?t.replace(' in the barrel',ES[' in the barrel']):t)):t,put=(el,t)=>{el._en=t;el.textContent=say(t)};
 /* ============ TUNING: every "feel" number lives here ============ */
@@ -291,7 +294,10 @@ const CFG={
   gravity:4.2,        // how much a drop pays and a climb costs
   climbCost:.72,      // under 1 because rising water helps you climb
   deepPush:.55,      // extra push from the steep wall right at and behind the curl
-  pump:2.2,           // speed from a well-timed pump: turn up low on the face, turn down high on it
+  pump:2.7,           // speed from a well-timed pump: turn up low on the face, turn down high on it
+  glide:.36,          // share of the water drag gone after good pumps in the pocket: the board runs, and makes it across the next section
+  glideFor:3.2,       // seconds until that has worn off
+  foam:{waist:1,chest:.85}, // small waves: how well the whitewater carries a longboard instead of taking it
   lipPush:.22,        // how hard the breaking lip shoves you down behind the pocket
   switchStep:.35,     // seconds for each of the three little steps that change stance
   armPace:[2.2,2.4],  // fastest the front and back hand may move, m/s, from film: arms flow, never punch
@@ -567,7 +573,7 @@ const R_=$('root'),fit=()=>{const w=innerWidth,h=innerHeight,R=$('root'),tall=h>
 const at=e=>rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
 addEventListener('resize',fit);fit();
 const snd=(k,v)=>window.__snd&&window.__snd(k,v);
-const start=()=>{G={t:0,hh:0,sd:random()*6,sk:0,lost:0,lt:0,x:2.8,y:.74,S:4.8,th:-.35,om:0,n:2,from:2,st:1,q:0,cross:0,p:0,w:0,arm:0,lock:0,score:0,tr:'',trX:'',trT:0,trP:0,clean:0,barT:0,inB:0,fl:0,fz:0,flT:0,rail:0,noseT:0,load:0,claim:0,made:0,bd:0,blood:0,sw:0,qf:0,oa:0,ob:0,oaF:0,obF:0,hzT:CFG.hazFirst+random()*6,hzLast:'',hzP:0,hzPn:24,deep:0,tk:0,gw:0,pop:0,flx:0,dz:0,flB:0,flE:0,fi:6.7,knock:0,spl:0,arc:0,arcS:0,arcM:0,holdT:0,fallT:0,why:'',cmp:0};
+const start=()=>{G={t:0,hh:0,gl:0,pu:0,wf:0,wt:0,sd:random()*6,sk:0,lost:0,lt:0,x:2.8,y:.74,S:4.8,th:-.35,om:0,n:2,from:2,st:1,q:0,cross:0,p:0,w:0,arm:0,lock:0,score:0,tr:'',trX:'',trT:0,trP:0,clean:0,barT:0,inB:0,fl:0,fz:0,flT:0,rail:0,noseT:0,load:0,claim:0,made:0,bd:0,blood:0,sw:0,qf:0,oa:0,ob:0,oaF:0,obF:0,hzT:CFG.hazFirst+random()*6,hzLast:'',hzP:0,hzPn:24,deep:0,tk:0,gw:0,pop:0,flx:0,dz:0,flB:0,flE:0,fi:6.7,knock:0,spl:0,arc:0,arcS:0,arcM:0,holdT:0,fallT:0,why:'',cmp:0};
  W={H:CFG.sizes[size][0],xc:W.xc,vp:CFG.peel,D:1,h:0,jump:0,hz:[],secs:[{k:'normal',a:W.xc-300,b:W.xc+38,q:1}]};lay()};
 let goofy=0;try{goofy=+localStorage.getItem('lb-goofy')||0}catch(e){}
 // Changing stance is footwork, three little steps:
@@ -615,7 +621,13 @@ function sim(dt){
  const tk=.55+.45*W.h;G.deep=W.h>.45&&!G.fl?ss(-CFG.tubeEdge*tk,-CFG.tubeMax*tk,G.x):0; // 0 safe, 1 lost
  const pk=pocket(G.x,pr),fy=.2+.8*ss(0,.58,G.y),sl=pk*(.35+.65*ss(0,.5,G.y)),sn=sin(G.th);
  let a=CFG.drive*pr[4]*pk*mix(fy,1,rail*.6)*fd*(G.inB?mix(1.32,.92,G.deep):1+CFG.deepPush*ss(1.4,-.6,G.x))-CFG.gravity*sl*sn*(sn>0?CFG.climbCost:1)-CFG.drag*G.S*G.S;
- const psh=pk*pr[4]*fy,wet=G.fl||G.inB?0:1-ss(.30,.55,psh),slow_=max(0,CFG.planeAt-G.S);
+ // a whole pump is up from low and down from high, close to the curl. Two of them and the board runs
+ if(G.om>.5&&G.y<.45&&sn>-.1)G.pu=1;else if(G.pu&&G.om<-.5&&G.y>.5){G.pu=0;if(!G.fl&&!G.inB)G.gl=min(1,G.gl+.55*ss(.35,.8,pk))}
+ G.gl=max(0,G.gl-dt/CFG.glideFor);a+=CFG.drag*G.S*G.S*CFG.glide*ss(0,.5,G.gl);
+ // the whitewater of a small wave: it holds the board at the speed of the wave. A barrel section or a close-out is too strong for that
+ const fm_=(CFG.foam[size]||0)*(1-ss(.08,.3,max(W.h,G.hh)))*(co||G.fl||G.lost?0:1);G.wf+=(fm_*ss(-.25,-.95,G.x)-G.wf)*min(1,dt*6);
+ if(G.wf>.01){a-=.8*G.wf*max(0,a)*(1-G.gl)*(n===4||n===3?.4:1);a+=G.wf*max(0,W.vp+.1-G.S*cos(G.th))*4;G.y+=(.36-G.y)*G.wf*dt*.9;if(G.x<-.95)G.x+=(-.95-G.x)*G.wf*dt*9}
+ const psh=max(pk*pr[4]*fy,G.wf),wet=G.fl||G.inB?0:1-ss(.30,.55,psh),slow_=max(0,CFG.planeAt-G.S);
  G.sk=cl(G.sk+(slow_>0&&wet>0?wet*(CFG.sinkRate+.5*slow_)*(n<2?1.35:n>3?.7:1):0)*dt-(1-wet+ss(CFG.planeAt,CFG.planeAt+.6,G.S))*1.1*dt,0,1);
  a-=slow_>0?wet*(.35+1.3*G.sk):0;
  a-=CFG.armDrag*G.arm*ss(.12,.3,G.y);a+=CFG.pump*pk*(G.om>0?om*(1-ss(.4,.65,G.y)):om*ss(.38,.62,G.y));a-=abs(G.om)*mix(.3,.08,cv_)*G.S/5;a-=G.p*1.6;
@@ -644,14 +656,14 @@ function sim(dt){
  else if(G.fl){G.flT+=dt;G.y+=(.92-G.y)*dt*5;const c=co||G.fc;G.fc=c;const jx=max(0,min(c.b-1.2,G.x+W.xc-1.7)-W.xc)*dt*2.5;W.xc+=jx;G.x-=jx;W.jump+=jx;
   if(G.S<2.6)return fall('You ran out of speed on top of the foam.');
   if(!co){G.fl=0;G.flx=.9;G.y=.86;G.th=-.42;G.S+=1;shuts=0;G.score+=300;G.trP+=300;G.trT=1.8}}
- G.fz+=((G.fl?1:0)-G.fz)*min(1,dt*(G.flB?12:G.fl?9:G.flx>0?3.4:7));G.fi+=((G.flB?11.3:G.fl?topI(G.x):6.7)-G.fi)*min(1,dt*(G.fl?14:3));G.flx=max(0,G.flx-dt);if(G.flx>0)G.th=max(G.th,-.8);G.dz+=((G.fl&&G.flT<.5||G.flx>0?1:G.fl?.10:near&&G.y>.5&&G.th>.2?.7:0)-G.dz)*min(1,dt*12); // over a barrel he rides the roof, not the inside
+ G.fz+=((G.fl?1:0)-G.fz)*min(1,dt*(G.flB?12:G.fl?9:G.flx>0?3.4:7));G.fi+=((G.flB?11.3:G.fl?topI(G.x):6.7)-G.fi)*min(1,dt*(G.fl?14:3));G.flx=max(0,G.flx-dt);if(G.flx>0)G.th=max(G.th,-.8);G.dz+=((G.fl&&G.flT<.5||G.flx>0?1:G.fl?.10:near&&G.y>.5&&G.th>.2?.7:.6*G.wf)-G.dz)*min(1,dt*12); // over a barrel he rides the roof, not the inside
  // noseriding: water over the tail in the pocket holds the nose up
  G.lock=G.fl?0:pr[5]*(1-ss(CFG.noseIn,CFG.noseOut,G.x))*ss(.18,.42,G.y)*(1-ss(.9,1.02,G.y));
  const N=F('noseLoad')*(1+max(0,-sn)*.6),sup=CFG.noseHold+.76*G.lock+.12*(G.S/5-1)-CFG.noseTire*G.noseT;G.noseT=n>5?G.noseT+dt:max(0,G.noseT-dt*4);
  G.p=max(0,G.p+(N>sup?(N-sup)*CFG.noseSink:-.9)*dt);
  // balance
  G.inB=!G.fl&&W.h>.45&&G.x<-.25&&G.x>-W.D-.2;
- let dw=-.42+1.1*G.deep;if(G.cross>.5)dw+=.95;dw+=abs(G.om)*n*(n>2?.12:.04);if(!G.inB&&!G.fl&&G.x<-.3)dw+=mix(.85,.68,ss(.1,.5,G.hh));G.w=cl(G.w+dw*dt,0,1.2);
+ let dw=-.42+1.1*G.deep;if(G.cross>.5)dw+=.95;dw+=abs(G.om)*n*(n>2?.12:.04);if(!G.inB&&!G.fl&&G.x<-.3)dw+=mix(.85,.68,ss(.1,.5,G.hh))*(1-fm_)+G.wf*(n>4?1.1:n>3?.5:abs(G.th)>.75?.5:0)+G.wf*.13*max(0,G.wt-6);G.wt=G.wf>.4?G.wt+dt:max(0,G.wt-dt*2);G.w=cl(G.w+dw*dt,0,1.2);
  if(G.t<1.5){G.w=G.p=0;G.y=min(G.y,.9)}
  // compress in turns, in the barrel and when low; extend when climbing
  const c=G.inB?cl(1+(1.14-pr[6])*2.6,.85,1.35)-.35*(G.go||0):G.fl?.6:cl((G.om>0?G.om*.42:-G.om*.05)+(G.y<.25?.18:0)+.28*(1-cl(-G.om*1.2))+G.arm*.75-max(0,sn)*.3+G.w*.5)*(n>5?.35:1);G.cmp+=(c-G.cmp)*dt*(c<G.cmp?16:7);
@@ -674,7 +686,8 @@ function sim(dt){
  if(G.p>1)fall(G.noseT>6&&G.lock>.4?'You stayed on the nose too long. Step back before it sinks.':G.lock<.5?'The nose dug in. The tail was out of the pocket, so nothing held it down.':'The nose dug in. Too much weight forward while dropping.');
  else if(G.w>=1.15)fall(G.deep>.2?'Too deep in the barrel. The foam ball took you.':crossed?'You lost balance with your feet crossed.':'You lost balance on the foam.');
  else if(G.fl){}
- else if(G.x<-mix(1.75,CFG.tubeMax*(.55+.45*G.hh),ss(.1,.5,G.hh)))fall(W.h>.1?'Too deep in the barrel. The foam ball took you.':'The whitewater caught you. You were too slow.');
+ else if(G.x<-.6&&G.wf>.12&&W.h>.3)fall('The barrel section was too strong to ride the foam.');
+ else if(G.x<-mix(mix(1.75,3,G.wf),CFG.tubeMax*(.55+.45*G.hh),ss(.1,.5,G.hh)))fall(W.h>.1?'Too deep in the barrel. The foam ball took you.':'The whitewater caught you. Pump for speed before it gets there.');
  else if(!G.inB&&G.x<-.5&&G.y>.88)fall('The lip came down on you. You were high and behind the pocket.');
  else if(G.inB&&G.y>.93)fall('The lip took your head. Lower line in the barrel.');
  else if(G.inB&&G.y<.09)fall('The lip landed on you. Higher line in the barrel.');
@@ -1411,7 +1424,7 @@ const NAME={normal:['','Open face',''],flat:['🐌','Flat','care'],steep:['','St
 const HOW={trash:'Rubbish ahead. Get low and tap it!',local:'That wave is his. Turn up and go out over the top.',dolphin:'Dolphin! Bottom turn and go under it.'},told={};
 let cNow='',cAt=0,cOff=0,cCand='',cSince=0,cHard=0,cSaid={},cHaz=0,low_=0;
 const coachReset=()=>{cNow=cCand='';cAt=cOff=cSince=clock;cSaid={};cHaz=0;low_=clock};
-const coach=(k,d)=>{const T=clock;if(!(G.y<.16&&G.x<6))low_=T;
+const coach=(k,d)=>{const T=clock,n_=G.n;if(!(G.y<.16&&G.x<6))low_=T;
  // [what he says, 1 when it can't wait]
  const hz=HOW[k]&&(k!=='trash'||d<16)?k:'',[c,hard]=G.lost||G.t<2?['',0]:
   G.deep>.08?['Too deep! Let go of the brake.',1]:G.p>.25?['Step back, the nose is sinking!',1]:
@@ -1420,7 +1433,7 @@ const coach=(k,d)=>{const T=clock;if(!(G.y<.16&&G.x<6))low_=T;
   hz&&(told[hz]||0)<2?[HOW[hz],1]:
   G.fl||G.inB?['',0]:G.x<4.5&&G.y>.85&&G.th>.05?['Too high! Turn down.',1]:
   G.cross>.9?['Finish the step. Never stay cross-footed.',0]:G.x>5.5?['Too far out. Cut back to the pocket.',0]:
-  G.x<.35&&G.S<W.vp-.3?['Too slow. Step forward.',0]:T-low_>1.1?['Too low, no push there. Turn up.',0]:['',0];
+  G.wf>.5?['The foam carries you. Feet back, then pump to get out.',0]:G.x<.8&&G.S<W.vp-.2?[n_>4?'Too slow. Step back and pump!':'Too slow. Pump! Up from low, down from high.',0]:T-low_>1.1?['Too low, no push there. Turn up.',0]:['',0];
  if(c!==cCand){cCand=c;cSince=T}
  if(cNow){const on=T-cAt;if(on<2.6||on<4.6&&(!c||c===cNow||hard<=cHard&&on<4.6)&&(c===cNow||on<3.6))return cNow;cOff=T;cNow=''}
  if(c&&T-cSince>(hard?.12:.45)&&T-cOff>(hard?.25:2.5)&&T-(cSaid[c]??-99)>(hard?7:14)){cNow=c;cAt=cSaid[c]=T;cHard=hard;if(hz&&c===HOW[hz])told[hz]=(told[hz]||0)+1}
