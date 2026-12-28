@@ -59,6 +59,10 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 .low dl,.low p{font-size:14px;line-height:1.3}.low .kb{display:none}.low #btns .seg button{font-size:14px;padding:0 11px}.low #btns button{min-height:46px}.low #panel{padding:10px 18px 12px;gap:8px 10px}.low #who b{font-size:18px}
 .tiny dl,.tiny #msg{font-size:12.5px!important;line-height:1.25}.tiny #panel{grid-template-columns:minmax(0,1.15fr) minmax(0,1.6fr) minmax(0,1.15fr)}.tiny dd{margin-bottom:5px}
 #les{align-self:flex-end;width:auto;min-height:40px;padding:0 16px;font-size:15px;margin-top:10px;background:none;box-shadow:inset 0 0 0 2px #ffd27a;color:#ffd27a;text-shadow:none}#how2[hidden]+#les{display:none}.low #les{min-height:36px;font-size:14px;margin-top:7px}
+#goal{background:#0b3d4499;border-left:4px solid #ffd27a;border-radius:4px 14px 14px 4px;padding:7px 12px 8px;margin:0 0 10px;text-shadow:none}#goal>div{display:flex;align-items:center;gap:9px}#grk{font:400 18px/1.15 Shrikhand,Georgia,serif;color:#ffd27a}#gdt{display:flex;gap:4px;font:700 13px Outfit,system-ui,sans-serif;color:#ffd27a}#gdt s{flex:none;width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 2px #ffd27a}#gdt s.d{background:#ffd27a}
+#goal #gtx{margin:2px 0 0;font-size:15px;line-height:1.28;font-weight:700}#goal small{display:block;font-size:13px;line-height:1.28;margin-top:3px;opacity:.9}#goal.won{border-color:#8ff0c4}#goal.up{background:#ffd27a;border-color:var(--red);color:var(--ink)}#goal.up #grk{color:var(--red);font-size:22px}#goal.up #gdt{color:var(--ink)}#goal.up #gdt s{box-shadow:inset 0 0 0 2px var(--ink)}
+.first #msg,.first #gtp{display:none}.low #goal{padding:5px 10px 6px;margin-bottom:7px}.low #goal #gtx{font-size:14px}.low #goal small{font-size:12.5px}.low #grk{font-size:16px}.tiny.first #ttl{display:none}.tiny #goal.up small{display:none}#rgt #goal{text-align:left;align-self:flex-end;max-width:300px;margin-bottom:10px}#rgt #tip:not([hidden])~#goal small,#goal:has(+#tip:not([hidden])) small{display:none}#goal.up>div{flex-wrap:wrap}
+#coach.yes>div{background:#8ff0c4}
 #tip{background:#ffd27a;color:var(--ink);border-radius:14px;padding:9px 12px;margin:0;font-size:14px;line-height:1.3;text-shadow:none;text-align:left}#tip[hidden]{display:none}
 #note.good{background:#8ff0c4;color:var(--ink)}#note.care{background:#ffd27a;color:var(--ink)}#note.bad{background:var(--red);color:var(--cream)}
 #say{position:absolute;z-index:2;left:0;top:0;transform:translate(-50%,-100%);background:var(--cream);color:var(--ink);font-weight:700;font-size:17px;white-space:nowrap;padding:7px 14px;border-radius:16px;opacity:0;transition:opacity .2s}#say::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--cream);border-bottom:0}
@@ -94,7 +98,7 @@ html[lang=es] #btns #sizes button{white-space:normal;width:min-content;line-heig
 <div class="pts" id="score">0</div><div id="best"></div>
 <div id="trick"><b></b><span></span></div>
 <div id="say">Off my wave, kook!</div><div id="ring"></div><div id="info"><div id="note"></div></div>
-<div id="coach"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ffd27a"/><path d="M12 64Q13 48 32 47Q51 48 52 64Z" fill="#4d9a5b"/><path d="M19 64Q21 53 32 53Q43 53 45 64Z" fill="#f3e2ac"/><ellipse cx="32" cy="33" rx="16.5" ry="15.5" fill="#7cc36f"/><path d="M14.5 27Q15 11 32 11Q49 11 49.500 27Q41 23.500 32 23.500Q23 23.500 14.500 27Z" fill="#d43c2a"/><path d="M14.500 27Q23 23.500 32 23.500Q41 23.500 49.500 27Q57 27.500 60 31.500Q47 28.500 32 28.500Q21 28.500 14.500 27Z" fill="#a92c1d"/><path d="M18 31.500H46Q46 40 39 40Q33.500 40 32 34.500Q30.500 40 25 40Q18 40 18 31.500Z" fill="#0b3d44"/><path d="M21 33.500L25 33.500M35.500 33.500L39.500 33.500" stroke="#8ff0c4" stroke-width="1.800" stroke-linecap="round"/><path d="M25 43.500Q32 47.500 39 42.500" fill="none" stroke="#2f6b3a" stroke-width="2" stroke-linecap="round"/><path d="M24 50Q31 58 38 55" fill="none" stroke="#0b3d44" stroke-width="1.600"/><circle cx="40" cy="56" r="3.800" fill="#fff4dc" stroke="#0b3d44" stroke-width="1.300"/></svg><div><b>Coach</b><span id="ctx"></span><i id="cpr"></i></div></div>
+<div id="coach"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ffd27a"/><path d="M12 64Q13 48 32 47Q51 48 52 64Z" fill="#4d9a5b"/><path d="M19 64Q21 53 32 53Q43 53 45 64Z" fill="#f3e2ac"/><ellipse cx="32" cy="33" rx="16.5" ry="15.5" fill="#7cc36f"/><path d="M14.5 27Q15 11 32 11Q49 11 49.500 27Q41 23.500 32 23.500Q23 23.500 14.500 27Z" fill="#d43c2a"/><path d="M14.500 27Q23 23.500 32 23.500Q41 23.500 49.500 27Q57 27.500 60 31.500Q47 28.500 32 28.500Q21 28.500 14.500 27Z" fill="#a92c1d"/><path d="M18 31.500H46Q46 40 39 40Q33.500 40 32 34.500Q30.500 40 25 40Q18 40 18 31.500Z" fill="#0b3d44"/><path d="M21 33.500L25 33.500M35.500 33.500L39.500 33.500" stroke="#8ff0c4" stroke-width="1.800" stroke-linecap="round"/><path d="M25 43.500Q32 47.500 39 42.500" fill="none" stroke="#2f6b3a" stroke-width="2" stroke-linecap="round"/><path d="M24 50Q31 58 38 55" fill="none" stroke="#0b3d44" stroke-width="1.600"/><circle cx="40" cy="56" r="3.800" fill="#fff4dc" stroke="#0b3d44" stroke-width="1.300"/></svg><div><b id="cnm">Coach</b><span id="ctx"></span><i id="cpr"></i></div></div>
 <div id="ghost" aria-hidden="true"><u></u></div><button id="skip" hidden>Skip</button><svg id="warn" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#ee5c45" stroke="#fff4dc" stroke-width="2.5"/><path d="M23 12l-8 8 8 8" fill="none" stroke="#fff4dc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <svg id="spd" viewBox="0 0 132 82" aria-hidden="true"><path d="M12 72A54 54 0 0 1 120 72" fill="none" stroke="#fff4dc" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/><path id="arc" d="M12 72A54 54 0 0 1 120 72" fill="none" stroke="#ffd27a" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 200"/>
 <path id="tick" d="M2 72H22" stroke="#fff4dc" stroke-width="3.5" stroke-linecap="round"/><text id="kmh" x="66" y="64" text-anchor="middle">0</text><text x="66" y="79" text-anchor="middle" class="u">km/h</text></svg>
@@ -103,7 +107,7 @@ html[lang=es] #btns #sizes button{white-space:normal;width:min-content;line-heig
 </div>
 <button id="inf" class="snd" aria-label="Instructions" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 11v7.5M12 5.6v.1"/></svg></button><button id="amb" class="snd" aria-label="Ambient sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0M3 15.5c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0"/><path class="off" d="M4 3.5l16 17"/></svg></button><button id="mus" class="snd" aria-label="Music"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 17.5V5.5l9.5-2v12"/><ellipse cx="7" cy="17.5" rx="2.6" ry="2.2" fill="currentColor"/><ellipse cx="16.500" cy="15.500" rx="2.6" ry="2.2" fill="currentColor"/><path class="off" d="M4 3.5l16 17"/></svg></button>
 <div id="panel">
-<div id="lft"><h1 id="ttl">Real Kook</h1><p id="msg">Stay near the pocket, walk the board, hang ten.</p>
+<div id="lft"><h1 id="ttl">Real Kook</h1><p id="msg">Stay near the pocket, walk the board, hang ten.</p><div id="goal"><div><b id="grk"></b><i id="gdt"></i></div><p id="gtx"></p><small id="gtp"></small></div>
 <dl id="how"><dt>Left thumb</dt><dd>Swipe left to walk to the nose, right to walk back. Double tap to switch stance.</dd></dl></div>
 <div id="who" role="group" aria-label="Rider"><button data-w="dolphin"><b>Dolphin Kid</b></button><button data-w="gull"><b>Seagull Woman</b></button></div>
 <div id="rgt"><p id="tip" hidden><b>Tip</b> <span>Back foot on the tail, then swipe up just as the close-out starts to throw. The board climbs onto the foam and you float over it.</span></p><dl id="how2"><dt>Right thumb</dt><dd>Swipe up or down to turn, again to turn harder. Turn back to level out. Swipe right to brake.</dd>
@@ -161,6 +165,56 @@ const ES={
  "Pier": "Muelle",
  "Shark": "Tiburón",
  "Kook": "Kook",
+ "Grom": "Grom",
+ "Regular": "Fijo del pico",
+ "Stylist": "Estilista",
+ "Charger": "Cargador",
+ "New rank": "Nuevo rango",
+ "Goal done!": "¡Meta cumplida!",
+ "Goal done! +500": "¡Meta cumplida! +500",
+ "Next": "Siguiente",
+ "Goal": "Meta",
+ "Your goal": "Tu meta",
+ "Coach": "Coach",
+ "(Chest high or bigger.)": "(Desde medio metrito.)",
+ "Ride for 20 seconds.": "Surfea 20 segundos.",
+ "Stay close to the breaking part, halfway up the face.": "Quédate cerca de donde rompe, a media pared.",
+ "Do a bottom turn.": "Haz un bottom turn.",
+ "Drop low, then one long swipe up.": "Baja mucho y luego un gesto largo hacia arriba.",
+ "Walk to the nose and back.": "Camina hacia la punta y vuelve.",
+ "Swipe left until you are past the middle, then swipe right all the way back.": "Desliza a la izquierda hasta pasar la mitad, y a la derecha para volver atrás.",
+ "Hang five for 1 second.": "Hang five durante 1 segundo.",
+ "Get close to the breaking part first. That is what holds the tail down.": "Acércate primero a donde rompe. Eso es lo que sujeta la cola.",
+ "Dodge 2 obstacles in one ride.": "Esquiva 2 obstáculos en una ola.",
+ "Pick your line early: high or low.": "Elige pronto tu línea: alta o baja.",
+ "Do a cutback.": "Haz un cutback.",
+ "Both feet back, then swipe down and hold until the board comes round.": "Los dos pies atrás, desliza abajo y mantén hasta que la tabla dé la vuelta.",
+ "Hang ten for 2 seconds.": "Hang ten durante 2 segundos.",
+ "Trim level, halfway up, right by the pocket. Then walk.": "Línea recta, a media pared, junto al pocket. Entonces camina.",
+ "Get barreled and come out.": "Métete en un tubo y sal.",
+ "Brake as the barrel starts. Let go to shoot out.": "Frena cuando empiece el tubo. Suelta para salir disparado.",
+ "Float over a close-out.": "Pasa un cerrón con un floater.",
+ "Hang five for 4 seconds.": "Hang five durante 4 segundos.",
+ "Small corrections. Step back before the nose sinks.": "Correcciones pequeñas. Da un paso atrás antes de que se hunda la punta.",
+ "Rescue a piece of plastic.": "Rescata un plástico.",
+ "Bottom turn under it and tap it when the ring turns green.": "Bottom turn por debajo y tócalo cuando el anillo se ponga verde.",
+ "Stay in the barrel for 2 seconds.": "Aguanta 2 segundos en el tubo.",
+ "Halfway up. Brake a little, let go a little.": "A media pared. Frena un poco, suelta un poco.",
+ "Ride for 60 seconds.": "Surfea 60 segundos.",
+ "Look ahead. Get speed before every flat section.": "Mira adelante. Coge velocidad antes de cada sección plana.",
+ "Hang five inside the barrel.": "Hang five dentro del tubo.",
+ "Walk forward before it covers you.": "Camina adelante antes de que te tape.",
+ "Leave the local his wave.": "Déjale la ola al local.",
+ "When he drops in, turn up and go out over the top.": "Cuando se te meta, sube y sal por arriba.",
+ "Hang ten for 5 seconds.": "Hang ten durante 5 segundos.",
+ "You know how. Make it look easy.": "Ya sabes cómo. Que parezca fácil.",
+ "Stay in the barrel for 4 seconds.": "Aguanta 4 segundos en el tubo.",
+ "Deep, but never past the foam ball.": "Profundo, pero sin que te coja la bola de espuma.",
+ "Dodge 5 obstacles in one ride.": "Esquiva 5 obstáculos en una ola.",
+ "Float over a barrel.": "Pasa un floater sobre un tubo.",
+ "Back foot on the tail, high on the face. Turn up as the barrel starts.": "Pie de atrás en la cola, alto en la pared. Sube cuando empiece el tubo.",
+ "Ride for 90 seconds.": "Surfea 90 segundos.",
+ "Back foot on the tail. Turn up as the lip throws.": "Pie de atrás en la cola. Sube cuando rompa el labio.",
  "Rubbish ahead. Get low and tap it!": "Basura delante. ¡Baja y tócala!",
  "That wave is his. Turn up and go out over the top.": "Esa ola es suya. Sube y sal por arriba.",
  "Dolphin! Bottom turn and go under it.": "¡Delfín! Bottom turn y pasa por debajo.",
@@ -338,7 +392,43 @@ const pierZ=(x,l)=>{x=cl(x,-3,14);return l?surf(x,faceI(.2))[2]:surf(x,faceI(.85
 const reefZ=x=>W.H*1.74+.22*max(0,x-5)-.22*max(0,-1-x);
 const splash=(p,n)=>{for(;n--;){const v=[(random()-.5)*3.4,1+random()*3.2,(random()-.3)*3];(random()<.5?emitX:flingX)(add(p,[random()-.5,random()*.3,random()-.4]),v,.4+random()*.6)}},emitX=(...a)=>window.__emit&&window.__emit(...a),flingX=(...a)=>window.__fling&&window.__fling(...a);
 const lose=(n,p)=>{G.score=max(0,G.score-p);dodge(n,0);G.trP=-p};
-const dodge=(n,p)=>{G.tr=n;G.trX='';G.trP=p;G.trT=1.7;G.score+=p};
+/* ============ GOALS AND RANKS: one skill at a time, three skills to a rank. Learned, not ground out ============
+   g: what to do | tip: how | w: what the sea sends more of while you work on it | big: needs barrels, so chest high or more | ok: done when (q is this ride's notebook) */
+const RANKS=['Kook','Grom','Regular','Stylist','Charger','Local legend'],held=(n,s)=>G.n>=n&&G.st===1&&G.clean>=s,
+ GOALS=[
+  {g:'Ride for 20 seconds.',tip:'Stay close to the breaking part, halfway up the face.',ok:()=>G.t>=20},
+  {g:'Do a bottom turn.',tip:'Drop low, then one long swipe up.',ok:q=>q.ev==='Bottom turn'},
+  {g:'Walk to the nose and back.',tip:'Swipe left until you are past the middle, then swipe right all the way back.',ok:q=>{if(G.n>=5&&G.st===1)q.nose=1;return q.nose&&G.n<=2&&G.st===1}},
+  {g:'Hang five for 1 second.',tip:'Get close to the breaking part first. That is what holds the tail down.',ok:()=>held(6,1)},
+  {g:'Dodge 2 obstacles in one ride.',tip:'Pick your line early: high or low.',ok:q=>q.d>=2},
+  {g:'Do a cutback.',tip:'Both feet back, then swipe down and hold until the board comes round.',ok:q=>q.ev==='Cutback'},
+  {g:'Hang ten for 2 seconds.',tip:'Trim level, halfway up, right by the pocket. Then walk.',ok:()=>held(7,2)},
+  {g:'Get barreled and come out.',tip:'Brake as the barrel starts. Let go to shoot out.',w:'barrel',big:1,ok:(q,dt)=>{q.b=G.inB?max(q.b,G.barT):q.b;q.out=G.inB?0:q.out+dt;return q.b>=1&&q.out>.4}},
+  {g:'Float over a close-out.',tip:'Back foot on the tail. Turn up as the lip throws.',w:'close',ok:q=>{if(G.fl&&!G.flB)q.fl=1;return q.fl&&!G.fl}},
+  {g:'Hang five for 4 seconds.',tip:'Small corrections. Step back before the nose sinks.',ok:()=>held(6,4)},
+  {g:'Rescue a piece of plastic.',tip:'Bottom turn under it and tap it when the ring turns green.',w:'trash',ok:q=>q.ev==='Trash rescued'},
+  {g:'Stay in the barrel for 2 seconds.',tip:'Halfway up. Brake a little, let go a little.',w:'barrel',big:1,ok:()=>G.inB&&G.barT>=2},
+  {g:'Ride for 60 seconds.',tip:'Look ahead. Get speed before every flat section.',ok:()=>G.t>=60},
+  {g:'Hang five inside the barrel.',tip:'Walk forward before it covers you.',w:'barrel',big:1,ok:(q,dt)=>(q.v=G.inB&&G.n>=6&&G.st===1?q.v+dt:0)>.6},
+  {g:'Leave the local his wave.',tip:'When he drops in, turn up and go out over the top.',w:'local',big:1,ok:q=>q.ev==='Respect'}],
+ MORE=[ // for a local legend: it never ends
+  {g:'Hang ten for 5 seconds.',tip:'You know how. Make it look easy.',ok:()=>held(7,5)},
+  {g:'Stay in the barrel for 4 seconds.',tip:'Deep, but never past the foam ball.',w:'barrel',big:1,ok:()=>G.inB&&G.barT>=4},
+  {g:'Dodge 5 obstacles in one ride.',tip:'Pick your line early: high or low.',ok:q=>q.d>=5},
+  {g:'Float over a barrel.',tip:'Back foot on the tail, high on the face. Turn up as the barrel starts.',w:'barrel',big:1,ok:q=>{if(G.fl&&G.flB)q.fl=1;return q.fl&&!G.fl}},
+  {g:'Ride for 90 seconds.',tip:'Look ahead. Get speed before every flat section.',ok:()=>G.t>=90}];
+let done_=0;try{done_=max(0,floor(+localStorage.getItem('lb-goal')||0))}catch(e){}
+const rankOf=n=>min(5,floor(n/3)),goalAt=n=>n<15?GOALS[n]:MORE[(n-15)%5];
+let gq={},goal=goalAt(done_);
+const goalStart=()=>{goal=goalAt(done_);gq={d:0,b:0,v:0,out:0,ev:'',won:0,t:0}},
+ goalWin=()=>{const a=rankOf(done_);done_++;gq.won=1;gq.t=0;gq.up=rankOf(done_)>a;G.score+=500;try{localStorage.setItem('lb-goal',done_)}catch(e){}snd(gq.up?'yew':'splash',.3)},
+ goalTick=dt=>{gq.t+=dt;if(!gq.won&&goal.ok(gq,dt))goalWin();gq.ev=''},
+ goalEv=n=>{gq.ev=n;if(/dodged|Pier shot|Under the|Over the reef/.test(n))gq.d++;if(n==='Respect'&&!gq.won&&goal.ok(gq,0))goalWin()}, // the respect ends the ride, so it counts at once
+ tr_=t=>say(t);
+const goalCard=()=>{const c=$('goal'),n=done_,k=rankOf(n),g=goalAt(n),won=gq.won&&mode==='menu'&&G.why!=='';c.className=won&&gq.up?'up':won?'won':'';
+ $('grk').textContent=(won&&gq.up?tr_('New rank')+': ':'')+tr_(RANKS[k]);$('gdt').innerHTML=n<15?[0,1,2].map(i=>'<s'+(i<n%3?' class="d"':'')+'></s>').join(''):'★ '+(n-15);
+ $('gtx').textContent=(won?tr_('Goal done!')+' ':'')+tr_(won?'Next':'Goal')+': '+tr_(g.g)+(g.big&&!CFG.sizes[size][2]?' '+tr_('(Chest high or bigger.)'):'');$('gtp').textContent=tr_(g.tip);const after=$('how').hidden,to=$(after?'rgt':'lft');if(c.parentNode!==to)after?to.prepend(c):to.insertBefore(c,$('how'))};
+const dodge=(n,p)=>{if(typeof mode!=='undefined'&&mode==='ride')goalEv(n);G.tr=n;G.trX='';G.trP=p;G.trT=1.7;G.score+=p};
 // ---- the shark comes swimming towards you ----
 function sea(h,dt,d,ii){const Xs=h.X-d;if(h.px!==undefined&&dt>0)h.vs+=((Xs-h.px)/dt-h.vs)*min(1,dt*6);h.px=Xs;
  const rad=.62*min(1,W.H/1.5),v=1.8;h.X-=v*dt;
@@ -392,7 +482,7 @@ function trash(h,d,ii,dt){h.i=mix(.9,3.3,ss(10,3.6,h.X-W.xc))+.06*sin(h.t*1.7);G
  if(!h.done&&d<-1.7){h.done=1;if(h.tried)dodge('Good try',100);else lose('You left it there',CFG.ptLeft)}}
 function hazards(dt,Xs,SP){
  G.hzT-=dt;
- if(G.hzT<0){const kinds=['sit','sit','sit','paddle','paddle','paddle','drop','drop','drop','pier','pier','pier','shark',...(random()<CFG.hazDolphin?['dolphin']:[]),...(random()<CFG.hazTrash?['trash']:[])].filter(k=>k!==G.hzLast),k=G.hzP||any(kinds),X=Xs+(k==='pier'?40:k==='dolphin'?6:32),
+ if(G.hzT<0){const kinds=['sit','sit','sit','paddle','paddle','paddle','drop','drop','drop','pier','pier','pier','shark',...(random()<CFG.hazDolphin?['dolphin']:[]),...(goal.w==='trash'&&!gq.won?['trash','trash','trash','trash','trash','trash','trash']:random()<CFG.hazTrash?['trash']:[])].filter(k=>k!==G.hzLast),k=G.hzP||any(kinds),X=Xs+(k==='pier'?40:k==='dolphin'?6:32),
    clear=(a,b)=>!W.secs.some(c=>(c.k==='close'||c.k==='barrel')&&c.a<b&&c.b>a)&&!W.hz.some(h=>h.k==='local'?!h.gone&&X>h.a-16&&X<h.b+30:abs(h.X-X)<(k==='dolphin'?17:26));
   if(!clear(k==='dolphin'?Xs-1:X-5,X+(k==='pier'?21:k==='dolphin'?14:9))){G.hzT=.4;G.hzP=G.hzPn-->0?k:0;if(!G.hzP)G.hzPn=30} // whatever was drawn waits for a clear stretch, so the odds stay as set
   else{G.hzLast=k;G.hzP=0;G.hzPn=24;G.hzT=CFG.hazGap[0]+random()*(CFG.hazGap[1]-CFG.hazGap[0]);
@@ -431,15 +521,15 @@ function hazards(dt,Xs,SP){
 function hzDrift(dt){for(const h of W.hz){if(h.k==='pier'||h.k==='reef')continue;if(h.k==='trash'){if(mode!=='ride')h.t+=dt;continue}if(h.k==='local'){if(mode!=='ride'&&h.on){localMove(h,dt);h.sayT=max(0,(h.sayT||0)-dt)}continue}if(h.k==='dolphin'){if(mode!=='ride'){h.t+=dt;dolMove(h,dt)}continue}const x=h.X-W.xc;if(mode!=='ride')h.sayT=0;
   if(h.k==='shark'){if(h.bit||h.done||mode!=='ride'){h.dive=(h.dive||0)+dt;h.open+=(0-h.open)*min(1,dt*3);if(mode!=='ride'){h.t+=dt;h.X-=1.8*dt}}continue}
   if(h.tm){h.tm+=dt;h.X+=W.vp*(.22+.16*sin(h.tm*1.7+h.s))*dt} // tumbling, pushed along a little and left behind
-  else if(x<(h.k==='falls'?-1.5:.75)){h.tm=.001;h.p0=h.k==='falls'?fallsAt(h.X).p:kookAt(h.X,max(1.5,h.i));splash(h.p0,h.k==='falls'?46:30);if(x>-9)snd('splash',.5)}}
+  else if(x<(h.k==='falls'?-1.5:.75)){if(mode==='ride'&&h.k!=='falls'&&!h.done&&h.X<G.x+W.xc-.5){h.done=1;dodge('Kook dodged',150)}h.tm=.001;h.p0=h.k==='falls'?fallsAt(h.X).p:kookAt(h.X,max(1.5,h.i));splash(h.p0,h.k==='falls'?46:30);if(x>-9)snd('splash',.5)}}
  W.hz=W.hz.filter(h=>h.X-W.xc>(h.k==='pier'?-34:-15)&&!((h.dive||0)>4)&&!h.got&&!(h.k==='local'&&(h.gone||h.b<W.xc-20&&!h.on)))}
 // a place in the whitewater, bobbing up and going under
 const washAt=(x,t,sd)=>{const p=surf(x,3.5+.9*sin(t*2.3+sd));return add(p,[0,.10+.22*sin(t*3.1+sd*2),.16+.12*sin(t*1.9+sd)])};
 const spin=(v,k,a)=>{const c=cos(a),q=sin(a),d=dot(v,k)*(1-c),x=cross(k,v);return[v[0]*c+x[0]*q+k[0]*d,v[1]*c+x[1]*q+k[1]*d,v[2]*c+x[2]*q+k[2]*d]};
 const lay=()=>{const S=W.secs,put=(k,v,len)=>{const P=SEC[k].map((x,n)=>v&&v[COL[n]]!==undefined?v[COL[n]]:x),a=S[S.length-1].b;S.push({k,P,v,a,b:a+len,q:0})};
- while(S[S.length-1].b<W.xc+110){const l=S[S.length-1],n=NEXT[l.k];let k=n[floor(random()*n.length)];if(k==='barrel'&&!CFG.sizes[size][2])k=l.k==='steep'?'normal':'steep';
-  let v=null;if(KIND[k]){const o=KIND[k].filter(q=>q.n!==lastKind&&!(q.n==='long'&&G.t<25));v=o[floor(random()*o.length)];lastKind=v.n} // never the same one twice running
-  const [a,b]=v?v.len:SEC[k].slice(9),len=()=>a+random()*(b-a);put(k,v,len());let L_=0;if(k==='barrel'&&v.len[0]>20&&W.hz&&G.t>14&&random()<CFG.hazLocal&&!W.hz.some(h=>h.k==='local')){const c=S[S.length-1];L_=1;W.hz.push({k:'local',X:c.a+8,a:c.a,b:c.b,on:0,t:0,tc:0,rel:14,rx:3,y:1,th:0,om:0,done:0,say:'Off my wave, kook!',pitch:.4})}if(k==='barrel'&&!L_&&W.hz&&G.t>12&&random()<CFG.hazBarrel&&!W.hz.some(h=>h.k==='falls')){const c=S[S.length-1];W.hz.push(mkKook('falls',c.a+(c.b-c.a)*(.45+random()*.25)))}
+ while(S[S.length-1].b<W.xc+110){const l=S[S.length-1],n=NEXT[l.k];let k=n[floor(random()*n.length)];if(goal.w&&!gq.won&&G&&G.t>3){if(goal.w==='close'&&(l.k==='normal'||l.k==='flat')&&random()<.4)k='close';if((goal.w==='barrel'||goal.w==='local')&&l.k!=='barrel'&&l.k!=='close'&&random()<.45)k='barrel'}if(k==='barrel'&&!CFG.sizes[size][2])k=l.k==='steep'?'normal':'steep';
+  let v=null;if(KIND[k]){const o=KIND[k].filter(q=>(q.n!==lastKind||goal.w==='local')&&!(goal.w==='local'&&k==='barrel'&&q.len[0]<=20)&&!(q.n==='long'&&G.t<25));v=o[floor(random()*o.length)];lastKind=v.n} // never the same one twice running
+  const [a,b]=v?v.len:SEC[k].slice(9),len=()=>a+random()*(b-a);put(k,v,len());let L_=0;if(k==='barrel'&&v.len[0]>20&&W.hz&&G.t>(goal.w==='local'?5:14)&&random()<(goal.w==='local'&&!gq.won?.95:CFG.hazLocal)&&!W.hz.some(h=>h.k==='local')){const c=S[S.length-1];L_=1;W.hz.push({k:'local',X:c.a+8,a:c.a,b:c.b,on:0,t:0,tc:0,rel:14,rx:3,y:1,th:0,om:0,done:0,say:'Off my wave, kook!',pitch:.4})}if(k==='barrel'&&!L_&&W.hz&&G.t>12&&random()<CFG.hazBarrel&&!W.hz.some(h=>h.k==='falls')){const c=S[S.length-1];W.hz.push(mkKook('falls',c.a+(c.b-c.a)*(.45+random()*.25)))}
   if(k==='close'&&W.hz&&G.t>4&&random()<CFG.hazReef&&!W.hz.some(h=>h.k==='reef')){const c=S[S.length-1];W.hz.push({k:'reef',X:(c.a+c.b)/2,i:2.6,to:2.6,t:0,near:9,done:0,s:random()*9})}
   if(v&&v.gap){put('steep',{wall:.6,hgt:v.hgt},v.gap[0]+random()*(v.gap[1]-v.gap[0]));put(k,v,len())}}
  while(S[0].b<W.xc-70&&S.length>2)S.shift()};
@@ -472,7 +562,7 @@ const inp={steer:0,arm:0,sd:1,free:0,since:0,pow:0}; // pow: how hard repeated q
 // the stage: always horizontal. On an upright screen the whole game is turned a quarter turn
 let VW=1,VH=1,rot=0;
 let SL=0;
-const fit=()=>{const w=innerWidth,h=innerHeight,R=$('root'),tall=h>w;rot=tall?1:0;{const q=getComputedStyle($('safe')),v=k=>parseFloat(q['padding'+k])||0,S=rot?[v('Top'),v('Bottom'),v('Left')]:[v('Left'),v('Right'),v('Bottom')];SL=S[0];['--sl','--sr','--sb'].forEach((k,j)=>R.style.setProperty(k,S[j]+'px'))}VW=rot?h:w;VH=rot?w:h;R.style.width=VW+'px';R.style.height=VH+'px';R.style.transform=rot?`translate(${w}px,0) rotate(90deg)`:'none';
+const R_=$('root'),fit=()=>{const w=innerWidth,h=innerHeight,R=$('root'),tall=h>w;rot=tall?1:0;{const q=getComputedStyle($('safe')),v=k=>parseFloat(q['padding'+k])||0,S=rot?[v('Top'),v('Bottom'),v('Left')]:[v('Left'),v('Right'),v('Bottom')];SL=S[0];['--sl','--sr','--sb'].forEach((k,j)=>R.style.setProperty(k,S[j]+'px'))}VW=rot?h:w;VH=rot?w:h;R.style.width=VW+'px';R.style.height=VH+'px';R.style.transform=rot?`translate(${w}px,0) rotate(90deg)`:'none';
  R.classList.toggle('low',VH<480);R.classList.toggle('rot',!!rot);R.classList.toggle('tiny',VH<370)};
 const at=e=>rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
 addEventListener('resize',fit);fit();
@@ -576,8 +666,9 @@ function sim(dt){
  // carves: one long arc with the speed kept
  const sg=Math.sign(G.om),tn=abs(G.om)>.45&&G.n<3&&!G.fl&&!G.inB;
  if(tn&&(G.arc===0||sg===Math.sign(G.arc))){if(!G.arc)G.arcS=G.S;G.arc+=G.om*dt;G.arcM=min(G.arcM,G.th)}
- else if(G.arc){const k=abs(G.arc);if(k>1.35&&G.S>4){const cut=G.arc<0&&G.arcM<-1.75,pts=Math.round(k*(cut?80:55)*cl(G.S/G.arcS,.5,1.3)*close);G.trX=Math.round(k*57.3)+'°';G.tr=cut?'Cutback':G.arc>0?'Bottom turn':'Carve';G.trP=pts;G.trT=1.5;G.score+=pts}G.arc=0;G.arcM=0}
+ else if(G.arc){const k=abs(G.arc);if(k>1.35&&G.S>4){const cut=G.arc<0&&G.arcM<-1.75,pts=Math.round(k*(cut?80:55)*cl(G.S/G.arcS,.5,1.3)*close);G.trX=Math.round(k*57.3)+'°';G.tr=cut?'Cutback':G.arc>0?'Bottom turn':'Carve';goalEv(G.tr);G.trP=pts;G.trT=1.5;G.score+=pts}G.arc=0;G.arcM=0}
  hazards(dt,G.x+W.xc,SP);if(mode!=='ride')return;
+ if(!tour)goalTick(dt);
  // endings
  G.hh=max(W.h,G.hh-dt*.55); // coming out of a barrel there is a moment to get away
  if(G.p>1)fall(G.noseT>6&&G.lock>.4?'You stayed on the nose too long. Step back before it sinks.':G.lock<.5?'The nose dug in. The tail was out of the pocket, so nothing held it down.':'The nose dug in. Too much weight forward while dropping.');
@@ -1290,28 +1381,28 @@ document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});doc
 // language buttons, shared with the rest of the site
 document.querySelectorAll('#les,#skip,#panel dt,#panel dd,#msg,#tip b,#tip span,#who b,#sizes button,#clu,#go').forEach(e=>e._en=e.textContent);
 const setLang=l=>{LG=l;$('kookTrash').classList.toggle('lang-en',l==='en');document.documentElement.lang=l;$('btnEs').classList.toggle('active',l==='es');$('btnEn').classList.toggle('active',l==='en');
- document.querySelectorAll('#les,#skip,#panel dt,#panel dd,#msg,#tip b,#tip span,#who b,#sizes button,#clu,#go').forEach(e=>{if(e._en)e.textContent=say(e._en)});$('amb').setAttribute('aria-label',say('Ambient sound'));$('mus').setAttribute('aria-label',say('Music'));$('inf').setAttribute('aria-label',say('Instructions'));if(last_&&mode==='menu')result()};
+ document.querySelectorAll('#les,#skip,#panel dt,#panel dd,#msg,#tip b,#tip span,#who b,#sizes button,#clu,#go').forEach(e=>{if(e._en)e.textContent=say(e._en)});$('amb').setAttribute('aria-label',say('Ambient sound'));$('mus').setAttribute('aria-label',say('Music'));$('inf').setAttribute('aria-label',say('Instructions'));if(last_&&mode==='menu')result();goalCard();$('cnm')._t=''};
 const chose=l=>{setLang(l);try{localStorage.setItem('sats4trash-lang',l)}catch(e){}};$('btnEn').onclick=()=>chose('en');$('btnEs').onclick=()=>chose('es');
 const keys={},ks=()=>{inp.free=0;inp.steer=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0);inp.arm=keys.ArrowRight?1:0;if(inp.steer)hints.r=1};
 addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')){e.preventDefault();keys[e.key]=1;ks()}if(!e.repeat){const k=e.key.toLowerCase();if(k==='a')step(1);if(k==='d')step(-1);if(k==='g')flip();if(k===' '||k==='e'){if(grab())e.preventDefault()}}});
 addEventListener('keyup',e=>{if(e.key.startsWith('Arrow')){keys[e.key]=0;ks()}});
 
 /* ============ SCREENS AND LOOP ============ */
-const pick=v=>{size=v;W.H=CFG.sizes[v][0];try{localStorage.setItem('lb-size',v)}catch(e){}getBest();document.querySelectorAll('#sizes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===v))};
+const pick=v=>{size=v;W.H=CFG.sizes[v][0];try{localStorage.setItem('lb-size',v)}catch(e){}getBest();$('goal')&&goalCard();document.querySelectorAll('#sizes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===v))};
 const cast=v=>{who=v;try{localStorage.setItem('lb-who',v)}catch(e){}document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===v))};cast(who);
 $('who').onclick=e=>{const b=e.target.closest('button');if(b)cast(b.dataset.w)};
 $('sizes').onclick=e=>{const v=e.target.dataset.s;if(v)pick(v)};
 let clues=1;try{clues=localStorage.getItem('lb-clues')==='0'?0:1}catch(e){}
-const setClu=()=>{const b=$('clu');b.setAttribute('aria-pressed',!!clues);put(b,clues?'Coach on':'Coach off')};setClu();$('clu').onclick=()=>{clues=clues?0:1;try{localStorage.setItem('lb-clues',clues)}catch(e){}setClu()};
-const begin=()=>{tour=0;coachReset();start();mode='ride';L=R=null;inp.steer=inp.arm=inp.free=inp.pow=0;$('panel').hidden=true;$('go').blur()};
+const setClu=()=>{const b=$('clu');b.setAttribute('aria-pressed',!!clues);put(b,clues?'Coach on':'Coach off')};setClu();goalCard();$('clu').onclick=()=>{clues=clues?0:1;try{localStorage.setItem('lb-clues',clues)}catch(e){}setClu()};
+const begin=()=>{tour=0;coachReset();goalStart();start();mode='ride';L=R=null;inp.steer=inp.arm=inp.free=inp.pow=0;$('panel').hidden=true;$('go').blur()};
 $('go').onclick=()=>{window.__wake&&window.__wake();begin();if(!toured){toured=1;tourOn()}};
 $('skip').onclick=()=>{if(tour)tourOff();$('skip').blur()};$('les').onclick=()=>{window.__wake&&window.__wake();toured=1;begin();tourOn()};
 let shuts=0;
 let last_=null;const result=()=>{const[s,w,nb]=last_;$('ttl').textContent=s.toLocaleString(LG)+' '+say('points');$('msg').textContent=say(w)+(nb?' '+say('Your best ride so far.'):'')};
 const over=()=>{mode='menu';if(/closed out|reef/.test(G.why))shuts++;$('tip').hidden=!(shuts>=3&&/closed out|reef/.test(G.why));if(!$('tip').hidden)shuts=0;const s=Math.round(G.score),nb=s>best;if(nb){best=s;try{localStorage.setItem(bk(),s)}catch(e){}}
- last_=[s,G.why,nb];result();$('how').hidden=$('how2').hidden=true;put($('go'),'Paddle back out');$('panel').hidden=false};
+ last_=[s,G.why,nb];result();$('how').hidden=$('how2').hidden=true;goalCard();put($('go'),'Paddle back out');$('panel').hidden=false};
 // back to the first screen, as if the page had just loaded
-$('inf').onclick=()=>{if(mode!=='menu')return;start();G.t=3;$('ttl').textContent='Real Kook';last_=null;put($('msg'),'Stay near the pocket, walk the board, hang ten.');put($('go'),'Paddle in');$('how').hidden=$('how2').hidden=false;$('tip').hidden=true;$('inf').blur()};
+$('inf').onclick=()=>{if(mode!=='menu')return;start();G.t=3;$('ttl').textContent='Real Kook';last_=null;put($('msg'),'Stay near the pocket, walk the board, hang ten.');put($('go'),'Paddle in');$('how').hidden=$('how2').hidden=false;$('tip').hidden=true;gq.won=0;goalCard();$('inf').blur()};
 // what is coming, at a glance: green is good, yellow needs care, red is dangerous
 const NAME={normal:['','Open face',''],flat:['🐌','Flat','care'],steep:['','Steep wall',''],barrel:['🤙','Barrel','good'],close:['⚠️','Close-out','care'],
   trash:['♻️','Trash','good'],local:['👴','Local legend','care'],dolphin:['🐬','Dolphin','care'],reef:['☠️','Reef','bad'],pier:['⚠️','Pier','care'],shark:['🦈','Shark','bad'],kook:['🤪','Kook','care']},
@@ -1346,14 +1437,14 @@ let tour=0;const touch_=!(window.matchMedia&&matchMedia('(hover:hover) and (poin
   {say:'Left thumb: double tap to switch stance.',g:'L tp',k:'G',ok:q=>goofy!==q.f&&!G.sw}],
  YES=['Nice!','That is it!','Smooth!','Look at you!','Stylish!','Perfect!','Radical!'],
  tourOn=()=>{coachReset();tour={i:0,t:0,v:0,f:goofy,win:0,end:0};W.secs=[{k:'normal',a:W.xc-300,b:W.xc+9000,q:1}];W.hz=[];Object.assign(G,{x:2.2,y:.45,th:0,S:4.9,t:2})},
- tourOff=()=>{tour=0;try{localStorage.setItem('lb-tour','1')}catch(e){}const X=G.x+W.xc;W.secs=[{k:'normal',a:X-300,b:X+36,q:1}];W.hz=[];lay();Object.assign(G,{t:1.6,score:0,tr:'',trT:0,p:0,w:0,sk:0,noseT:0,clean:0,y:cl(G.y,.3,.8),hzT:CFG.hazFirst+random()*10});coachReset()},
+ tourOff=()=>{tour=0;try{localStorage.setItem('lb-tour','1')}catch(e){}const X=G.x+W.xc;W.secs=[{k:'normal',a:X-300,b:X+36,q:1}];W.hz=[];lay();Object.assign(G,{t:1.6,score:0,tr:'',trT:0,p:0,w:0,sk:0,noseT:0,clean:0,y:cl(G.y,.3,.8),hzT:CFG.hazFirst+random()*10});coachReset();goalStart()},
  tourTick=dt=>{const q=tour;q.t+=dt;G.hzT=99;G.w=0;G.sk=0;G.p=min(G.p,.12);G.noseT=min(G.noseT,1);G.tr='';G.score=0;G.S=max(G.S,4.6);G.x+=(2.1-G.x)*min(1,dt*1.6);G.y=cl(G.y,.17,.83); // nothing can go wrong here
   if(q.end){const e=min(1,dt*.9);G.y+=(.5-G.y)*e;G.th+=(0-G.th)*e;if(q.t>5)tourOff();return}
   if(q.win){if(q.t>1.15){q.win=0;q.i++;q.t=q.v=0;q.f=goofy;if(q.i>=LESSON.length)q.end=1}}
   else if(q.t>.7&&LESSON[q.i].ok(q,dt)){q.win=1;q.t=0;snd('splash',.05)}},
  tourHud=()=>{const q=tour,L=LESSON[min(q.i,LESSON.length-1)];return{say:q.end?'You are ready. Stay close to the breaking part: the push is there.':q.win?YES[q.i%YES.length]:L.say,key:q.end||q.win||touch_?'':L.k==='↑'&&L.g==='R sm'?(G.th>0?'↓':'↑'):L.k,g:q.end||q.win?'':L.g}};
 let toured=0;try{toured=+localStorage.getItem('lb-tour')||0}catch(e){}
-const hud=()=>{$('inf').hidden=mode!=='menu'||!$('how').hidden;$('best').style.opacity=mode==='menu'&&!$('how').hidden&&VH<370?0:1;$('best').classList.toggle('menu',mode==='menu');$('score').textContent=Math.round(G.score).toLocaleString(LG);$('score').style.opacity=mode==='menu'?0:1;$('best').style.top=mode==='menu'?(rot?'14px':'54px'):'';$('best').style.left=mode==='menu'&&rot?'62px':'';$('best').textContent=best?say('Best')+' '+best.toLocaleString(LG):'';
+const hud=()=>{R_.classList.toggle('first',mode==='menu'&&!$('how').hidden);$('inf').hidden=mode!=='menu'||!$('how').hidden;$('best').style.opacity=mode==='menu'&&!$('how').hidden&&VH<370?0:1;$('best').classList.toggle('menu',mode==='menu');$('score').textContent=Math.round(G.score).toLocaleString(LG);$('score').style.opacity=mode==='menu'?0:1;$('best').style.top=mode==='menu'?(rot?'14px':'54px'):'';$('best').style.left=mode==='menu'&&rot?'62px':'';$('best').textContent=best?say('Best')+' '+best.toLocaleString(LG):'';
  const T=$('trick');T.style.opacity=G.tr&&mode!=='menu'?1:0;if(G.tr){T.children[0].textContent=say(G.tr);T.children[1].textContent=(G.trP<0?'':'+')+Math.round(G.trP).toLocaleString(LG)+(G.trX?'  ·  '+(LG==='es'?G.trX.replace('.',','):G.trX):'')}
  const kv=G.S*CFG.sizes[size][1]*3.6,wv=W.vp*CFG.sizes[size][1]*3.6,pc=v=>cl(v/36),gain=G.S-W.vp;G.kv=G.kv===undefined?kv:G.kv+(kv-G.kv)*.25;
  $('spd').style.opacity=mode==='ride'?1:0;$('kmh').textContent=Math.round(G.kv);$('arc').setAttribute('stroke-dasharray',pc(G.kv)*100+' 200');$('arc').setAttribute('stroke',gain<-.35?'#ff6a4d':gain>.9?'#8ff0c4':'#ffd27a');$('tick').setAttribute('transform',`rotate(${pc(wv)*180} 66 72)`)
@@ -1371,7 +1462,7 @@ const hud=()=>{$('inf').hidden=mode!=='menu'||!$('how').hidden;$('best').style.o
  {let k='',d=99;if(nx){k=nx.k;d=nx.a-sx;if(k==='close'&&W.hz.some(h=>h.k==='reef'&&h.X>nx.a&&h.X<nx.b))k='reef'}
   if(hzN&&hzN.k!=='reef'){const e=hzN.k==='local'||hzN.k==='dolphin'?null:max(0,hzN.X-sx);if(e===null||e<d||e<9){k=NAME[hzN.k]?hzN.k:'kook';d=e}}
   const N=$('note'),C=$('coach'),on=mode==='ride'&&k;N.style.opacity=on?1:0;if(on){N.className=NAME[k][2];N.textContent=noteText(k,d)}
-  if(tour)N.style.opacity=0;const q=tour&&mode==='ride'?tourHud():0,c=q?q.say:on&&clues?coach(k,d===null?0:d):'';C.className=(c?'on':'')+(q?' tour'+(tour.win?' yes':''):'');if(c&&C._t!==LG+c+(q&&q.key)){C._t=LG+c+(q&&q.key);$('ctx').textContent=say(c)+(q&&q.key?'  ['+q.key+']':'')}
+  if(tour)N.style.opacity=0;const q=tour&&mode==='ride'?tourHud():0,gm=q||mode!=='ride'?'':gq.won&&gq.t<4.2?(gq.up?'New rank':'Goal done! +500'):!gq.won&&clues&&gq.t>1&&gq.t<5.8?'Your goal':'',c=q?q.say:gm?gq.won?gq.up?RANKS[rankOf(done_)]:goal.g:goal.g:on&&clues?coach(k,d===null?0:d):'';C.className=(c?'on':'')+(q?' tour'+(tour.win?' yes':''):gq.won&&gm?' yes':'');{const L_=gm||'Coach',B_=$('cnm');if(B_._t!==L_){B_._t=L_;B_.textContent=tr_(L_)}}if(c&&C._t!==LG+c+(q&&q.key)){C._t=LG+c+(q&&q.key);$('ctx').textContent=say(c)+(q&&q.key?'  ['+q.key+']':'')}
   $('skip').hidden=!q||!!tour.end;const g=$('ghost');g.className=q&&q.g?'on '+q.g:'';if(q){if(q.g==='R sm'){const e=G.th>0?1:-1;g.style.setProperty('--a',-16*e+'px');g.style.setProperty('--b',16*e+'px')}const n=tour.i+(tour.win||tour.end?1:0);if($('cpr')._n!==n){$('cpr')._n=n;$('cpr').innerHTML=LESSON.map((_,i)=>'<s class="'+(i<n?'d':i===n?'n':'')+'"></s>').join('')}}}
  $('kookTrash').classList.toggle('away',mode==='ride'||mode==='fall');$('steer').style.opacity=mode==='ride'?1:0};
 start();G.t=3;pick(size);{let v=null;try{v=localStorage.getItem('sats4trash-lang')}catch(e){}if(v!=='es'&&v!=='en')v=(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en';setLang(v)}let last=0,clock=0;
@@ -1379,7 +1470,7 @@ const tick=dt=>{clock+=dt;if(inp.free){inp.since+=dt;if(inp.since>CFG.swipeHold)
  else{W.xc+=W.vp*dt;hzDrift(dt);if(mode==='menu'&&G.why!=='')G.fallT+=dt;if(G.why!==''){G.y+=(-.12-G.y)*min(1,dt*1.6);G.th+=(.25*sin(clock*.9)-G.th)*min(1,dt*1.5);G.om=0;G.fz*=.95}if(mode==='fall'){G.fallT+=dt;if(G.fallT<1.5)G.x-=dt*1.2;if(G.fallT>(G.up?G.up.at+2.1:1.5))over()}}
  if(mode==='menu'&&!$('panel').hidden&&G.why===''){G.y=.6;G.th=0;G.x=1.9;G.n=G.from=7;G.st=1;G.clean=5}
  hud()};
-window.game={cast,tick,begin,step,flip,mkKook,hazards,fall,get goofy(){return goofy},set goofy(v){goofy=v},inp,get G(){return G},get W(){return W},get mode(){return mode},tourOn,get tour(){return tour},get clues(){return clues},set clues(v){clues=v},frame:(t,d)=>window.__frame(t,d),get clock(){return clock}};
+window.game={cast,tick,begin,step,flip,mkKook,hazards,fall,get goofy(){return goofy},set goofy(v){goofy=v},inp,get G(){return G},get W(){return W},get mode(){return mode},tourOn,get tour(){return tour},get goal(){return{done:done_,q:gq,g:goal}},set goals(v){done_=v;goalStart()},goalCard,get clues(){return clues},set clues(v){clues=v},frame:(t,d)=>window.__frame(t,d),get clock(){return clock}};
 // if the phone can't hold a smooth frame rate, draw at a slightly lower sharpness instead of stuttering
 let slow=0;window.SHARP=2;
 const loop=t=>{const raw=(t-last)/1000;if(last&&raw<.25){slow=max(0,slow+(raw>.0225?1:-.6));if(slow>50&&window.SHARP>1){window.SHARP-=.25;slow=0}}
