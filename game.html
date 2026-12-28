@@ -50,13 +50,14 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 .tiny dl,.tiny #msg{font-size:12.5px!important;line-height:1.25}.tiny #panel{grid-template-columns:minmax(0,1.15fr) minmax(0,1.6fr) minmax(0,1.15fr)}.tiny dd{margin-bottom:5px}
 #tip{background:#ffd27a;color:var(--ink);border-radius:14px;padding:9px 12px;margin:0;font-size:14px;line-height:1.3;text-shadow:none;text-align:left}#tip[hidden]{display:none}
 #note.good{background:#8ff0c4;color:var(--ink)}#note.care{background:#ffd27a;color:var(--ink)}#note.bad{background:var(--red);color:var(--cream)}
-#say{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:var(--cream);color:var(--ink);font-weight:700;font-size:17px;white-space:nowrap;padding:7px 14px;border-radius:16px;opacity:0;transition:opacity .2s}#say::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--cream);border-bottom:0}
+#say{position:absolute;z-index:2;left:0;top:0;transform:translate(-50%,-100%);background:var(--cream);color:var(--ink);font-weight:700;font-size:17px;white-space:nowrap;padding:7px 14px;border-radius:16px;opacity:0;transition:opacity .2s}#say::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--cream);border-bottom:0}
 #safe{position:fixed;visibility:hidden;pointer-events:none;width:0;height:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #hud{left:var(--sl,0px);right:var(--sr,0px);bottom:var(--sb,0px)}#panel{border:0 solid transparent;border-width:0 var(--sr,0px) var(--sb,0px) var(--sl,0px);background-origin:border-box;background-repeat:no-repeat}.snd{margin-right:var(--sr,0px)}#inf{margin-left:var(--sl,0px)}
 #ring{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid #fff4dc;opacity:0;transition:opacity .2s,border-color .1s}#ring.on{opacity:.75}#ring.can{opacity:1;border:5px solid #8ff0c4;box-shadow:0 0 0 6px #8ff0c455}
 
 /* site menu: same as the other pages, hidden while you ride */
 #kookTrash{position:fixed;left:0;right:0;top:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);z-index:5;background:#fff;color:#222;--font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;--brand-orange:#f7931a;transition:transform .25s;touch-action:manipulation}
+html[lang=es] #btns #sizes button{white-space:normal;width:min-content;line-height:1.1;font-size:15px}html[lang=es] .low #btns #sizes button{font-size:13px;padding:0 12px}
 #kookTrash.away{transform:translateY(-110%);visibility:hidden}
 .kook-header{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:820px;margin:0 auto;padding:9px 16px;border-bottom:1px solid #f0f0f0}
 .kook-nav{display:flex;align-items:center;gap:20px;white-space:nowrap;font:600 12px var(--font-sans);letter-spacing:.06em;text-transform:uppercase}
@@ -116,6 +117,7 @@ const ES={
  "Good try": "Buen intento",
  "You left it there": "La dejaste ahí",
  "Off my wave, kook!": "¡Fuera de mi ola, kook!",
+ "Did you see my barrel?": "¿Viste mi tubo?",
  "Respect": "Respeto",
  "No respect": "Sin respeto",
  "Floater over the barrel": "Floater sobre el tubo",
@@ -126,10 +128,10 @@ const ES={
  "Swipe left to walk to the nose, right to walk back. One swipe is one half step. Double tap to switch stance.": "Desliza a la izquierda para ir a la punta, a la derecha para volver. Cada gesto es medio paso. Doble toque para cambiar de pie.",
  "Swipe up or down to turn, again to turn harder. Turn back to level out. Swipe right to brake.": "Arriba o abajo para girar, repite para girar más. Gira de vuelta para enderezar. A la derecha, frenas.",
  "A steps to the nose, D steps back, G switches stance. Up and down arrows steer, right arrow brakes.": "A va a la punta, D vuelve, G cambia de pie. Las flechas arriba y abajo giran, la derecha frena.",
- "Waist": "Cintura",
- "Chest": "Pecho",
- "Head high": "Cabeza",
- "Overhead": "Cabeza pasada",
+ "Waist": "Ni medio metro",
+ "Chest": "Medio metrito",
+ "Head high": "Medio metro",
+ "Overhead": "Medio metro bueno",
  "Stay near the pocket, walk the board, hang ten.": "Quédate cerca del pocket, camina la tabla, haz un hang ten.",
  "Swipe left to walk to the nose, right to walk back. Double tap to switch stance.": "Desliza a la izquierda para caminar hacia la punta y a la derecha para volver. Doble toque para cambiar de pie.",
  "Paddle in": "A remar",
@@ -226,7 +228,9 @@ const CFG={
   armPace:[2.2,2.4],  // fastest the front and back hand may move, m/s, from film: arms flow, never punch
   claim:2,            // seconds in the barrel that earn a double shaka
   hazFirst:9,         // seconds before the first kook or pier can show up
-  hazLocal:.075,      // share of open sections where the local legend drops in
+  hazLocal:.17,       // share of the longer barrel sections where the local legend drops in
+  hazPair:.4,         // share of sitting and paddling kooks that are a couple
+  hazDolphin:.5,      // the jumping dolphin, against 1 for the shark
   hazTrash:.7,        // plastic in the sea, against 1 for the shark
   ptRespect:2000,ptNoRespect:1500,ptTrash:2500,ptLeft:1500, // leaving him the wave, getting past him, saving the plastic, ignoring it
   hazReef:.4,         // share of close-outs that break over a dry reef: float it or hit it
@@ -344,18 +348,23 @@ function jumper(h,dt){const p=surf(G.x,rideI()),w=h.ut||0;h.rx=G.x;
  if(w<DOL.cross){const k=h.ph?min(1,dt*5):1,ty=max(2.1,p[1]+1.05);h.cy+=(ty-h.cy)*k;h.cz+=(p[2]+.1-h.cz)*k} // it aims at your chest, but it can't get lower than this
  dolMove(h,dt);
  if(h.ph&&!h.done&&h.ut>=DOL.cross-.08){h.done=1;if(G.y>.38&&!G.fl){h.bit=1;G.knock=1;return fall('The dolphin knocked you off. Bottom turn and go under it.',0)}dodge('Under the dolphin',300)}}
-// ---- the local legend: drops in ahead, surfs in front of you and shouts. Kick out and you show respect; get past him and you don't ----
-const localMove=(h,dt)=>{h.t+=dt;const t=h.t,y0=h.y,o=h.th,ride=mode==='ride';
- h.rel=!ride?h.rel+2.4*dt:h.done?h.rel-(h.rel>-7?1.6:0)*dt:t<1.7?mix(13,6.6,ss(0,1.7,t)):t<6?6.6-.35*sin((t-1.7)*1.1):h.rel-2.2*dt;
- const w=2.35,calm=ss(5.4,6.6,t),top=mix(.52,.64,calm)+mix(.37,.07,calm)*sin((t-1.55)*w-PI/2);h.y=h.off?h.y+1.7*dt:t<1.55?mix(1,.15,ss(.15,1.55,t)):mix(.15,top,ss(1.55,1.9,t)); // down the face, then turn after turn
+// ---- the local legend: a bodyboarder. Drops in ahead of you at a barrel section, jumps up to drop knee, trims through it,
+// carves off the top when the barrel ends and comes back at you. Kick out and you show respect; get past him and you don't ----
+const keys_=(t,K)=>{if(t<=K[0][0])return K[0][1];for(let j=1;j<K.length;j++)if(t<K[j][0])return mix(K[j-1][1],K[j][1],ss(K[j-1][0],K[j][0],t));return K[K.length-1][1]},
+ CARVE={y:[[0,.46],[.65,.17],[1,.25],[1.7,.88],[2.05,.90],[2.8,.42],[3.4,.36],[4.3,.5]],th:[[0,0],[.3,-.6],[.7,.1],[1.1,.95],[1.55,.6],[2,-.7],[2.45,-1.7],[2.9,-.9],[3.5,.15],[4.2,0]],rel:[[0,0],[1.6,.5],[2.1,.3],[2.9,-1.5],[3.6,-1.6]]};
+const localMove=(h,dt)=>{h.t+=dt;const t=h.t,o=h.th,ride=mode==='ride';if(!h.tc&&t>4.3&&h.X>h.b-1)h.tc=.001;if(h.tc)h.tc+=dt;const c=h.tc;
+ const base=t<1.6?mix(12,4.6,ss(0,1.6,t)):4.6+.25*sin((t-1.6)*1.1);
+ if(!ride)h.rel+=2.4*dt;else if(h.done)h.rel-=(h.rel>-7?1.6:0)*dt;else if(c>3.6)h.rel-=2.2*dt;else h.rel=base+keys_(c,CARVE.rel);
  if(h.done&&h.passed&&h.rel<-1.4&&ride)h.off=1; // once behind, he goes out over the back
- const v=(h.y-y0)/max(dt,.001);h.th+=(Math.asin(cl(v/1.25,-.92,.92))-h.th)*min(1,dt*9);h.om=(h.th-o)/max(dt,.001);
- h.X=W.xc+h.rx+h.rel;if(h.y>3.1||h.rel>26)h.gone=1};
-const shout=h=>{h.sayT=2.9;window.__shout&&window.__shout()};
-function local(h,dt,Xs){if(!h.on){if(Xs<h.a+5)return;h.on=1;h.t=0}h.rx=G.x;localMove(h,dt);h.sayT=max(0,(h.sayT||0)-dt);
- if(h.t>1.9&&!h.s1){h.s1=1;shout(h)}if(h.t>6.3&&!h.s2&&!h.done){h.s2=1;shout(h)}
+ if(h.off){h.y+=1.7*dt;h.th+=(.9-h.th)*min(1,dt*5)}
+ else if(c){h.y=keys_(c,CARVE.y);h.th=keys_(c,CARVE.th)}
+ else{h.y=t<1.5?mix(1,.34,ss(.1,1.5,t)):mix(.34,.46+.05*sin(t*1.5),ss(1.5,2.4,t));h.th+=((t<1.4?-.55*ss(.05,.5,t)*(1-ss(.9,1.4,t)):.10*sin(t*1.5+1.4))-h.th)*min(1,dt*8)}
+ h.om=(h.th-o)/max(dt,.001);h.X=W.xc+h.rx+h.rel;if(h.y>3.1||h.rel>26)h.gone=1};
+const shout=h=>{h.sayT=2.9;window.__shout&&window.__shout(say(h.say),h.pitch)};
+function local(h,dt,Xs){if(!h.on){if(Xs<h.a-6)return;h.on=1;h.t=0}h.rx=G.x;localMove(h,dt);h.sayT=max(0,(h.sayT||0)-dt);
+ if(h.t>1.9&&!h.s1){h.s1=1;shout(h)}if(h.tc>3&&!h.s2&&!h.done){h.s2=1;shout(h)}
  if(h.done||h.t<1.2)return;
- if(G.y>.86&&G.th>.22&&inp.steer>.25&&h.rel>-.6){h.done=1;h.sayT=0;dodge('Respect',CFG.ptRespect);kick();G.why='You kicked out and left him the wave. Respect to the local.';return} // up and over the back
+ if(G.y>.86&&G.th>.22&&(inp.steer>.25||G.y>.95)&&h.rel>-.6){h.done=1;h.sayT=0;dodge('Respect',CFG.ptRespect);kick();G.why='You kicked out and left him the wave. Respect to the local.';return} // up and over the back
  if(abs(h.rel)<1.5&&!G.fl){const a=surf(G.x+h.rel,rideI()),b=surf(G.x+h.rel,faceI(h.y));if(hypot(...sub(a,b))<.60*min(1,W.H/1.6)){h.done=1;return fall('You ran into the local. Kick out next time and show some respect.',1)}}
  if(h.rel<-1.5){h.done=h.passed=1;lose('No respect',CFG.ptNoRespect);shout(h)}}
 // ---- plastic floating in the sea: get below it with a bottom turn and tap to grab it ----
@@ -367,8 +376,8 @@ function trash(h,d,ii,dt){h.i=mix(.9,3.3,ss(10,3.6,h.X-W.xc))+.06*sin(h.t*1.7);G
  if(!h.done&&d<-1.7){h.done=1;if(h.tried)dodge('Good try',100);else lose('You left it there',CFG.ptLeft)}}
 function hazards(dt,Xs,SP){
  G.hzT-=dt;
- if(G.hzT<0){const kinds=['sit','sit','sit','paddle','paddle','paddle','drop','drop','drop','pier','pier','pier','shark','dolphin',...(random()<CFG.hazTrash?['trash']:[])].filter(k=>k!==G.hzLast),k=G.hzP||any(kinds),X=Xs+(k==='pier'?40:k==='dolphin'?6:32),
-   clear=(a,b)=>!W.secs.some(c=>(c.k==='close'||c.k==='barrel')&&c.a<b&&c.b>a)&&!W.hz.some(h=>h.k==='local'?!h.gone&&X>h.a-16&&X<h.b+6:abs(h.X-X)<(k==='dolphin'?17:26));
+ if(G.hzT<0){const kinds=['sit','sit','sit','paddle','paddle','paddle','drop','drop','drop','pier','pier','pier','shark',...(random()<CFG.hazDolphin?['dolphin']:[]),...(random()<CFG.hazTrash?['trash']:[])].filter(k=>k!==G.hzLast),k=G.hzP||any(kinds),X=Xs+(k==='pier'?40:k==='dolphin'?6:32),
+   clear=(a,b)=>!W.secs.some(c=>(c.k==='close'||c.k==='barrel')&&c.a<b&&c.b>a)&&!W.hz.some(h=>h.k==='local'?!h.gone&&X>h.a-16&&X<h.b+30:abs(h.X-X)<(k==='dolphin'?17:26));
   if(!clear(k==='dolphin'?Xs-1:X-5,X+(k==='pier'?21:k==='dolphin'?14:9))){G.hzT=.4;G.hzP=G.hzPn-->0?k:0;if(!G.hzP)G.hzPn=30} // whatever was drawn waits for a clear stretch, so the odds stay as set
   else{G.hzLast=k;G.hzP=0;G.hzPn=24;G.hzT=CFG.hazGap[0]+random()*(CFG.hazGap[1]-CFG.hazGap[0]);
    if(k==='pier'){// a slalom: the first pillar stands on the ocean side (go under it off the bottom), the second on the beach side
@@ -377,9 +386,9 @@ function hazards(dt,Xs,SP){
    else if(k==='shark')W.hz.push({k,X,to:4,i:1.5,t:0,u:0,open:0,vs:G.S*SP,s:random()*9});
    else if(k==='trash')W.hz.push({k,X,to:3.3,i:1,t:0,kind:any(['bottle','bag','bag','jug','flop']),s:random()*9,done:0,tried:0,can:0});
    else if(k==='dolphin')W.hz.push({k,X:Xs-8,to:4,i:4,t:0,ph:0,sw:0,ut:0,dive:0,rx:G.x,cy:2.1,cz:1});
-   else{const h=mkKook(k,X);h.to=random()<.5?2.2+random()*.5:5+random()*.5;h.rate=k==='paddle'?.75:.5;if(k==='drop')h.i=6.35;else h.i=h.to-h.rate*32/(G.S*SP);W.hz.push(h)}}}
+   else{const h=mkKook(k,X),two=(k==='sit'||k==='paddle')&&random()<CFG.hazPair;h.to=random()<.5?2.2+random()*.5:5+random()*.5;h.rate=k==='paddle'?.75:.5;if(k==='drop')h.i=6.35;else h.i=h.to-h.rate*32/(G.S*SP);W.hz.push(h);if(two){if(random()<.8){h.to=5+random()*.4;h.i=h.to-h.rate*32/(G.S*SP)}const o={...mkKook(k,X+1.45),to:h.to,i:h.i,rate:h.rate,done:1,mate:-1},g=random()<.5;h.mate=1;h.hat=o.hat=false;(g?h:o).gal=1;(g?h:o).rash=RASH[0];(g?o:h).rash=RASH[1];const q=random()<.5?h:o;q.say='Did you see my barrel?';q.pitch=q.gal?1.45:.85;W.hz.push(o)}}}}
  const ii=rideI();
- for(const h of W.hz){h.t+=dt;const d=h.X-Xs,x=h.X-W.xc,eta=max(0,d)/(max(3,G.S)*SP);
+ for(const h of W.hz){if(h.k!=='local')h.t+=dt;const d=h.X-Xs,x=h.X-W.xc,eta=max(0,d)/(max(3,G.S)*SP);
   if(h.k==='pier'){h.cols.forEach((o,c)=>{const q=d+o;h.zt[c]=pierZ(h.X+o-W.xc,h.lo[c]);h.z[c]=h.zt[c]+.3*(max(0,q-1.6)-max(0,-q-1.6)); // the wave carries him towards the beach, but while he passes the line stays put
    
     const dx=d+o;if(!G.fl&&abs(dx)<1.45){const rz=surf(G.x+dx,ii)[2];for(let m=-2;m<3;m++)if(abs(pillarZ(h,c,m)-rz)<.42)return fall('You hit the pier. Go high or low between the pillars.',1)}});
@@ -393,6 +402,7 @@ function hazards(dt,Xs,SP){
    continue}
   if(h.k==='dolphin'){jumper(h,dt);if(mode!=='ride')return;continue}
   if(h.k==='shark'){sea(h,dt,d,ii);if(mode!=='ride')return;continue}
+  if(h.say&&!h.said&&d<9.5&&d>2){h.said=1;shout(h)}h.sayT=max(0,(h.sayT||0)-dt);
   if(h.tm||h.k==='falls')continue;
   if(h.k==='drop'){if(d<11&&!h.go)h.go=.001;if(h.go){h.go+=dt;h.i=h.go<1.5?mix(6.35,2.5,ss(0,1.5,h.go)):h.i+(2.35-h.i)*dt;h.X+=(h.go<.7?1.2:d<-3?.5:3.1)*SP*dt}else h.i=6.35+.1*sin(h.t*3)}
   else{const want=h.to-h.rate*eta;h.i+=(h.rate+(d>1?(want-h.i)*.8:0))*dt;if(h.k==='paddle')h.X+=.45*dt}
@@ -402,7 +412,7 @@ function hazards(dt,Xs,SP){
  if(G.tk){const o=G.tk.t;G.tk.t+=dt;if(o<1.5&&G.tk.t>=1.5){dodge('Trash rescued',CFG.ptTrash);snd('yew')}if(G.tk.t>2.2)G.tk=0}
  hzDrift(dt)}
 // runs during a wipeout too
-function hzDrift(dt){for(const h of W.hz){if(h.k==='pier'||h.k==='reef')continue;if(h.k==='trash'){if(mode!=='ride')h.t+=dt;continue}if(h.k==='local'){if(mode!=='ride'&&h.on){localMove(h,dt);h.sayT=max(0,(h.sayT||0)-dt)}continue}if(h.k==='dolphin'){if(mode!=='ride'){h.t+=dt;dolMove(h,dt)}continue}const x=h.X-W.xc;
+function hzDrift(dt){for(const h of W.hz){if(h.k==='pier'||h.k==='reef')continue;if(h.k==='trash'){if(mode!=='ride')h.t+=dt;continue}if(h.k==='local'){if(mode!=='ride'&&h.on){localMove(h,dt);h.sayT=max(0,(h.sayT||0)-dt)}continue}if(h.k==='dolphin'){if(mode!=='ride'){h.t+=dt;dolMove(h,dt)}continue}const x=h.X-W.xc;if(mode!=='ride')h.sayT=0;
   if(h.k==='shark'){if(h.bit||h.done||mode!=='ride'){h.dive=(h.dive||0)+dt;h.open+=(0-h.open)*min(1,dt*3);if(mode!=='ride'){h.t+=dt;h.X-=1.8*dt}}continue}
   if(h.tm){h.tm+=dt;h.X+=W.vp*(.22+.16*sin(h.tm*1.7+h.s))*dt} // tumbling, pushed along a little and left behind
   else if(x<(h.k==='falls'?-1.5:.75)){h.tm=.001;h.p0=h.k==='falls'?fallsAt(h.X).p:kookAt(h.X,max(1.5,h.i));splash(h.p0,h.k==='falls'?46:30);if(x>-9)snd('splash',.5)}}
@@ -413,7 +423,7 @@ const spin=(v,k,a)=>{const c=cos(a),q=sin(a),d=dot(v,k)*(1-c),x=cross(k,v);retur
 const lay=()=>{const S=W.secs,put=(k,v,len)=>{const P=SEC[k].map((x,n)=>v&&v[COL[n]]!==undefined?v[COL[n]]:x),a=S[S.length-1].b;S.push({k,P,v,a,b:a+len,q:0})};
  while(S[S.length-1].b<W.xc+110){const l=S[S.length-1],n=NEXT[l.k];let k=n[floor(random()*n.length)];if(k==='barrel'&&!CFG.sizes[size][2])k=l.k==='steep'?'normal':'steep';
   let v=null;if(KIND[k]){const o=KIND[k].filter(q=>q.n!==lastKind&&!(q.n==='long'&&G.t<25));v=o[floor(random()*o.length)];lastKind=v.n} // never the same one twice running
-  const [a,b]=v?v.len:SEC[k].slice(9),len=()=>a+random()*(b-a);{const L_=k==='normal'&&W.hz&&G.t>14&&random()<CFG.hazLocal&&!W.hz.some(h=>h.k==='local');put(k,v,L_?66:len());if(L_){const c=S[S.length-1];W.hz.push({k:'local',X:c.a+30,a:c.a,b:c.b,on:0,t:0,rel:14,rx:3,y:1,th:0,om:0,ph:random()*6,done:0,said:0})}}if(k==='barrel'&&W.hz&&G.t>12&&random()<CFG.hazBarrel&&!W.hz.some(h=>h.k==='falls')){const c=S[S.length-1];W.hz.push(mkKook('falls',c.a+(c.b-c.a)*(.45+random()*.25)))}
+  const [a,b]=v?v.len:SEC[k].slice(9),len=()=>a+random()*(b-a);put(k,v,len());let L_=0;if(k==='barrel'&&v.len[0]>20&&W.hz&&G.t>14&&random()<CFG.hazLocal&&!W.hz.some(h=>h.k==='local')){const c=S[S.length-1];L_=1;W.hz.push({k:'local',X:c.a+8,a:c.a,b:c.b,on:0,t:0,tc:0,rel:14,rx:3,y:1,th:0,om:0,done:0,say:'Off my wave, kook!',pitch:.4})}if(k==='barrel'&&!L_&&W.hz&&G.t>12&&random()<CFG.hazBarrel&&!W.hz.some(h=>h.k==='falls')){const c=S[S.length-1];W.hz.push(mkKook('falls',c.a+(c.b-c.a)*(.45+random()*.25)))}
   if(k==='close'&&W.hz&&G.t>4&&random()<CFG.hazReef&&!W.hz.some(h=>h.k==='reef')){const c=S[S.length-1];W.hz.push({k:'reef',X:(c.a+c.b)/2,i:2.6,to:2.6,t:0,near:9,done:0,s:random()*9})}
   if(v&&v.gap){put('steep',{wall:.6,hgt:v.hgt},v.gap[0]+random()*(v.gap[1]-v.gap[0]));put(k,v,len())}}
  while(S[0].b<W.xc-70&&S.length>2)S.shift()};
@@ -519,7 +529,7 @@ function sim(dt){
  if(co&&!G.fl){const cq=shutQ(co,Xs);if(G.pop>0&&G.y>.58&&cq<.95){G.fl=1;G.fi=6.7;G.flT=0;G.th=cl(G.th,-.6,.6)}
   else if(cq>.72||Xs>co.b-1)return W.hz.some(h=>h.k==='reef'&&abs(h.X-Xs)<3.2)?fall('You hit the reef.',1):fall('The section closed out on you.')}
  // the same move at a barrel section takes him over the throwing lip; turning down, or time, drops him back in
- if(!co&&!G.fl&&!G.inB&&n===0&&G.st>.6&&inp.steer>.3&&G.th>.2&&G.y>.84&&G.x<3.4){const q=W.secs.find(c=>c.k==='barrel'&&Xs>c.a-.5&&Xs<c.b-6);if(q){G.fl=1;G.flB=q;G.flT=G.flE=0;G.th=cl(G.th,-.6,.6)}}
+ if(!co&&!G.fl&&!G.inB&&n===0&&G.st>.6&&inp.steer>.3&&G.th>.2&&G.y>.84&&G.x<3.4&&!W.hz.some(h=>h.k==='local'&&h.on&&!h.done)){const q=W.secs.find(c=>c.k==='barrel'&&Xs>c.a-.5&&Xs<c.b-6);if(q){G.fl=1;G.flB=q;G.flT=G.flE=0;G.th=cl(G.th,-.6,.6)}}
  if(G.fl&&G.flB){G.flT+=dt;G.y+=(.96-G.y)*dt*5;G.x+=((W.vp-G.S)*SP+(G.flE?(1.9-G.x)*4.5:G.flT<.3?0:(-.65-G.x)*1.7))*dt;if(random()<.5)window.__fling&&window.__fling(add(surf(G.x-1.2+random()*.8,rideI()),[0,.05,.1]),[(random()-.5)*.8,.6+random()*1.2,.4+random()],.3+random()*.3);
   if(!G.flE&&(inp.steer<-.3&&G.flT>.4||G.flT>CFG.barFloat||G.S<2.9||Xs>G.flB.b-3))G.flE=.001; // time to come down: he slides ahead of the lip, then drops with it
   if(G.flE&&((G.flE+=dt)>1||G.x>1)){G.fl=0;G.flB=0;G.flx=.9;G.y=.9;G.th=-.6;G.S=max(5.2,G.S+1.4);G.score+=400;G.trP+=400;G.trT=1.8;snd('splash',.25)}}
@@ -625,7 +635,7 @@ const waterT=(()=>{const N=256,H=new Float32Array(N*N),F=new Float32Array(N*N),r
  const T=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,T);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,D);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  const x=gl.getExtension('EXT_texture_filter_anisotropic');if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,2);return T})();
 const pD=prog(`in vec3 a;in vec3 n;uniform mat4 m;uniform vec3 o,f,u,r;out vec3 N,L;void main(){L=a;N=f*n.x+u*n.y+r*n.z;gl_Position=m*vec4(o+f*a.x+u*a.y+r*a.z,1.);}`,
-`in vec3 N,L;out vec4 o;uniform sampler2D art;uniform vec4 tint;void main(){vec3 n=normalize(N);vec3 c=texture(art,vec2(.5-L.x/3.2,.5-L.z/.58)).rgb;if(tint.a>.5)c=abs(L.z)<.02?vec3(1.):tint.rgb;if(L.y<-.012+.10*pow(max(L.x/1.6,0.),3.)+.05*pow(max(-L.x/1.6,0.),3.)){c=vec3(.30,.60,.82);float z=abs(L.z);c=mix(c,vec3(.97,.96,.92),max(smoothstep(.006,.002,abs(z-.085)),smoothstep(1.17,1.20,L.x)));c=mix(c,vec3(.10,.30,.60),smoothstep(.030,.026,z)*step(L.x,1.17));if(L.x<-.95&&L.y<-.03)c=vec3(.07,.21,.42);}
+`in vec3 N,L;out vec4 o;uniform sampler2D art;uniform vec4 tint;void main(){vec3 n=normalize(N);vec3 c=texture(art,vec2(.5-L.x/3.2,.5-L.z/.58)).rgb;if(tint.a>.5)c=abs(L.z)<.02?vec3(1.):tint.rgb;if(L.y<-.012+.10*pow(max(L.x/1.6,0.),3.)+.05*pow(max(-L.x/1.6,0.),3.)){c=vec3(.30,.60,.82);float z=abs(L.z);c=mix(c,vec3(.97,.96,.92),max(smoothstep(.006,.002,abs(z-.085)),smoothstep(1.17,1.20,L.x)));c=mix(c,vec3(.10,.30,.60),smoothstep(.030,.026,z)*step(L.x,1.17));if(L.x<-.95&&L.y<-.03)c=vec3(.07,.21,.42);}if(tint.a>1.5)c=tint.rgb;
 float l=dot(n,normalize(vec3(-.35,.75,.35)))*.5+.5;o=vec4(c*mix(.68,1.05,smoothstep(.35,.7,l)),1.);}`);
 const artT=gl.createTexture(),paint=()=>{const k=document.createElement('canvas'),g=k.getContext('2d');k.width=1024;k.height=256;
  g.fillStyle='#fbfaf4';g.fillRect(0,0,1024,256);
@@ -695,6 +705,16 @@ const bv=[],bi=[];{const U=30,V=14;for(let a=0;a<=U;a++){const s=sin((a/U-.5)*PI
  const c=bv.length/6;bv.push(-HB,.05,0,-1,0,0);for(let b=0;b<V;b++)bi.push(c,b,b+1);
  for(const[x,z,l,h]of[[-1.44,0,.24,.23],[-1.14,.17,.13,.11],[-1.14,-.17,.13,.11]])for(const e of[-1,1]){const o=bv.length/6,y=.012;[[x+l,y],[x+l*.55,y-h*.62],[x-l*.02,y-h],[x+l*.12,y-h*.45],[x,y]].forEach(([a,b])=>bv.push(a,b,z+e*.006,0,.3,e));bi.push(o,o+1,o+3,o+1,o+2,o+3,o,o+3,o+4)}}
 const vD=vao(()=>{buf(new Float32Array(bv));att(pD,'a',3,6,0);att(pD,'n',3,6,3);buf(new Uint16Array(bi),gl.STATIC_DRAW,gl.ELEMENT_ARRAY_BUFFER)});
+// bodyboard: 1.1 m, square nose, widest a bit forward of the middle, crescent tail
+const kv=[],ki=[];{const U=16,V=12;for(let a=0;a<=U;a++){const q=a/U,x=mix(-.55,.55,q),w=q<.62?mix(.215,.285,sin(q/.62*PI/2)):mix(.285,.155,((q-.62)/.38)**1.7),th=.028*(a===0||a===U?.75:1),rk=.055*max(0,(q-.6)/.4)**2;
+ for(let b=0;b<=V;b++){const g=b/V*2*PI,c=cos(g),y=sin(g),z=Math.sign(c)*abs(c)**.6*w;kv.push(x+(a===0?.055*(1-(z/w)**2):0),rk+Math.sign(y)*abs(y)**.6*th,z,0,y,c*.6)}}
+ for(let a=0;a<U;a++)for(let b=0;b<V;b++){const k=a*(V+1)+b;ki.push(k,k+V+1,k+1,k+1,k+V+1,k+V+2)}
+ for(const[e,x,y,n]of[[0,-.495,0,-1],[U,.55,.055,1]]){const c=kv.length/6;kv.push(x,y,0,n,.2,0);for(let b=0;b<V;b++)ki.push(c,e*(V+1)+b,e*(V+1)+b+1)}}
+const vK=vao(()=>{buf(new Float32Array(kv));att(pD,'a',3,6,0);att(pD,'n',3,6,3);buf(new Uint16Array(ki),gl.STATIC_DRAW,gl.ELEMENT_ARRAY_BUFFER)});
+// swim fin blade: widens from the toes, longer on one side, thick rails
+const nv=[],ni=[];{const E=[[.06,-.046,.046],[.14,-.056,.058],[.24,-.076,.082],[.31,-.088,.098],[.37,.02,.104]];for(const y of[1,-1])for(const[x,a,b]of E)for(const z of[a,a+.012,b-.012,b])nv.push(x,y*((z===a||z===b)?.013:.006)*(1.25-x*2),z,0,y,0);
+ for(const o of[0,20])for(let a=0;a<4;a++)for(let b=0;b<3;b++){const k=o+a*4+b;ni.push(k,k+4,k+1,k+1,k+4,k+5)}for(let a=0;a<4;a++)for(const b of[0,3]){const k=a*4+b;ni.push(k,k+4,k+20,k+20,k+4,k+24)}for(let b=0;b<3;b++){const k=16+b;ni.push(k,k+1,k+20,k+20,k+1,k+21)}}
+const vN=vao(()=>{buf(new Float32Array(nv));att(pD,'a',3,6,0);att(pD,'n',3,6,3);buf(new Uint16Array(ni),gl.STATIC_DRAW,gl.ELEMENT_ARRAY_BUFFER)});
 const MP=900,pd=new Float32Array(MP*5),parts=[];let ppb,tb;const td=new Float32Array(62*2*6),MS=700,sd=new Float32Array(MS*8),strk=[];let sb;
 const fling=(p,v,l)=>{if(strk.length<MS)strk.push({p,v,l,m:l})};
 const vP=vao(()=>{ppb=buf(pd,gl.DYNAMIC_DRAW);att(pP,'a',4,5,0);att(pP,'z',1,5,4)}),vT=vao(()=>{tb=buf(td,gl.DYNAMIC_DRAW);att(pT,'a',4,6,0);att(pT,'uv',2,6,4)}),vS=vao(()=>{sb=buf(sd,gl.DYNAMIC_DRAW);att(pS,'a',4,4,0)});
@@ -735,11 +755,10 @@ const tatT=(()=>{const k=document.createElement('canvas'),g=k.getContext('2d');k
   for(const a of[-2.95,-2.35,-1.75,-1.15,-.55,.1,3.4]){const L=46*z,ex=tx+cos(a)*L,ey=ty+sin(a)*L*.62+16*z;g.lineWidth=9*z;g.beginPath();g.moveTo(tx,ty);g.quadraticCurveTo(tx+cos(a)*L*.6,ty+sin(a)*L*.95-6*z,ex,ey);g.stroke()}};
  palm(66,206,84,74,1.05);palm(196,206,166,50,1.15);
  const T=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,T);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);return T})();
-const LOCAL={size:.96,skin:[.60,.35,.21],lip:[.50,.26,.20],nail:[.72,.50,.38],iris:[.22,.34,.44],brow:[.50,.48,.45],cap:[.235,.150,.095],suit:[.60,.35,.21],trim:[.60,.35,.21],shorts:[.90,.44,.16],grey:[.80,.79,.76],root:[.50,.49,.48],hair:[[.25,.16,.10],[.21,.135,.085],[.28,.18,.11]]};
+const LOCAL={size:.94,skin:[.66,.39,.24],lip:[.52,.28,.21],iris:[.30,.46,.56],brow:[.74,.72,.68],shorts:[.86,.24,.17],band:[.97,.93,.84],hair:[[.96,.95,.92],[.88,.87,.84],[1,.99,.96]],root:[.80,.79,.76],fin:[1,.76,.10],pocket:[.10,.27,.66]};
 const RID={ // hair: brown at the root, bleached by sun and salt towards the tips
  dolphin:{size:.95,skin:[.80,.52,.35],lip:[.66,.33,.27],nail:[.90,.68,.56],iris:[.34,.18,.08],brow:[.30,.19,.11],cap:[.315,.200,.120],suit:[.085,.09,.11],trim:[.24,.26,.30],root:[.33,.21,.125],hair:[[.86,.65,.35],[.76,.54,.28],[.92,.74,.44]]},
  gull:{size:.87,skin:[.84,.56,.39],lip:[.78,.34,.34],nail:[.62,.36,.80],iris:[.14,.52,.26],brow:[.36,.23,.13],cap:[.34,.215,.125],suit:[.43,.20,.64],trim:[.80,.60,.95],root:[.36,.225,.13],hair:[[.90,.70,.39],[.80,.58,.30],[.95,.79,.49]]}};
-RID.local=LOCAL;
 // hair: strands that hang, blow back with the speed and lag behind the head
 const strand=(a,d,len,segs,r0,r1,col,wind,curl,ph,keep,root)=>{let p=a,v=d,prev=a;const L=len/segs,at=x=>mx(root,col,ss(.025,.23,x));for(let j=0;j<segs;j++){const k=(j+1)/segs;v=nrm(add(add(v,[0,-1,0],.34),wind,.30));p=add(p,v,L);if(keep)p=keep(p);
   let q=p;if(curl){const e1=nrm(cross(v,[.3,.2,1])),e2=cross(v,e1),A=ph+j*2.2;q=add(add(p,e1,curl*cos(A)*(.5+k)),e2,curl*sin(A)*(.5+k))}
@@ -755,26 +774,26 @@ function trashDraw(k,p,d,u,s,t){const w=nrm(cross(d,u)),H=(a,b=0,c=0)=>add(add(a
  else{const f=.018*sin(t*3);l(H(-.08,-.01),H(.06,.01),.070,.058,PLAS.bag);l(H(-.03,.03,.05),H(.07,.02+f,.04),.048,.040,PLAS.bag);l(H(-.05,.02,-.05),H(.05,-.01,-.055),.050,.036,PLAS.bag);l(H(-.10,.03),H(-.13,.05+f),.038,.020,PLAS.bag);
   for(const z of[-.04,.04]){l(H(.09,.02,z),H(.16,.06+f,z*1.1),.014,.009,PLAS.bag);l(H(.16,.06+f,z*1.1),H(.19,.02+f,z*.4),.009,.009,PLAS.bag);l(H(.19,.02+f,z*.4),H(.10,-.01,z*.3),.009,.013,PLAS.bag)}}}
 function body(t,dt){
- const loc=who==='local',legs_=[];
+ const legs_=[];
  const rd=RID[who],gal=who==='gull',SK=rd.skin,HR=rd.brow,LIP=rd.lip,NAIL=rd.nail,SU=rd.suit;
  const ii=rideI(),P=surf(G.x,ii),i0=surf(G.x,ii-.35),i1=surf(G.x,ii+.35),mpi=max(.2,hypot(...sub(i1,i0))/.7),tx=nrm(sub(surf(G.x+1,ii),surf(G.x-1,ii))),ty=nrm(sub(i1,i0)),vis=G.th-(.1+.24*pose.pelv)*cos(G.th)*(1-G.fz),
   hl=mix(1.5,1.05,abs(sin(vis))),nosP0=surf(G.x+hl*cos(vis),cl(ii+hl*sin(vis)/mpi,.6,G.lost?13.4:7.4)),talP0=surf(G.x-hl*cos(vis),cl(ii-hl*sin(vis)/mpi,.6,G.lost?13.4:7.4));
  const onT=(p,d)=>G.fz>.02?mx(p,surf(G.x+d,topI(G.x+d)),G.fz):p,nosP=onT(nosP0,1.35),talP=onT(talP0,-1.35);
  const U=nrm(cross(tx,ty)),dead0=mode!=='ride'&&!G.lost;
  const e=ss(0,1,G.st),n=G.n,roll=pose.roll+=(cl(G.om*.3,-.55,.6)*ss(3,4.6,G.S)-pose.roll)*min(1,dt*8);let f=nrm(sub(nosP,talP));
- const pit=-min(1,G.p)*.2+(n===0?mix(.11,.03,ss(3.4,4.8,G.S))*e:0)+sin(t*2.1)*.008+(SHOW||loc?0:(n<4?.17:-.10)*ss(.12,1,G.sk));f=nrm(add(f,U,pit));let u=nrm(sub(U,mul(f,dot(U,f))));
+ const pit=-min(1,G.p)*.2+(n===0?mix(.11,.03,ss(3.4,4.8,G.S))*e:0)+sin(t*2.1)*.008+(SHOW?0:(n<4?.17:-.10)*ss(.12,1,G.sk));f=nrm(add(f,U,pit));let u=nrm(sub(U,mul(f,dot(U,f))));
  u=nrm(add(u,[0,1,0],.6));u=nrm(sub(u,mul(f,dot(u,f))));pose.bite+=((dead0?0:max(G.inB?1:0,.75*G.arm)*(goofy?.62:.34))-pose.bite)*min(1,dt*5);u=nrm(add(u,cross(u,f),Math.tan(roll+pose.bite)));if(pose.pf&&!SHOW&&(G.flx>0||G.fl&&G.flT<.45)){const k=1-exp(-dt*(G.fl?11:mix(15,4.2,ss(0,.55,G.flx))));f=nrm(mx(pose.pf,f,k));u=nrm(mx(pose.pu,u,k));u=nrm(sub(u,mul(f,dot(u,f))))}pose.pf=f;pose.pu=u;if(SHOW){f=[1,0,0];u=[0,1,0]}const r=cross(u,f);
- let O=add(P,U,.08+.8*max(0,dot(sub(mx(talP,nosP,.5),P),U)));const dead=!G.lost&&(mode==='fall'||(mode==='menu'&&G.why!=='')),ft=G.fallT,sk_=SHOW||loc?0:ss(.12,1,G.sk);if(G.lost&&G.x<-15&&!SHOW)return P;O=add(O,U,-.20*sk_);
+ let O=add(P,U,.08+.8*max(0,dot(sub(mx(talP,nosP,.5),P),U)));const dead=!G.lost&&(mode==='fall'||(mode==='menu'&&G.why!=='')),ft=G.fallT,sk_=SHOW?0:ss(.12,1,G.sk);if(G.lost&&G.x<-15&&!SHOW)return P;O=add(O,U,-.20*sk_);
  if(dead){O=add(O,U,.35*ss(0,.4,ft)*(1-ss(.7,1.4,ft)));if(G.kick)O=add(O,[0,-.2,-ft])}
  if(SHOW)O=[0,0,0];const sd_=gal?1:-1; // portrait: which side the board stands on
- gl.useProgram(pD.p);gl.bindTexture(gl.TEXTURE_2D,artT);loc?gl.uniform4f(pD.u.tint,.96,.80,.42,1):gl.uniform4f(pD.u.tint,0,0,0,0);gl.uniformMatrix4fv(pD.u.m,false,M);let Bo=O,Bf=f,Bu=u,Br=r;
+ gl.useProgram(pD.p);gl.bindTexture(gl.TEXTURE_2D,artT);gl.uniform4f(pD.u.tint,0,0,0,0);gl.uniformMatrix4fv(pD.u.m,false,M);let Bo=O,Bf=f,Bu=u,Br=r;
  if(dead){if(!G.bd)G.bd={x:G.x,o:O,t:0,s:random()*6};const b=G.bd;b.t+=dt;b.x-=(4.3*ss(0,.9,b.t)+.5*sin(b.t*2.1))*dt;
   const hit=ss(1.4,-.8,b.x),W1=washAt(b.x,b.t*1.15,b.s),fl=surf(b.x,mix(rideI(),3,ss(0,1,b.t))),q=mx(add(fl,[0,.10,.06]),W1,hit);
   Bo=mx(O,[q[0],q[1]+.55*hit*max(0,sin(b.t*4.1+b.s)),q[2]+.25*hit],ss(0,.45,b.t));if(G.kick)Bo=add(Bo,[0,.1,-1.6*ss(0,1,b.t)]);
   const yaw=1.1*sin(b.t*1.5)*ss(.1,.8,b.t)+hit*(1.6*sin(b.t*2.2+b.s)),rl=hit*(2.6*sin(b.t*1.9+1)+.8*sin(b.t*5.3))+.35*sin(b.t*4)*ss(0,.5,b.t),pt_=hit*.85*sin(b.t*3.1+b.s)+.25*sin(b.t*3)*ss(0,.4,b.t);
   Bf=spin(f,[0,1,0],yaw);Bu=spin(u,[0,1,0],yaw);let R_=nrm(cross(Bu,Bf));Bf=spin(Bf,R_,pt_);Bu=spin(Bu,R_,pt_);Bu=nrm(spin(Bu,nrm(Bf),rl));Br=nrm(cross(Bu,Bf));
   if(b.x>-9&&random()<.35+.6*hit)emit(add(Bo,Bf,random()*2.4-1.2),[(random()-.5)*2,.8+random()*2.2,random()*1.4],.4+random()*.5)}else G.bd=0;
- if(SHOW){Bo=[.30*sd_,1.58,-.26];Bf=nrm([.05*sd_,1,-.05]);Bu=nrm([-.12*sd_,.05,1]);Br=nrm(cross(Bu,Bf));Bu=cross(Bf,Br)}else if(!loc){board.o=Bo;board.f=Bf}gl.uniform3fv(pD.u.o,Bo);gl.uniform3fv(pD.u.f,Bf);gl.uniform3fv(pD.u.u,Bu);gl.uniform3fv(pD.u.r,Br);
+ if(SHOW){Bo=[.30*sd_,1.58,-.26];Bf=nrm([.05*sd_,1,-.05]);Bu=nrm([-.12*sd_,.05,1]);Br=nrm(cross(Bu,Bf));Bu=cross(Bf,Br)}else{board.o=Bo;board.f=Bf}gl.uniform3fv(pD.u.o,Bo);gl.uniform3fv(pD.u.f,Bf);gl.uniform3fv(pD.u.u,Bu);gl.uniform3fv(pD.u.r,Br);
  if(!G.bd||G.bd.x>-15){gl.bindVertexArray(vD);gl.drawElements(gl.TRIANGLES,bi.length,gl.UNSIGNED_SHORT,0)}
  // afloat again: FL is the water around him
  let FL=0;const fq=G.up;if(dead&&fq&&ft>fq.at){fq.t+=dt;const T=fq.t;fq.x-=(fq.k==='foam'?.35+.55*T:.5+.75*T)*dt;const W1=fq.k==='foam'?add(surf(fq.x,1.7+.45*sin(T*1.6+fq.s)),[0,.03+.05*sin(T*2.7),0]):add(surf(fq.x,mix(10.2,13.4,min(1,T/4.4)**1.6)),[0,.04,-.42]);
@@ -782,13 +801,13 @@ function body(t,dt){
    if(T-dt<=0){splash(add(W1,[0,.1,.2]),26);snd('splash',.4)}else if(T<.5&&random()<.7)splash(add(W1,[0,.1,.2]),2);if(random()<.25)emit(add(W1,[random()*.6-.3,.05,.25]),[(random()-.5),.5+random()*.6,.4],.35)}}
  if(dead&&ft>1.45&&!FL)return P;if(FL){pose.back=pose.up=pose.dp=0;G.arm=0}
  // pose targets
- const w_=G.sw,q1=swp(0),q2=swp(1),q3=swp(2);if(w_)pose.g=w_.g*(1-.55*q1-.75*q2-.7*q3);else{const g0=goofy?-1:1;pose.g+=cl(g0-pose.g,-dt*4.2,dt*4.2)}const g=sin(pose.g*PI/2),bk_=(1-g)/2,tube=bk_*max(G.inB?1:0,G.arm)*(G.tk&&!loc?1-ss(0,.3,G.tk.t)*(1-ss(1.8,2.2,G.tk.t)):1); // g: 1 frontside, -1 backside
+ const w_=G.sw,q1=swp(0),q2=swp(1),q3=swp(2);if(w_)pose.g=w_.g*(1-.55*q1-.75*q2-.7*q3);else{const g0=goofy?-1:1;pose.g+=cl(g0-pose.g,-dt*4.2,dt*4.2)}const g=sin(pose.g*PI/2),bk_=(1-g)/2,tube=bk_*max(G.inB?1:0,G.arm)*(G.tk?1-ss(0,.3,G.tk.t)*(1-ss(1.8,2.2,G.tk.t)):1); // g: 1 frontside, -1 backside
  const nose=n>=6&&G.st===1&&!w_,ez=(k,v,s)=>pose[k]+=(v-pose[k])*min(1,dt*s);
  const styl=nose&&G.clean>1.6;if(!styl)trimS.ns='';else if(!trimS.ns||trimS.nn!==n){trimS.ns=['back','up','dp'][floor(random()*3)];trimS.nn=n} // hands crossed behind the back, both over the head, or just hanging
  for(const k of['back','up','dp'])ez(k,styl&&trimS.ns===k?1:0,G.clean>0?2.2:5);ez('sk',w_?0:1,9);ez('sh',!dead&&G.claim>.02&&G.claim<1.98?1:0,G.claim>.1?6:3.2);ez('pelv',n>=6&&!w_&&G.p<.6&&(G.clean>1.3||G.from>=6&&pose.pelv>.4)?1:0,n>=6?2:5);ez('walk',w_||G.st<1||(n%2&&n<7)||G.w>.3||G.sk>.3?1:0,6);ez('yaw',n===7?.86:n===6?.8:n%2?.74:.64,5);
  ez('turn',dead?0:cl(G.om/1.5,-1,1)*ss(3,4.4,G.S)*(n<5?1:.3),7);ez('flair',n>=4?1:0,3);
  // angulation: the legs lean into the turn, the torso stays over the board, the shoulders lead
- const tk=!dead&&!SHOW&&!loc&&G.tk||0,kt=tk?tk.t:0,kR=tk?ss(0,.36,kt)*(1-ss(.48,.85,kt)):0,kN=tk?ss(.5,.95,kt)*(1-ss(1.65,2.1,kt)):0;let tkH=0;
+ const tk=!dead&&!SHOW&&G.tk||0,kt=tk?tk.t:0,kR=tk?ss(0,.36,kt)*(1-ss(.48,.85,kt)):0,kN=tk?ss(.5,.95,kt)*(1-ss(1.65,2.1,kt)):0;let tkH=0;
  const tu=pose.turn,bt=max(0,tu),tt=max(0,-tu),Yw=[0,1,0];
  let up=nrm(add(mx(u,Yw,.66),r,bt*.46-tt*.34+.20*tube)),fw=nrm(sub(f,mul(up,dot(f,up)))),toe=cross(up,fw),Y=pose.yaw,fc=nrm(add(mul(toe,(1-Y)*g-.10*tube),fw,Y+.1*tube)),ax=cross(fc,up),c=min(1.2,max(0,G.cmp+.12*bk_+.62*tube+.10*(1-pose.sk)+pose.leg-.14*pose.sh+.045*drift(t,1.5,1)+.22*pose.wb+.12*pose.wt*trimS.hard));
  c=mix(c,mix(.82,.42,bk_),kR);
@@ -832,11 +851,11 @@ function body(t,dt){
  [[fa,da,ha_,ka],[fb,db,hb_,kb]].forEach(([q,td2,hs_,i])=>{const h=add(hip,ax,(gal?.085:.077)*hs_),td_=nrm(add(mul(r,td2[0]),f,td2[1]));
   // lunge: the back knee tucks in towards the front one
   const pole=add(add(mul(fc,mix(1,.6,i)),fw,mix(.25,.95,i)+(.5*dk+.35*tube)*i),up,-.05-(1.3*dk+.7*tube)*i),[k,an]=ik(h,add(q,u,.04),.44*RK,.44*RK,pole);
-  const lg=gal?SK:SU,torn=!gal&&!loc&&hs_>0;legs_.push([h,k]);if(torn){const tu_=nrm(sub(h,an)),b_=nrm(add(sub(k,mx(h,an,.5)),fc,.12)),tb_=nrm(sub(b_,mul(tu_,dot(b_,tu_))));gl.uniform1f(pL.u.tw,2);gl.uniform3fv(pL.u.to,add(k,tu_,.055));gl.uniform3fv(pL.u.ta,cross(tb_,tu_));gl.uniform3fv(pL.u.tu,tu_);gl.uniform3fv(pL.u.tb,tb_)}limb(h,mx(h,k,.6),gal?.103:.096,gal?.085:.083,lg);limb(mx(h,k,.6),k,gal?.085:.083,gal?.061:.058,lg);const cf=mx(k,an,.32);limb(k,cf,gal?.058:.056,gal?.064:.065,lg);if(torn)gl.uniform1f(pL.u.tw,0);limb(cf,an,gal?.064:.060,.032,SK);if(!gal){limb(cf,mx(cf,an,.84),.0655,.0385,SU);limb(mx(cf,an,.80),mx(cf,an,.85),.0415,.040,rd.trim)}
+  const lg=gal?SK:SU,torn=!gal&&hs_>0;legs_.push([h,k]);if(torn){const tu_=nrm(sub(h,an)),b_=nrm(add(sub(k,mx(h,an,.5)),fc,.12)),tb_=nrm(sub(b_,mul(tu_,dot(b_,tu_))));gl.uniform1f(pL.u.tw,2);gl.uniform3fv(pL.u.to,add(k,tu_,.055));gl.uniform3fv(pL.u.ta,cross(tb_,tu_));gl.uniform3fv(pL.u.tu,tu_);gl.uniform3fv(pL.u.tb,tb_)}limb(h,mx(h,k,.6),gal?.103:.096,gal?.085:.083,lg);limb(mx(h,k,.6),k,gal?.085:.083,gal?.061:.058,lg);const cf=mx(k,an,.32);limb(k,cf,gal?.058:.056,gal?.064:.065,lg);if(torn)gl.uniform1f(pL.u.tw,0);limb(cf,an,gal?.064:.060,.032,SK);if(!gal){limb(cf,mx(cf,an,.84),.0655,.0385,SU);limb(mx(cf,an,.80),mx(cf,an,.85),.0415,.040,rd.trim)}
   const fs=cross(u,td_),inn=hs_<0?-1:1,sole=add(an,u,-.03),bl=add(sole,td_,.105);
   limb(add(sole,td_,-.045),add(sole,td_,.02),.031,.030,SK);limb(add(an,u,.005),add(bl,fs,.012*inn),.031,.021,SK);limb(add(sole,td_,.01),add(bl,fs,-.020*inn),.024,.018,SK);
   for(let j=0;j<5;j++){const a=add(bl,fs,inn*(.030-.0155*j)),L=.046-.0055*j,z=j?.0095-.0006*j:.0135;limb(a,add(add(a,td_,L),u,-.006),z*1.1,z,SK);if(j<1)limb(add(add(a,td_,L),u,.006),add(add(a,td_,L+.004),u,.005),.007,.007,NAIL)}});
- const tex=(m,o,a,u_,b_,n_)=>{gl.uniform1f(pL.u.tw,m);if(m){gl.uniform3fv(pL.u.to,o);gl.uniform3fv(pL.u.ta,a);gl.uniform3fv(pL.u.tu,u_);gl.uniform3fv(pL.u.tb,b_);gl.uniform1f(pL.u.nc,n_||1)}},tr2=loc?0:2;
+ const tex=(m,o,a,u_,b_,n_)=>{gl.uniform1f(pL.u.tw,m);if(m){gl.uniform3fv(pL.u.to,o);gl.uniform3fv(pL.u.ta,a);gl.uniform3fv(pL.u.tu,u_);gl.uniform3fv(pL.u.tb,b_);gl.uniform1f(pL.u.nc,n_||1)}},tr2=2;
  if(gal){ // a short summer suit with flowers: long sleeves, cut high at the back
   tex(1,ch,aT,uT,fT,8);
   limb(add(hip,up,.075),add(ch,uT,-.05),.102,.119,SU);limb(add(ch,aT,-.115),add(ch,aT,.115),.064,.064,SU);
@@ -848,7 +867,6 @@ function body(t,dt){
   limb(hip,add(hip,up,.07),.120,.112,SU);tex(tr2,add(add(ch,aT,.062),uT,-.085),aT,uT,fT);limb(add(hip,up,.09),add(ch,uT,-.02),.116,.152,SU);limb(add(ch,aT,-.155),add(ch,aT,.155),.088,.088,SU);for(const s of[-1,1])limb(add(add(ch,aT,.03*s),uT,.10),add(add(ch,aT,.15*s),uT,.045),.050,.058,SU);
   for(const s of[-1,1]){limb(add(add(add(ch,aT,.052*s),fT,.066),uT,-.03),add(add(add(ch,aT,.084*s),fT,.058),uT,-.012),.070,.066,SU);tex(0);limb(add(add(ch,aT,.112*s),uT,-.07),add(add(hip,ax,.092*s),up,.09),.032,.034,rd.trim);tex(tr2,add(add(ch,aT,.062),uT,-.085),aT,uT,fT)}tex(0);
   limb(add(add(ch,uT,.055),fT,-.066),add(add(ch,uT,-.15),fT,-.104),.012,.012,rd.trim)}
- if(loc){const Z=LOCAL.shorts;tex(1,hip,ax,up,fc,8);limb(add(hip,up,-.02),add(hip,up,.075),.137,.130,Z);for(const[h,k]of legs_){const d=nrm(sub(h,k)),z=nrm(sub(fc,mul(d,dot(fc,d))));tex(1,h,cross(z,d),d,z,6);limb(add(h,d,-.01),mx(h,k,.80),.112,.106,Z)}tex(0);limb(add(hip,up,.105),add(hip,up,.108),.126,.126,LOCAL.grey)} // board shorts, nothing else
  limb(add(ch,uT,.055),add(ch,uT,.105),gal?.058:.066,gal?.053:.058,SU);
  limb(add(ch,uT,.08),hd,gal?.047:.060,gal?.046:.057,SK);
  limb(add(hd,lk,.012),add(add(hd,uT,.08),lk,-.01),.076,.094,SK);limb(add(add(hd,uT,.103),lk,-.028),add(add(hd,uT,.02),lk,-.058),gal?.098:.092,gal?.088:.082,rd.cap);
@@ -869,12 +887,6 @@ function body(t,dt){
    const nS=SHOW?31:17,fi=SHOW?.72:1;for(let k=0;k<nS;k++){const u_=k/(nS-1)*2-1,an_=u_*1.95,n_=add(mul(back,cos(an_)),hs,sin(an_)),hi=.045-.055*cos(an_*.9)+.03*sin(k*7),rt=add(add(C,n_,.076),uT,hi);
     strand(rt,nrm(add(add(n_,uT,-.35),back,.35)),.36+.07*sin(k*5.3),SHOW?11:7,.034*fi,.017*fi,tone(k),mul(wind,.62),.021,k*1.7,keep,rd.root)}
    for(let k=0;k<7;k++){const x=(k-3)/3;strand(add(add(add(C,uT,.070-.016*x*x),lk,.040-.03*abs(x)),hs,.05*x),nrm(add(add(back,hs,.75*x),uT,.25)),.24,5,.033,.020,tone(k+1),mul(wind,.4),.014,k*2.3,0,rd.root)}}
-  else if(loc){ // short brown hair, long grey beard blowing over his shoulder
-   limb(add(add(hd,uT,.108),lk,-.006),add(add(hd,uT,.09),lk,-.045),.093,.094,rd.cap);
-   for(let k=0;k<26;k++){const a=k*2.4,q=k/25,ph=mix(.55,2.9,q),n_=nrm(add(add(mul(lk,cos(ph)),uT,sin(ph)),hs,.8*sin(a)));strand(add(C,n_,.082),nrm(add(add(n_,back,.7),uT,-.1)),.055,2,.022,.012,tone(k),mul(wind,.2),0,0,0,tone(k+1))}
-   const off=p=>{const d=dot(sub(p,ch),fT),h=dot(sub(p,ch),uT);return h<.12&&h>-.30&&d<.175?add(p,fT,.175-d):p}; // it hangs in front of the chest
-   for(let k=0;k<21;k++){const x=(k%7-3)/3,row=floor(k/7),g=.94+.10*sin(k*5.1);strand(H(.060*x,-.022-.016*row+.030*x*x,.068-.045*x*x-.006*row),nrm(add(add(mul(uT,-1),lk,.35),hs,.22*x)),(.30-.09*abs(x))*(1-.10*row)+.03*sin(k*7),6,.026,.010,mul(LOCAL.grey,g),mul(wind,.42),.008,k*1.9,off,mul(LOCAL.root,g))}
-   for(const z of[-1,1])strand(H(.006*z,.008,.092),nrm(add(mul(hs,z),uT,-.55)),.085,3,.013,.007,LOCAL.grey,mul(wind,.12),0,0,0,LOCAL.root)}
   else{ // shaved sides, a long strip from the forehead over the top and down the back: 20 cm at its longest
    limb(add(add(hd,uT,.108),lk,-.006),add(add(hd,uT,.10),lk,-.04),.0895,.092,rd.cap);
    const keep=p=>{const d=sub(p,C),l=hypot(...d);return l<.112?add(C,d,.112/l):p}; // it lies on the head
@@ -966,7 +978,7 @@ const WOOD=[.42,.32,.27],DECK=[.34,.26,.24],PAD=[.96,.96,.92];
 function kookDraw(h,t){
  const falls=h.k==='falls',F=falls?fallsAt(h.X):0,fly=h.tm>0||falls&&!!F.ph,x=h.X-W.xc,i=falls?0:h.i,tum=h.tm>0,P=tum?mx([x,h.p0[1],h.p0[2]],washAt(x,h.tm,h.s),ss(0,.45,h.tm)):falls?F.p:kookAt(h.X,h.i),q=falls?cl(2+4.4*F.q,2,6.4):max(.4,i);
  const tx=nrm(sub(surf(x+.6,q),surf(x-.6,q))),ty=nrm(sub(surf(x,q+.35),surf(x,q-.35)));let U=nrm(cross(tx,ty)),f;
- if(h.k==='drop'&&h.go)f=nrm(add(mul(tx,mix(.35,1,ss(.8,1.9,h.go))),ty,-mix(1,.12,ss(.8,1.9,h.go))));else if(h.k==='sit')f=nrm(add(mul(ty,1),tx,.35*sin(h.s)));else f=nrm(add(mul(ty,1),tx,h.k==='drop'?-.2:.55));
+ if(h.k==='drop'&&h.go)f=nrm(add(mul(tx,mix(.35,1,ss(.8,1.9,h.go))),ty,-mix(1,.12,ss(.8,1.9,h.go))));else if(h.k==='sit')f=nrm(add(mul(ty,1),tx,.35*sin(h.s)));else f=nrm(add(mul(ty,1),tx,h.k==='drop'?-.2:.55));if(h.mate&&h.k==='sit')f=nrm(add(mul(ty,1),tx,.30*h.mate));
  let u=nrm(add(U,[0,1,0],.25));u=nrm(sub(u,mul(f,dot(u,f))));
  if(tum){const q=h.tm,ax_=nrm([.5+.5*sin(q*1.3+h.s),.35,.8]);f=nrm([cos(h.s+q*1.1),.3*sin(q*2.6),sin(h.s+q*1.1)]);f=spin(f,ax_,q*4.2);u=nrm(cross(f,[.3,.5,1]))}
  else if(falls&&F.ph){const a=F.q*3.4+.4;const f2=nrm(add(mul(f,cos(a)),u,sin(a))),u2=nrm(add(mul(u,cos(a)),f,-sin(a)));f=f2;u=u2} // thrown with the lip
@@ -980,12 +992,15 @@ function kookDraw(h,t){
   const w=sin(t*13+h.s);hip=add(pt(-.42,.56,-.16),r,.05*w);ch=add(add(hip,up,.27),add(mul(f,.30),r,.22));hd=add(add(ch,up,.17),f,.16);lk=nrm(add(f,up,-.5));feet=[pt(.36,.08,0),pt(-.62,.08,0)];kp=add(mul(r,1),up,.1);hands=[add(add(ch,f,.36),up,.26+.14*w),add(add(ch,f,-.40),up,.30-.16*w)];ep=mul(up,-1);cu=nrm(add(up,f,.6))}
  else{const a=t*(falls?9:5.5)+h.s,fl=fly;hip=pt(-.28,.15,0);ch=pt(.16,.21,0);hd=pt(.40,.34,0);lk=fl?nrm(add(f,u,.6)):nrm(add(f,[0,0,1],.35));feet=fl?[pt(-.95,.35+.2*sin(a),.26),pt(-1,.25-.2*sin(a),-.26)]:[pt(-1.12,.12,.12),pt(-1.12,.17,-.10)];kp=mul(u,-1);
   hands=[0,PI].map((z,j)=>{const y=j?-1:1;return pt(.18+.46*cos(a+z),.12+.26*sin(a+z)*(fl?1.6:1),.30*y)});ep=add(u,f,-.4);cu=f}
+ if(h.mate&&!fly){const w_=mul(tx,h.mate),tell=h.say&&h.sayT>0?ss(0,.3,h.sayT)*(1-ss(2.6,2.9,h.sayT)):0;lk=nrm(add(add(w_,f,.15),[0,0,1],.35));h.head=hd; // they look at each other, and the one who tells it draws the barrel in the air
+  if(sit&&tell>0)hands[h.mate>0?0:1]=mx(hands[h.mate>0?0:1],add(add(add(hd,up,.20+.10*sin(t*4)),f,.16+.12*cos(t*4)),w_,.10),tell)}
  const ax=nrm(cross(cu,sit||dgo?lk:u)),sa=(dgo)?f:r;
  feet.forEach((q,j)=>{const s=j?-1:1,h0=add(hip,sa,.08*s),[n,an]=ik(h0,q,.41,.41,kp);limb(h0,mx(h0,n,.75),.092,.082,INK);limb(mx(h0,n,.55),n,.066,.055,S);limb(n,an,.056,.034,S);limb(an,add(an,sit?mul(u,-1):h.k==='drop'?r:mul(f,-1),.14),.034,.022,S)});
  limb(hip,mx(hip,ch,.2),.128,.12,INK);limb(mx(hip,ch,.18),ch,.125,.142,R);limb(add(ch,sa,-.13),add(ch,sa,.13),.075,.075,R);limb(ch,hd,.05,.05,S);
  hands.forEach((q,j)=>{const s=j?-1:1,sh=add(ch,sa,.18*s),[e,ha]=ik(sh,q,.27,.27,add(ep,sa,.5*s));limb(sh,e,.056,.044,R);limb(e,ha,.040,.030,S);limb(ha,add(ha,nrm(sub(ha,e)),.09),.030,.022,S)});
  const hu=fly?u:up;limb(hd,add(hd,hu,.07),.086,.096,S);limb(add(hd,hu,.03),add(add(hd,hu,.02),lk,.085),.03,.02,PAD); // zinc on the nose
- if(h.hat){limb(add(hd,hu,.12),add(hd,hu,.125),.135,.135,R);limb(add(hd,hu,.11),add(hd,hu,.17),.10,.09,R)}else limb(add(add(hd,hu,.10),lk,-.03),add(add(hd,hu,.02),lk,-.05),.096,.085,j2(h));
+ if(h.gal){limb(add(add(hd,hu,.10),lk,-.03),add(add(hd,hu,.02),lk,-.05),.098,.09,j2(h));for(let n=0;n<9;n++){const a=(n/8*2-1)*1.7,b=mul(lk,-1),e=cross(lk,hu),n_=add(mul(b,cos(a)),e,sin(a));strand(add(add(hd,n_,.075),hu,.06),nrm(add(n_,hu,-.5)),.30,4,.034,.018,j2(h),[.10*sin(t*3+n),0,.05],0,n,p=>{const q=dot(sub(p,ch),lk);return dot(sub(p,ch),hu)<.1&&q>-.14&&q<.1?add(p,lk,-(q+.14)*.8):p},j2(h))}}
+ else if(h.hat){limb(add(hd,hu,.12),add(hd,hu,.125),.135,.135,R);limb(add(hd,hu,.11),add(hd,hu,.17),.10,.09,R)}else limb(add(add(hd,hu,.10),lk,-.03),add(add(hd,hu,.02),lk,-.05),.096,.085,j2(h));
  if(h.k!=='sit'&&random()<.5&&!((tum||falls&&F.ph===2)))emit(add(P,f,-.8),[(random()-.5),.8+random()*1.2,random()-.4],.35);
  if(fly)for(let n=0;n<4;n++)emit(add(P,[random()-.5,random()*.5,random()*.4]),[(random()-.5)*2,random()*1.5,random()*2],.4+random()*.3)}
 const j2=h=>h.s>4.5?[.62,.42,.20]:HR;
@@ -1021,22 +1036,22 @@ function seaDraw(h,t){const x=h.X-W.xc,q=cl(h.i,.6,6.4),tx=nrm(sub(surf(x+.6,q),
   if(random()<.35+h.open)emit(add(o,[-.5*h.open,.36,0]),[.8+random(),.4+random()*(.8+1.6*h.open),random()*.8],.35);
   beastDraw(sharkM,o,f,b,1.45,[.06+.03*h.open,h.t*(6+6*h.open),0,1],h.open);eyes(o,f,nrm(sub(b,mul(f,dot(b,f)))),1.45,.74,.05,.128)}}
 // dolphins: only for the view, they never touch anyone
-let pods=[],podT=16;
+let pods=[],podT=75;
 const leap=(o,fw,u0,k,h,flip,t,s_)=>{ // k 0..1 through the air
  const y=4*k*(1-k)*h,a=(.5-k)*2.4+(flip?2*PI*ss(.18,.86,k):0),b=nrm(sub(u0,mul(fw,dot(u0,fw))));return{o:add(o,[0,y-.15,0]),f:add(mul(fw,cos(a)),b,sin(a)),u:add(mul(b,cos(a)),fw,-sin(a))}};
 function dolphinsDraw(t,dt){podT-=dt;const near=W.hz.some(h=>h.X-W.xc>-3&&h.X-W.xc<30);
- if(podT<0&&!pods.length&&!(near&&mode==='ride')){podT=32+random()*30;const kinds=mode==='ride'&&G.x<8?['back','face','face','inside']:['back','inside'],k=any(kinds),n=k==='face'?1:1+(random()<.5);
+ if(podT<0&&!pods.length&&!(near&&mode==='ride')){podT=120+random()*100;const kinds=mode==='ride'&&G.x<8?['back','face','face','inside']:['back','inside'],k=any(kinds),n=k==='face'?1:1+(random()<.25);
   for(let j=0;j<n;j++)pods.push(k==='face'?{k,x:G.x+7.5+j*2.2,i:3.6+random()*1.2,t:-j*.5,len:5+random()*3,s:random()*9,flip:random()<.5,u:0}
    :{k,x:(k==='back'?6+random()*7:13)+cam.p[0]-3-j*1.6,z:k==='back'?-15-random()*7-j*1.2:4.1+j*.7,v:k==='back'?-1.4:-3.4,t:-j*.55,s:random()*9,flip:random()<.35,hops:k==='back'?1+floor(random()*2.4):3,u:0,hop:0});snd('dolphin',k==='back'?.45:.8)}
  for(const p of pods){p.t+=dt;if(p.t<0)continue;
   if(p.k==='face'){ // surfing: sliding along the wall, then a jump out through the top
-   p.x+=((mode==='ride'?G.x+6.6+1.2*sin(p.t*.8+p.s):p.x-3)-p.x)*min(1,dt*1.1);const end=p.t>p.len;if(end&&!p.u)p.u=.001;if(p.u){const was=p.u;p.u+=dt/1.35;if(was<.02)snd('dolphin',.7);if(p.u>=1){splash(add(surf(p.x,6.5),[0,-.1,-1.2]),14);snd('splash',.25);p.gone=1;continue}}
+   p.x+=((mode==='ride'?G.x+6.6+1.2*sin(p.t*.8+p.s):p.x-3)-p.x)*min(1,dt*1.1);const end=p.t>p.len;if(end&&!p.u)p.u=.001;if(p.u){const was=p.u;p.u+=dt/1.35;if(p.u>=1){splash(add(surf(p.x,6.5),[0,-.1,-1.2]),14);snd('splash',.25);p.gone=1;continue}}
    const i=p.i+.55*sin(p.t*1.2+p.s),q=surf(p.x,i),tx=nrm(sub(surf(p.x+.6,i),surf(p.x-.6,i))),ty=nrm(sub(surf(p.x,i+.35),surf(p.x,i-.35))),U=nrm(cross(tx,ty)),up_=ss(0,1.2,p.t);
    if(p.u){const L=leap(add(q,[0,.2*p.u,-1.6*p.u*W.H]),nrm(add(tx,[0,0,-.35])),[0,1,0],p.u,1.5,p.flip);beastDraw(dolphinM,L.o,L.f,L.u,1.12,[.07,t*9,.08,0]);eyes(L.o,nrm(L.f),nrm(L.u),1.12,.62,.015,.135);if(random()<.7)fling(add(L.o,nrm(L.f),-.7),[random()-.5,-.4,random()*.5],.3)}
    else{const f=nrm(add(tx,ty,.30*cos(p.t*1.2+p.s))),u=nrm(add(U,[0,1,0],.35)),o=add(q,U,-.55+.50*up_+.03*sin(p.t*5));beastDraw(dolphinM,o,f,u,1.12,[.06,t*8,0,0]);eyes(o,f,nrm(sub(u,mul(f,dot(u,f)))),1.12,.62,.015,.135);if(random()<.6)emit(add(o,f,.2),[-1-random(),.6+random(),.6],.35)}}
   else{p.x+=(p.v+(mode==='ride'?0:-.6))*dt;const T=p.k==='back'?1.55:1.0,cyc=T+(p.k==='back'?1.1:.8),w=p.t%cyc,k=w/T,hop=floor(p.t/cyc);if(hop>=p.hops){p.gone=1;continue}
    if(k<1){const big=p.k==='back',L=leap([p.x,0,p.z],[p.v<0?1:1,0,0],[0,1,0],k,big?2.7:.62,big&&p.flip&&hop===p.hops-1);L.o[0]+=big?(k-.5)*2.2:0;const sc=big?1.35:1.1;beastDraw(dolphinM,L.o,L.f,L.u,sc,[.06,t*8,.10,0]);eyes(L.o,nrm(L.f),nrm(L.u),sc,.62,.015,.135);if(big&&random()<.5)fling(add(L.o,nrm(L.f),-.8),[random()-.5,-.5,.2],.35)}
-   for(const e of[0,1])if(p.mark!==hop*2+e&&k>=e){p.mark=hop*2+e;splash([p.x+(e?1.1:-1.1),.05,p.z],p.k==='back'?16:8);if(e&&p.k==='back')snd('splash',.12);if(!e&&hop&&p.k==='back')snd('dolphin',.35)}}}
+   for(const e of[0,1])if((p.mark??-1)<hop*2+e&&k>=e){p.mark=hop*2+e;splash([p.x+(e?1.1:-1.1),.05,p.z],p.k==='back'?16:8);if(e&&p.k==='back')snd('splash',.12);}}}
  pods=pods.filter(p=>!p.gone&&abs(p.x-cam.p[0])<40)}
 // birds just pass by
 let birds=[],birdT=6;
@@ -1080,18 +1095,56 @@ function showRiders(t,dt,dp){const g=G,p0=pose,w0=who,f0=goofy,M0=M,e0=eyeD,b0=b
   gl.viewport((x-pad)*dp,cv.height-bot*dp,W_*dp,H*dp);const e=[0,tall/2-.05,d],a=W_/H;eyeD=[0,0,1];M=mm(persp(fy,a,.5,40),[1,0,0,0,0,1,0,0,0,0,1,0,-e[0],-e[1],-e[2],1]);
   G={...g,...STILL,bd:0};pose=q.pose;who=q.k;SHOW=q;surfer(t,dt)}
  SHOW=0;G=g;pose=p0;who=w0;goofy=f0;M=M0;eyeD=e0;gl.viewport(0,0,cv.width,cv.height)}
-// the local is drawn with the riders' own body: borrow the state, draw, give it back
-const LP={...pose,hv:[0,0,0],arm:{}};
-function localDraw(h,t,dt){if(h.gone||h.rel>15)return;const g=G,p0=pose,w0=who,f0=goofy,m0=mode,T0={...trimS};if(h.trim)Object.assign(trimS,h.trim);
- G={...g,...STILL,bd:0,x:h.rx+h.rel,y:h.y,th:h.th,om:cl(h.om,-2.2,2.2),S:6,n:0,from:0,st:1,rail:h.off?0:ss(.7,1.9,abs(h.om)),fi:6.7,fz:0,up:0,spl:0,kick:0,knock:0,flB:0};
- pose=LP;who='local';goofy=1;mode='ride';surfer(t,dt);h.head=LP.hp;
- h.trim={...trimS};Object.assign(trimS,T0);G=g;pose=p0;who=w0;goofy=f0;mode=m0}
+// the jump to drop knee, traced from film. Points are [forward, up, towards the wave] in metres from the middle of the board.
+// lying down | pushed up, knees under him | front foot between the hands | drop knee: back knee on the tail, front foot flat, front arm low ahead
+const DK={at:[0,.34,.62,1],
+ hip:[[-.42,.15,0],[-.34,.47,0],[-.32,.46,.01],[-.30,.37,.02]],ch:[[.02,.27,0],[.05,.50,0],[.06,.60,.02],[-.06,.76,.05]],hd:[[.17,.45,0],[.25,.63,0],[.25,.77,.02],[.11,1.01,.06]],
+ ff:[[-1.12,.12,-.11],[-.70,.14,-.10],[.22,.085,-.02],[.27,.08,-.02]],bf:[[-1.12,.14,.12],[-.70,.14,.11],[-.68,.13,.10],[-.60,.10,.09]],
+ fk:[[.1,-1,0],[.8,-.7,-.1],[.5,1,.1],[.5,1,.35]],bk:[[.1,-1,0],[.8,-.7,.1],[.8,-.75,.25],[.75,-.6,.45]],
+ fh:[[.50,.07,-.15],[.40,.06,-.19],[.42,.07,-.20],[.52,.44,-.16]],bh:[[.34,.06,.27],[.38,.06,.19],[.38,.07,.20],[-.34,.66,.46]]};
+const dkAt=(k,j)=>{const A=DK.at,K=DK[k];for(let n=1;n<4;n++)if(j<A[n])return mx(K[n-1],K[n],ss(A[n-1],A[n],j));return K[3]};
+function localDraw(h,t,dt){if(h.gone||h.rel>15)return;RK=LOCAL.size;const x=h.rx+h.rel,i=faceI(h.y),B=surf(x,i),tx=nrm(sub(surf(x+.5,i),surf(x-.5,i))),ty=nrm(sub(surf(x,i+.3),surf(x,i-.3))),U=nrm(cross(tx,ty)),th=h.th;
+ h.ro=(h.ro||0)+(cl(h.om*.32,-.75,.7)-(h.ro||0))*min(1,dt*7);const up_=ss(.12,1,abs(h.ro)),j=ss(0,1,(h.t-1.7)/2.1)*.25+cl((h.t-1.7)/2.1)*.75;
+ let f=nrm(add(add(mul(tx,cos(th)),ty,sin(th)),U,.07)),u=nrm(add(sub(U,mul(f,dot(U,f))),[0,1,0],.25));u=nrm(sub(u,mul(f,dot(u,f))));let r_=cross(u,f);u=nrm(add(u,r_,-Math.tan(h.ro)*.8));r_=cross(u,f);
+ const O=add(B,U,.05+.012*sin(t*9)),k=LOCAL.size,Yw=nrm(mx(u,[0,1,0],.45*j)),fw=nrm(sub(f,mul(Yw,dot(f,Yw)))),sd=cross(Yw,fw),low=.05*ss(.5,1,j)*(up_+.4*sin(t*2.1)),bt=max(0,h.ro),tt=max(0,-h.ro);
+ const on=p=>add(add(add(O,f,p[0]*k),u,p[1]*k),r_,p[2]*k),bd=p=>add(add(add(O,fw,p[0]*k),Yw,p[1]*k),sd,p[2]*k); // on the board, or in the body that stands over it
+ gl.useProgram(pD.p);gl.uniformMatrix4fv(pD.u.m,false,M);gl.uniform4f(pD.u.tint,.055,.058,.066,2);gl.uniform3fv(pD.u.o,O);gl.uniform3fv(pD.u.f,f);gl.uniform3fv(pD.u.u,u);gl.uniform3fv(pD.u.r,r_);gl.bindVertexArray(vK);gl.drawElements(gl.TRIANGLES,ki.length,gl.UNSIGNED_SHORT,0);
+ gl.useProgram(pL.p);gl.uniformMatrix4fv(pL.u.m,false,M);gl.uniform3fv(pL.u.ey,eyeD);gl.uniform1f(pL.u.tw,0);gl.bindVertexArray(vL);
+ const S=LOCAL.skin,Z=LOCAL.shorts,w=j*(1-j)*0,tw=ss(.7,1,j),dy=[0,-low,0],hip=bd(add(dkAt('hip',j),dy)),ch=bd(add(add(dkAt('ch',j),dy),[.10*bt*tw,-.12*bt*tw,(.16*bt-.10*tt)*tw])),hd=bd(add(add(dkAt('hd',j),dy),[.16*bt*tw,-.17*bt*tw,(.24*bt-.16*tt)*tw]));
+ const uT=nrm(sub(ch,hip)),aT=nrm(mx(sd,cross(uT,cross(sd,uT)),.5)),fT=nrm(cross(aT,uT)),lk0=nrm(add(add(fw,sd,.18+.9*(bt-tt)*tw),Yw,-.06)),hu=nrm(mx(Yw,uT,.25)),lk=nrm(sub(lk0,mul(hu,dot(lk0,hu)))),hs=cross(lk,hu);
+ // legs, with fins
+ const blades=[]; [['ff','fk',-1],['bf','bk',1]].forEach(([a,b,q])=>{const fin=q<0?tw:0,p=dkAt(a,j),h0=add(hip,sd,.085*q*k),pl=dkAt(b,j),[kn,an]=ik(h0,on(p),.41*k,.41*k,add(add(mul(fw,pl[0]),Yw,pl[1]),sd,pl[2]));
+  limb(h0,mx(h0,kn,.6),.094,.078,S);limb(mx(h0,kn,.6),kn,.078,.058,S);const cf=mx(kn,an,.32);limb(kn,cf,.056,.063,S);limb(cf,an,.063,.036,S);limb(add(h0,Yw,.01),mx(h0,kn,.74),.112,.103,Z);limb(mx(h0,kn,.72),mx(h0,kn,.76),.106,.105,LOCAL.band);
+  const flat=nrm(add(add(f,r_,.55),u,.11)),back=nrm(add(add(mul(f,-1),u,.10+.10*sin(t*7+q)*(1-tw)),r_,.18*q)),d=nrm(mx(back,flat,q<0?ss(.42,.62,j):0)),sw=nrm(cross(d,u));
+  const up2=nrm(cross(sw,d));limb(add(an,d,-.02),add(an,d,.03),.046,.048,LOCAL.pocket);for(const z of[-1,1])limb(add(add(an,d,.02),sw,.014*z),add(add(an,d,.125),sw,.022*z),.040,.030,LOCAL.pocket);blades.push([an,d,up2,mul(cross(up2,d),-q)])});
+ gl.useProgram(pD.p);gl.uniform4f(pD.u.tint,...LOCAL.fin,2);gl.bindVertexArray(vN);for(const[o,a,b,c]of blades){gl.uniform3fv(pD.u.o,o);gl.uniform3fv(pD.u.f,a);gl.uniform3fv(pD.u.u,b);gl.uniform3fv(pD.u.r,c);gl.drawElements(gl.TRIANGLES,ni.length,gl.UNSIGNED_SHORT,0)}
+ gl.useProgram(pL.p);gl.bindVertexArray(vL);
+ // hips, bare back and chest
+ limb(add(hip,sd,-.05),add(hip,sd,.05),.118,.118,Z);limb(hip,add(hip,uT,.08),.126,.122,Z);limb(add(hip,uT,.10),add(hip,uT,.115),.122,.120,LOCAL.band);
+ limb(add(hip,uT,.11),add(ch,uT,-.03),.116,.142,S);limb(add(ch,aT,-.14),add(ch,aT,.14),.084,.084,S);for(const z of[-1,1]){limb(add(add(ch,aT,.075*z),fT,.055),add(add(ch,aT,.06*z),add(mul(fT,.05),uT,-.05)),.066,.062,S);limb(add(add(ch,uT,.10),aT,.03*z),add(add(ch,uT,.04),aT,.15*z),.050,.058,S)}
+ limb(add(ch,uT,.07),add(hd,hu,.01),.060,.056,S);
+ // face: fifty years of sun, no beard
+ limb(add(hd,lk,.012),add(add(hd,hu,.08),lk,-.01),.076,.093,S);const H=(a,b,d)=>add(add(add(hd,hs,a),hu,b),lk,d);
+ limb(H(0,-.012,.03),H(0,-.036,.054),.058,.037,S);limb(H(0,.056,.084),H(0,.024,.101),.0098,.0150,S);limb(H(0,-.008,.078),H(0,-.010,.080),.019,.019,S);
+ for(const z of[-1,1]){limb(H(.027*z,.048,.0765),H(.039*z,.048,.0705),.0100,.0090,EYE);limb(H(.032*z,.048,.0805),H(.032*z,.047,.0805),.0084,.0084,LOCAL.iris);limb(H(.032*z,.048,.0842),H(.032*z,.0475,.0842),.0052,.0052,INK);limb(H(.022*z,.060,.080),H(.046*z,.057,.069),.0105,.0095,S);
+  limb(H(.013*z,.073,.087),H(.050*z,.076,.071),.0085,.0060,LOCAL.brow);limb(H(.024*z,.020,.083),H(.036*z,-.006,.073),.0055,.0045,mul(S,.78));limb(H(0,-.013,.0935),H(.024*z,-.014,.082),.0062,.0045,LOCAL.lip);limb(H(.088*z,.056,-.004),H(.086*z,.024,.002),.019,.014,S)}
+ // long white hair, wet and blown back
+ const back=mul(lk,-1),C=H(0,.060,-.022),wind=add([-.85*(1+.3*sin(t*7.3)+.2*sin(t*11.9)),.10*sin(t*9),.12*sin(t*5.1)],mul(ty,cl(h.om*.12,-.4,.4)));limb(H(0,.103,-.022),H(0,.03,-.056),.0945,.088,LOCAL.root);
+ for(let n=0;n<19;n++){const q=n/18*2-1,a=q*1.85,n_=add(mul(back,cos(a)),hs,sin(a));strand(add(add(C,n_,.074),hu,.05-.05*cos(a*.9)+.03*sin(n*7)),nrm(add(add(n_,hu,-.4),back,.4)),.40+.07*sin(n*5.3),7,.030,.011,LOCAL.hair[n%3],mul(wind,.55),.008,n*1.7,p=>{const e=dot(sub(p,ch),fT),g=dot(sub(p,ch),uT);return g<.10&&e>-.13&&e<.10?add(p,fT,-(e+.13)*.8):p},LOCAL.root)}
+ for(let n=0;n<7;n++){const z=(n-3)/3;strand(H(.05*z,.130-.016*z*z,.016-.03*abs(z)),nrm(add(add(back,hs,.7*z),hu,.2)),.26,5,.029,.015,LOCAL.hair[(n+1)%3],mul(wind,.4),.006,n*2.3,0,LOCAL.root)}
+ // arms: hands on the board, then the front one low ahead of the knee and the back one out for balance; it drags in the wave on the bottom turn
+ [['fh',-1],['bh',1]].forEach(([a,q])=>{const sh=add(add(ch,aT,.185*q*k),uT,.03),p=dkAt(a,j),low_=on(p),fr=bd(add(add(p,dy),q<0?[.10*tt-.05*bt,.22*tt-.12*bt+.03*sin(t*2.3),.40*tt+.05*bt]:[.20*bt-.18*tt,-.42*bt+.20*tt+.04*sin(t*1.9),.18*bt-.05*tt])),T=mx(low_,fr,ss(.62,.9,j)),pole=add(add(mul(Yw,-.6),aT,.8*q),fw,-.35),[e,ha]=ik(sh,T,.28*k,.27*k,pole);
+  limb(sh,e,.058,.046,S);limb(e,mx(e,ha,.35),.046,.046,S);limb(mx(e,ha,.35),ha,.046,.030,S);const d=nrm(add(sub(ha,e),f,.12*(1-tw)));limb(ha,add(ha,d,.075),.034,.026,S);for(const z of[-1,0,1])limb(add(add(ha,d,.06),sd,.016*z),add(add(ha,d,.145),sd,.024*z),.0125,.0095,S)});
+ // spray off the rail
+ if(random()<.6)emit(add(O,f,-.4),[-1.2-random(),.6+random()*1.2,.6+random()],.3+random()*.25);
+ if(abs(h.ro)>.18)for(let n=0;n<16*up_;n++){const z=-Math.sign(h.ro),v=1.4+random()*3;fling(add(add(O,f,-.45+random()*.4),r_,-.22*z),add(add(mul(f,-.5-random()*1.4),r_,z*v*.7),[0,1,0],.8+v*.6),.3+random()*.35)}
+ h.head=hd;RK=.93}
 let bar=0;
 function frame(t,dt){
  const dp=min(window.SHARP||2,devicePixelRatio||1),w=floor(VW*dp),h=floor(VH*dp);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
  gl.viewport(0,0,w,h);const asp=w/h,P=surf(G.x,rideI());for(const v of[cam.p,cam.t])v[0]-=W.jump;for(const q of parts)q.p[0]-=W.jump;for(const q of strk)q.p[0]-=W.jump;W.jump=0;
  bar+=((G.inB?1:0)-bar)*min(1,dt*3); // only fades the lip so you can see the rider; the camera never changes
- const k=asp<.8?1.85:asp<1.2?1.56:1.42,of=[2.2,1.35,6.6],lx=asp<.8?-.2:2.3,men=mode==='menu'&&asp<1;
+ const k=asp<.8?1.85:asp<1.2?1.8:1.68,of=[2.2,1.35,6.6],lx=asp<.8?-.2:2.75,men=mode==='menu'&&asp<1;
  const wt=add(P,[lx,men?-1:.75,0]),wp=add(P,[of[0]*k,of[1]*k,of[2]*k]);wp[1]=max(wp[1],1.15);
  const s=min(1,dt*4);cam.p=mx(cam.p,wp,s);cam.t=mx(cam.t,wt,min(1,dt*7));
  const f=nrm(sub(cam.t,cam.p)),r=nrm(cross(f,[0,1,0])),u=cross(r,f),e=cam.p,fy=asp<1?.88:.72;eyeD=mul(f,-1);
@@ -1124,28 +1177,58 @@ window.__frame=frame}
 /* ============ SOUND ============ all of it is made here by the phone: no recordings, and the tune is original */
 {const SR=22050;let ac=null,amb=1,mus=1,N=null,gM,gN,fM,tuneB=null;try{const o=localStorage.getItem('lb-sound')??1;amb=+(localStorage.getItem('lb-amb')??o);mus=+(localStorage.getItem('lb-mus')??o)}catch(e){}
 const show=()=>{$('amb').setAttribute('aria-pressed',amb?'true':'false');$('mus').setAttribute('aria-pressed',mus?'true':'false')};show();
-// ---- the tune: a slow surf guitar in D, 32 bars, then round again ----
-const tune=()=>{const bpm=108,b=60/bpm*SR,L=Math.round(b*4*32),o=new Float32Array(L),wet=new Float32Array(L);
- const hz=n=>440*2**((n-69)/12),put=(i,v)=>{o[i%L]+=v};
- // plucked string
- const pluck=(at,n,len,amp,bright,rev=0,trem=0)=>{const P=SR/hz(n)-.5,D=Math.ceil(P)-1,fr=D+1-P,buf=new Float32Array(D+1);let lp=0;for(let i=0;i<=D;i++){lp+=((random()*2-1)-lp)*bright;buf[i]=lp}const M=min(floor(len*b),SR*2.2),a=floor(at*b),dec=n<50?.9975:.9955;let k=0,y1=0;
-  for(let i=0;i<M;i++){const j=(k+1)%(D+1),v=buf[k]*(1-fr)+buf[j]*fr;buf[k]=dec*(.5*v+.5*y1);y1=v;k=j;const e=min(1,i/40)*min(1,(M-i)/900)*amp*(trem?1-.28*(1+sin(i/SR*2*PI*5.4)):1);o[(a+i)%L]+=v*e;if(rev)wet[(a+i)%L]+=v*e*rev}};
- // soft whistle
- const whistle=(at,n,len,amp)=>{const M=floor(len*b*.96),a=floor(at*b);let ph=0;for(let i=0;i<M;i++){const t=i/SR,f=hz(n)*(1+.006*sin(t*2*PI*5.2)*min(1,t*3));ph+=2*PI*f/SR;const e=min(1,i/1300)*min(1,(M-i)/1800)*amp,v=(sin(ph)+.12*sin(2*ph)+(random()-.5)*.05)*e;o[(a+i)%L]+=v;wet[(a+i)%L]+=v*.5}};
- const Ch={D:[50,57,62,66,69],Bm:[47,54,59,62,66],G:[43,50,59,62,67],A:[45,52,57,61,64],Em:[40,52,55,59,64],Fm:[42,54,57,61,66]},Bars=['D','Bm','G','A','D','Bm','G','A','Em','A','Fm','Bm','G','A','D','D'];
- const Mel=[[[66,1.5],[69,.5],[74,2]],[[73,1],[71,1],[66,2]],[[67,1.5],[71,.5],[74,1],[71,1]],[[69,3],[0,1]],[[66,1.5],[69,.5],[76,2]],[[74,1],[73,.5],[71,.5],[66,2]],[[71,1],[69,.5],[67,.5],[64,1],[67,1]],[[69,3],[0,1]],
-  [[67,.5],[71,.5],[76,2],[74,1]],[[73,1.5],[71,.5],[69,2]],[[69,.5],[73,.5],[78,2],[76,1]],[[74,1.5],[73,.5],[71,2]],[[71,1],[74,1],[79,1.5],[78,.5]],[[76,1],[73,1],[69,2]],[[74,4]],[[0,4]]];
- for(let r=0;r<2;r++)Bars.forEach((c,i)=>{const B=(r*16+i)*4,k=Ch[c];
-  pluck(B,k[0]-(k[0]>47?12:0),1.4,.50,.10);pluck(B+1.5,k[0]-(k[0]>47?12:0),.5,.34,.10);pluck(B+2,k[1]-12,1.2,.42,.10);pluck(B+3.5,k[1]-12,.5,.26,.10);   // bass
-  [0,2,3,4,3,2,4,3].forEach((q,j)=>pluck(B+j*.5+(j%2?.03:0),k[q]+(q===0?12:0),1.3,j%4?.075:.10,.34,.25));                                     // picked chords
-  [1,3].forEach(q=>k.slice(1).forEach((n,j)=>pluck(B+q+j*.012,n+12,.35,.045,.5,.2)));                                                   // off-beat strum
-  let at=B;Mel[i].forEach(([n,l])=>{if(n){if(r)whistle(at,n,l,.115);pluck(at,r?n-12:n,l+.35,r?.10:.36,.62,.55,1)}at+=l});
-  for(let q=0;q<4;q++){const a=floor((B+q)*b);if(q%2===0)for(let t=0;t<2600;t++)put(a+t,sin(2*PI*(92*t-.0095*t*t)/SR)*.30*(1-t/2600)**2);else{let l=0;for(let t=0;t<2800;t++){const w=random()*2-1;l+=(w-l)*.5;put(a+t,(w-l)*.10*(1-t/2800)**2*min(1,t/160))}}} // soft kick, brushed snare
-  for(let q=0;q<8;q++){const a=floor((B+q*.5+(q%2?.04:0))*b);let l=0;for(let t=0;t<900;t++){const w=random()*2-1;l+=(w-l)*.75;put(a+t,(w-l)*(q%2?.055:.03)*(1-t/900)**2)}}}); // shaker
- // a small springy echo room for the lead
- for(const[d,g]of[[1187,.42],[1571,.38],[1913,.33],[2741,.28]]){const c=new Float32Array(L);for(let p=0;p<2;p++)for(let i=0;i<L;i++){c[i]=wet[i]+c[(i-d+L)%L]*.62}for(let i=0;i<L;i++)o[i]+=c[(i-300+L)%L]*g*.34}
- let mx=0;for(const v of o)mx=max(mx,abs(v));for(let i=0;i<L;i++)o[i]=Math.tanh(o[i]/mx*1.5)*.8;return o};
-window.__tune=tune;let raw=null;setTimeout(()=>{if(!raw)raw=tune()},900); // worked out while the menu is showing
+// ---- the tune: instrumental surf in E minor, twang, spring echo and a double-picked bridge. 32 bars, then round again ----
+const tune=()=>{const{sin,cos,abs,min,max,floor,PI,random}=Math,SR=22050,bpm=112,b=60/bpm*SR,BARS=32,L=Math.round(b*4*BARS),o=new Float32Array(L),lead=new Float32Array(L),wet=new Float32Array(L);
+ const hz=n=>440*2**((n-69)/12),clp=v=>min(1,max(0,v)),wr=i=>((i%L)+L)%L;
+ // an electric string: picked near the bridge for the twang. pt(t) bends it, in semitones: slides, vibrato, the whammy bar
+ const string=(to,at,n,len,amp,{br=.8,dec=.996,pick=.13,mute=0,pt=0,rev=0,at_=30,rel=700}={})=>{const M=floor(min(len*b,SR*4)),a=floor(at*b),Z=2048,z=new Float32Array(Z),P0=SR/hz(n);let lp=0,y1=0,w=0;const ex=new Float32Array(Math.ceil(P0));
+  for(let i=0;i<ex.length;i++){lp+=((random()*2-1)-lp)*br;ex[i]=lp}
+  const pk=max(1,Math.round(P0*pick));let P=P0;
+  for(let i=0;i<M;i++){if(pt&&i%16===0)P=SR/hz(n+pt(i/SR));const D=P-.5,r=w-D,f=floor(r),q=r-f;let v=i>=D?z[(f+Z*4)&(Z-1)]*(1-q)+z[(f+1+Z*4)&(Z-1)]*q:0;
+   if(i<ex.length)v+=ex[i]-(i>=pk?ex[i-pk]:0)*.9;const y=dec*(.5*v+.5*y1);y1=v;z[w&(Z-1)]=y;w++;
+   const e=min(1,i/at_)*min(1,(M-i)/rel)*amp*(mute?Math.exp(-i/SR*mute):1),k=wr(a+i);to[k]+=y*e;if(rev)wet[k]+=y*e*rev}};
+ const vib=(d,del=.22)=>t=>d*sin(t*2*PI*5.3)*clp((t-del)/.25),slide=(from,time,d=.14)=>t=>t<time?from*(1-t/time)**1.4:d*sin(t*2*PI*5.3)*clp((t-time-.2)/.25),dip=(d,when)=>t=>-d*Math.exp(-(((t-when)/.16)**2))+.10*sin(t*2*PI*5.3)*clp((t-when-.2)/.3);
+ // ---- the song: E minor, verse, verse down on the low strings, a double-picked bridge, verse ----
+ const Ch={Em:[40,52,59,64,67,71],G:[43,55,59,62,67,71],C:[36,48,55,60,64,67],B7:[35,47,57,63,66,71],Am:[45,52,57,60,64,69],D:[38,50,57,62,66,69],F:[41,53,57,60,65,69]};
+ const A_=['Em','G','C','B7','Em','G','Am','Em'],B_=['Am','D','G','C','Am','F','B7','B7'],bars=[...A_,...A_,...B_,...A_];
+ // [note, beats, how]: s slides up into it, v lets it sing, d dips it with the bar
+ const V=[[[64,1.5],[67,.5],[66,1],[64,1]],[[62,1.5],[59,.5],[62,2,'v']],[[60,1,'s'],[64,1],[67,1.5],[66,.5]],[[63,3,'d'],[0,1]],[[64,1.5],[67,.5],[71,1,'s'],[69,1]],[[67,1.5],[66,.5],[62,2,'v']],[[60,.5],[64,.5],[69,1],[63,.5],[66,.5],[69,1]],[[64,2.5,'d'],[0,1.5]]];
+ const Br=[[[69,2],[72,2]],[[74,3],[72,1]],[[71,2],[74,2]],[[76,3],[74,1]],[[72,2],[69,2]],[[77,2],[76,2]],[[75,3],[78,1]]];
+ const play=(bar,M,oct,amp,br)=>M.forEach((notes,i)=>{let at=(bar+i)*4;for(const[n,l,h]of notes){if(n){const late=.012+.02*random(),pt=h==='s'?slide(-3,.11):h==='d'?dip(1.1,.55):l>=1.5?vib(.13):0;string(lead,at+late,n+oct,l+.25,amp,{br,dec:oct?.9975:.9968,pt,rev:.9})}at+=l}});
+ play(0,V,0,.60,.76);play(8,V,-12,.46,.88);play(24,V,0,.50,.76);
+ // the last verse has a second guitar a sixth or so below
+ [[55,59,57,55],[55,50,55],[52,55,60,57],[54],[55,59,62,60],[59,57,54],[52,55,60,54,57,60],[55]].forEach((h,i)=>{let at=(24+i)*4,j=0;for(const[n,l]of V[i]){if(n)string(lead,at+.03,h[j++],l+.2,.26,{br:.6,dec:.9965,pt:l>=1.5?vib(.10):0,rev:.8});at+=l}});
+ // bridge: quick double picking, swelling through every note, then the long slide down
+ Br.forEach((notes,i)=>{let at=(16+i)*4;for(const[n,l]of notes){for(let q=0;q<l*4;q++){const u=q/(l*4);string(lead,at+q*.25+.004*random(),n,.30,(q%4?.36:.46)*(.62+.45*sin(u*PI)),{br:q%2?.55:.70,dec:.9945,rel:350,at_:18,rev:.75})}at+=l}});
+ string(lead,23*4,71,1.9,.55,{br:.8,dec:.9985,pt:t=>-30*clp((t-.12)/.85)**1.35,rev:1.1});
+ // low-string runs that lead back in
+ [[7,[52,55,57,58,59,62]],[15,[52,55,57,58,59,62]],[31,[64,62,59,57,55,54]]].forEach(([r,R])=>R.forEach((n,j)=>string(lead,r*4+2.5+j*.25,n-(r===31?12:0),.35,.36,{br:.85,rev:.6,rel:400})));
+ [47,50,51,54].forEach((n,j)=>string(lead,23*4+2+j*.5,n,.5,.44,{br:.85,rev:.7}));
+ // ---- the band ----
+ const hit=(at,n,f)=>{const a=floor(at*b);for(let t=0;t<n;t++)o[wr(a+t)]+=f(t)};
+ const kick=(at,g)=>hit(at,2600,t=>sin(2*PI*(96*t-.0105*t*t)/SR)*g*(1-t/2600)**2),
+  snare=(at,g)=>{let l=0,c=0;const a=floor(at*b);for(let t=0;t<3600;t++){const w=random()*2-1;l+=(w-l)*.42;const v=((w-l)*.55*(1-t/3600)**3+sin(2*PI*188*t/SR)*.5*Math.exp(-t/620))*g*min(1,t/12);o[wr(a+t)]+=v;wet[wr(a+t)]+=v*.30}},
+  tom=(at,f,g)=>hit(at,5200,t=>sin(2*PI*(f*t-f*.000028*t*t)/SR)*g*Math.exp(-t/1500)*min(1,t/20)),
+  ride=(at,g,n=1500)=>{let l=0;hit(at,n,t=>{const w=random()*2-1;l+=(w-l)*.7;return((w-l)*.8+.12*sin(t*1.71)*sin(t*1.13))*g*(1-t/n)**2.2})};
+ bars.forEach((c,i)=>{const B=i*4,k=Ch[c],br=i>=16&&i<24,fill=i%8===7,lo=k[0]<40?k[0]:k[0]-12,fi=lo+7;
+  [[0,lo],[1,lo],[1.5,lo+12],[2,fi],[3,lo+12],[3.5,fi]].forEach(([q,n])=>string(o,B+q,n<28?n+12:n,.62,q%2?.40:.52,{br:.20,dec:.9985,pick:.3,rel:900,mute:1.6}));                       // round bass
+  for(let q=0;q<8;q++)string(o,B+q*.5,k[1]-(k[1]>52?12:0),.42,q%2?.085:.12,{br:.6,mute:11,rev:.30,rel:300});                                                      // muted low string, dripping
+  for(const q of br?[0]:[1,2.5]){k.slice(2).forEach((n,j)=>string(o,B+q+j*.014,n,br?3.6:.9,br?.085:.072,{br:.55,dec:.997,rev:.8,mute:br?.5:3}))}                 // chords: short off the beat, left to ring in the bridge
+  kick(B,.42);kick(B+2,.38);if(!fill)kick(B+2.5,.22);
+  snare(B+1,.20);if(!fill){snare(B+1.5,.10);snare(B+3,.21)}else if(i===15||i===23)[2,2.25,2.5,2.75,3,3.25,3.5,3.75].forEach((q,j)=>tom(B+q,[170,170,140,140,112,112,88,88][j],.26+.02*j));else{snare(B+3,.19);snare(B+3.5,.12)}
+  for(let q=0;q<8;q++)ride(B+q*.5+(q%2?.02:0),q%2?.030:.050);if(i%8===0)ride(B,.13,SR*1.4)});
+ // the spring tank: a long chain of all-pass steps smears every pick into the little "drip", then it bounces up and down the spring
+ const spring=(d,fb,N,g,A,g2)=>{const x=new Float32Array(N),D=new Float32Array(d);let p=0,hp=0,l1=0;for(let i=-SR*2;i<L;i++){let v=wet[wr(i)]+D[p]*fb;for(let j=0;j<N;j++){const y=-A*v+x[j];x[j]=v+A*y;v=y}l1+=(v-l1)*.62;D[p]=l1;p=(p+1)%d;hp+=(l1-hp)*.045;if(i>=0)g2[i]+=(l1-hp)*g}},room=new Float32Array(L);
+ spring(809,.70,34,.42,.62,room);spring(1013,.66,30,.38,.58,room);
+ // no rumble under the strings
+ const thin=(x,f)=>{const c=Float32Array.from(x),k=1-2*PI*f/SR;let a=0,y=0;for(let i=-SR;i<L;i++){const v=c[wr(i)];y=k*(y+v-a);a=v;if(i>=0)x[i]=y}};thin(lead,85);thin(o,32);
+ // the amp: a touch of tube grit on the lead, and its slow tremolo on the way out
+ for(let i=0;i<L;i++){const a=i/b/4,brg=a>=16&&a<24?.10:.16;o[i]+=Math.tanh(lead[i]*2.1)*.52*(1-brg*(1+sin(i/SR*2*PI*5.6)))+room[i]*.85}
+ let e=0;for(const v of o)e+=v*v;e=.135/Math.sqrt(e/L);for(let i=0;i<L;i++)o[i]=Math.tanh(o[i]*e*1.05)*.95;return o};
+window.__tune=tune;let raw=null,playTune=()=>{};
+// worked out in the background while the menu is showing; if the phone does not allow that, a moment later in the page itself
+{const got=o=>{if(!raw){raw=o;playTune()}},here=()=>setTimeout(()=>{if(!raw)got(tune())},900);
+ try{const u=URL.createObjectURL(new Blob(['const tune='+tune+';const o=tune();postMessage(o,[o.buffer])'],{type:'text/javascript'})),w=new Worker(u);w.onmessage=e=>{got(e.data);w.terminate();URL.revokeObjectURL(u)};w.onerror=e=>{e.preventDefault&&e.preventDefault();w.terminate();here()}}catch(e){here()}}
 // water, drop by drop: every bubble is a tiny ringing tone that rises as it bursts
 const bub=(o,at,f,dec,amp,wrap)=>{const n=min(floor(dec*6*SR),SR),a=floor(at*SR);let ph=0;for(let i=0;i<n;i++){const t=i/SR;ph+=2*PI*f*(1+.55*t/dec*.35)/SR;const v=sin(ph)*Math.exp(-t/dec)*min(1,i/24)*amp,k=a+i;if(wrap)o[k%o.length]+=v;else if(k<o.length)o[k]+=v}};
 const level=(o,to)=>{let m=0;for(const v of o)m=max(m,abs(v));for(let i=0;i<o.length;i++)o[i]=Math.tanh(o[i]/m*1.6)*to;return o};
@@ -1163,29 +1246,35 @@ const yewS=()=>{const n=floor(SR*2.1),o=new Float32Array(n),F=[[0,270,2350,3050]
    if(i%64===0||!j){j=[];for(let h=1;h*f<5200;h++){let a=0;for(const[c,bw,g]of[[1,90,1],[2,130,.62],[3,220,.30]]){const x=(h*f-at(F,t,c))/bw;a+=g/(1+x*x)}j.push((a+.012)/h**.35)}}
    let v=0;for(let h=0;h<j.length;h++)v+=j[h]*sin(ph*(h+1));const e=ss(0,.05,t)*(1-ss(1.35,2,t))*(.9+.1*sin(t*2*PI*31)*ss(.2,.5,t));o[i]+=(v+(random()-.5)*.10)*e*amp}}
  for(const[d,g]of[[.13,.22],[.27,.12]]){const k=floor(d*SR);for(let i=n-1;i>=k;i--)o[i]+=o[i-k]*g}return level(o,.8)};
+const chirps=(sec,L)=>{const n=floor(SR*sec),o=new Float32Array(n);for(const[at,d,a,f,sq]of L){const m=floor(d*SR),q=floor(at*SR);let ph=0;for(let i=0;i<m&&q+i<n;i++){const u=i/m;let j=0;while(j<f.length-2&&u>f[j+1][0])j++;const k=cl((u-f[j][0])/(f[j+1][0]-f[j][0]));ph+=2*PI*f[j][1]*(f[j+1][1]/f[j][1])**k/SR;const v=sin(ph);o[q+i]+=(sq?.6*v+.25*sin(2*ph)+.15*sin(3*ph):v)*a*ss(0,.18,u)*(1-ss(.65,1,u))}}return o},
+ dolphinS=()=>chirps(1.25,[...Array.from({length:14},(_,i)=>[i*.028,.012,.30,[[0,2600],[1,1900]],1]),[.40,.36,.55,[[0,3000],[.35,4800],[.6,3900],[1,5400]]],[.82,.26,.38,[[0,3800],[.5,5200],[1,3500]]]]),
+ gullS=()=>{const L=[];for(let i=0;i<4;i++){const f=1250+random()*200;L.push([.1+i*.34,.27,.6*(1-i*.17),[[0,f*.8],[.25,f*1.28],[1,f*.72]],1])}return chirps(1.6,L)};
 window.__water=()=>[streamS(),splashS(),yewS()];
 const gain=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g},filt=(t,f,q,to)=>{const n=ac.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q;n.connect(to);return n};
-let roar,hiss,wind,rail,fR,fRail,stream,splashB,yewB;
+let roar,hiss,wind,rail,fR,fRail,stream,splashB,yewB,dolB,gulB;
 const build=()=>{ac=new(window.AudioContext||window.webkitAudioContext)();const out=ac.createDynamicsCompressor();out.connect(gain(.42,ac.destination));const m=gain(.9,out);gM=gain(0,m);fM=filt('lowpass',9000,.5,gM);gN=gain(amb,m);
  N=ac.createBuffer(1,SR*5,SR);{const d=N.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=random()*2-1;for(let i=0;i<2000;i++)d[i]=mix(d[d.length-2000+i],d[i],i/2000)}
  const loop=(to,rate=1)=>{const s=ac.createBufferSource();s.buffer=N;s.loop=true;s.playbackRate.value=rate;s.connect(to);s.start(0,random()*4)};
- roar=gain(0,gN);fR=filt('lowpass',420,.4,roar);loop(fR,.8);hiss=gain(0,gN);loop(filt('bandpass',3600,.5,hiss));wind=gain(0,gN);loop(filt('bandpass',520,1.1,wind),.6);rail=gain(0,gN);fRail=filt('lowpass',1500,.3,rail);{const mk=d=>{const b=ac.createBuffer(1,d.length,SR);b.getChannelData(0).set(d);return b};splashB=mk(splashS());yewB=mk(yewS());stream=ac.createBufferSource();stream.buffer=mk(streamS());stream.loop=true;stream.connect(fRail);stream.start()}
- if(!raw)raw=tune();tuneB=ac.createBuffer(1,raw.length,SR);tuneB.getChannelData(0).set(raw);const s=ac.createBufferSource();s.buffer=tuneB;s.loop=true;s.connect(fM);s.start();gM.gain.setTargetAtTime(mus*.30,ac.currentTime,1.2)};
+ roar=gain(0,gN);fR=filt('lowpass',420,.4,roar);loop(fR,.8);hiss=gain(0,gN);loop(filt('bandpass',3600,.5,hiss));wind=gain(0,gN);loop(filt('bandpass',520,1.1,wind),.6);rail=gain(0,gN);fRail=filt('lowpass',1500,.3,rail);{const mk=d=>{const b=ac.createBuffer(1,d.length,SR);b.getChannelData(0).set(d);return b};splashB=mk(splashS());yewB=mk(yewS());dolB=mk(dolphinS());gulB=mk(gullS());stream=ac.createBufferSource();stream.buffer=mk(streamS());stream.loop=true;stream.connect(fRail);stream.start()}
+ gM.gain.setTargetAtTime(mus*.30,ac.currentTime,1.2);playTune=()=>{if(!raw||tuneB)return;tuneB=ac.createBuffer(1,raw.length,SR);tuneB.getChannelData(0).set(raw);const s=ac.createBufferSource();s.buffer=tuneB;s.loop=true;s.connect(fM);s.start()};playTune()};
 const wake=()=>{if(!amb&&!mus)return;try{if(!ac)build();else if(ac.state!=='running')ac.resume()}catch(e){amb=mus=0;show()}};window.__wake=wake;
 const flick=k=>()=>{if(k==='amb')amb=amb?0:1;else mus=mus?0:1;try{localStorage.setItem('lb-'+k,k==='amb'?amb:mus)}catch(e){}show();if(amb||mus)wake();else if(ac)ac.suspend();if(ac){const t=ac.currentTime;gN.gain.setTargetAtTime(amb,t,.08);gM.gain.setTargetAtTime(mus*.26,t,.08)}$(k).blur()};$('amb').onclick=flick('amb');$('mus').onclick=flick('mus');
 document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(amb||mus)ac.resume()});
 const tone=(type,f,t0,d,a,to=gN)=>{const o=ac.createOscillator(),g=gain(0,to),T=ac.currentTime+t0;o.type=type;f.forEach(([x,h],i)=>i?o.frequency.exponentialRampToValueAtTime(h,T+x*d):o.frequency.setValueAtTime(h,T));g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(a,T+min(.03,d*.25));g.gain.setTargetAtTime(0,T+d*.7,d*.12);o.connect(g);o.start(T);o.stop(T+d+.3);return o};
 const wash=(f0,f1,d,a,t0=0,type='lowpass')=>{const s=ac.createBufferSource(),g=gain(0,gN),q=filt(type,f0,.6,g),T=ac.currentTime+t0;s.buffer=N;q.frequency.setValueAtTime(f0,T);q.frequency.exponentialRampToValueAtTime(f1,T+d);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(a,T+.015);g.gain.setTargetAtTime(0,T+.05,d*.3);s.connect(q);s.start(T,random()*3);s.stop(T+d*1.6)};
 const pour=(a,rate,t0=0)=>{const q=ac.createBufferSource();q.buffer=splashB;q.playbackRate.value=rate;q.connect(gain(a,gN));q.start(ac.currentTime+t0)}; // a splash; slower is bigger
-const FX={gull:()=>{const q=filt('bandpass',2100,1.2,gN),n=3+floor(random()*3);for(let i=0;i<n;i++){const f=1250+random()*200;tone('sawtooth',[[0,f*.8],[.25,f*1.28],[1,f*.72]],.2+i*.34,.26,.045*(1-i/n*.5),q)}},
- dolphin:v=>{v=v||1;const g=gain(v,gN);for(let i=0;i<14;i++)tone('square',[[0,2600],[1,1900]],i*.028,.008,.02,g);tone('sine',[[0,3200],[.35,5600],[.6,4300],[1,6400]],.36,.38,.05,g);tone('sine',[[0,4200],[.5,6200],[1,3900]],.80,.26,.035,g)},
+const call=(b,a,rate)=>{const q=ac.createBufferSource();q.buffer=b;q.playbackRate.value=rate;q.connect(gain(a,gN));q.start()};
+const FX={gull:()=>call(gulB,.085,.94+random()*.14),
+ dolphin:v=>call(dolB,.085*(v||1),.92+random()*.14),
  yew:()=>{const q=ac.createBufferSource();q.buffer=yewB;q.playbackRate.value=(who==='gull'?1.20:.97)+random()*.07;q.connect(gain(.62,gN));q.start()},
  shark:()=>{const o=tone('sawtooth',[[0,46],[1,74]],0,1.0,.34,filt('lowpass',190,1,gN));wash(900,300,.8,.30)},
  splash:v=>pour(.42*(v||1)+.15,1.25+random()*.2),
  wipe:()=>{pour(1.05,.86+random()*.08);pour(.5,1.1+random()*.15,.22)},
  trick:()=>{}};
-window.__shout=()=>{try{const y=window.speechSynthesis;if(!amb||!y)return;const es=document.documentElement.lang==='es',u=new SpeechSynthesisUtterance(es?'¡Fuera de mi ola, kook!':'Off my wave, kook!');u.lang=es?'es-ES':'en-US';u.pitch=.35;u.rate=1.12;u.volume=.85;y.cancel();y.speak(u)}catch(e){}};
-window.__snd=(k,v)=>{if(ac&&amb&&ac.state==='running'&&FX[k])FX[k](v)};
+window.__shout=(text,pitch)=>{try{const y=window.speechSynthesis;if(!amb||!y)return;const es=document.documentElement.lang==='es',u=new SpeechSynthesisUtterance(text);u.lang=es?'es-ES':'en-US';u.pitch=pitch;u.rate=1.12;u.volume=.85;y.cancel();y.speak(u)}catch(e){}};
+// the same sound never piles up on itself
+const GAP={dolphin:1.1,gull:2,splash:.18},lastS={};
+window.__snd=(k,v)=>{if(!ac||!amb||ac.state!=='running'||!FX[k])return;const T=ac.currentTime;if(T-(lastS[k]??-9)<(GAP[k]||.05))return;lastS[k]=T;FX[k](v)};
 // the sea follows what is happening: louder near the curl, hollow inside the tube, hissing with speed
 setInterval(()=>{if(!ac||ac.state!=='running')return;const t=ac.currentTime,S=(g,v,k=.18)=>g.setTargetAtTime(v,t,k),ride=mode==='ride',near=1-ss(0,9,G.x),tube=G.inB?1:0,sp=ride?ss(2,8,G.S):0;
  S(roar.gain,(.16+.34*near*(.5+.5*W.H/1.85)+.22*tube)*(.85+.15*sin(t*.7)));S(fR.frequency,tube?240:380+260*near);S(hiss.gain,.018+.05*near+.03*sp);S(wind.gain,(.05+.07*sp)*(1+.6*sin(t*.43)+.3*sin(t*1.1)));{const tn_=ss(.12,1.4,abs(G.om));S(rail.gain,ride?.05*sp+.42*sp*tn_+.16*G.arm:0,.12);S(fRail.frequency,700+3000*tn_+900*G.arm,.12);S(stream.playbackRate,.85+.35*tn_,.15)}
@@ -1206,9 +1295,9 @@ addEventListener('pointermove',e=>{const[x,y]=at(e);if(L&&e.pointerId===L.id&&!L
 let tap=null;const up=e=>{if(L&&e.pointerId===L.id){const[x,y]=at(e);if(!L.done&&e.type==='pointerup'&&hypot(x-L.x,y-L.y)<16){if(tap&&e.timeStamp-tap.t<340&&hypot(x-tap.x,y-tap.y)<60){flip();tap=null}else tap={t:e.timeStamp,x,y}}else tap=null;L=null}if(R&&e.pointerId===R.id){const[x,y]=at(e);if(e.type==='pointerup'&&!R.got&&!R.kick&&!R.brake&&e.timeStamp-R.t<300&&hypot(x-R.x,y-R.y)<16)grab();R=null;inp.arm=0;inp.free=1;inp.since=0}};addEventListener('pointerup',up);addEventListener('pointercancel',up);
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});document.addEventListener('contextmenu',e=>e.preventDefault());
 // language buttons, shared with the rest of the site
-document.querySelectorAll('.hint,#panel dt,#panel dd,#msg,#say,#tip b,#tip span,#who b,#sizes button,#clu,#go').forEach(e=>e._en=e.textContent);
+document.querySelectorAll('.hint,#panel dt,#panel dd,#msg,#tip b,#tip span,#who b,#sizes button,#clu,#go').forEach(e=>e._en=e.textContent);
 const setLang=l=>{LG=l;$('kookTrash').classList.toggle('lang-en',l==='en');document.documentElement.lang=l;$('btnEs').classList.toggle('active',l==='es');$('btnEn').classList.toggle('active',l==='en');
- document.querySelectorAll('.hint,#panel dt,#panel dd,#msg,#say,#tip b,#tip span,#who b,#sizes button,#clu,#go').forEach(e=>{if(e._en)e.textContent=say(e._en)});$('amb').setAttribute('aria-label',say('Ambient sound'));$('mus').setAttribute('aria-label',say('Music'));$('inf').setAttribute('aria-label',say('Instructions'));if(last_&&mode==='menu')result()};
+ document.querySelectorAll('.hint,#panel dt,#panel dd,#msg,#tip b,#tip span,#who b,#sizes button,#clu,#go').forEach(e=>{if(e._en)e.textContent=say(e._en)});$('amb').setAttribute('aria-label',say('Ambient sound'));$('mus').setAttribute('aria-label',say('Music'));$('inf').setAttribute('aria-label',say('Instructions'));if(last_&&mode==='menu')result()};
 const chose=l=>{setLang(l);try{localStorage.setItem('sats4trash-lang',l)}catch(e){}};$('btnEn').onclick=()=>chose('en');$('btnEs').onclick=()=>chose('es');
 const keys={},ks=()=>{inp.free=0;inp.steer=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0);inp.arm=keys.ArrowRight?1:0;if(inp.steer)hints.r=1};
 addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')){e.preventDefault();keys[e.key]=1;ks()}if(!e.repeat){const k=e.key.toLowerCase();if(k==='a')step(1);if(k==='d')step(-1);if(k==='g')flip();if(k===' '||k==='e'){if(grab())e.preventDefault()}}});
@@ -1234,7 +1323,7 @@ const over=()=>{mode='menu';if(/closed out|reef/.test(G.why))shuts++;$('tip').hi
 $('inf').onclick=()=>{if(mode!=='menu')return;start();G.t=3;$('ttl').textContent='Real Kook';last_=null;put($('msg'),'Stay near the pocket, walk the board, hang ten.');put($('go'),'Paddle in');$('how').hidden=$('how2').hidden=false;$('tip').hidden=true;$('inf').blur()};
 // what is coming, at a glance: green is good, yellow needs care, red is dangerous
 const NAME={normal:['','Open face',''],flat:['🐌','Flat','care'],steep:['','Steep wall',''],barrel:['🤙','Barrel','good'],close:['⚠️','Close-out','care'],
-  trash:['♻️','Trash','good'],local:['🧔','Local legend','care'],dolphin:['🐬','Dolphin','care'],reef:['☠️','Reef','bad'],pier:['⚠️','Pier','care'],shark:['🦈','Shark','bad'],kook:['🤪','Kook','care']},
+  trash:['♻️','Trash','good'],local:['👴','Local legend','care'],dolphin:['🐬','Dolphin','care'],reef:['☠️','Reef','bad'],pier:['⚠️','Pier','care'],shark:['🦈','Shark','bad'],kook:['🤪','Kook','care']},
  noteText=(k,d)=>NAME[k][0]+(NAME[k][0]&&' ')+say(NAME[k][1])+(d===null?'':d<1?' '+say('now'):' '+say('in')+' '+Math.round(d)+' m');
 /* ---- clues for beginners: what is going wrong or coming, and what to do about it. The first one that fits is shown ---- */
 const HOW={trash:'Turn down low and tap the trash.',local:'His wave. Turn up and go out over the top.',dolphin:'Bottom turn: pass under the dolphin.',shark:'Change your line when it opens its mouth.',pier:'Go high or low between the pillars.',kook:'Pass the kook high or low.',
@@ -1261,7 +1350,7 @@ const hud=()=>{$('inf').hidden=mode!=='menu'||!$('how').hidden;$('best').style.o
  $('h1').style.opacity=hints.l||mode!=='ride'||G.t>9?0:1;$('h2').style.opacity=hints.r||mode!=='ride'||G.t>9?0:1;
  const sx=G.x+W.xc,nx=W.secs.find(q=>q.a>sx);
  {const h=mode==='ride'&&!G.tk&&W.hz.find(h=>h.k==='trash'&&!h.done),g=$('ring');let on=0;if(h&&window.__M){const M=window.__M,q=trashAt(h),w=M[3]*q[0]+M[7]*q[1]+M[11]*q[2]+M[15],x=(M[0]*q[0]+M[4]*q[1]+M[8]*q[2]+M[12])/w,y=(M[1]*q[0]+M[5]*q[1]+M[9]*q[2]+M[13])/w;if(w>0&&abs(x)<1){on=1;ringAt=[(.5+.5*x)*VW,(.5-.5*y)*VH];g.style.left=ringAt[0]-SL+'px';g.style.top=ringAt[1]+'px'}}if(!on)ringAt=null;g.className=on?h.can?'on can':'on':''}
- {const l=W.hz.find(h=>h.k==='local'&&h.on&&h.sayT>0&&h.head),B=$('say');let on=0;if(l&&mode!=='menu'&&window.__M){const M=window.__M,q=l.head,w=M[3]*q[0]+M[7]*(q[1]+.28)+M[11]*q[2]+M[15],x=(M[0]*q[0]+M[4]*(q[1]+.28)+M[8]*q[2]+M[12])/w,y=(M[1]*q[0]+M[5]*(q[1]+.28)+M[9]*q[2]+M[13])/w;if(w>0&&x<1.1){on=1;const z=B.offsetWidth/2+10;B.style.left=max(z,min(VW-z-106,(.5+.5*x)*VW))-SL+'px';B.style.top=max(82,(.5-.5*y)*VH)+'px'}}B.style.opacity=on}
+ {const l=W.hz.find(h=>h.sayT>0&&h.head&&!h.tm),B=$('say');let on=0;if(l&&B._t!==l.say+LG){B._t=l.say+LG;B.textContent=say(l.say)}if(l&&mode!=='menu'&&window.__M){const M=window.__M,q=l.head,w=M[3]*q[0]+M[7]*(q[1]+.28)+M[11]*q[2]+M[15],x=(M[0]*q[0]+M[4]*(q[1]+.28)+M[8]*q[2]+M[12])/w,y=(M[1]*q[0]+M[5]*(q[1]+.28)+M[9]*q[2]+M[13])/w;if(w>0&&x<1.1){on=1;const z=B.offsetWidth/2+10;B.style.left=max(z,min(VW-z-106,(.5+.5*x)*VW))-SL+'px';B.style.top=max(82,(.5-.5*y)*VH)+'px'}}B.style.opacity=on}
  const hzN=W.hz.find(h=>h.k==='local'&&h.on&&!h.done)||W.hz.find(h=>h.k==='dolphin'&&!h.done)||W.hz.find(h=>h.k!=='falls'&&h.k!=='dolphin'&&h.k!=='local'&&h.X-sx>(h.k==='pier'?-h.cols[1]-1:-1)&&h.X-sx<30);
  // while it is still outside the picture, a marker on the edge shows how high on the wave it will be
  let wa=0;if(hzN&&hzN.k!=='dolphin'&&hzN.k!=='local'&&hzN.k!=='trash'&&mode==='ride'&&window.__M){const M=window.__M;const pj=q=>{const w=M[3]*q[0]+M[7]*q[1]+M[11]*q[2]+M[15];return[(M[0]*q[0]+M[4]*q[1]+M[8]*q[2]+M[12])/w,(M[1]*q[0]+M[5]*q[1]+M[9]*q[2]+M[13])/w,w]},P=hzN.k==='pier',pc_=P&&hzN.X-sx<-1.5?1:0;
