@@ -114,7 +114,7 @@ html[lang=es] #btns #sizes button{white-space:normal;width:min-content;line-heig
 <div id="lft"><h1 id="ttl">Real Kook</h1><p id="msg">Stay near the pocket, walk the board, hang ten.</p><div id="goal"><div><b id="grk"></b><i id="gdt"></i></div><p id="gtx"></p><small id="gtp"></small></div>
 <dl id="how"><dt>Left thumb</dt><dd>Swipe left to walk to the nose, right to walk back. Double tap to switch stance.</dd></dl></div>
 <div id="who" role="group" aria-label="Rider"><button data-w="dolphin"><b>Dolphin Kid</b></button><button data-w="gull"><b>Seagull Woman</b></button></div>
-<div id="rgt"><p id="tip" hidden><b>Tip</b> <span>Back foot on the tail, then swipe up just as the close-out starts to throw. The board climbs onto the foam and you float over it.</span></p><dl id="how2"><dt>Right thumb</dt><dd>Swipe up or down to turn, again to turn harder. Turn back to level out. Swipe right to brake.</dd>
+<div id="rgt"><p id="tip" hidden><b>Tip</b> <span>Stand in the middle or further back and go high before the close-out throws. The board climbs onto the foam and you float over it.</span></p><dl id="how2"><dt>Right thumb</dt><dd>Swipe up or down to turn, again to turn harder. Turn back to level out. Swipe right to brake.</dd>
 <dt class="kb">Keyboard</dt><dd class="kb">A steps to the nose, D steps back, G switches stance. Up and down arrows steer, right arrow brakes.</dd></dl><button id="les">Play the lesson</button></div>
 <div id="btns"><div id="sizes" class="seg" role="group" aria-label="Wave size"><button data-s="waist">Waist</button><button data-s="chest">Chest</button><button data-s="head">Head high</button><button data-s="over">Overhead</button></div><button id="clu" aria-pressed="true">Coach on</button><button id="go">Paddle in</button></div></div></div>
 <script>
@@ -134,7 +134,7 @@ const ES={
  "No respect": "Sin respeto",
  "Floater over the barrel": "Floater sobre el tubo",
  "Tip": "Consejo",
- "Back foot on the tail, then swipe up just as the close-out starts to throw. The board climbs onto the foam and you float over it.": "Pie de atrás en la cola y desliza hacia arriba justo cuando el cerrón empiece a romper. La tabla sube a la espuma y pasas flotando por encima.",
+ "Stand in the middle or further back and go high before the close-out throws. The board climbs onto the foam and you float over it.": "Ponte en el medio de la tabla o más atrás y sube antes de que rompa el cerrón. La tabla sube a la espuma y pasas flotando por encima.",
  "Close-out": "Cerrón",
  "Back foot on the tail, then turn up onto the foam.": "Pie de atrás en la cola y gira hacia arriba, a la espuma.",
  "Swipe left to walk to the nose, right to walk back. One swipe is one half step. Double tap to switch stance.": "Desliza a la izquierda para ir a la punta, a la derecha para volver. Cada gesto es medio paso. Doble toque para cambiar de pie.",
@@ -219,7 +219,7 @@ const ES={
  "Float over a barrel.": "Pasa un floater sobre un tubo.",
  "Back foot on the tail, high on the face. Turn up as the barrel starts.": "Pie de atrás en la cola, alto en la pared. Sube cuando empiece el tubo.",
  "Ride for 90 seconds.": "Surfea 90 segundos.",
- "Back foot on the tail. Turn up as the lip throws.": "Pie de atrás en la cola. Sube cuando rompa el labio.",
+ "Middle of the board or further back. Go high before it throws.": "En el medio de la tabla o más atrás. Ponte alto antes de que rompa.",
  "Rubbish ahead. Get low and tap it!": "Basura delante. ¡Baja y tócala!",
  "That wave is his. Turn up and go out over the top.": "Esa ola es suya. Sube y sal por arriba.",
  "Dolphin! Bottom turn and go under it.": "¡Delfín! Bottom turn y pasa por debajo.",
@@ -227,7 +227,8 @@ const ES={
  "Step back, the nose is sinking!": "¡Un paso atrás, se hunde la punta!",
  "You are sinking. Step forward!": "Te hundes. ¡Un paso adelante!",
  "You are sinking. Cut back now!": "Te hundes. ¡Cutback ya!",
- "Close-out coming. Walk back to the tail.": "Viene un cerrón. Camina a la cola.",
+ "Close-out coming. Step back to the middle.": "Viene un cerrón. Vuelve al medio de la tabla.",
+ "Close-out! Go high.": "¡Cerrón! Ponte alto.",
  "Now! Turn up into the lip.": "¡Ahora! Sube hacia el labio.",
  "Too high! Turn down.": "¡Muy alto! Baja.",
  "Finish the step. Never stay cross-footed.": "Termina el paso. No te quedes con los pies cruzados.",
@@ -308,8 +309,9 @@ const CFG={
   armPace:[2.2,2.4],  // fastest the front and back hand may move, m/s, from film: arms flow, never punch
   claim:2,            // seconds in the barrel that earn a double shaka
   hazFirst:5,         // seconds before the first kook or pier can show up
-  hazLocal:.17,       // share of the longer barrel sections where the local legend drops in
-  hazPair:.4,         // share of sitting and paddling kooks that are a couple
+  hazLocal:[40,150],  // seconds of riding since the local's last visit: before the first he stays away, by the second he is sure to drop in
+  boost:[5.2,.85],    // the shove the whitewater gives a straight board: push and seconds
+  hazPair:[240,720],  // seconds of riding since the last couple: never before the first, sure by the second. The rarest kook: a joke wears out
   hazDolphin:.8,      // the jumping dolphin, against 1 for the shark
   hazTrash:.7,        // plastic in the sea, against 1 for the shark
   ptRespect:2000,ptNoRespect:1500,ptTrash:2500,ptLeft:1500, // leaving him the wave, getting past him, saving the plastic, ignoring it
@@ -317,7 +319,7 @@ const CFG={
   hazGap:[9,15],      // seconds between them after that: rare on purpose
   hazBarrel:.25,      // share of barrel sections where a kook goes over the falls
   barFloat:2.8,       // longest floater over a barrel section, seconds
-  floatDrag:.72,       // speed lost per second while floating over a closed section
+  floatDrag:.52,       // speed lost per second while floating over a closed section
   tubeEdge:1.5,       // metres behind the lip where the foam ball starts to pull at you
   tubeMax:2.7,        // and where it takes you
   release:5.2,        // kick of speed when you let go of the wall in the barrel (full after about 0.6 s of braking)
@@ -415,7 +417,7 @@ const RANKS=['Kook','Grom','Regular','Stylist','Charger','Local legend'],held=(n
   {g:'Do a cutback.',tip:'Both feet back, then swipe down and hold until the board comes round.',ok:q=>q.ev==='Cutback'},
   {g:'Hang ten for 2 seconds.',tip:'Trim level, halfway up, right by the pocket. Then walk.',ok:()=>held(7,2)},
   {g:'Get barreled and come out.',tip:'Brake as the barrel starts. Let go to shoot out.',w:'barrel',big:1,ok:(q,dt)=>{q.b=G.inB?max(q.b,G.barT):q.b;q.out=G.inB?0:q.out+dt;return q.b>=1&&q.out>.4}},
-  {g:'Float over a close-out.',tip:'Back foot on the tail. Turn up as the lip throws.',w:'close',ok:q=>{if(G.fl&&!G.flB)q.fl=1;return q.fl&&!G.fl}},
+  {g:'Float over a close-out.',tip:'Middle of the board or further back. Go high before it throws.',w:'close',ok:q=>{if(G.fl&&!G.flB)q.fl=1;return q.fl&&!G.fl}},
   {g:'Hang five for 4 seconds.',tip:'Small corrections. Step back before the nose sinks.',ok:()=>held(6,4)},
   {g:'Rescue a piece of plastic.',tip:'Bottom turn under it and tap it when the ring turns green.',w:'trash',ok:q=>q.ev==='Trash rescued'},
   {g:'Stay in the barrel for 2 seconds.',tip:'Halfway up. Brake a little, let go a little.',w:'barrel',big:1,ok:()=>G.inB&&G.barT>=2},
@@ -503,7 +505,7 @@ function hazards(dt,Xs,SP){
    else if(k==='shark')W.hz.push({k,X,to:4,i:1.5,t:0,u:0,open:0,vs:G.S*SP,s:random()*9});
    else if(k==='trash')W.hz.push({k,X,to:3.3,i:1,t:0,kind:any(['bottle','bag','bag','jug','flop']),s:random()*9,done:0,tried:0,can:0});
    else if(k==='dolphin')W.hz.push({k,X:Xs-8,to:4,i:4,t:0,ph:0,sw:0,ut:0,dive:0,rx:G.x,cy:2.1,cz:1});
-   else{const h=mkKook(k,X),two=(k==='sit'||k==='paddle')&&random()<CFG.hazPair;h.to=random()<.5?2.2+random()*.5:5+random()*.5;h.rate=k==='paddle'?.75:.5;if(k==='drop')h.i=6.35;else h.i=h.to-h.rate*32/(G.S*SP);W.hz.push(h);if(two){if(random()<.8){h.to=5+random()*.4;h.i=h.to-h.rate*32/(G.S*SP)}const o={...mkKook(k,X+1.45),to:h.to,i:h.i,rate:h.rate,done:1,mate:-1},g=random()<.5;h.mate=1;h.hat=o.hat=false;(g?h:o).gal=1;(g?h:o).rash=RASH[0];(g?o:h).rash=RASH[1];const q=random()<.5?h:o;q.say='Did you see my barrel?';q.pitch=q.gal?1.45:.85;W.hz.push(o)}}}}
+   else{const h=mkKook(k,X),two=(k==='sit'||k==='paddle')&&random()<ss(...CFG.hazPair,pairT);if(two)pairT=0;h.to=random()<.5?2.2+random()*.5:5+random()*.5;h.rate=k==='paddle'?.75:.5;if(k==='drop')h.i=6.35;else h.i=h.to-h.rate*32/(G.S*SP);W.hz.push(h);if(two){if(random()<.8){h.to=5+random()*.4;h.i=h.to-h.rate*32/(G.S*SP)}const o={...mkKook(k,X+1.45),to:h.to,i:h.i,rate:h.rate,done:1,mate:-1},g=random()<.5;h.mate=1;h.hat=o.hat=false;(g?h:o).gal=1;(g?h:o).rash=RASH[0];(g?o:h).rash=RASH[1];const q=random()<.5?h:o;q.say='Did you see my barrel?';q.pitch=q.gal?1.3:.85;W.hz.push(o)}}}}
  const ii=rideI();
  for(const h of W.hz){if(h.k!=='local')h.t+=dt;const d=h.X-Xs,x=h.X-W.xc,eta=max(0,d)/(max(3,G.S)*SP);
   if(h.k==='pier'){h.cols.forEach((o,c)=>{const q=d+o;h.zt[c]=pierZ(h.X+o-W.xc,h.lo[c]);h.z[c]=h.zt[c]+.3*(max(0,q-1.6)-max(0,-q-1.6)); // the wave carries him towards the beach, but while he passes the line stays put
@@ -540,7 +542,7 @@ const spin=(v,k,a)=>{const c=cos(a),q=sin(a),d=dot(v,k)*(1-c),x=cross(k,v);retur
 const lay=()=>{const S=W.secs,put=(k,v,len)=>{const P=SEC[k].map((x,n)=>v&&v[COL[n]]!==undefined?v[COL[n]]:x),a=S[S.length-1].b;S.push({k,P,v,a,b:a+len,q:0})};
  while(S[S.length-1].b<W.xc+110){const l=S[S.length-1],n=NEXT[l.k];let k=n[floor(random()*n.length)];if(goal.w&&!gq.won&&G&&G.t>3){if(goal.w==='close'&&(l.k==='normal'||l.k==='flat')&&random()<.4)k='close';if((goal.w==='barrel'||goal.w==='local')&&l.k!=='barrel'&&l.k!=='close'&&random()<.45)k='barrel'}if(k==='barrel'&&!CFG.sizes[size][2])k=l.k==='steep'?'normal':'steep';
   let v=null;if(KIND[k]){const o=KIND[k].filter(q=>(q.n!==lastKind||goal.w==='local')&&!(goal.w==='local'&&k==='barrel'&&q.len[0]<=20)&&!(q.n==='long'&&G.t<25));v=o[floor(random()*o.length)];lastKind=v.n} // never the same one twice running
-  const [a,b]=v?v.len:SEC[k].slice(9),len=()=>a+random()*(b-a);put(k,v,len());let L_=0;if(k==='barrel'&&v.len[0]>20&&W.hz&&G.t>(goal.w==='local'?5:14)&&random()<(goal.w==='local'&&!gq.won?.95:CFG.hazLocal)&&!W.hz.some(h=>h.k==='local')){const c=S[S.length-1];L_=1;W.hz.push({k:'local',X:c.a+8,a:c.a,b:c.b,on:0,t:0,tc:0,rel:14,rx:3,y:1,th:0,om:0,done:0,say:'Off my wave, kook!',pitch:.4})}if(k==='barrel'&&!L_&&W.hz&&G.t>12&&random()<CFG.hazBarrel&&!W.hz.some(h=>h.k==='falls')){const c=S[S.length-1];W.hz.push(mkKook('falls',c.a+(c.b-c.a)*(.45+random()*.25)))}
+  const [a,b]=v?v.len:SEC[k].slice(9),len=()=>a+random()*(b-a);put(k,v,len());let L_=0;if(k==='barrel'&&v.len[0]>20&&W.hz&&G.t>(goal.w==='local'?5:9)&&random()<(goal.w==='local'&&!gq.won?.95:ss(...CFG.hazLocal,locT))&&!W.hz.some(h=>h.k==='local')){const c=S[S.length-1];L_=1;W.hz.push({k:'local',X:c.a+8,a:c.a,b:c.b,on:0,t:0,tc:0,rel:14,rx:3,y:1,th:0,om:0,done:0,say:'Off my wave, kook!',pitch:.4})}if(k==='barrel'&&!L_&&W.hz&&G.t>12&&random()<CFG.hazBarrel&&!W.hz.some(h=>h.k==='falls')){const c=S[S.length-1];W.hz.push(mkKook('falls',c.a+(c.b-c.a)*(.45+random()*.25)))}
   if(k==='close'&&W.hz&&G.t>4&&random()<CFG.hazReef&&!W.hz.some(h=>h.k==='reef')){const c=S[S.length-1];W.hz.push({k:'reef',X:(c.a+c.b)/2,i:2.6,to:2.6,t:0,near:9,done:0,s:random()*9})}
   if(v&&v.gap){put('steep',{wall:.6,hgt:v.hgt},v.gap[0]+random()*(v.gap[1]-v.gap[0]));put(k,v,len())}}
  while(S[0].b<W.xc-70&&S.length>2)S.shift()};
@@ -558,6 +560,7 @@ const weights=x=>{const X=x+W.xc,p=sec(X),D=1+2.5*p[8]*W.H/1.85;
 // widens or narrows the tube by moving the falling lip out or in
 const lipOut=(i,w)=>w[6]*w[3]*ss(6,9,i)*(1-ss(10,12.2,i));
 const blend=(sh,st,ba,fo,w,n)=>mix(mix(mix(sh[n],st[n],w[0]),ba[n],w[1]),fo[n],w[2])*w[3];
+let pairT=150,locT=150; // the first visit comes fairly soon
 const surf=(x,i)=>{const w=weights(x),a=cat(SH,i),b=cat(ST,i),c=cat(BA,i),d=cat(FO,i);return[x,blend(a,b,c,d,w,1),blend(a,b,c,d,w,0)+lipOut(i,w)]};
 // the same water without the foam on top: what the board feels. k brings the foam back, for floaters
 const surfB=(x,i,k)=>{const w=weights(x);w[2]*=k;const a=cat(SH,i),b=cat(ST,i),c=cat(BA,i),d=cat(FO,i);return[x,blend(a,b,c,d,w,1),blend(a,b,c,d,w,0)+lipOut(i,w)]};
@@ -579,7 +582,7 @@ const R_=$('root'),fit=()=>{const w=innerWidth,h=innerHeight,R=$('root'),tall=h>
 const at=e=>rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
 addEventListener('resize',fit);fit();
 const snd=(k,v)=>window.__snd&&window.__snd(k,v);
-const start=()=>{G={t:0,hh:0,gl:0,pu:0,wf:0,wt:0,sd:random()*6,sk:0,lost:0,lt:0,x:2.8,y:.74,S:4.8,th:-.35,om:0,n:2,from:2,st:1,q:0,cross:0,p:0,w:0,arm:0,lock:0,score:0,tr:'',trX:'',trT:0,trP:0,clean:0,barT:0,inB:0,fl:0,fz:0,flT:0,rail:0,noseT:0,load:0,claim:0,made:0,bd:0,blood:0,sw:0,qf:0,oa:0,ob:0,oaF:0,obF:0,hzT:CFG.hazFirst+random()*6,hzLast:'',hzP:0,hzPn:24,deep:0,tk:0,gw:0,pop:0,flx:0,dz:0,flB:0,flE:0,fi:6.7,knock:0,spl:0,arc:0,arcS:0,arcM:0,holdT:0,fallT:0,why:'',cmp:0};
+const start=()=>{G={t:0,hh:0,gl:0,pu:0,wf:0,wt:0,bt:0,bw:0,bq:0,sd:random()*6,sk:0,lost:0,lt:0,x:2.8,y:.74,S:4.8,th:-.35,om:0,n:2,from:2,st:1,q:0,cross:0,p:0,w:0,arm:0,lock:0,score:0,tr:'',trX:'',trT:0,trP:0,clean:0,barT:0,inB:0,fl:0,fz:0,flT:0,rail:0,noseT:0,load:0,claim:0,made:0,bd:0,blood:0,sw:0,qf:0,oa:0,ob:0,oaF:0,obF:0,hzT:CFG.hazFirst+random()*6,hzLast:'',hzP:0,hzPn:24,deep:0,tk:0,gw:0,pop:0,flx:0,dz:0,flB:0,flE:0,fi:6.7,knock:0,spl:0,arc:0,arcS:0,arcM:0,holdT:0,fallT:0,why:'',cmp:0};
  W={H:CFG.sizes[size][0],xc:W.xc,vp:CFG.peel,D:1,h:0,jump:0,hz:[],secs:[{k:'normal',a:W.xc-300,b:W.xc+38,q:1}]};lay()};
 let goofy=0;try{goofy=+localStorage.getItem('lb-goofy')||0}catch(e){}
 // Changing stance is footwork, three little steps:
@@ -602,7 +605,7 @@ const pocket=(x,p=SEC.normal)=>{const f=.04+.32*p[1];return x<1?1:f+(1-f)*exp(-(
 // the wave rolls under a board that has stopped planing
 const lose_=()=>{if(tour)return;G.l0=rideI();G.lost=1;G.lt=0;G.up='';mode='fall';G.fallT=0;G.why='You lost the wave. Out on the shoulder there is no push: cut back before the board slows down.'};
 function sim(dt){
- G.t+=dt;
+ G.t+=dt;if(!tour){locT+=dt;pairT+=dt;if(W.hz.some(h=>h.k==='local'&&h.on))locT=0}
  // the wave: read the section under the surfer; close-outs start to throw as you reach them
  lay();const Xs=G.x+W.xc,pr=sec(Xs),pc=sec(W.xc);W.h=pr[8];W.D=1+2.5*W.h*W.H/1.85;const SP=CFG.sizes[size][1];let co=null,near=null;
  for(const c of W.secs)if(c.k==='close'){if(Xs>c.a-3.5||W.xc>c.a-4)c.q=min(1,c.q+dt/(c.v?c.v.time:1.25));if(Xs>c.a-1.3&&Xs<c.b-.2)co=c;if(Xs>c.a-9&&Xs<c.b)near=c}
@@ -633,6 +636,9 @@ function sim(dt){
  // the whitewater of a small wave: it holds the board at the speed of the wave. A barrel section or a close-out is too strong for that
  const fm_=(CFG.foam[size]||0)*(1-ss(.08,.3,max(W.h,G.hh)))*(co||G.fl||G.lost?0:1);G.wf+=(fm_*ss(-.25,-.95,G.x)-G.wf)*min(1,dt*6);
  if(G.wf>.01){a-=.8*G.wf*max(0,a)*(1-G.gl)*(n===4||n===3?.4:1);a+=G.wf*max(0,W.vp+.1-G.S*cos(G.th))*4;G.y+=(.36-G.y)*G.wf*dt*.9;if(G.x<-.95)G.x+=(-.95-G.x)*G.wf*dt*9}
+ {const deep_=!G.fl&&!co&&(G.inB?G.deep>.12:G.x<(fm_>.3?-.6:-.55));G.bw=max(0,G.bw-dt);
+  if(deep_&&!G.bw&&!G.bt&&n<4&&abs(G.th)<.55&&inp.arm<.3&&!(G.cross>.3)&&(fm_<.3||G.wt>2.5)&&(G.bq+=dt)>.12){G.bt=CFG.boost[1];G.bw=5;G.bq=0;burst(26);snd('splash',.35)}
+  if(!deep_)G.bq=0;if(G.bt>0){G.bt=max(0,G.bt-dt);a+=CFG.boost[0]*(1-.5*max(0,-cos(G.th)));G.w=max(0,G.w-dt*.9)}}
  const psh=max(pk*pr[4]*fy,G.wf),wet=G.fl||G.inB?0:1-ss(.30,.55,psh),slow_=max(0,CFG.planeAt-G.S);
  G.sk=cl(G.sk+(slow_>0&&wet>0?wet*(CFG.sinkRate+.5*slow_)*(n<2?1.35:n>3?.7:1):0)*dt-(1-wet+ss(CFG.planeAt,CFG.planeAt+.6,G.S))*1.1*dt,0,1);
  a-=slow_>0?wet*(.35+1.3*G.sk):0;
@@ -650,8 +656,8 @@ function sim(dt){
  if(G.y<.04){G.y=.04;if(G.th<0)G.th*=1-dt*.6}
  if(near||cv_>.3&&(G.th>.25||abs(G.om)>.5))G.y=min(G.y,1);
  // floater: go high before the section shuts, ride over the foam, drop back in
- // only a turn up with the back foot on the tail gets the board onto the foam; anything else and it shuts on you
- G.pop=n===0&&G.st>.6&&(inp.steer>.3||G.th>.2)?CFG.popUp:n===0?max(0,G.pop-dt):0;
+ // two ways onto the foam: a high line, standing in the middle or further back, or a turn up with the back foot on the tail. Anything else and it shuts on you
+ G.pop=n===0&&G.st>.6&&(inp.steer>.3||G.th>.2)||n<4&&G.st>.6&&G.y>.70&&G.th>-.2?CFG.popUp:n<4?max(0,G.pop-dt):0;
  if(co&&!G.fl){const cq=shutQ(co,Xs);if(G.pop>0&&G.y>.58&&cq<.95){G.fl=1;G.fi=6.7;G.flT=0;G.th=cl(G.th,-.6,.6)}
   else if(cq>.72||Xs>co.b-1)return W.hz.some(h=>h.k==='reef'&&abs(h.X-Xs)<3.2)?fall('You hit the reef.',1):fall('The section closed out on you.')}
  // the same move at a barrel section takes him over the throwing lip; turning down, or time, drops him back in
@@ -659,9 +665,9 @@ function sim(dt){
  if(G.fl&&G.flB){G.flT+=dt;G.y+=(.96-G.y)*dt*5;G.x+=((W.vp-G.S)*SP+(G.flE?(1.9-G.x)*4.5:G.flT<.3?0:(-.65-G.x)*1.7))*dt;if(random()<.5)window.__fling&&window.__fling(add(surf(G.x-1.2+random()*.8,rideI()),[0,.05,.1]),[(random()-.5)*.8,.6+random()*1.2,.4+random()],.3+random()*.3);
   if(!G.flE&&(inp.steer<-.3&&G.flT>.4||G.flT>CFG.barFloat||G.S<2.9||Xs>G.flB.b-3))G.flE=.001; // time to come down: he slides ahead of the lip, then drops with it
   if(G.flE&&((G.flE+=dt)>1||G.x>1)){G.fl=0;G.flB=0;G.flx=.9;G.y=.9;G.th=-.6;G.S=max(5.2,G.S+1.4);G.score+=400;G.trP+=400;G.trT=1.8;snd('splash',.25)}}
- else if(G.fl){G.flT+=dt;G.y+=(.92-G.y)*dt*5;const c=co||G.fc;G.fc=c;const jx=max(0,min(c.b-1.2,G.x+W.xc-1.7)-W.xc)*dt*2.5;W.xc+=jx;G.x-=jx;W.jump+=jx;
+ else if(G.fl){G.flT+=dt;G.y+=(.92-G.y)*dt*5;const c=co||G.fc;G.fc=c;const jx=max(0,min(c.b-1.2,G.x+W.xc-1.7)-W.xc)*dt*2.5;W.xc+=jx;G.x-=jx;W.jump+=jx;if(G.x<-1.1)G.x+=min(3.5,(-1.1-G.x)*4)*dt; // the foam carries him along, so he never lands far behind it
   if(G.S<2.6)return fall('You ran out of speed on top of the foam.');
-  if(!co){G.fl=0;G.flx=.9;G.y=.86;G.th=-.42;G.S+=1;shuts=0;G.score+=300;G.trP+=300;G.trT=1.8}}
+  if(!co){G.fl=0;if(G.x<.3){G.bt=.7;G.bw=4}G.flx=.9;G.y=.86;G.th=-.42;G.S+=1;shuts=0;G.score+=300;G.trP+=300;G.trT=1.8}}
  G.fz+=((G.fl?1:0)-G.fz)*min(1,dt*(G.flB?12:G.fl?9:G.flx>0?3.4:7));G.fi+=((G.flB?11.3:G.fl?topI(G.x):6.7)-G.fi)*min(1,dt*(G.fl?14:3));G.flx=max(0,G.flx-dt);if(G.flx>0)G.th=max(G.th,-.8);G.dz+=((G.fl&&G.flT<.5||G.flx>0?1:G.fl?.10:near&&G.y>.5&&G.th>.2?.7:.6*G.wf)-G.dz)*min(1,dt*12); // over a barrel he rides the roof, not the inside
  // noseriding: water over the tail in the pocket holds the nose up
  G.lock=G.fl?0:pr[5]*(1-ss(CFG.noseIn,CFG.noseOut,G.x))*ss(.18,.42,G.y)*(1-ss(.9,1.02,G.y));
@@ -693,7 +699,7 @@ function sim(dt){
  else if(G.w>=1.15)fall(G.deep>.2?'Too deep in the barrel. The foam ball took you.':crossed?'You lost balance with your feet crossed.':'You lost balance on the foam.');
  else if(G.fl){}
  else if(G.x<-.6&&G.wf>.12&&W.h>.3)fall('The barrel section was too strong to ride the foam.');
- else if(G.x<-mix(mix(1.75,3,G.wf),CFG.tubeMax*(.55+.45*G.hh),ss(.1,.5,G.hh)))fall(W.h>.1?'Too deep in the barrel. The foam ball took you.':'The whitewater caught you. Pump for speed before it gets there.');
+ else if(G.x<-(G.bt>0?.7:0)-mix(mix(1.75,3,G.wf),CFG.tubeMax*(.55+.45*G.hh),ss(.1,.5,G.hh)))fall(W.h>.1?'Too deep in the barrel. The foam ball took you.':'The whitewater caught you. Pump for speed before it gets there.');
  else if(!G.inB&&G.x<-.5&&G.y>.88)fall('The lip came down on you. You were high and behind the pocket.');
  else if(G.inB&&G.y>.93)fall('The lip took your head. Lower line in the barrel.');
  else if(G.inB&&G.y<.09)fall('The lip landed on you. Higher line in the barrel.');
@@ -1374,7 +1380,11 @@ const FX={gull:()=>call(gulB,.085,.94+random()*.14),
  splash:v=>pour(.42*(v||1)+.15,1.25+random()*.2),
  wipe:()=>{pour(1.05,.86+random()*.08);pour(.5,1.1+random()*.15,.22)},
  trick:()=>{}};
-window.__shout=(text,pitch)=>{try{const y=window.speechSynthesis;if(!amb||!y)return;const es=document.documentElement.lang==='es',u=new SpeechSynthesisUtterance(text);u.lang=es?'es-ES':'en-US';u.pitch=pitch;u.rate=1.12;u.volume=.85;y.cancel();y.speak(u)}catch(e){}};
+window.__shout=(text,pitch)=>{try{const y=window.speechSynthesis;if(!amb||!y)return;const es=document.documentElement.lang==='es',ask=text.endsWith('?'),L_=es?'es':'en',
+  v=y.getVoices().filter(v=>v.lang.toLowerCase().startsWith(L_)),best=v.find(v=>/natural|enhanced|premium|google/i.test(v.name))||v.find(v=>v.default)||v[0];y.cancel();
+  // a question is said in two breaths, the second one slower and higher: most phone voices read a short question flat
+  const w=text.split(' '),cut=ask?w.length-2:0,parts=cut>0?[[w.slice(0,cut).join(' ')+',',pitch,1.05],[(es?'¿':'')+w.slice(cut).join(' '),min(2,pitch*1.35),.82]]:[[text,pitch,1.12]];
+  for(const[t,p,q]of parts){const u=new SpeechSynthesisUtterance(t.replace(/^¿¿/,'¿'));u.lang=es?'es-ES':'en-US';if(best)u.voice=best;u.pitch=p;u.rate=q;u.volume=.85;y.speak(u)}}catch(e){}};
 // the same sound never piles up on itself
 const GAP={dolphin:1.1,gull:2,splash:.18},lastS={};
 window.__snd=(k,v)=>{if(!ac||!amb||ac.state!=='running'||!FX[k])return;const T=ac.currentTime;if(T-(lastS[k]??-9)<(GAP[k]||.05))return;lastS[k]=T;FX[k](v)};
@@ -1442,11 +1452,11 @@ const coach=(k,d)=>{const T=clock,n_=G.n;if(!(G.y<.16&&G.x<6))low_=T;
  const hz=HOW[k]&&(k!=='trash'||d<16)?k:'',[c,hard]=G.lost||G.t<2?['',0]:
   G.deep>.08?['Too deep! Let go of the brake.',1]:G.p>.25?['Step back, the nose is sinking!',1]:
   G.sk>.10?[G.n<4&&G.x<7?'You are sinking. Step forward!':'You are sinking. Cut back now!',1]:
-  k==='close'||k==='reef'?G.fl?['',0]:G.n>0?d<26?['Close-out coming. Walk back to the tail.',1]:['',0]:d<6?['Now! Turn up into the lip.',1]:['',0]:
+  k==='close'||k==='reef'?G.fl?['',0]:G.n>3?d<26?['Close-out coming. Step back to the middle.',1]:['',0]:d<9&&G.y<.72?['Close-out! Go high.',1]:['',0]:
   hz&&(told[hz]||0)<2?[HOW[hz],1]:
   G.fl||G.inB?['',0]:G.x<4.5&&G.y>.85&&G.th>.05?['Too high! Turn down.',1]:
   G.cross>.9?['Finish the step. Never stay cross-footed.',0]:G.x>5.5?['Too far out. Cut back to the pocket.',0]:
-  G.wf>.5?['The foam carries you. Feet back, then pump to get out.',0]:G.x<.8&&G.S<W.vp-.2?[n_>4?'Too slow. Step back and pump!':'Too slow. Pump! Up from low, down from high.',0]:T-low_>1.1?['Too low, no push there. Turn up.',0]:['',0];
+  G.wf>.5?['The foam carries you. Feet back, then pump to get out.',0]:G.x<.8&&G.S<W.vp-.2?[n_>(G.x<-.3?3:4)?'Too slow. Step back and pump!':'Too slow. Pump! Up from low, down from high.',0]:T-low_>1.1?['Too low, no push there. Turn up.',0]:['',0];
  if(c!==cCand){cCand=c;cSince=T}
  if(cNow){const on=T-cAt;if(on<2.6||on<4.6&&(!c||c===cNow||hard<=cHard&&on<4.6)&&(c===cNow||on<3.6))return cNow;cOff=T;cNow=''}
  if(c&&T-cSince>(hard?.12:.45)&&T-cOff>(hard?.25:2.5)&&T-(cSaid[c]??-99)>(hard?7:14)){cNow=c;cAt=cSaid[c]=T;cHard=hard;if(hz&&c===HOW[hz])told[hz]=(told[hz]||0)+1}
