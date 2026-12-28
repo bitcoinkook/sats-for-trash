@@ -1149,4 +1149,5 @@ let slow=0;window.SHARP=2;
 const loop=t=>{const raw=(t-last)/1000;if(last&&raw<.25){slow=max(0,slow+(raw>.0225?1:-.6));if(slow>50&&window.SHARP>1){window.SHARP-=.25;slow=0}}
  const dt=min(.034,(t-last)/1000||.016);last=t;if(!window.STOP){tick(dt);window.__frame&&window.__frame(clock,dt)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
 }
-</script></body></html>
+</script><script data-goatcounter="https://kookforecast.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body></html>
