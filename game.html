@@ -22,16 +22,26 @@ h1,.pts,#trick b{font-family:Shrikhand,Georgia,serif;font-weight:400}
 #trick{position:absolute;left:0;right:0;top:92px;text-align:center;opacity:0;transition:opacity .2s}
 #trick b{display:block;font-size:34px;line-height:1.05;color:var(--red)}
 #trick span{font-size:17px;font-weight:700}
-#info{position:absolute;left:16px;right:16px;bottom:226px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
-#coach{max-width:430px;color:var(--cream);font-weight:700;font-size:16px;line-height:1.25;text-wrap:balance;opacity:0;transition:opacity .25s;text-shadow:0 1px 3px #063a40,0 0 10px #063a40}
+#info{position:absolute;left:16px;right:16px;bottom:120px;display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center}
+#coach{position:absolute;left:12px;top:12px;display:flex;align-items:flex-start;gap:8px;max-width:min(37%,330px);opacity:0;transform:translateX(-14px) scale(.96);transform-origin:0 0;transition:opacity .25s,transform .3s cubic-bezier(.2,1.5,.5,1)}#coach.on{opacity:1;transform:none}
+#coach svg{flex:none;width:50px;height:50px}#coach>div{position:relative;background:var(--cream);color:var(--ink);border-radius:4px 16px 16px 16px;padding:7px 13px 9px;box-shadow:0 3px 12px #063a4040;min-width:0}#coach b{display:block;font-size:12px;line-height:1.2;color:var(--red)}#coach span{display:block;font-weight:700;font-size:17px;line-height:1.22;text-wrap:balance}
+#cpr{display:none;gap:5px;margin-top:8px}#coach.tour #cpr{display:flex}#cpr s{width:9px;height:9px;border-radius:50%;background:#0b3d4430}#cpr s.d{background:#35a872}#cpr s.n{background:var(--red)}
+#coach.tour{left:50%;max-width:min(58%,470px);transform:translateX(-50%) scale(.96);transform-origin:50% 0}#coach.tour.on{transform:translateX(-50%)}#coach.tour span{font-size:19px}#coach.tour.yes>div{background:#8ff0c4}
+#skip{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);width:auto;min-height:44px;padding:0 24px;font-size:16px;background:#0b3d44b0;box-shadow:inset 0 0 0 2px #fff4dc90;pointer-events:auto}#skip[hidden]{display:none}
+#ghost{position:absolute;width:0;height:0;opacity:0;transition:opacity .25s;top:56%}#ghost.on{opacity:1}#ghost.L{left:15%}#ghost.R{right:13%}#ghost u{position:absolute;left:-29px;top:-29px;width:58px;height:58px;border-radius:50%;background:#fff4dce8;border:4px solid var(--red);box-shadow:0 0 0 9px #fff4dc50}
+#ghost.up u{animation:gup 1.5s infinite}#ghost.dn u{animation:gdn 1.5s infinite}#ghost.sm u{animation:gsm 1.5s infinite}#ghost.lf u{animation:glf 1.5s infinite}#ghost.rt u{animation:grt 1.5s infinite}#ghost.hd u{animation:ghd 2.4s infinite}#ghost.tp u{animation:gtp 1.7s infinite}
+@keyframes gup{0%{transform:translateY(45px) scale(1.25);opacity:0}18%{transform:translateY(45px);opacity:1}62%{transform:translateY(-55px);opacity:1}80%,100%{transform:translateY(-55px) scale(1.25);opacity:0}}
+@keyframes gdn{0%{transform:translateY(-55px) scale(1.25);opacity:0}18%{transform:translateY(-55px);opacity:1}62%{transform:translateY(45px);opacity:1}80%,100%{transform:translateY(45px) scale(1.25);opacity:0}}
+@keyframes gsm{0%{transform:translateY(var(--a,-14px)) scale(1.25);opacity:0}18%{transform:translateY(var(--a,-14px));opacity:1}62%{transform:translateY(var(--b,14px));opacity:1}80%,100%{transform:translateY(var(--b,14px)) scale(1.25);opacity:0}}
+@keyframes glf{0%{transform:translateX(45px) scale(1.25);opacity:0}18%{transform:translateX(45px);opacity:1}62%{transform:translateX(-45px);opacity:1}80%,100%{transform:translateX(-45px) scale(1.25);opacity:0}}
+@keyframes grt{0%{transform:translateX(-45px) scale(1.25);opacity:0}18%{transform:translateX(-45px);opacity:1}62%{transform:translateX(45px);opacity:1}80%,100%{transform:translateX(45px) scale(1.25);opacity:0}}
+@keyframes ghd{0%{transform:translateX(-45px) scale(1.25);opacity:0}12%{transform:translateX(-45px);opacity:1}35%,85%{transform:translateX(35px);opacity:1}100%{transform:translateX(35px) scale(1.25);opacity:0}}
+@keyframes gtp{0%{transform:scale(1.35);opacity:0}14%{transform:scale(.85);opacity:1}26%{transform:scale(1.25);opacity:.35}38%{transform:scale(.85);opacity:1}52%{transform:scale(1.35);opacity:0}100%{opacity:0}}
 #note{padding:5px 16px;border-radius:20px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .3s;background:#0b3d44b0;color:var(--cream);font-variant-numeric:tabular-nums}
 #warn{position:absolute;left:8px;top:0;width:38px;margin-top:-19px;opacity:0;transition:opacity .25s}
 .snd{position:absolute;right:12px;top:74px;width:44px;height:44px;min-height:44px;padding:10px;border-radius:50%;background:#0b3d4480;color:var(--cream);z-index:3}#amb{right:64px}#inf{left:20px;right:auto;top:80px}#root.rot #inf{left:62px;top:40px}#inf[hidden]{display:none}.snd[aria-pressed=true] .off{display:none}.snd[aria-pressed=false]{background:#0b3d4440;color:#fff4dcb0}
-#feet{position:absolute;left:14px;bottom:26px;width:230px;max-width:46%;transform:scaleX(-1)}
-#spd{position:absolute;left:14px;bottom:88px;width:112px;fill:var(--cream);filter:drop-shadow(0 1px 3px #063a4099)}#kmh{font:400 36px Shrikhand,Georgia,serif}#spd .u{font:700 13px Outfit,system-ui,sans-serif}
+#spd{position:absolute;left:16px;bottom:20px;width:112px;fill:var(--cream);filter:drop-shadow(0 1px 3px #063a4099)}#kmh{font:400 36px Shrikhand,Georgia,serif}#spd .u{font:700 13px Outfit,system-ui,sans-serif}
 #steer{position:absolute;right:24px;bottom:22px;width:84px}
-.hint{position:absolute;bottom:172px;font-size:14px;width:42%;color:var(--cream);transition:opacity .5s;text-shadow:0 1px 4px #063a40}
-#h1{left:16px}#h2{right:16px;text-align:right}
 #panel{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:12px 14px;padding:16px 22px 18px;background:radial-gradient(ellipse 42% 98% at 0 100%,#0b3d44d8 45%,#0b3d4400 100%),radial-gradient(ellipse 42% 98% at 100% 100%,#0b3d44d8 45%,#0b3d4400 100%),linear-gradient(#0b3d4400 76%,#0b3d44d0)}
 #panel[hidden]{display:none}
 #lft,#rgt{display:flex;flex-direction:column;justify-content:flex-end;min-width:0;text-shadow:0 1px 5px #063a40}#rgt{text-align:right}
@@ -45,9 +55,10 @@ button{font:700 19px Outfit,system-ui,sans-serif;color:var(--cream);background:v
 button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 #btns{grid-column:1/-1;display:flex;justify-content:center;gap:12px;width:100%;max-width:820px;margin:0 auto}#btns .seg{flex:0 0 auto}#btns .seg button{flex:1 0 auto;width:auto;padding:0 14px}#go{flex:1 1 118px;max-width:320px;width:auto;padding:0 12px;white-space:nowrap}#btns button[hidden]{display:none}#btns #clu{flex:0 0 auto;width:auto;font-size:16px;padding:0 15px;background:none;box-shadow:inset 0 0 0 2px var(--cream)}#btns #clu[aria-pressed=true]{background:var(--cream);color:var(--ink)}.low #btns #clu{font-size:14px;padding:0 12px}
 .seg{display:flex;gap:0;border-radius:28px;box-shadow:inset 0 0 0 2px var(--cream);overflow:hidden}.seg button{flex:1;border-radius:0;background:none;font-size:16px;padding:0 6px;white-space:nowrap}.seg button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
-.low .hint{bottom:114px;width:34%}.low #h1{left:140px;width:30%}.low #spd{width:104px;bottom:86px}.low #trick{top:12px}.low #info{bottom:24px;left:252px;right:132px}.low #coach{font-size:15px}.tiny #coach{font-size:14px}.tiny #how2 dt:nth-of-type(2),.tiny #how2 dd:nth-of-type(2){display:none}#root.rot #panel{padding-left:62px}#root:not(.rot) #panel{padding-top:54px}.low h1{font-size:30px;margin-bottom:4px}.low p{margin-bottom:8px}
+.low #spd{width:108px;bottom:14px}.low #trick{top:12px}.low #info{bottom:20px;left:132px;right:132px}.low #coach{left:10px;top:9px}.low #coach span{font-size:15px}.low #coach svg{width:44px;height:44px}.low #coach.tour{left:50%}.low #coach.tour span{font-size:17px}.low #skip{bottom:14px}.tiny #coach.tour span{font-size:15px}.tiny #coach.tour{max-width:62%;left:46%}#root.rot #panel{padding-left:62px}#root:not(.rot) #panel{padding-top:54px}.low h1{font-size:30px;margin-bottom:4px}.low p{margin-bottom:8px}
 .low dl,.low p{font-size:14px;line-height:1.3}.low .kb{display:none}.low #btns .seg button{font-size:14px;padding:0 11px}.low #btns button{min-height:46px}.low #panel{padding:10px 18px 12px;gap:8px 10px}.low #who b{font-size:18px}
 .tiny dl,.tiny #msg{font-size:12.5px!important;line-height:1.25}.tiny #panel{grid-template-columns:minmax(0,1.15fr) minmax(0,1.6fr) minmax(0,1.15fr)}.tiny dd{margin-bottom:5px}
+#les{align-self:flex-end;width:auto;min-height:40px;padding:0 16px;font-size:15px;margin-top:10px;background:none;box-shadow:inset 0 0 0 2px #ffd27a;color:#ffd27a;text-shadow:none}#how2[hidden]+#les{display:none}.low #les{min-height:36px;font-size:14px;margin-top:7px}
 #tip{background:#ffd27a;color:var(--ink);border-radius:14px;padding:9px 12px;margin:0;font-size:14px;line-height:1.3;text-shadow:none;text-align:left}#tip[hidden]{display:none}
 #note.good{background:#8ff0c4;color:var(--ink)}#note.care{background:#ffd27a;color:var(--ink)}#note.bad{background:var(--red);color:var(--cream)}
 #say{position:absolute;z-index:2;left:0;top:0;transform:translate(-50%,-100%);background:var(--cream);color:var(--ink);font-weight:700;font-size:17px;white-space:nowrap;padding:7px 14px;border-radius:16px;opacity:0;transition:opacity .2s}#say::after{content:'';position:absolute;left:50%;bottom:-8px;margin-left:-7px;border:7px solid transparent;border-top-color:var(--cream);border-bottom:0}
@@ -82,15 +93,11 @@ html[lang=es] #btns #sizes button{white-space:normal;width:min-content;line-heig
 <div id="hud">
 <div class="pts" id="score">0</div><div id="best"></div>
 <div id="trick"><b></b><span></span></div>
-<div id="say">Off my wave, kook!</div><div id="ring"></div><div id="info"><div id="coach"></div><div id="note"></div></div><svg id="warn" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#ee5c45" stroke="#fff4dc" stroke-width="2.5"/><path d="M23 12l-8 8 8 8" fill="none" stroke="#fff4dc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-<div class="hint" id="h1">Left thumb: swipe left to step to the nose, right to step back</div>
-<div class="hint" id="h2">Right thumb: swipe up or down to turn, again to turn harder, right to brake</div>
+<div id="say">Off my wave, kook!</div><div id="ring"></div><div id="info"><div id="note"></div></div>
+<div id="coach"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#ffd27a"/><path d="M12 64Q13 48 32 47Q51 48 52 64Z" fill="#4d9a5b"/><path d="M19 64Q21 53 32 53Q43 53 45 64Z" fill="#f3e2ac"/><ellipse cx="32" cy="33" rx="16.5" ry="15.5" fill="#7cc36f"/><path d="M14.5 27Q15 11 32 11Q49 11 49.500 27Q41 23.500 32 23.500Q23 23.500 14.500 27Z" fill="#d43c2a"/><path d="M14.500 27Q23 23.500 32 23.500Q41 23.500 49.500 27Q57 27.500 60 31.500Q47 28.500 32 28.500Q21 28.500 14.500 27Z" fill="#a92c1d"/><path d="M18 31.500H46Q46 40 39 40Q33.500 40 32 34.500Q30.500 40 25 40Q18 40 18 31.500Z" fill="#0b3d44"/><path d="M21 33.500L25 33.500M35.500 33.500L39.500 33.500" stroke="#8ff0c4" stroke-width="1.800" stroke-linecap="round"/><path d="M25 43.500Q32 47.500 39 42.500" fill="none" stroke="#2f6b3a" stroke-width="2" stroke-linecap="round"/><path d="M24 50Q31 58 38 55" fill="none" stroke="#0b3d44" stroke-width="1.600"/><circle cx="40" cy="56" r="3.800" fill="#fff4dc" stroke="#0b3d44" stroke-width="1.300"/></svg><div><b>Coach</b><span id="ctx"></span><i id="cpr"></i></div></div>
+<div id="ghost" aria-hidden="true"><u></u></div><button id="skip" hidden>Skip</button><svg id="warn" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#ee5c45" stroke="#fff4dc" stroke-width="2.5"/><path d="M23 12l-8 8 8 8" fill="none" stroke="#fff4dc" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
 <svg id="spd" viewBox="0 0 132 82" aria-hidden="true"><path d="M12 72A54 54 0 0 1 120 72" fill="none" stroke="#fff4dc" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/><path id="arc" d="M12 72A54 54 0 0 1 120 72" fill="none" stroke="#ffd27a" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 200"/>
 <path id="tick" d="M2 72H22" stroke="#fff4dc" stroke-width="3.5" stroke-linecap="round"/><text id="kmh" x="66" y="64" text-anchor="middle">0</text><text x="66" y="79" text-anchor="middle" class="u">km/h</text></svg>
-<svg id="feet" viewBox="0 0 230 56" aria-hidden="true"><clipPath id="bc"><path d="M6 14Q2 28 6 42Q60 54 130 52Q222 48 226 28Q222 8 130 4Q60 2 6 14Z"/></clipPath>
-<path d="M6 14Q2 28 6 42Q60 54 130 52Q222 48 226 28Q222 8 130 4Q60 2 6 14Z" fill="#fbfaf4" stroke="#12366b" stroke-width="2"/>
-<path clip-path="url(#bc)" d="M0 17Q110 9 230 17V23H0Z" fill="#1c63b7"/><path clip-path="url(#bc)" d="M0 25H230" stroke="#58b4e6" stroke-width="2.5"/>
-<ellipse id="fA" rx="6" ry="13" fill="#ee5c45" stroke="#0b3d44" stroke-width="2"/><ellipse id="fB" rx="6" ry="13" fill="#fff4dc" stroke="#0b3d44" stroke-width="2"/></svg>
 <svg id="steer" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#0b3d4455" stroke="#fff4dc" stroke-width="2"/>
 <path d="M34 16l8-8 8 8M34 68l8 8 8-8M68 34l8 8-8 8" fill="none" stroke="#fff4dc" stroke-width="3"/><circle id="knob" cx="42" cy="42" r="13" fill="#fff4dc"/></svg>
 </div>
@@ -100,15 +107,12 @@ html[lang=es] #btns #sizes button{white-space:normal;width:min-content;line-heig
 <dl id="how"><dt>Left thumb</dt><dd>Swipe left to walk to the nose, right to walk back. Double tap to switch stance.</dd></dl></div>
 <div id="who" role="group" aria-label="Rider"><button data-w="dolphin"><b>Dolphin Kid</b></button><button data-w="gull"><b>Seagull Woman</b></button></div>
 <div id="rgt"><p id="tip" hidden><b>Tip</b> <span>Back foot on the tail, then swipe up just as the close-out starts to throw. The board climbs onto the foam and you float over it.</span></p><dl id="how2"><dt>Right thumb</dt><dd>Swipe up or down to turn, again to turn harder. Turn back to level out. Swipe right to brake.</dd>
-<dt>Close-out</dt><dd>Back foot on the tail, then turn up onto the foam.</dd>
-<dt class="kb">Keyboard</dt><dd class="kb">A steps to the nose, D steps back, G switches stance. Up and down arrows steer, right arrow brakes.</dd></dl></div>
-<div id="btns"><div id="sizes" class="seg" role="group" aria-label="Wave size"><button data-s="waist">Waist</button><button data-s="chest">Chest</button><button data-s="head">Head high</button><button data-s="over">Overhead</button></div><button id="clu" aria-pressed="true">Clues on</button><button id="go">Paddle in</button></div></div></div>
+<dt class="kb">Keyboard</dt><dd class="kb">A steps to the nose, D steps back, G switches stance. Up and down arrows steer, right arrow brakes.</dd></dl><button id="les">Play the lesson</button></div>
+<div id="btns"><div id="sizes" class="seg" role="group" aria-label="Wave size"><button data-s="waist">Waist</button><button data-s="chest">Chest</button><button data-s="head">Head high</button><button data-s="over">Overhead</button></div><button id="clu" aria-pressed="true">Coach on</button><button id="go">Paddle in</button></div></div></div>
 <script>
 {
 /* ============ LANGUAGE: English in the code, Spanish from this list ============ */
 const ES={
- "Left thumb: swipe left to step to the nose, right to step back": "Pulgar izquierdo: desliza a la izquierda para ir a la punta, a la derecha para volver",
- "Right thumb: swipe up or down to turn, again to turn harder, right to brake": "Pulgar derecho: desliza arriba o abajo para girar, repite para girar más, a la derecha para frenar",
  "Stay near the pocket, walk the board, hang ten. Read the sections ahead.": "Quédate cerca del pocket, camina la tabla, haz un hang ten. Lee las secciones que vienen.",
  "Left thumb": "Pulgar izquierdo",
  "Right thumb": "Pulgar derecho",
@@ -144,8 +148,8 @@ const ES={
  "Your best ride so far.": "Tu mejor ola hasta ahora.",
  "in": "en",
  "now": "ya",
- "Clues on": "Pistas sí",
- "Clues off": "Pistas no",
+ "Coach on": "Coach sí",
+ "Coach off": "Coach no",
  "Open face": "Pared abierta",
  "Flat": "Plana",
  "Steep wall": "Pared empinada",
@@ -157,26 +161,37 @@ const ES={
  "Pier": "Muelle",
  "Shark": "Tiburón",
  "Kook": "Kook",
- "Turn down low and tap the trash.": "Baja y toca la basura.",
- "His wave. Turn up and go out over the top.": "La ola es suya. Sube y sal por arriba.",
- "Bottom turn: pass under the dolphin.": "Bottom turn: pasa por debajo del delfín.",
- "Change your line when it opens its mouth.": "Cambia de línea cuando abra la boca.",
- "Go high or low between the pillars.": "Pasa alto o bajo entre los pilares.",
- "Pass the kook high or low.": "Pasa al kook por arriba o por abajo.",
- "Back foot on the tail. Turn up as the lip throws.": "Pie de atrás en la cola. Sube cuando rompa el labio.",
- "Trim halfway up. Brake to let the barrel reach you.": "Línea a media altura. Frena y deja que llegue el tubo.",
- "Less push ahead. Get speed and step forward.": "Viene menos empuje. Coge velocidad y da un paso adelante.",
- "Too deep. Let go of the brake.": "Demasiado dentro. Suelta el freno.",
- "The nose is sinking. Step back.": "Se hunde la punta. Da un paso atrás.",
- "Feet crossed too long. Finish the step.": "Demasiado tiempo con los pies cruzados. Termina el paso.",
- "Losing balance. Ease off the turn.": "Pierdes el equilibrio. Suaviza el giro.",
- "The board is sinking. Step forward.": "La tabla se hunde. Da un paso adelante.",
- "The board is sinking. Cut back now.": "La tabla se hunde. Cutback ya.",
- "Too high. Turn down before the lip throws you.": "Demasiado alto. Baja antes de que te lance el labio.",
- "Whitewater behind you. Turn up and step forward.": "Tienes la espuma detrás. Sube y da un paso adelante.",
- "Too far from the pocket. Cut back or you lose the wave.": "Demasiado lejos del pocket. Haz un cutback o pierdes la ola.",
- "No push down here. Turn up the face.": "Aquí abajo no hay empuje. Sube por la pared.",
- "Good trim, close to the pocket. Walk to the nose.": "Buena línea, cerca del pocket. Camina a la punta.",
+ "Rubbish ahead. Get low and tap it!": "Basura delante. ¡Baja y tócala!",
+ "That wave is his. Turn up and go out over the top.": "Esa ola es suya. Sube y sal por arriba.",
+ "Dolphin! Bottom turn and go under it.": "¡Delfín! Bottom turn y pasa por debajo.",
+ "Too deep! Let go of the brake.": "¡Muy dentro! Suelta el freno.",
+ "Step back, the nose is sinking!": "¡Un paso atrás, se hunde la punta!",
+ "You are sinking. Step forward!": "Te hundes. ¡Un paso adelante!",
+ "You are sinking. Cut back now!": "Te hundes. ¡Cutback ya!",
+ "Close-out coming. Walk back to the tail.": "Viene un cerrón. Camina a la cola.",
+ "Now! Turn up into the lip.": "¡Ahora! Sube hacia el labio.",
+ "Too high! Turn down.": "¡Muy alto! Baja.",
+ "Finish the step. Never stay cross-footed.": "Termina el paso. No te quedes con los pies cruzados.",
+ "Too far out. Cut back to the pocket.": "Muy lejos. Haz un cutback al pocket.",
+ "Too slow. Step forward.": "Muy lento. Un paso adelante.",
+ "Too low, no push there. Turn up.": "Muy abajo, ahí no hay empuje. Sube.",
+ "Right thumb: swipe up to turn up the wave.": "Pulgar derecho: desliza arriba para subir por la ola.",
+ "Now swipe down to go back down.": "Ahora desliza abajo para bajar.",
+ "The board keeps its line. A small swipe the other way levels it.": "La tabla mantiene su línea. Un gesto pequeño al otro lado la endereza.",
+ "Left thumb: swipe left, twice, to walk towards the nose.": "Pulgar izquierdo: desliza a la izquierda, dos veces, para ir hacia la punta.",
+ "Swipe right to walk all the way back. The tail turns best.": "Desliza a la derecha para volver hasta la cola. Ahí es donde más gira.",
+ "Right thumb: swipe right and hold. Your arm brakes.": "Pulgar derecho: desliza a la derecha y mantén. Frenas con el brazo.",
+ "Left thumb: double tap to switch stance.": "Pulgar izquierdo: doble toque para cambiar de pie.",
+ "You are ready. Stay close to the breaking part: the push is there.": "Ya estás listo. Quédate cerca de donde rompe: ahí está el empuje.",
+ "Nice!": "¡Bien!",
+ "That is it!": "¡Eso es!",
+ "Smooth!": "¡Qué suave!",
+ "Look at you!": "¡Mírate!",
+ "Stylish!": "¡Con estilo!",
+ "Perfect!": "¡Perfecto!",
+ "Radical!": "¡Brutal!",
+ "Skip": "Saltar",
+ "Play the lesson": "Ver la lección",
  "You lost the wave. Out on the shoulder there is no push: cut back before the board slows down.": "Perdiste la ola. En el hombro no hay empuje: haz un cutback antes de que la tabla se frene.",
  "Dolphin Kid": "Niño Delfín",
  "Seagull Woman": "Mujer Gaviota",
@@ -242,9 +257,9 @@ const CFG={
   tubeMax:2.7,        // and where it takes you
   release:5.2,        // kick of speed when you let go of the wall in the barrel (full after about 0.6 s of braking)
   armDrag:2.3,        // brake from the arm in the face
-  //            tail  x    trim  x    fwd   x    5    10
-  footDrive:  [.50, .72, .95, 1.05,1.2, 1.15,.76, .73],
-  footTurn:   [3.3, 1.4, 1.9, .6,  .9,  .17, .14, .08], // rad/s; crossed feet turn less, and from a full step behind hang ten the board hardly turns
+  // half steps:  tail  x    trim  x    mid   x    fwd   x    5    10
+  footDrive:  [.50, .72, .95, 1.02,1.10,1.15,1.2, 1.15,.76, .73],
+  footTurn:   [3.3, 1.4, 1.9, .6,  1.35,.5,  .9,  .17, .14, .08], // rad/s; crossed feet turn less, and from a full step behind hang ten the board hardly turns
   noseLevel:  .38,       // but it still settles back onto its line by itself, rad/s. Only on the nose: anywhere else you hold the line
   wander:     .055,      // how much moving water pushes the nose about, rad/s
   noseDrop:   .55,       // how fast the nose falls down the face when you run out of speed going up, rad/s
@@ -257,8 +272,8 @@ const CFG={
   noseTire:   .03,       // hold lost per second on the nose: a perfect hang ten starts to sink after about 6 s
   noseSurge:  .4,        // how much the pocket shifts under you on the nose, m/s
   noseSink:   .95,       // how fast it sinks past that
-  noseLoad:   [0,   0,   0,   .15, .38, .62, .9, 1.0],
-  footCarve:  [1,   .4,  .1,  0,   0,   0,   0,   0],  // how much the board can swing off the line: tail 1, forward 0
+  noseLoad:   [0,   0,   0,   .06, .15, .26, .40, .62, .9, 1.0],
+  footCarve:  [1,   .4,  .1,  0,   0,   0,   0,   0,   0,   0],  // how much the board can swing off the line: tail 1, forward 0
   tailGlide:  .84,       // drive on the tail at speed (it still sinks and stalls when you are slow)
   carveDrive: 1.05,      // drive while the rail is set in a turn
   swipeHold:  .28,       // seconds a swipe keeps turning after the thumb lifts, so quick swipes join into one turn
@@ -266,7 +281,7 @@ const CFG={
   stepTime:.34
 };
 let RK=.93; // rider size, set for each rider while drawing
-const HB=1.6, /* half the board length: 3.2 m */  A_=[-.66,-.66,.1,.1,.84,.84,1.54,1.54], B_=[-1.32,-.35,-.35,.39,.39,1.27,1.27,1.54]; // foot spots on the board, metres
+const HB=1.6, /* half the board length: 3.2 m */  A_=[-.80,-.80,-.215,-.215,.37,.37,.955,.955,1.54,1.54], B_=[-1.40,-.61,-.61,-.025,-.025,.56,.56,1.145,1.145,1.54]; // foot spots on the board, metres
 const $=i=>document.getElementById(i),{sin,cos,abs,min,max,exp,PI,hypot,floor,random}=Math;
 const cl=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
 const add=(a,b,s=1)=>[a[0]+b[0]*s,a[1]+b[1]*s,a[2]+b[2]*s],sub=(a,b)=>add(a,b,-1),mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s],
@@ -290,7 +305,8 @@ const SEC={//    reach wall top  thr  drive lock hgt  vp   hol   length  wide
   steep: [1.5, .5,  1,   .55, 1.12, 1.1, 1.04,1.06,0,   18,30, 0],
   barrel:[1.4, .62, 1,   1,   1.06, 1,   1.12,1,   1,   26,38, 0],
   close: [1.4, .6,  1,   .5,  1.05, .8,  1.0, 1,   0,   6.5,8.5, 0]};
-const NEXT={normal:['flat','steep','barrel','close','barrel'],flat:['steep','barrel','close','normal'],steep:['barrel','close','flat','barrel','normal'],barrel:['normal','flat','steep'],close:['normal','steep','barrel','flat']};
+// a close-out only ever follows an open or a flat section: time to walk back to the tail
+const NEXT={normal:['flat','steep','barrel','barrel','close'],flat:['steep','barrel','normal','barrel','close'],steep:['barrel','flat','barrel','normal'],barrel:['normal','flat','steep'],close:['normal','steep','barrel','flat']};
 let who='dolphin';try{const v=localStorage.getItem('lb-who');if(v==='gull')who=v}catch(e){}
 let size='head';try{const v=localStorage.getItem('lb-size');if(v in CFG.sizes)size=v}catch(e){}
 let W={H:CFG.sizes[size][0],xc:0,vp:CFG.peel,D:1,h:0,jump:0,hz:[],secs:[]};
@@ -466,21 +482,21 @@ let goofy=0;try{goofy=+localStorage.getItem('lb-goofy')||0}catch(e){}
 // 1 the front foot lifts and twists until the toes point to the nose, 2 the back foot steps past it and lands as
 // the new front foot, 3 the foot left behind lifts and turns across the stringer on its own spot.
 // With no board left ahead he does the same thing backwards.
-const flip=()=>{if(mode!=='ride'||G.sw)return;if(G.st<1){G.qf=1;return}const n=G.n;if(n%2&&n<7){step(n<5?1:-1);G.qf=1;return}
- const xa=A_[n]+G.oa,xb=B_[n]+G.ob,gap=n===7?.27:xa-xb,fwd=n<6&&xa+gap<1.15;G.sw={t:0,g:goofy?-1:1,fwd,x:fwd?xa+gap:xb-gap,k:0}};
+const flip=()=>{if(mode!=='ride'||G.sw)return;if(G.st<1){G.qf=1;return}const n=G.n;if(n%2&&n<9){step(n<7?1:-1);G.qf=1;return}
+ const xa=A_[n]+G.oa,xb=B_[n]+G.ob,gap=n===9?.395:xa-xb,fwd=n<8&&xa+gap<1.25;G.sw={t:0,g:goofy?-1:1,fwd,x:fwd?xa+gap:xb-gap,k:0}};
 const swp=k=>G.sw?ss(0,.86,G.sw.t-k):0;
 const feetX=()=>{const e=ss(0,1,G.st),w=G.sw;let a=mix(A_[G.from]+G.oaF,A_[G.n]+G.oa,e),b=mix(B_[G.from]+G.obF,B_[G.n]+G.ob,e);if(w){if(w.fwd)b=mix(b,w.x,swp(1));else a=mix(a,w.x,swp(1))}return[a,b]};
-const swDone=()=>{const w=G.sw,[a,b]=feetX(),fr=w.fwd?b:a>b?a:b,ba=w.fwd?a:min(a,b);let n=G.n;n=n===7?6:n===6?4:fr-A_[n]>.5&&n<4?n+2:fr-A_[n]<-.4&&n>0?n-2:n;
+const swDone=()=>{const w=G.sw,[a,b]=feetX(),fr=w.fwd?b:a>b?a:b,ba=w.fwd?a:min(a,b);let n=G.n;n=n===9?8:n===8?6:fr-A_[n]>.3&&n<6?n+2:fr-A_[n]<-.3&&n>0?n-2:n;
  G.n=G.from=n;G.oa=G.oaF=fr-A_[n];G.ob=G.obF=ba-B_[n];G.sw=0;goofy=goofy?0:1;try{localStorage.setItem('lb-goofy',goofy)}catch(e){}if(G.q){const q=G.q;G.q=0;step(q)}};
-const step=d=>{if(mode!=='ride')return;if(G.st<1||G.sw){G.q=d;return}const n=G.n+d;if(n<0||n>7)return;G.from=G.n;G.n=n;G.st=0;G.w+=.09;const kp=n>=6||n===0?0:.5;G.oaF=G.oa;G.obF=G.ob;if(A_[G.from]!==A_[n])G.oa*=kp;if(B_[G.from]!==B_[n])G.ob*=kp;hints.l=1};
+const step=d=>{if(mode!=='ride')return;if(G.st<1||G.sw){G.q=d;return}const n=G.n+d;if(n<0||n>9)return;G.from=G.n;G.n=n;G.st=0;G.w+=.09;const kp=n>=8||n===0?0:.5;G.oaF=G.oa;G.obF=G.ob;if(A_[G.from]!==A_[n])G.oa*=kp;if(B_[G.from]!==B_[n])G.ob*=kp;hints.l=1};
 // under water, then up again: in the whitewater, over the back of the wave, or out of sight. Shares of each; the rest never shows
 const comeUp=(foam,back)=>{G.who=who;const q=random(),k=q<foam?'foam':q<foam+back?'back':'';G.up=k&&{k,at:1.65+random()*.55,t:0,s:random()*6,x:k==='foam'?min(G.x,1.2)-1.1-random()*1.1:min(G.x,2.4)-.4-random()*.8,wave:random()<.5}};
-const fall=(why,hurt)=>{if(mode!=='ride'||G.t<1.5)return;mode='fall';G.fallT=0;G.why=why;comeUp(.62,.20);burst(70);snd('wipe',hurt?1:0);if(hurt){const p=surf(G.x,faceI(G.y));G.blood={X:G.x+W.xc,y:p[1],z:p[2],t:0};window.__bleed&&window.__bleed(add(p,[0,.5,.1]),46*hurt)}};
-const kick=()=>{if(mode!=='ride')return;comeUp(0,.6);mode='fall';G.fallT=.6;G.why='You kicked out over the back.';G.kick=1};
+const fall=(why,hurt)=>{if(mode!=='ride'||G.t<1.5||tour)return;mode='fall';G.fallT=0;G.why=why;comeUp(.62,.20);burst(70);snd('wipe',hurt?1:0);if(hurt){const p=surf(G.x,faceI(G.y));G.blood={X:G.x+W.xc,y:p[1],z:p[2],t:0};window.__bleed&&window.__bleed(add(p,[0,.5,.1]),46*hurt)}};
+const kick=()=>{if(mode!=='ride'||tour)return;comeUp(0,.6);mode='fall';G.fallT=.6;G.why='You kicked out over the back.';G.kick=1};
 // push along the wave: full at the curl, gone out on the shoulder. A steep wall ahead keeps pushing for longer
 const pocket=(x,p=SEC.normal)=>{const f=.04+.32*p[1];return x<1?1:f+(1-f)*exp(-(((x-1)/(3.9*(.55+.45*p[0])))**2))};
 // the wave rolls under a board that has stopped planing
-const lose_=()=>{G.l0=rideI();G.lost=1;G.lt=0;G.up='';mode='fall';G.fallT=0;G.why='You lost the wave. Out on the shoulder there is no push: cut back before the board slows down.'};
+const lose_=()=>{if(tour)return;G.l0=rideI();G.lost=1;G.lt=0;G.up='';mode='fall';G.fallT=0;G.why='You lost the wave. Out on the shoulder there is no push: cut back before the board slows down.'};
 function sim(dt){
  G.t+=dt;
  // the wave: read the section under the surfer; close-outs start to throw as you reach them
@@ -491,12 +507,12 @@ function sim(dt){
  // feet
  if(G.st<1){G.st=min(1,G.st+dt/CFG.stepTime);if(G.st===1&&G.q){const q=G.q;G.q=0;step(q)}if(G.st===1&&G.qf){G.qf=0;flip()}}
  if(G.sw){G.sw.t+=dt/CFG.switchStep;if(G.sw.t>=G.sw.k+1){G.sw.k++;G.w+=.04}if(G.sw.t>=3)swDone()}
- const e=ss(0,1,G.st),F=k=>mix(CFG[k][G.from],CFG[k][G.n],e),n=G.n,crossed=n%2&&n<7;
+ const e=ss(0,1,G.st),F=k=>mix(CFG[k][G.from],CFG[k][G.n],e),n=G.n,crossed=n%2&&n<9;
  G.cross=crossed&&G.st===1?G.cross+dt:0;
  // steering: more tail, more turn
  const rate=F('footTurn')*(1+.6*inp.pow),fast=ss(3.4,4.8,G.S),cv_=min(1,F('footCarve')+(n<3?.5*inp.pow:0))*fast,sd=abs(inp.steer),
   // near the tail and with speed, thumb up is a deep bottom turn; thumb held right down swings all the way back to the curl
-  want=G.fl?0:inp.steer>0?sd*mix(.62,1.2,cv_):-(sd*mix(.62,.9,cv_)+cv_*1.75*ss(.55,1,sd)),o=G.th,nose_=n>4,back=nose_&&o*(want-o)<0,rt=back?max(rate,CFG.noseLevel):rate*(nose_||G.fl?1:.35+.65*sd),
+  want=G.fl?0:inp.steer>0?sd*mix(.62,1.2,cv_):-(sd*mix(.62,.9,cv_)+cv_*1.75*ss(.55,1,sd)),o=G.th,nose_=n>6,back=nose_&&o*(want-o)<0,rt=back?max(rate,CFG.noseLevel):rate*(nose_||G.fl?1:.35+.65*sd),
   // the thumb turns the board, it never straightens it: to level out you turn the other way, a little
   press=nose_||G.fl||sd>.02&&(inp.steer>0?want>o:want<o);
  if(press){const v=cl((want-o)*4,-rt,rt)*dt;G.th=back&&abs(v)>abs(o)?0:o+v}
@@ -517,10 +533,10 @@ function sim(dt){
  G.go=inp.arm<.25?G.load:0;
  if(G.fl){const c=co||G.fc;a=-CFG.floatDrag*(G.flB?1:c?min(1,7/(c.b-c.a)):1);G.th*=max(0,1-dt*6)}
  G.S=min(9.5,max(.4,G.S+a*dt));
- if(n>5)G.x+=CFG.noseSurge*(sin(G.t*.8)+.6*sin(G.t*1.9+2))*SP*dt;
+ if(n>7)G.x+=CFG.noseSurge*(sin(G.t*.8)+.6*sin(G.t*1.9+2))*SP*dt;
  const off=ss(.6,1.5,abs(G.th));G.x+=(G.S*cos(G.th)-W.vp)*SP*(1-.45*off)*dt;
  // height on the face: heading, water drawing up in the pocket, sliding down when slow
- const top=sn>0?1-cv_*ss(.72,.97,G.y):1;G.y+=(G.S*sn*.21*SP*(1.85/W.H)**.6*(1-.35*off)*top+(n>5?.075*cl((.70-G.y)*6,-1,1):.26*(pr[2]-.94))*pk*ss(.35,.8,G.y)-.3*max(0,1-G.S/4)-(G.inB||near?0:CFG.lipPush*ss(.1,-1,G.x)*ss(.35,.65,G.y))+.012*sin(G.t*1.3))*dt;
+ const top=sn>0?1-cv_*ss(.72,.97,G.y):1;G.y+=(G.S*sn*.21*SP*(1.85/W.H)**.6*(1-.35*off)*top+(n>7?.075*cl((.70-G.y)*6,-1,1):.26*(pr[2]-.94))*pk*ss(.35,.8,G.y)-.3*max(0,1-G.S/4)-(G.inB||near?0:CFG.lipPush*ss(.1,-1,G.x)*ss(.35,.65,G.y))+.012*sin(G.t*1.3))*dt;
  if(G.y<.04){G.y=.04;if(G.th<0)G.th*=1-dt*.6}
  if(near||cv_>.3&&(G.th>.25||abs(G.om)>.5))G.y=min(G.y,1);
  // floater: go high before the section shuts, ride over the foam, drop back in
@@ -539,17 +555,17 @@ function sim(dt){
  G.fz+=((G.fl?1:0)-G.fz)*min(1,dt*(G.flB?12:G.fl?9:G.flx>0?3.4:7));G.fi+=((G.flB?11.3:G.fl?topI(G.x):6.7)-G.fi)*min(1,dt*(G.fl?14:3));G.flx=max(0,G.flx-dt);if(G.flx>0)G.th=max(G.th,-.8);G.dz+=((G.fl&&G.flT<.5||G.flx>0?1:G.fl?.10:near&&G.y>.5&&G.th>.2?.7:0)-G.dz)*min(1,dt*12); // over a barrel he rides the roof, not the inside
  // noseriding: water over the tail in the pocket holds the nose up
  G.lock=G.fl?0:pr[5]*(1-ss(CFG.noseIn,CFG.noseOut,G.x))*ss(.18,.42,G.y)*(1-ss(.9,1.02,G.y));
- const N=F('noseLoad')*(1+max(0,-sn)*.6),sup=CFG.noseHold+.76*G.lock+.12*(G.S/5-1)-CFG.noseTire*G.noseT;G.noseT=n>5?G.noseT+dt:max(0,G.noseT-dt*4);
+ const N=F('noseLoad')*(1+max(0,-sn)*.6),sup=CFG.noseHold+.76*G.lock+.12*(G.S/5-1)-CFG.noseTire*G.noseT;G.noseT=n>7?G.noseT+dt:max(0,G.noseT-dt*4);
  G.p=max(0,G.p+(N>sup?(N-sup)*CFG.noseSink:-.9)*dt);
  // balance
  G.inB=!G.fl&&W.h>.45&&G.x<-.25&&G.x>-W.D-.2;
  let dw=-.42+1.1*G.deep;if(G.cross>.5)dw+=.95;dw+=abs(G.om)*n*(n>2?.12:.04);if(!G.inB&&!G.fl&&G.x<-.3)dw+=.68;G.w=cl(G.w+dw*dt,0,1.2);
  if(G.t<1.5){G.w=G.p=0;G.y=min(G.y,.9)}
  // compress in turns, in the barrel and when low; extend when climbing
- const c=G.inB?cl(1+(1.14-pr[6])*2.6,.85,1.35)-.35*(G.go||0):G.fl?.6:cl((G.om>0?G.om*.42:-G.om*.05)+(G.y<.25?.18:0)+.28*(1-cl(-G.om*1.2))+G.arm*.75-max(0,sn)*.3+G.w*.5)*(n>5?.35:1);G.cmp+=(c-G.cmp)*dt*(c<G.cmp?16:7);
+ const c=G.inB?cl(1+(1.14-pr[6])*2.6,.85,1.35)-.35*(G.go||0):G.fl?.6:cl((G.om>0?G.om*.42:-G.om*.05)+(G.y<.25?.18:0)+.28*(1-cl(-G.om*1.2))+G.arm*.75-max(0,sn)*.3+G.w*.5)*(n>7?.35:1);G.cmp+=(c-G.cmp)*dt*(c<G.cmp?16:7);
  // tricks and points
  const ok=G.p<.3&&G.w<.5,close=1+(1-ss(1,4.5,abs(G.x-.8)));let tr='',r=0;
- if(G.st===1&&n===6&&!G.sw){tr='Hang five';r=60}if(G.st===1&&n===7&&!G.sw){tr='Hang ten';r=140}
+ if(G.st===1&&n===8&&!G.sw){tr='Hang five';r=60}if(G.st===1&&n===9&&!G.sw){tr='Hang ten';r=140}
  G.clean=tr&&ok?G.clean+dt:0;
  if(G.fl){tr=G.flB?'Floater over the barrel':'Floater';r=G.flB?260:160}
  if(G.inB){G.barT+=dt;r=(r?r*2:0)+220;tr=tr&&!G.fl?tr+' in the barrel':'Barrel'}else{if(G.barT>CFG.claim)G.made=.35;G.barT=0}if(G.made>0){G.made=G.inB?0:G.made-dt;if(G.made<0){G.claim=2.1;dodge('Yewww!',300);snd('yew')}}G.claim=max(0,G.claim-dt);
@@ -781,7 +797,7 @@ function body(t,dt){
  const onT=(p,d)=>G.fz>.02?mx(p,surf(G.x+d,topI(G.x+d)),G.fz):p,nosP=onT(nosP0,1.35),talP=onT(talP0,-1.35);
  const U=nrm(cross(tx,ty)),dead0=mode!=='ride'&&!G.lost;
  const e=ss(0,1,G.st),n=G.n,roll=pose.roll+=(cl(G.om*.3,-.55,.6)*ss(3,4.6,G.S)-pose.roll)*min(1,dt*8);let f=nrm(sub(nosP,talP));
- const pit=-min(1,G.p)*.2+(n===0?mix(.11,.03,ss(3.4,4.8,G.S))*e:0)+sin(t*2.1)*.008+(SHOW?0:(n<4?.17:-.10)*ss(.12,1,G.sk));f=nrm(add(f,U,pit));let u=nrm(sub(U,mul(f,dot(U,f))));
+ const pit=-min(1,G.p)*.2+(n===0?mix(.11,.03,ss(3.4,4.8,G.S))*e:0)+sin(t*2.1)*.008+(SHOW?0:(n<5?.17:-.10)*ss(.12,1,G.sk));f=nrm(add(f,U,pit));let u=nrm(sub(U,mul(f,dot(U,f))));
  u=nrm(add(u,[0,1,0],.6));u=nrm(sub(u,mul(f,dot(u,f))));pose.bite+=((dead0?0:max(G.inB?1:0,.75*G.arm)*(goofy?.62:.34))-pose.bite)*min(1,dt*5);u=nrm(add(u,cross(u,f),Math.tan(roll+pose.bite)));if(pose.pf&&!SHOW&&(G.flx>0||G.fl&&G.flT<.45)){const k=1-exp(-dt*(G.fl?11:mix(15,4.2,ss(0,.55,G.flx))));f=nrm(mx(pose.pf,f,k));u=nrm(mx(pose.pu,u,k));u=nrm(sub(u,mul(f,dot(u,f))))}pose.pf=f;pose.pu=u;if(SHOW){f=[1,0,0];u=[0,1,0]}const r=cross(u,f);
  let O=add(P,U,.08+.8*max(0,dot(sub(mx(talP,nosP,.5),P),U)));const dead=!G.lost&&(mode==='fall'||(mode==='menu'&&G.why!=='')),ft=G.fallT,sk_=SHOW?0:ss(.12,1,G.sk);if(G.lost&&G.x<-15&&!SHOW)return P;O=add(O,U,-.20*sk_);
  if(dead){O=add(O,U,.35*ss(0,.4,ft)*(1-ss(.7,1.4,ft)));if(G.kick)O=add(O,[0,-.2,-ft])}
@@ -802,10 +818,10 @@ function body(t,dt){
  if(dead&&ft>1.45&&!FL)return P;if(FL){pose.back=pose.up=pose.dp=0;G.arm=0}
  // pose targets
  const w_=G.sw,q1=swp(0),q2=swp(1),q3=swp(2);if(w_)pose.g=w_.g*(1-.55*q1-.75*q2-.7*q3);else{const g0=goofy?-1:1;pose.g+=cl(g0-pose.g,-dt*4.2,dt*4.2)}const g=sin(pose.g*PI/2),bk_=(1-g)/2,tube=bk_*max(G.inB?1:0,G.arm)*(G.tk?1-ss(0,.3,G.tk.t)*(1-ss(1.8,2.2,G.tk.t)):1); // g: 1 frontside, -1 backside
- const nose=n>=6&&G.st===1&&!w_,ez=(k,v,s)=>pose[k]+=(v-pose[k])*min(1,dt*s);
+ const nose=n>=8&&G.st===1&&!w_,ez=(k,v,s)=>pose[k]+=(v-pose[k])*min(1,dt*s);
  const styl=nose&&G.clean>1.6;if(!styl)trimS.ns='';else if(!trimS.ns||trimS.nn!==n){trimS.ns=['back','up','dp'][floor(random()*3)];trimS.nn=n} // hands crossed behind the back, both over the head, or just hanging
- for(const k of['back','up','dp'])ez(k,styl&&trimS.ns===k?1:0,G.clean>0?2.2:5);ez('sk',w_?0:1,9);ez('sh',!dead&&G.claim>.02&&G.claim<1.98?1:0,G.claim>.1?6:3.2);ez('pelv',n>=6&&!w_&&G.p<.6&&(G.clean>1.3||G.from>=6&&pose.pelv>.4)?1:0,n>=6?2:5);ez('walk',w_||G.st<1||(n%2&&n<7)||G.w>.3||G.sk>.3?1:0,6);ez('yaw',n===7?.86:n===6?.8:n%2?.74:.64,5);
- ez('turn',dead?0:cl(G.om/1.5,-1,1)*ss(3,4.4,G.S)*(n<5?1:.3),7);ez('flair',n>=4?1:0,3);
+ for(const k of['back','up','dp'])ez(k,styl&&trimS.ns===k?1:0,G.clean>0?2.2:5);ez('sk',w_?0:1,9);ez('sh',!dead&&G.claim>.02&&G.claim<1.98?1:0,G.claim>.1?6:3.2);ez('pelv',n>=8&&!w_&&G.p<.6&&(G.clean>1.3||G.from>=8&&pose.pelv>.4)?1:0,n>=8?2:5);ez('walk',w_||G.st<1||(n%2&&n<9)||G.w>.3||G.sk>.3?1:0,6);ez('yaw',n===9?.86:n===8?.8:n%2?.74:.64,5);
+ ez('turn',dead?0:cl(G.om/1.5,-1,1)*ss(3,4.4,G.S)*(n<7?1:.3),7);ez('flair',n>=6?1:0,3);
  // angulation: the legs lean into the turn, the torso stays over the board, the shoulders lead
  const tk=!dead&&!SHOW&&G.tk||0,kt=tk?tk.t:0,kR=tk?ss(0,.36,kt)*(1-ss(.48,.85,kt)):0,kN=tk?ss(.5,.95,kt)*(1-ss(1.65,2.1,kt)):0;let tkH=0;
  const tu=pose.turn,bt=max(0,tu),tt=max(0,-tu),Yw=[0,1,0];
@@ -813,7 +829,7 @@ function body(t,dt){
  c=mix(c,mix(.82,.42,bk_),kR);
  if(SHOW){up=[0,1,0];fc=nrm([-.22*sd_,0,1]);fw=fc;toe=cross(up,fw);ax=cross(fc,up);c=0}
  if(FL){const T=fq.t;up=nrm(add([.16*sin(T*1.7+fq.s),1,.08*sin(T*1.3)],nrm(cross(sub(surf(fq.x+.5,1.8),surf(fq.x-.5,1.8)),sub(surf(fq.x,2.1),surf(fq.x,1.5)))),fq.k==='foam'?.5:0));fc=[.9*sin(fq.s*3+T*.35),0,1];fc=nrm(sub(fc,mul(up,dot(fc,up))));fw=fc;toe=cross(up,fw);ax=cross(fc,up);c=0}
- ez('leg',dead||n>5?0:.20*ss(.15,.6,-sin(G.th))-.20*ss(.12,.55,sin(G.th)),4);
+ ez('leg',dead||n>7?0:.20*ss(.15,.6,-sin(G.th))-.20*ss(.12,.55,sin(G.th)),4);
  // Turns. How far each one has gone decides where the arms are, and they get there at their own slow pace.
  // wb: bottom turn, wt: cutback. They fade out slowly, so the arms float down after the turn instead of snapping back.
  {const o=G.om,S=trimS;if(abs(o)<.12||o*S.arcv<0)S.arcv=0;S.arcv+=o*dt;
@@ -827,18 +843,18 @@ function body(t,dt){
  if(FL){uT=up;fT=fc;aT=ax;lk=nrm(add(add(fc,[0,-.05,0]),aT,.45*sin(fq.t*1.4+fq.s)))}
  if(SHOW){uT=nrm([-.05*sd_+.012*sin(t*.9),1,-.03]);fT=nrm([-.16*sd_,0,1]);fT=nrm(sub(fT,mul(uT,dot(fT,uT))));aT=cross(fT,uT);lk=nrm([.10*sin(t*.6+sd_)-.05*sd_,-.03,1])}
  const rk=x=>.036+.10*max(0,x/HB)**3+.05*max(0,-x/HB)**3,[xa_,xb_]=feetX(),la=A_[G.from]!==A_[n]?sin(e*PI)*.13:0,lb=B_[G.from]!==B_[n]?sin(e*PI)*.13:0;
- const wd=(n>0&&n<4?1:0)*max(bt,tt)*pose.sk,xa=xa_-.05*wd,xb=xb_-.34*wd,side=k=>(n===7?e*k:G.from===7?(1-e)*k:0)*g;
+ const wd=(n>0&&n<5?1:0)*max(bt,tt)*pose.sk,xa=xa_-.05*wd,xb=xb_-.34*wd,side=k=>(n===9?e*k:G.from===9?(1-e)*k:0)*g;
  const pt=(x,l,s)=>add(add(add(O,f,x),u,rk(x)+.05+l),r,s);let fa=pt(xa-.02,la,side(-.09)-.02),fb=pt(xb-.02,lb,side(.09)+(lb?.10*sin(e*PI)*g:0));
- const nat=(back,gs)=>n>=6?[.2*gs,.8]:back?[.62*gs,.38]:[.38*gs,.62],m2=(a,b,k)=>[mix(a[0],b[0],k),mix(a[1],b[1],k)];
+ const nat=(back,gs)=>n>=8?[.2*gs,.8]:back?[.62*gs,.38]:[.38*gs,.62],m2=(a,b,k)=>[mix(a[0],b[0],k),mix(a[1],b[1],k)];
  let da=nat(0,g),db=nat(1,g),ha_=g,hb_=-g,ka=0,kb=1,wt_=0; // toe directions, hip sides, how much each is the back leg
- if(w_){const gs=w_.g,F=w_.fwd,s0=n===7?.09*gs:0,pv_=(back,x,sd)=>[pt(x-.02,.11*sin(q1*PI)+.09*sin(q3*PI),mix(sd,-.02,q1)),m2(m2(nat(back,gs),[-.2*gs,.95],q1),nat(1-back,-gs),q3)],
+ if(w_){const gs=w_.g,F=w_.fwd,s0=n===9?.09*gs:0,pv_=(back,x,sd)=>[pt(x-.02,.11*sin(q1*PI)+.09*sin(q3*PI),mix(sd,-.02,q1)),m2(m2(nat(back,gs),[-.2*gs,.95],q1),nat(1-back,-gs),q3)],
    mv_=(back,x,sd)=>[pt(x-.02,.14*sin(q2*PI),mix(sd,-.02,q2)+(back?.17:-.17)*gs*sin(q2*PI)),m2(nat(back,gs),nat(1-back,-gs),q2)];
   [fa,da]=F?pv_(0,xa,-s0-.02):mv_(0,xa,-s0-.02);[fb,db]=F?mv_(1,xb,s0):pv_(1,xb,s0);ha_=gs;hb_=-gs;const h=(q1*.3+q2*.4+q3*.3);ka=h;kb=1-h;
   wt_=(F?1:-1)*.24*(sin(q1*PI)+sin(q3*PI)-sin(q2*PI))} // his weight goes over the foot that stays down
- const wob=G.w*sin(t*15)*.09,pv=pose.pelv,mid=mx(fa,fb,mix(.5,n===7?.5:.22,pv)+wt_);
+ const wob=G.w*sin(t*15)*.09,pv=pose.pelv,mid=mx(fa,fb,mix(.5,n===9?.5:.22,pv)+wt_);
  const arch=(pose.back*.6+pose.up*.62+pose.dp*.5)*(1-c);
- let hip=add(add(mid,up,RK*mix(.83,.6,c)+.02*sin((1-abs(g))*PI*.5)),fw,(n===7?.21:.15)*pv+wob*.5);hip=add(add(hip,toe,wob+.12*G.arm+(.022*drift(t,1.1,4)-.05*sw_*g)*loose),fc,-.09*c);hip=add(hip,fw,.02*drift(t,.9,7)*loose+(lb?.03*sin(e*PI):0));hip=add(add(add(hip,r,.10*tube),up,-.13*tube),fw,-.10*tube);hip=add(add(hip,fw,-.035*(1-pv)-.10*dk),up,-.07*dk);
- let ch=add(add(hip,uT,RK*mix(.46,.41,c)),fT,.30*c-.07*arch-.03*(1-c));ch=add(ch,fw,.05*c+.05*bt-.04*pose.flair*(1-pv)-(n===7?.36:.33)*pv+(n===0?-.06:0)-G.p*.12);ch=add(ch,toe,-wob+cl(G.th)*.06+.14*G.arm+(-.02*drift(t,1.1,3.4)+.03*sw_*g)*loose);ch=add(ch,fw,-.035*sw_+.055*(1-pv)-.04*dk);ch=add(add(add(ch,r,-.10*tube),fw,.10*tube),up,-.20*tube);ch=add(add(ch,r,.20*kR),up,-.04*kR);if(tk)lk=nrm(add(lk,nrm(sub(kt<.5?tk.p:add(ch,fT,.25),ch)),.8*max(kR,.7*kN)));
+ let hip=add(add(mid,up,RK*mix(.83,.6,c)+.02*sin((1-abs(g))*PI*.5)),fw,(n===9?.21:.15)*pv+wob*.5);hip=add(add(hip,toe,wob+.12*G.arm+(.022*drift(t,1.1,4)-.05*sw_*g)*loose),fc,-.09*c);hip=add(hip,fw,.02*drift(t,.9,7)*loose+(lb?.03*sin(e*PI):0));hip=add(add(add(hip,r,.10*tube),up,-.13*tube),fw,-.10*tube);hip=add(add(hip,fw,-.035*(1-pv)-.10*dk),up,-.07*dk);
+ let ch=add(add(hip,uT,RK*mix(.46,.41,c)),fT,.30*c-.07*arch-.03*(1-c));ch=add(ch,fw,.05*c+.05*bt-.04*pose.flair*(1-pv)-(n===9?.36:.33)*pv+(n===0?-.06:0)-G.p*.12);ch=add(ch,toe,-wob+cl(G.th)*.06+.14*G.arm+(-.02*drift(t,1.1,3.4)+.03*sw_*g)*loose);ch=add(ch,fw,-.035*sw_+.055*(1-pv)-.04*dk);ch=add(add(add(ch,r,-.10*tube),fw,.10*tube),up,-.20*tube);ch=add(add(ch,r,.20*kR),up,-.04*kR);if(tk)lk=nrm(add(lk,nrm(sub(kt<.5?tk.p:add(ch,fT,.25),ch)),.8*max(kR,.7*kN)));
  let hd=add(add(ch,uT,.25*RK),lk,.05-.01*pv);
  if(dead&&!FL){const k=ss(0,1,ft),dn=G.knock?[-1.5*k,-1.7*k*k+.75*sin(k*PI),.7*k]:[ .5*k,-1.7*k*k+.3*sin(k*PI),.9*k]; // hit in the chest, he flies backwards
   hip=add(hip,dn);fa=add(fa,dn,.9);fb=add(fb,add(dn,[-.3*k,.5*k,0]),.9);ch=add(ch,add(dn,[.35*k,-.25*k,.2*k]));hd=add(hd,add(dn,[.6*k,-.5*k,.3*k]));
@@ -895,7 +911,7 @@ function body(t,dt){
      strand(rt,nrm(add(add(add(tn,n_,.42*top+.15+.16*z),hs,w*9+top*(.45+.5*z)),uT,-.2*(1-top))),len*(1-.22*abs(z)),4,.026,.009,tone(k+(w>.005?1:w<-.005?2:0)),mul(wind,.34),.007,k*2.1+w*40,keep,rd.root)}}}}
  // arms: every target is [out, up, forward] from the shoulder, and the hand gets there on a spring.
  // The front arm is calm. The back arm is loose, like a cat's tail: it wanders, lags, overshoots.
- const sharp=ss(.12,1.1,abs(G.om)),climb=ss(.12,.55,sin(G.th))*ss(3,4.4,G.S)*(n<5?1:0),drop=ss(.15,.6,-sin(G.th));trimArms(dt,climb,sharp);
+ const sharp=ss(.12,1.1,abs(G.om)),climb=ss(.12,.55,sin(G.th))*ss(3,4.4,G.S)*(n<7?1:0),drop=ss(.15,.6,-sin(G.th));trimArms(dt,climb,sharp);
  const step_=w_?sin(q1*PI)-sin(q2*PI)+.7*sin(q3*PI):sin(e*PI)*(G.st<1?1:0),L3=(a,b,k)=>[mix(a[0],b[0],k),mix(a[1],b[1],k),mix(a[2],b[2],k)];
  [1,-1].forEach(q=>{const sh=add(add(add(ch,aT,.19*RK*q),uT,.03),fT,.02),o=(a,b,d)=>add(add(add(sh,aT,a*q*RK),uT,b*RK),fT,d*RK),lead=(1+q*g)/2;let wet=0;
   const aim=s=>{let T;const w=sin(t*5+(s>0?0:2))*G.w,tn=max(pose.wb,pose.wt);
@@ -1177,54 +1193,62 @@ window.__frame=frame}
 /* ============ SOUND ============ all of it is made here by the phone: no recordings, and the tune is original */
 {const SR=22050;let ac=null,amb=1,mus=1,N=null,gM,gN,fM,tuneB=null;try{const o=localStorage.getItem('lb-sound')??1;amb=+(localStorage.getItem('lb-amb')??o);mus=+(localStorage.getItem('lb-mus')??o)}catch(e){}
 const show=()=>{$('amb').setAttribute('aria-pressed',amb?'true':'false');$('mus').setAttribute('aria-pressed',mus?'true':'false')};show();
-// ---- the tune: instrumental surf in E minor, twang, spring echo and a double-picked bridge. 32 bars, then round again ----
-const tune=()=>{const{sin,cos,abs,min,max,floor,PI,random}=Math,SR=22050,bpm=112,b=60/bpm*SR,BARS=32,L=Math.round(b*4*BARS),o=new Float32Array(L),lead=new Float32Array(L),wet=new Float32Array(L);
+// ---- the tune: surf guitar in A. Low-string riff, a slow twangy line, drums alone, fast picking, riff. All original. 44 bars, then round again ----
+const tune=()=>{const{sin,cos,abs,min,max,floor,PI,random,exp,tanh,sqrt,round}=Math,SR=32000,bpm=156,b=60/bpm*SR,BARS=44,L=round(b*4*BARS),F=()=>new Float32Array(L),gtr=F(),gt2=F(),chop=F(),bass=F(),drum=F(),wet=F();
  const hz=n=>440*2**((n-69)/12),clp=v=>min(1,max(0,v)),wr=i=>((i%L)+L)%L;
- // an electric string: picked near the bridge for the twang. pt(t) bends it, in semitones: slides, vibrato, the whammy bar
- const string=(to,at,n,len,amp,{br=.8,dec=.996,pick=.13,mute=0,pt=0,rev=0,at_=30,rel=700}={})=>{const M=floor(min(len*b,SR*4)),a=floor(at*b),Z=2048,z=new Float32Array(Z),P0=SR/hz(n);let lp=0,y1=0,w=0;const ex=new Float32Array(Math.ceil(P0));
-  for(let i=0;i<ex.length;i++){lp+=((random()*2-1)-lp)*br;ex[i]=lp}
-  const pk=max(1,Math.round(P0*pick));let P=P0;
-  for(let i=0;i<M;i++){if(pt&&i%16===0)P=SR/hz(n+pt(i/SR));const D=P-.5,r=w-D,f=floor(r),q=r-f;let v=i>=D?z[(f+Z*4)&(Z-1)]*(1-q)+z[(f+1+Z*4)&(Z-1)]*q:0;
-   if(i<ex.length)v+=ex[i]-(i>=pk?ex[i-pk]:0)*.9;const y=dec*(.5*v+.5*y1);y1=v;z[w&(Z-1)]=y;w++;
-   const e=min(1,i/at_)*min(1,(M-i)/rel)*amp*(mute?Math.exp(-i/SR*mute):1),k=wr(a+i);to[k]+=y*e;if(rev)wet[k]+=y*e*rev}};
- const vib=(d,del=.22)=>t=>d*sin(t*2*PI*5.3)*clp((t-del)/.25),slide=(from,time,d=.14)=>t=>t<time?from*(1-t/time)**1.4:d*sin(t*2*PI*5.3)*clp((t-time-.2)/.25),dip=(d,when)=>t=>-d*Math.exp(-(((t-when)/.16)**2))+.10*sin(t*2*PI*5.3)*clp((t-when-.2)/.3);
- // ---- the song: E minor, verse, verse down on the low strings, a double-picked bridge, verse ----
- const Ch={Em:[40,52,59,64,67,71],G:[43,55,59,62,67,71],C:[36,48,55,60,64,67],B7:[35,47,57,63,66,71],Am:[45,52,57,60,64,69],D:[38,50,57,62,66,69],F:[41,53,57,60,65,69]};
- const A_=['Em','G','C','B7','Em','G','Am','Em'],B_=['Am','D','G','C','Am','F','B7','B7'],bars=[...A_,...A_,...B_,...A_];
- // [note, beats, how]: s slides up into it, v lets it sing, d dips it with the bar
- const V=[[[64,1.5],[67,.5],[66,1],[64,1]],[[62,1.5],[59,.5],[62,2,'v']],[[60,1,'s'],[64,1],[67,1.5],[66,.5]],[[63,3,'d'],[0,1]],[[64,1.5],[67,.5],[71,1,'s'],[69,1]],[[67,1.5],[66,.5],[62,2,'v']],[[60,.5],[64,.5],[69,1],[63,.5],[66,.5],[69,1]],[[64,2.5,'d'],[0,1.5]]];
- const Br=[[[69,2],[72,2]],[[74,3],[72,1]],[[71,2],[74,2]],[[76,3],[74,1]],[[72,2],[69,2]],[[77,2],[76,2]],[[75,3],[78,1]]];
- const play=(bar,M,oct,amp,br)=>M.forEach((notes,i)=>{let at=(bar+i)*4;for(const[n,l,h]of notes){if(n){const late=.012+.02*random(),pt=h==='s'?slide(-3,.11):h==='d'?dip(1.1,.55):l>=1.5?vib(.13):0;string(lead,at+late,n+oct,l+.25,amp,{br,dec:oct?.9975:.9968,pt,rev:.9})}at+=l}});
- play(0,V,0,.60,.76);play(8,V,-12,.46,.88);play(24,V,0,.50,.76);
- // the last verse has a second guitar a sixth or so below
- [[55,59,57,55],[55,50,55],[52,55,60,57],[54],[55,59,62,60],[59,57,54],[52,55,60,54,57,60],[55]].forEach((h,i)=>{let at=(24+i)*4,j=0;for(const[n,l]of V[i]){if(n)string(lead,at+.03,h[j++],l+.2,.26,{br:.6,dec:.9965,pt:l>=1.5?vib(.10):0,rev:.8});at+=l}});
- // bridge: quick double picking, swelling through every note, then the long slide down
- Br.forEach((notes,i)=>{let at=(16+i)*4;for(const[n,l]of notes){for(let q=0;q<l*4;q++){const u=q/(l*4);string(lead,at+q*.25+.004*random(),n,.30,(q%4?.36:.46)*(.62+.45*sin(u*PI)),{br:q%2?.55:.70,dec:.9945,rel:350,at_:18,rev:.75})}at+=l}});
- string(lead,23*4,71,1.9,.55,{br:.8,dec:.9985,pt:t=>-30*clp((t-.12)/.85)**1.35,rev:1.1});
- // low-string runs that lead back in
- [[7,[52,55,57,58,59,62]],[15,[52,55,57,58,59,62]],[31,[64,62,59,57,55,54]]].forEach(([r,R])=>R.forEach((n,j)=>string(lead,r*4+2.5+j*.25,n-(r===31?12:0),.35,.36,{br:.85,rev:.6,rel:400})));
- [47,50,51,54].forEach((n,j)=>string(lead,23*4+2+j*.5,n,.5,.44,{br:.85,rev:.7}));
+ // ---- one electric guitar string. Picked hard by the bridge, heard by a pickup close to it, and cut off when the next note comes ----
+ const Z=2048,string=(to,at,n,len,amp,{damp=.20,t60=1.5,mute=0,pick=.11,pu=.16,br=.9,pt=0,rev=.5,cent=0,click=.5}={})=>{const N=n+cent/100,P0=SR/hz(N),M=floor(min(len*b,SR*3.4)),a=floor(at*b),z=new Float32Array(Z),ex=new Float32Array(Math.ceil(P0)),pk=max(1,round(P0*pick)),g=10**(-3*P0/SR/t60),dl=new Float32Array(Z);let lp=0,y1=0,P=P0;
+  for(let i=0;i<ex.length;i++){lp+=((random()*2-1)*.55+(i<pk?1-i/pk:-(1-(i-pk)/(ex.length-pk))*pk/(ex.length-pk))*1.0-lp)*br;ex[i]=lp}
+  const dly=damp/(1-damp*.5)*.9;
+  for(let i=0;i<M;i++){if(pt&&i%16===0)P=SR/hz(N+pt(i/SR));const D=P-dly,r=i-D,f=floor(r),q=r-f;let v=0;if(r>=1){const A=z[(f-1)&(Z-1)],B=z[f&(Z-1)],C=z[(f+1)&(Z-1)],E=z[(f+2)&(Z-1)];v=B+.5*q*(C-A+q*(2*A-5*B+4*C-E+q*(3*(B-C)+E-A)))}
+   if(i<ex.length)v+=ex[i];const y=g*((1-damp)*v+damp*y1);y1=y;z[i&(Z-1)]=y;
+   dl[i&(Z-1)]=y;const d=P*pu,di=floor(i-d),dq=i-d-di,o=y*1.05+(i>d+1?(y-(dl[di&(Z-1)]*(1-dq)+dl[(di+1)&(Z-1)]*dq)):y)*.75;
+   const e=min(1,i/14)*min(1,(M-i)/220)*amp*(mute?exp(-i/SR*mute):1),c=i<150?(random()*2-1)*click*.35*(1-i/150)*amp:0,k=wr(a+i);to[k]+=o*e+c;wet[k]+=(o*e+c)*rev}};
+ const vib=(d,del=.18)=>t=>d*sin(t*2*PI*5.6)*clp((t-del)/.2),slide=(from,time,d=.16)=>t=>t<time?from*(1-t/time)**1.3:d*sin(t*2*PI*5.6)*clp((t-time-.12)/.2),dip=(d,when)=>t=>-d*exp(-(((t-when)/.13)**2))+.14*sin(t*2*PI*5.6)*clp((t-when-.2)/.2);
+ // two takes of the same part, a hair apart: that is the width of a surf band
+ const both=(at,n,len,amp,o={})=>{string(gtr,at+.006*random(),n,len,amp,o);string(gt2,at+.022+.016*random(),n,len,amp*.7,{...o,cent:7,rev:(o.rev??.5)*.5})};
+ // ---- the riff: twelve bars in A, low strings, straight eighths against an open string ----
+ const R1=[45,45,57,45,55,45,52,54],R2=[45,45,57,45,60,59,57,55],up=(R,s)=>R.map(n=>n+s),
+  Riff=[R1,R2,R1,[45,45,48,50,51,52,55,57],up(R1,5),up(R2,5),R1,R2,[52,52,64,52,62,52,59,56],[50,50,62,50,60,57,55,54],[57,57,55,52,55,52,50,48],[45,0,0,52,52,0,56,59]];
+ const riff=bar=>Riff.forEach((R,i)=>R.forEach((n,j)=>{if(!n)return;const open=R[0]===n&&i<10,last=i===11,len=last?(j===0?1.4:.42):open?.34:.47;both((bar+i)*4+j*.5,n,len,(open?.62:.92)*(j%2?.94:1.04),{mute:open?7:1.5,damp:open?.26:.17,pt:!open&&(i%4===1&&j===4)?slide(-2,.05):0,rev:open?.32:.62})}));
+ // the tune over it: a slow twangy line on the wound strings, with the bar
+ const T=[[[57,1.5],[60,.5],[62,1],[60,1]],[[64,3,'d'],[62,1]],[[60,1.5],[57,.5],[53,2,'v']],[[55,1.5],[59,.5],[62,2,'s']],[[64,1.5],[65,.5],[64,1],[62,1]],[[60,2,'v'],[57,2,'v']],[[56,1],[59,1],[62,1],[59,1]],[[64,4,'d']]];
+ const tuneAt=bar=>T.forEach((N,i)=>{let at=(bar+i)*4;for(const[n,l,h]of N){both(at,n,l*.97,1.0,{damp:.13,t60:2.6,pt:h==='d'?dip(1.4,.42):h==='s'?slide(-3,.09):h==='v'?vib(.17):0,rev:.8});at+=l}});
+ // fast alternate picking up and down the low strings
+ const Q=[[[57,2],[60,1],[59,1]],[[57,3],[52,1]],[[53,2],[57,1],[60,1]],[[60,2],[57,2]],[[62,2],[65,1],[64,1]],[[62,3],[60,1]],[[59,1],[60,1],[59,1],[56,1]],[[52,2]]];
+ const pickAt=bar=>{Q.forEach((N,i)=>{let at=(bar+i)*4;for(const[n,l]of N){for(let q=0;q<l*4;q++)both(at+q*.25,n,.235,(q%4===0?1.02:q%2?.70:.80),{damp:q%2?.24:.16,mute:3,rev:.55,click:.9});at+=l}});
+  both((bar+7)*4+2,64,2.1,1.1,{damp:.12,t60:3,pt:t=>-26*clp((t-.10)/.62)**1.3,rev:1})};
+ riff(0);tuneAt(12);pickAt(24);riff(32);
+ // hits over the drum break
+ for(const[q,n]of[[0,45],[1.5,45],[2,48],[4,50],[5.5,50],[6,51],[8,52],[9.5,52],[10,55],[12,57],[13.5,55],[14,56]])for(const s of[0,7,12])both(80+q,n+s,q%2===1.5?.4:.9,.42,{damp:.18,mute:2,rev:.8});
  // ---- the band ----
- const hit=(at,n,f)=>{const a=floor(at*b);for(let t=0;t<n;t++)o[wr(a+t)]+=f(t)};
- const kick=(at,g)=>hit(at,2600,t=>sin(2*PI*(96*t-.0105*t*t)/SR)*g*(1-t/2600)**2),
-  snare=(at,g)=>{let l=0,c=0;const a=floor(at*b);for(let t=0;t<3600;t++){const w=random()*2-1;l+=(w-l)*.42;const v=((w-l)*.55*(1-t/3600)**3+sin(2*PI*188*t/SR)*.5*Math.exp(-t/620))*g*min(1,t/12);o[wr(a+t)]+=v;wet[wr(a+t)]+=v*.30}},
-  tom=(at,f,g)=>hit(at,5200,t=>sin(2*PI*(f*t-f*.000028*t*t)/SR)*g*Math.exp(-t/1500)*min(1,t/20)),
-  ride=(at,g,n=1500)=>{let l=0;hit(at,n,t=>{const w=random()*2-1;l+=(w-l)*.7;return((w-l)*.8+.12*sin(t*1.71)*sin(t*1.13))*g*(1-t/n)**2.2})};
- bars.forEach((c,i)=>{const B=i*4,k=Ch[c],br=i>=16&&i<24,fill=i%8===7,lo=k[0]<40?k[0]:k[0]-12,fi=lo+7;
-  [[0,lo],[1,lo],[1.5,lo+12],[2,fi],[3,lo+12],[3.5,fi]].forEach(([q,n])=>string(o,B+q,n<28?n+12:n,.62,q%2?.40:.52,{br:.20,dec:.9985,pick:.3,rel:900,mute:1.6}));                       // round bass
-  for(let q=0;q<8;q++)string(o,B+q*.5,k[1]-(k[1]>52?12:0),.42,q%2?.085:.12,{br:.6,mute:11,rev:.30,rel:300});                                                      // muted low string, dripping
-  for(const q of br?[0]:[1,2.5]){k.slice(2).forEach((n,j)=>string(o,B+q+j*.014,n,br?3.6:.9,br?.085:.072,{br:.55,dec:.997,rev:.8,mute:br?.5:3}))}                 // chords: short off the beat, left to ring in the bridge
-  kick(B,.42);kick(B+2,.38);if(!fill)kick(B+2.5,.22);
-  snare(B+1,.20);if(!fill){snare(B+1.5,.10);snare(B+3,.21)}else if(i===15||i===23)[2,2.25,2.5,2.75,3,3.25,3.5,3.75].forEach((q,j)=>tom(B+q,[170,170,140,140,112,112,88,88][j],.26+.02*j));else{snare(B+3,.19);snare(B+3.5,.12)}
-  for(let q=0;q<8;q++)ride(B+q*.5+(q%2?.02:0),q%2?.030:.050);if(i%8===0)ride(B,.13,SR*1.4)});
- // the spring tank: a long chain of all-pass steps smears every pick into the little "drip", then it bounces up and down the spring
- const spring=(d,fb,N,g,A,g2)=>{const x=new Float32Array(N),D=new Float32Array(d);let p=0,hp=0,l1=0;for(let i=-SR*2;i<L;i++){let v=wet[wr(i)]+D[p]*fb;for(let j=0;j<N;j++){const y=-A*v+x[j];x[j]=v+A*y;v=y}l1+=(v-l1)*.62;D[p]=l1;p=(p+1)%d;hp+=(l1-hp)*.045;if(i>=0)g2[i]+=(l1-hp)*g}},room=new Float32Array(L);
- spring(809,.70,34,.42,.62,room);spring(1013,.66,30,.38,.58,room);
- // no rumble under the strings
- const thin=(x,f)=>{const c=Float32Array.from(x),k=1-2*PI*f/SR;let a=0,y=0;for(let i=-SR;i<L;i++){const v=c[wr(i)];y=k*(y+v-a);a=v;if(i>=0)x[i]=y}};thin(lead,85);thin(o,32);
- // the amp: a touch of tube grit on the lead, and its slow tremolo on the way out
- for(let i=0;i<L;i++){const a=i/b/4,brg=a>=16&&a<24?.10:.16;o[i]+=Math.tanh(lead[i]*2.1)*.52*(1-brg*(1+sin(i/SR*2*PI*5.6)))+room[i]*.85}
- let e=0;for(const v of o)e+=v*v;e=.135/Math.sqrt(e/L);for(let i=0;i<L;i++)o[i]=Math.tanh(o[i]*e*1.05)*.95;return o};
+ const Ch={A:[45,57,60,64],D:[50,57,62,66],E:[52,56,59,64],F:[41,57,60,65],G:[43,55,59,62],Dm:[50,57,62,65]},rf=['A','A','A','A','D','D','A','A','E','D','A','E'],bars=[...rf,'A','A','F','G','A','A','E','E','A','D','E','E','A','A','F','F','Dm','Dm','E','E',...rf];
+ bars.forEach((c,i)=>{const B=i*4,k=Ch[c],lo=k[0]>43?k[0]-12:k[0],brk=i>=20&&i<24;
+  if(!brk){[0,0,0,7,0,0,12,7].forEach((s,j)=>string(bass,B+j*.5,lo+s>47?lo+s-12:lo+s,.44,j%2?.80:1,{damp:.42,t60:1.2,mute:2.5,pick:.2,pu:.3,rev:0,click:.25}));
+   for(const[q,g]of[[1,1],[1.5,.55],[3,1],[3.5,.5]])k.slice(1).forEach((n,j)=>string(chop,B+q+j*.012,n+12,.16,.30*g,{damp:.12,mute:22,rev:.5,click:.8}))}});
+ const hit=(at,n,f)=>{const a=floor(at*b);for(let t=0;t<n;t++)drum[wr(a+t)]+=f(t/SR,t)},hs=x=>{let a=0,c=0;return v=>{c=x*(c+v-a);a=v;return c}},
+  kick=(at,g)=>hit(at,6400,t=>(sin(2*PI*(52*t+3.4*(1-exp(-t*32))))*exp(-t*17)+(random()-.5)*.5*exp(-t*420))*g),
+  snare=(at,g)=>{const h=hs(.80);let l=0;const a=floor(at*b);for(let i=0;i<6400;i++){const t=i/SR,w=h(random()*2-1);l+=(w-l)*.7;const v=(l*1.15*exp(-t*21)+sin(2*PI*(196*t+.5*(1-exp(-t*60))))*.55*exp(-t*28))*g;drum[wr(a+i)]+=v;wet[wr(a+i)]+=v*.16}},
+  tom=(at,f,g)=>{const a=floor(at*b);for(let i=0;i<9000;i++){const t=i/SR,v=(sin(2*PI*(f*t+1.1*(1-exp(-t*26))))*exp(-t*11)+(random()-.5)*.35*exp(-t*230))*g;drum[wr(a+i)]+=v;wet[wr(a+i)]+=v*.10}},
+  cym=(at,g,d,x)=>{const h=hs(x);hit(at,floor(SR*min(1.6,5/d)),t=>{let m=0;for(const f of[3170,4230,5410,6890,8310])m+=sin(2*PI*f*t)>0?1:-1;return h((random()*2-1)*.8+m*.09)*exp(-t*d)*g})};
+ bars.forEach((c,i)=>{const B=i*4,brk=i>=20&&i<24,fill=[11,19,31,43].includes(i);
+  if(brk){ // the drums alone: sixteenths rolling round the toms, accents falling in threes
+   const last=i===23;for(let q=0;q<16;q++){const ac=[0,3,6,10,12].includes(q),f=last?[205,205,205,205,165,165,165,165,130,130,130,130,98,98,98,98][q]:ac?[165,130,205,130][(q+i)%4]:98;tom(B+q*.25,f,ac?.62:.30)}for(let q=0;q<4;q++)kick(B+q,.55);if(i===20)cym(B,.34,2.4,.55);return}
+  kick(B,.95);kick(B+2,.85);kick(B+2.5,.55);
+  if(!fill){snare(B+1,.80);snare(B+1.5,.46);snare(B+3,.86)}else{snare(B+1,.8);for(let q=0;q<8;q++)q<4?snare(B+2+q*.25,.42+.10*q):tom(B+2+q*.25,[205,165,130,98][q-4],.62)}
+  for(let q=0;q<8;q++)cym(B+q*.5,q%2?.10:.17,q%2?26:15,.62);if([0,12,24,32].includes(i))cym(B,.38,2.6,.5)});
+ // ---- the amp ----
+ const bq=(x,t,f,q,db)=>{const w=2*PI*f/SR,c=cos(w),al=sin(w)/(2*q),A=10**((db||0)/40);let B0,B1,B2,a0,a1,a2;if(t==='pk')[B0,B1,B2,a0,a1,a2]=[1+al*A,-2*c,1-al*A,1+al/A,-2*c,1-al/A];else if(t==='lp')[B0,B1,B2,a0,a1,a2]=[(1-c)/2,1-c,(1-c)/2,1+al,-2*c,1-al];else[B0,B1,B2,a0,a1,a2]=[(1+c)/2,-1-c,(1+c)/2,1+al,-2*c,1-al];
+  let x1=0,x2=0,y1=0,y2=0;for(let i=-4000;i<L;i++){const j=wr(i),v=i<0?x[j]:x[i],y=(B0*v+B1*x1+B2*x2-a1*y1-a2*y2)/a0;x2=x1;x1=v;y2=y1;y1=y;if(i>=0)x[i]=y}};
+ const amp=(x,dr)=>{bq(x,'hp',95,.7);let e=0;for(let i=0;i<L;i++){const v=abs(x[i]);e+=(v-e)*(v>e?.02:.0004);x[i]=tanh(x[i]*dr/(.35+e*1.6))}bq(x,'pk',900,.6,-11);bq(x,'pk',260,.6,7);bq(x,'pk',2700,1.1,3.5);bq(x,'lp',5600,.75)};
+ amp(gtr,.62);amp(gt2,.55);bq(chop,'hp',420,.7);bq(chop,'pk',2600,1,6);bq(bass,'lp',900,.7);bq(bass,'pk',110,.8,4);
+ // ---- the spring tank: every pick turns into a wet little splash ----
+ bq(wet,'hp',260,.7);const room=F(),spring=(d,fb,N,g,A)=>{const x=new Float32Array(N),D=new Float32Array(d);let p=0,l1=0;for(let i=-SR;i<L;i++){let v=wet[wr(i)]+D[p]*fb;for(let j=0;j<N;j++){const y=-A*v+x[j];x[j]=v+A*y;v=y}l1+=(v-l1)*.72;D[p]=l1;p=(p+1)%d;if(i>=0)room[i]+=l1*g}};
+ spring(1187,-.72,30,.5,.62);spring(1493,.70,26,.45,.58);bq(room,'pk',2400,.9,5);
+ // the whole band into the tape, pushed
+ const o=F();let e=0;for(let i=0;i<L;i++){o[i]=gtr[i]*1.0+gt2[i]*1.0*.55+room[i]*.27+chop[i]*.25+bass[i]*.27+drum[i]*.44}
+ for(let i=0;i<L;i++){const v=abs(o[i]);e+=(v-e)*(v>e?.012:.0004);o[i]/=.10+e}
+ let m=0;for(const v of o)m+=v*v;m=.135/sqrt(m/L);for(let i=0;i<L;i++)o[i]=tanh(o[i]*m*1.9)*.62;return o};
 window.__tune=tune;let raw=null,playTune=()=>{};
 // worked out in the background while the menu is showing; if the phone does not allow that, a moment later in the page itself
 {const got=o=>{if(!raw){raw=o;playTune()}},here=()=>setTimeout(()=>{if(!raw)got(tune())},900);
@@ -1256,7 +1280,7 @@ const build=()=>{ac=new(window.AudioContext||window.webkitAudioContext)();const 
  N=ac.createBuffer(1,SR*5,SR);{const d=N.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=random()*2-1;for(let i=0;i<2000;i++)d[i]=mix(d[d.length-2000+i],d[i],i/2000)}
  const loop=(to,rate=1)=>{const s=ac.createBufferSource();s.buffer=N;s.loop=true;s.playbackRate.value=rate;s.connect(to);s.start(0,random()*4)};
  roar=gain(0,gN);fR=filt('lowpass',420,.4,roar);loop(fR,.8);hiss=gain(0,gN);loop(filt('bandpass',3600,.5,hiss));wind=gain(0,gN);loop(filt('bandpass',520,1.1,wind),.6);rail=gain(0,gN);fRail=filt('lowpass',1500,.3,rail);{const mk=d=>{const b=ac.createBuffer(1,d.length,SR);b.getChannelData(0).set(d);return b};splashB=mk(splashS());yewB=mk(yewS());dolB=mk(dolphinS());gulB=mk(gullS());stream=ac.createBufferSource();stream.buffer=mk(streamS());stream.loop=true;stream.connect(fRail);stream.start()}
- gM.gain.setTargetAtTime(mus*.30,ac.currentTime,1.2);playTune=()=>{if(!raw||tuneB)return;tuneB=ac.createBuffer(1,raw.length,SR);tuneB.getChannelData(0).set(raw);const s=ac.createBufferSource();s.buffer=tuneB;s.loop=true;s.connect(fM);s.start()};playTune()};
+ gM.gain.setTargetAtTime(mus*.30,ac.currentTime,1.2);playTune=()=>{if(!raw||tuneB)return;tuneB=ac.createBuffer(1,raw.length,32000);tuneB.getChannelData(0).set(raw);const s=ac.createBufferSource();s.buffer=tuneB;s.loop=true;s.connect(fM);s.start()};playTune()};
 const wake=()=>{if(!amb&&!mus)return;try{if(!ac)build();else if(ac.state!=='running')ac.resume()}catch(e){amb=mus=0;show()}};window.__wake=wake;
 const flick=k=>()=>{if(k==='amb')amb=amb?0:1;else mus=mus?0:1;try{localStorage.setItem('lb-'+k,k==='amb'?amb:mus)}catch(e){}show();if(amb||mus)wake();else if(ac)ac.suspend();if(ac){const t=ac.currentTime;gN.gain.setTargetAtTime(amb,t,.08);gM.gain.setTargetAtTime(mus*.26,t,.08)}$(k).blur()};$('amb').onclick=flick('amb');$('mus').onclick=flick('mus');
 document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(amb||mus)ac.resume()});
@@ -1295,9 +1319,9 @@ addEventListener('pointermove',e=>{const[x,y]=at(e);if(L&&e.pointerId===L.id&&!L
 let tap=null;const up=e=>{if(L&&e.pointerId===L.id){const[x,y]=at(e);if(!L.done&&e.type==='pointerup'&&hypot(x-L.x,y-L.y)<16){if(tap&&e.timeStamp-tap.t<340&&hypot(x-tap.x,y-tap.y)<60){flip();tap=null}else tap={t:e.timeStamp,x,y}}else tap=null;L=null}if(R&&e.pointerId===R.id){const[x,y]=at(e);if(e.type==='pointerup'&&!R.got&&!R.kick&&!R.brake&&e.timeStamp-R.t<300&&hypot(x-R.x,y-R.y)<16)grab();R=null;inp.arm=0;inp.free=1;inp.since=0}};addEventListener('pointerup',up);addEventListener('pointercancel',up);
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});document.addEventListener('contextmenu',e=>e.preventDefault());
 // language buttons, shared with the rest of the site
-document.querySelectorAll('.hint,#panel dt,#panel dd,#msg,#tip b,#tip span,#who b,#sizes button,#clu,#go').forEach(e=>e._en=e.textContent);
+document.querySelectorAll('#les,#skip,#panel dt,#panel dd,#msg,#tip b,#tip span,#who b,#sizes button,#clu,#go').forEach(e=>e._en=e.textContent);
 const setLang=l=>{LG=l;$('kookTrash').classList.toggle('lang-en',l==='en');document.documentElement.lang=l;$('btnEs').classList.toggle('active',l==='es');$('btnEn').classList.toggle('active',l==='en');
- document.querySelectorAll('.hint,#panel dt,#panel dd,#msg,#tip b,#tip span,#who b,#sizes button,#clu,#go').forEach(e=>{if(e._en)e.textContent=say(e._en)});$('amb').setAttribute('aria-label',say('Ambient sound'));$('mus').setAttribute('aria-label',say('Music'));$('inf').setAttribute('aria-label',say('Instructions'));if(last_&&mode==='menu')result()};
+ document.querySelectorAll('#les,#skip,#panel dt,#panel dd,#msg,#tip b,#tip span,#who b,#sizes button,#clu,#go').forEach(e=>{if(e._en)e.textContent=say(e._en)});$('amb').setAttribute('aria-label',say('Ambient sound'));$('mus').setAttribute('aria-label',say('Music'));$('inf').setAttribute('aria-label',say('Instructions'));if(last_&&mode==='menu')result()};
 const chose=l=>{setLang(l);try{localStorage.setItem('sats4trash-lang',l)}catch(e){}};$('btnEn').onclick=()=>chose('en');$('btnEs').onclick=()=>chose('es');
 const keys={},ks=()=>{inp.free=0;inp.steer=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0);inp.arm=keys.ArrowRight?1:0;if(inp.steer)hints.r=1};
 addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')){e.preventDefault();keys[e.key]=1;ks()}if(!e.repeat){const k=e.key.toLowerCase();if(k==='a')step(1);if(k==='d')step(-1);if(k==='g')flip();if(k===' '||k==='e'){if(grab())e.preventDefault()}}});
@@ -1309,10 +1333,11 @@ const cast=v=>{who=v;try{localStorage.setItem('lb-who',v)}catch(e){}document.que
 $('who').onclick=e=>{const b=e.target.closest('button');if(b)cast(b.dataset.w)};
 $('sizes').onclick=e=>{const v=e.target.dataset.s;if(v)pick(v)};
 let clues=1;try{clues=localStorage.getItem('lb-clues')==='0'?0:1}catch(e){}
-const setClu=()=>{const b=$('clu');b.setAttribute('aria-pressed',!!clues);put(b,clues?'Clues on':'Clues off')};setClu();$('clu').onclick=()=>{clues=clues?0:1;try{localStorage.setItem('lb-clues',clues)}catch(e){}setClu()};
-const begin=()=>{co_='';coT=low_=0;start();mode='ride';L=R=null;inp.steer=inp.arm=inp.free=inp.pow=0;$('panel').hidden=true;$('go').blur()};// the browser bar goes away while he rides; a tap on the very top of the screen brings it back, or hides it again
+const setClu=()=>{const b=$('clu');b.setAttribute('aria-pressed',!!clues);put(b,clues?'Coach on':'Coach off')};setClu();$('clu').onclick=()=>{clues=clues?0:1;try{localStorage.setItem('lb-clues',clues)}catch(e){}setClu()};
+const begin=()=>{tour=0;coachReset();start();mode='ride';L=R=null;inp.steer=inp.arm=inp.free=inp.pow=0;$('panel').hidden=true;$('go').blur()};// the browser bar goes away while he rides; a tap on the very top of the screen brings it back, or hides it again
 const TOP=46,full=async on=>{const D=document;try{if(on){if(!D.fullscreenElement&&D.fullscreenEnabled){await D.documentElement.requestFullscreen({navigationUI:'hide'});const o=screen.orientation;if(o&&o.lock)await o.lock(o.type)}}else if(D.fullscreenElement)await D.exitFullscreen()}catch(e){}};
-$('go').onclick=()=>{window.__wake&&window.__wake();full(1);begin()};
+$('go').onclick=()=>{window.__wake&&window.__wake();full(1);begin();if(!toured){toured=1;tourOn()}};
+$('skip').onclick=()=>{if(tour)tourOff();$('skip').blur()};$('les').onclick=()=>{window.__wake&&window.__wake();full(1);toured=1;begin();tourOn()};
 let topT=null;addEventListener('pointerdown',e=>{const[x,y]=at(e);topT=y<TOP&&!e.target.closest('button,a')?{id:e.pointerId,x,y}:null});
 addEventListener('pointerup',e=>{if(!topT||e.pointerId!==topT.id)return;const[x,y]=at(e);if(hypot(x-topT.x,y-topT.y)<16)full(!document.fullscreenElement);topT=null});
 let shuts=0;
@@ -1325,29 +1350,48 @@ $('inf').onclick=()=>{if(mode!=='menu')return;start();G.t=3;$('ttl').textContent
 const NAME={normal:['','Open face',''],flat:['🐌','Flat','care'],steep:['','Steep wall',''],barrel:['🤙','Barrel','good'],close:['⚠️','Close-out','care'],
   trash:['♻️','Trash','good'],local:['👴','Local legend','care'],dolphin:['🐬','Dolphin','care'],reef:['☠️','Reef','bad'],pier:['⚠️','Pier','care'],shark:['🦈','Shark','bad'],kook:['🤪','Kook','care']},
  noteText=(k,d)=>NAME[k][0]+(NAME[k][0]&&' ')+say(NAME[k][1])+(d===null?'':d<1?' '+say('now'):' '+say('in')+' '+Math.round(d)+' m');
-/* ---- clues for beginners: what is going wrong or coming, and what to do about it. The first one that fits is shown ---- */
-const HOW={trash:'Turn down low and tap the trash.',local:'His wave. Turn up and go out over the top.',dolphin:'Bottom turn: pass under the dolphin.',shark:'Change your line when it opens its mouth.',pier:'Go high or low between the pillars.',kook:'Pass the kook high or low.',
-  reef:'Back foot on the tail. Turn up as the lip throws.',close:'Back foot on the tail. Turn up as the lip throws.',barrel:'Trim halfway up. Brake to let the barrel reach you.',flat:'Less push ahead. Get speed and step forward.'};
-let low_=0,co_='',coT=0;
-const coach=(k,d,dt)=>{low_=G.y<.16&&G.x<6?low_+dt:0;
- const c=G.lost?'':G.deep>.08?'Too deep. Let go of the brake.':G.p>.3?'The nose is sinking. Step back.':G.w>.55?G.cross?'Feet crossed too long. Finish the step.':'Losing balance. Ease off the turn.':
-  G.sk>.10?G.n<4&&G.x<7?'The board is sinking. Step forward.':'The board is sinking. Cut back now.':
-  k==='trash'&&d<13||k==='dolphin'||k==='local'||k==='shark'&&d<14?HOW[k]:
-  !G.fl&&!G.inB&&G.x<4.5&&G.y>.84&&G.th>.05&&!(G.n===0&&k==='close')?'Too high. Turn down before the lip throws you.':
-  !G.fl&&!G.inB&&G.x<-.6&&G.S<W.vp?'Whitewater behind you. Turn up and step forward.':
-  HOW[k]&&d<16&&k!=='flat'?HOW[k]:
-  G.x>5.5&&!G.fl?'Too far from the pocket. Cut back or you lose the wave.':
-  low_>.9?'No push down here. Turn up the face.':
-  k==='flat'&&d<16?HOW[k]:
-  G.lock>.75&&G.n>1&&G.n<5&&G.w<.2&&abs(G.th)<.25&&d>14?'Good trim, close to the pocket. Walk to the nose.':'';
- coT-=dt;if(c!==co_&&(coT<=0||c&&(G.deep>.08||G.p>.3||G.w>.55||G.sk>.1))){co_=c;coT=c?1.1:.2}return co_};
+/* ---- the coach, for beginners: only the big mistakes, one at a time, on screen long enough to read ---- */
+const HOW={trash:'Rubbish ahead. Get low and tap it!',local:'That wave is his. Turn up and go out over the top.',dolphin:'Dolphin! Bottom turn and go under it.'},told={};
+let cNow='',cAt=0,cOff=0,cCand='',cSince=0,cHard=0,cSaid={},cHaz=0,low_=0;
+const coachReset=()=>{cNow=cCand='';cAt=cOff=cSince=clock;cSaid={};cHaz=0;low_=clock};
+const coach=(k,d)=>{const T=clock;if(!(G.y<.16&&G.x<6))low_=T;
+ // [what he says, 1 when it can't wait]
+ const hz=HOW[k]&&(k!=='trash'||d<16)?k:'',[c,hard]=G.lost||G.t<2?['',0]:
+  G.deep>.08?['Too deep! Let go of the brake.',1]:G.p>.25?['Step back, the nose is sinking!',1]:
+  G.sk>.10?[G.n<5&&G.x<7?'You are sinking. Step forward!':'You are sinking. Cut back now!',1]:
+  k==='close'||k==='reef'?G.fl?['',0]:G.n>0?d<26?['Close-out coming. Walk back to the tail.',1]:['',0]:d<6?['Now! Turn up into the lip.',1]:['',0]:
+  hz&&(told[hz]||0)<2?[HOW[hz],1]:
+  G.fl||G.inB?['',0]:G.x<4.5&&G.y>.85&&G.th>.05?['Too high! Turn down.',1]:
+  G.cross>.9?['Finish the step. Never stay cross-footed.',0]:G.x>5.5?['Too far out. Cut back to the pocket.',0]:
+  G.x<-.6&&G.S<W.vp?['Too slow. Step forward.',0]:T-low_>1.1?['Too low, no push there. Turn up.',0]:['',0];
+ if(c!==cCand){cCand=c;cSince=T}
+ if(cNow){const on=T-cAt;if(on<2.6||on<4.6&&(!c||c===cNow||hard<=cHard&&on<4.6)&&(c===cNow||on<3.6))return cNow;cOff=T;cNow=''}
+ if(c&&T-cSince>(hard?.12:.45)&&T-cOff>(hard?.25:2.5)&&T-(cSaid[c]??-99)>(hard?7:14)){cNow=c;cAt=cSaid[c]=T;cHard=hard;if(hz&&c===HOW[hz])told[hz]=(told[hz]||0)+1}
+ return cNow};
+/* ---- the first lesson: an easy wave that waits for you. Each step ends when you do it ---- */
+let tour=0;const touch_=!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches),
+ LESSON=[ // what the coach says | which thumb | gesture | done when | key for a keyboard
+  {say:'Right thumb: swipe up to turn up the wave.',g:'R up',k:'↑',ok:()=>G.th>.28},
+  {say:'Now swipe down to go back down.',g:'R dn',k:'↓',ok:()=>G.th<-.22},
+  {say:'The board keeps its line. A small swipe the other way levels it.',g:'R sm',k:'↑',ok:(q,dt)=>(q.v=abs(G.th)<.14&&abs(inp.steer)<.12?q.v+dt:0)>.45},
+  {say:'Left thumb: swipe left, twice, to walk towards the nose.',g:'L lf',k:'A',ok:()=>G.n>=4&&G.st===1},
+  {say:'Swipe right to walk all the way back. The tail turns best.',g:'L rt',k:'D',ok:()=>G.n===0&&G.st===1},
+  {say:'Right thumb: swipe right and hold. Your arm brakes.',g:'R hd',k:'→',ok:(q,dt)=>(q.v=inp.arm>.5?q.v+dt:0)>.6},
+  {say:'Left thumb: double tap to switch stance.',g:'L tp',k:'G',ok:q=>goofy!==q.f&&!G.sw}],
+ YES=['Nice!','That is it!','Smooth!','Look at you!','Stylish!','Perfect!','Radical!'],
+ tourOn=()=>{coachReset();tour={i:0,t:0,v:0,f:goofy,win:0,end:0};W.secs=[{k:'normal',a:W.xc-300,b:W.xc+9000,q:1}];W.hz=[];Object.assign(G,{x:2.2,y:.45,th:0,S:4.9,t:2})},
+ tourOff=()=>{tour=0;try{localStorage.setItem('lb-tour','1')}catch(e){}const X=G.x+W.xc;W.secs=[{k:'normal',a:X-300,b:X+36,q:1}];W.hz=[];lay();Object.assign(G,{t:1.6,score:0,tr:'',trT:0,p:0,w:0,sk:0,noseT:0,clean:0,y:cl(G.y,.3,.8),hzT:CFG.hazFirst+random()*10});coachReset()},
+ tourTick=dt=>{const q=tour;q.t+=dt;G.hzT=99;G.w=0;G.sk=0;G.p=min(G.p,.12);G.noseT=min(G.noseT,1);G.tr='';G.score=0;G.S=max(G.S,4.6);G.x+=(2.1-G.x)*min(1,dt*1.6);G.y=cl(G.y,.17,.83); // nothing can go wrong here
+  if(q.end){const e=min(1,dt*.9);G.y+=(.5-G.y)*e;G.th+=(0-G.th)*e;if(q.t>5)tourOff();return}
+  if(q.win){if(q.t>1.15){q.win=0;q.i++;q.t=q.v=0;q.f=goofy;if(q.i>=LESSON.length)q.end=1}}
+  else if(q.t>.7&&LESSON[q.i].ok(q,dt)){q.win=1;q.t=0;snd('splash',.05)}},
+ tourHud=()=>{const q=tour,L=LESSON[min(q.i,LESSON.length-1)];return{say:q.end?'You are ready. Stay close to the breaking part: the push is there.':q.win?YES[q.i%YES.length]:L.say,key:q.end||q.win||touch_?'':L.k==='↑'&&L.g==='R sm'?(G.th>0?'↓':'↑'):L.k,g:q.end||q.win?'':L.g}};
+let toured=0;try{toured=+localStorage.getItem('lb-tour')||0}catch(e){}
 const hud=()=>{$('inf').hidden=mode!=='menu'||!$('how').hidden;$('best').style.opacity=mode==='menu'&&!$('how').hidden&&VH<370?0:1;$('best').classList.toggle('menu',mode==='menu');$('score').textContent=Math.round(G.score).toLocaleString(LG);$('score').style.opacity=mode==='menu'?0:1;$('best').style.top=mode==='menu'?(rot?'14px':'54px'):'';$('best').style.left=mode==='menu'&&rot?'62px':'';$('best').textContent=best?say('Best')+' '+best.toLocaleString(LG):'';
  const T=$('trick');T.style.opacity=G.tr&&mode!=='menu'?1:0;if(G.tr){T.children[0].textContent=say(G.tr);T.children[1].textContent=(G.trP<0?'':'+')+Math.round(G.trP).toLocaleString(LG)+(G.trX?'  ·  '+(LG==='es'?G.trX.replace('.',','):G.trX):'')}
  const kv=G.S*CFG.sizes[size][1]*3.6,wv=W.vp*CFG.sizes[size][1]*3.6,pc=v=>cl(v/36),gain=G.S-W.vp;G.kv=G.kv===undefined?kv:G.kv+(kv-G.kv)*.25;
  $('spd').style.opacity=mode==='ride'?1:0;$('kmh').textContent=Math.round(G.kv);$('arc').setAttribute('stroke-dasharray',pc(G.kv)*100+' 200');$('arc').setAttribute('stroke',gain<-.35?'#ff6a4d':gain>.9?'#8ff0c4':'#ffd27a');$('tick').setAttribute('transform',`rotate(${pc(wv)*180} 66 72)`)
- const fX=feetX().map(x=>115+x*(108/HB));if(goofy)fX.reverse();$('fA').setAttribute('transform',`translate(${fX[0]} ${G.n===7?20:28})`);$('fB').setAttribute('transform',`translate(${fX[1]} ${G.n===7?36:28})`);
  $('knob').setAttribute('cx',42+inp.sd*inp.arm*22);$('knob').setAttribute('cy',42-inp.steer*22);
- $('h1').style.opacity=hints.l||mode!=='ride'||G.t>9?0:1;$('h2').style.opacity=hints.r||mode!=='ride'||G.t>9?0:1;
  const sx=G.x+W.xc,nx=W.secs.find(q=>q.a>sx);
  {const h=mode==='ride'&&!G.tk&&W.hz.find(h=>h.k==='trash'&&!h.done),g=$('ring');let on=0;if(h&&window.__M){const M=window.__M,q=trashAt(h),w=M[3]*q[0]+M[7]*q[1]+M[11]*q[2]+M[15],x=(M[0]*q[0]+M[4]*q[1]+M[8]*q[2]+M[12])/w,y=(M[1]*q[0]+M[5]*q[1]+M[9]*q[2]+M[13])/w;if(w>0&&abs(x)<1){on=1;ringAt=[(.5+.5*x)*VW,(.5-.5*y)*VH];g.style.left=ringAt[0]-SL+'px';g.style.top=ringAt[1]+'px'}}if(!on)ringAt=null;g.className=on?h.can?'on can':'on':''}
  {const l=W.hz.find(h=>h.sayT>0&&h.head&&!h.tm),B=$('say');let on=0;if(l&&B._t!==l.say+LG){B._t=l.say+LG;B.textContent=say(l.say)}if(l&&mode!=='menu'&&window.__M){const M=window.__M,q=l.head,w=M[3]*q[0]+M[7]*(q[1]+.28)+M[11]*q[2]+M[15],x=(M[0]*q[0]+M[4]*(q[1]+.28)+M[8]*q[2]+M[12])/w,y=(M[1]*q[0]+M[5]*(q[1]+.28)+M[9]*q[2]+M[13])/w;if(w>0&&x<1.1){on=1;const z=B.offsetWidth/2+10;B.style.left=max(z,min(VW-z-106,(.5+.5*x)*VW))-SL+'px';B.style.top=max(82,(.5-.5*y)*VH)+'px'}}B.style.opacity=on}
@@ -1361,14 +1405,15 @@ const hud=()=>{$('inf').hidden=mode!=='menu'||!$('how').hidden;$('best').style.o
  {let k='',d=99;if(nx){k=nx.k;d=nx.a-sx;if(k==='close'&&W.hz.some(h=>h.k==='reef'&&h.X>nx.a&&h.X<nx.b))k='reef'}
   if(hzN&&hzN.k!=='reef'){const e=hzN.k==='local'||hzN.k==='dolphin'?null:max(0,hzN.X-sx);if(e===null||e<d||e<9){k=NAME[hzN.k]?hzN.k:'kook';d=e}}
   const N=$('note'),C=$('coach'),on=mode==='ride'&&k;N.style.opacity=on?1:0;if(on){N.className=NAME[k][2];N.textContent=noteText(k,d)}
-  const c=on&&clues?coach(k,d===null?0:d,1/60):'';C.style.opacity=c?1:0;if(c)C.textContent=say(c)}
- $('kookTrash').classList.toggle('away',mode==='ride'||mode==='fall');$('feet').style.opacity=$('steer').style.opacity=mode==='ride'?1:0};
+  if(tour)N.style.opacity=0;const q=tour&&mode==='ride'?tourHud():0,c=q?q.say:on&&clues?coach(k,d===null?0:d):'';C.className=(c?'on':'')+(q?' tour'+(tour.win?' yes':''):'');if(c&&C._t!==LG+c+(q&&q.key)){C._t=LG+c+(q&&q.key);$('ctx').textContent=say(c)+(q&&q.key?'  ['+q.key+']':'')}
+  $('skip').hidden=!q||!!tour.end;const g=$('ghost');g.className=q&&q.g?'on '+q.g:'';if(q){if(q.g==='R sm'){const e=G.th>0?1:-1;g.style.setProperty('--a',-16*e+'px');g.style.setProperty('--b',16*e+'px')}const n=tour.i+(tour.win||tour.end?1:0);if($('cpr')._n!==n){$('cpr')._n=n;$('cpr').innerHTML=LESSON.map((_,i)=>'<s class="'+(i<n?'d':i===n?'n':'')+'"></s>').join('')}}}
+ $('kookTrash').classList.toggle('away',mode==='ride'||mode==='fall');$('steer').style.opacity=mode==='ride'?1:0};
 start();G.t=3;pick(size);{let v=null;try{v=localStorage.getItem('sats4trash-lang')}catch(e){}if(v!=='es'&&v!=='en')v=(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en';setLang(v)}let last=0,clock=0;
-const tick=dt=>{clock+=dt;if(inp.free){inp.since+=dt;if(inp.since>CFG.swipeHold){inp.steer*=max(0,1-dt*5);if(abs(inp.steer)<.03)inp.steer=0}}inp.pow=max(0,inp.pow-dt*(inp.free&&inp.since>CFG.swipeHold?2.2:.5));if(mode==='ride'){for(let k=0;k<2;k++)if(mode==='ride')sim(dt/2)}else if(G.lost){G.lt+=dt;if(G.lt>.7)G.sk*=max(0,1-dt*1.6);W.xc+=W.vp*dt;G.S+=(.3-G.S)*min(1,dt*1.5);G.x-=(W.vp-G.S)*CFG.sizes[size][1]*.6*dt;G.th*=max(0,1-dt*1.2);G.om=0;G.arm*=max(0,1-dt*4);G.w*=.97;G.cmp+=(.35-G.cmp)*dt*3;hzDrift(dt);if(mode==='fall'&&(G.fallT+=dt)>3)over()}
+const tick=dt=>{clock+=dt;if(inp.free){inp.since+=dt;if(inp.since>CFG.swipeHold){inp.steer*=max(0,1-dt*5);if(abs(inp.steer)<.03)inp.steer=0}}inp.pow=max(0,inp.pow-dt*(inp.free&&inp.since>CFG.swipeHold?2.2:.5));if(mode==='ride'){if(tour)tourTick(dt);for(let k=0;k<2;k++)if(mode==='ride')sim(dt/2)}else if(G.lost){G.lt+=dt;if(G.lt>.7)G.sk*=max(0,1-dt*1.6);W.xc+=W.vp*dt;G.S+=(.3-G.S)*min(1,dt*1.5);G.x-=(W.vp-G.S)*CFG.sizes[size][1]*.6*dt;G.th*=max(0,1-dt*1.2);G.om=0;G.arm*=max(0,1-dt*4);G.w*=.97;G.cmp+=(.35-G.cmp)*dt*3;hzDrift(dt);if(mode==='fall'&&(G.fallT+=dt)>3)over()}
  else{W.xc+=W.vp*dt;hzDrift(dt);if(mode==='menu'&&G.why!=='')G.fallT+=dt;if(G.why!==''){G.y+=(-.12-G.y)*min(1,dt*1.6);G.th+=(.25*sin(clock*.9)-G.th)*min(1,dt*1.5);G.om=0;G.fz*=.95}if(mode==='fall'){G.fallT+=dt;if(G.fallT<1.5)G.x-=dt*1.2;if(G.fallT>(G.up?G.up.at+2.1:1.5))over()}}
- if(mode==='menu'&&!$('panel').hidden&&G.why===''){G.y=.6;G.th=0;G.x=1.9;G.n=G.from=7;G.st=1;G.clean=5}
+ if(mode==='menu'&&!$('panel').hidden&&G.why===''){G.y=.6;G.th=0;G.x=1.9;G.n=G.from=9;G.st=1;G.clean=5}
  hud()};
-window.game={cast,tick,begin,step,flip,mkKook,hazards,fall,get goofy(){return goofy},set goofy(v){goofy=v},inp,get G(){return G},get W(){return W},get mode(){return mode},get clues(){return clues},set clues(v){clues=v},frame:(t,d)=>window.__frame(t,d),get clock(){return clock}};
+window.game={cast,tick,begin,step,flip,mkKook,hazards,fall,get goofy(){return goofy},set goofy(v){goofy=v},inp,get G(){return G},get W(){return W},get mode(){return mode},tourOn,get tour(){return tour},get clues(){return clues},set clues(v){clues=v},frame:(t,d)=>window.__frame(t,d),get clock(){return clock}};
 // if the phone can't hold a smooth frame rate, draw at a slightly lower sharpness instead of stuttering
 let slow=0;window.SHARP=2;
 const loop=t=>{const raw=(t-last)/1000;if(last&&raw<.25){slow=max(0,slow+(raw>.0225?1:-.6));if(slow>50&&window.SHARP>1){window.SHARP-=.25;slow=0}}
