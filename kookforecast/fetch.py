@@ -154,7 +154,7 @@ SPOTS = {
         ("Timijiraque", 27.7700, -17.9150, 90, "to check"),
     ],
 }
-# Real data for each spot: AEMET stations (the first one with a recent reading is the main one; if none has, the page takes the nearest),
+# Real data for each spot: stations, AEMET's (C...) and GRAFCAN's (G + their number) (the first one with a recent reading is the main one; if none has, the page takes the nearest),
 # the buoy, and the harbour of the official tide tables. By zone, and then what is different for a spot.
 # Main buoy: 2442 for every spot (Bob, 29 Dec 2026); perhaps another from June to August, when the NE wind sea rules.
 # Buoys: 2442 Gran Canaria (north, open ocean), 1414 Las Palmas Este, 1421 Santa Cruz de Tenerife, 2446 Tenerife Sur.
@@ -170,23 +170,26 @@ ZONES = {
 }
 SPOT_LIVE = {
     "Puerto Lajas": {"st": ["C249I", "C259X"]},
-    "La Pared": {"st": ["C239N", "C229J"]},
-    "Famara": {"st": ["C839X", "C029O"]},            # La Graciosa's heliport: same side, open to the north
-    "La Santa": {"st": ["C839X", "C029O"]},
-    "Costa Teguise": {"st": ["C029R", "C029O"]},
+    **{n: {"st": ["G48", "C259X"]} for n in ("Punta Blanca", "Punta Gorda", "Cotillo playa", "Esquinzo")},     # El Cotillo, a good one (Bob, 29 Dec 2026)
+    "La Pared": {"st": ["G58", "C239N", "C229J"]},
+    "Costa Calma": {"st": ["G58", "C229J", "C239N"]},
+    "Famara": {"st": ["G6", "C839X", "C029O"]},
+    "La Santa": {"st": ["C839X", "C029O"]},          # La Graciosa's heliport: same side, open to the north
+    "Costa Teguise": {"st": ["G11", "C029R", "C029O"]},
     "Las Canteras": {"st": ["C669B", "C659M"]},
     "El Frontón": {"st": ["C619X", "C669B"], "port": "ptolasnieves"},
     "Vargas": {"port": "arinaga"},
     "Pozo Izquierdo": {"st": ["C639U", "C649I"], "port": "arinaga"},
     "Maspalomas": {"st": ["C689E"], "port": "pasitoblanco"},
-    "Punta Hidalgo": {"st": ["C459Z", "C449C"]},
+    "Punta Hidalgo": {"st": ["G49", "C449C"]},
     "Puerto de la Cruz": {"st": ["C459Z", "C469E"],     # C459Z was silent on 29 Dec 2026; Garachico is on the same coast
                           "port": "ptocruz"},
     "El Médano": {"port": "granadilla"},
-    "Las Américas": {"port": "loscristianos"},
+    "Las Américas": {"st": ["G47", "C429I"], "port": "loscristianos"},
+    "Los Nogales": {"st": ["G57", "C139E"]},
     "La Nueva": {"st": ["C129Z", "C139E"]},
     "Bujarén": {"st": ["C129Z", "C139E"]},
-    "Hermigua": {"st": ["C328W", "C329Z"]},
+    "Hermigua": {"st": ["G40", "C328W", "C329Z"]},
     "Valle Gran Rey": {"st": ["C319W", "C329Z"]},
     "El Verodal": {"st": ["C939T", "C929I"]},
 }
@@ -1464,7 +1467,8 @@ def run(label, fn, *a):
         return fn(*a)
     except Exception as e:  # keep going: each source is independent
         log(label, "failed:", repr(e))
-        errors.append(f"{label}: {short(e)}")
+        if not label.endswith(" log"):     # the logs don't change anything on the page: nobody needs to see it there
+            errors.append(f"{label}: {short(e)}")
         return None
 
 
