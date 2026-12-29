@@ -42,6 +42,7 @@ jobs:
         env:
           KOOK_DATA_DIR: ${{ github.workspace }}/data
           AEMET_API_KEY: ${{ secrets.AEMET_API_KEY }}
+          GRAFCAN_API_KEY: ${{ secrets.GRAFCAN_API_KEY }}
           KOOK_SPOTS_CSV: ${{ vars.KOOK_SPOTS_CSV }}
           KOOK_SESSIONS_CSV: ${{ vars.KOOK_SESSIONS_CSV }}
         run: python kookforecast/fetch.py
