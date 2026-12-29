@@ -8,7 +8,7 @@ Fetches:
   - Open-Meteo wind models, wave models and modelled tide, per spot
   - Live wind: AEMET stations (env AEMET_API_KEY)
   - Puertos del Estado Canary Islands wave model, Fuerteventura tide gauge
-  - Wave buoys near the eastern Canaries (Puertos del Estado, Portus)
+  - Wave buoys of the Canary Islands (Puertos del Estado, Portus)
   - AEMET HARMONIE-AROME 2.5 km (Canarias): wind, gusts, direction, rain, lightning, cloud per spot (in bands)
   - AEMET hourly forecast for La Oliva (exact wind, gusts, sky, rain)
   - Official tide tables (Instituto Hidrografico de la Marina), a whole year at a time, once a year
@@ -23,6 +23,7 @@ Writes into the data folder (published to the kook-data branch by the workflow):
   log/tidegauge.csv        tide gauge readings (10-min means), to find its fixed zero against the official tables
   log/sessions.csv         copy of the Sessions tab
   log/buoys.csv            every buoy reading, appended
+  log/buoys_raw.csv        the same readings with everything each buoy sends (peak direction, spread, mean period...), as JSON
 Each source is independent: if one fails, the rest is still written and the error is listed.
 """
 import csv
@@ -689,7 +690,7 @@ PARTS_ORDER = [3, 4, 5, 0, 1, 2, 9, 10, 11, 6, 7, 8]     # from the page's order
 
 
 def log_wave_parts(now, spots, om, times, puertos):
-    """Everything each wave model says (total sea, both swells, wind sea), 3 times a day: at the two buoys, to check with real data
+    """Everything each wave model says (total sea, both swells, wind sea), 3 times a day: at the buoys, to check with real data
     which swell to show first and whose period to trust; and at three spots (north, west, east), to compare with other sites and what we see."""
     due = log_due(now)
     if not due or last_logged_run("wave_parts.csv") >= due.timestamp():
@@ -1104,9 +1105,11 @@ def official_tides(now):
 
 PORTUS_API = "https://portus.puertos.es/portussvr/api"
 BUOY_CENTRE = (28.72, -13.90)        # north Fuerteventura
-BUOY_MAX_KM = 200
-BUOY_MAX = 6
+BUOY_MAX_KM = 350                    # logged: all the Canary Islands buoys (Gran Canaria, Las Palmas Este, Santa Cruz de Tenerife, Tenerife Sur)
+BUOY_PAGE_KM = 200                   # shown on the page: only the near ones
+BUOY_MAX = 8
 BUOY_COLS = ["time_utc", "station_id", "station", "lat", "lon", "hs_m", "hmax_m", "tp_s", "dir", "wind_kn", "wind_dir"]
+BUOY_RAW_COLS = ["time_utc", "station_id", "station", "values"]
 
 
 def km(a, b):
@@ -1142,11 +1145,13 @@ def fetch_buoys():
             d = km(BUOY_CENTRE, (st["latitud"], st["longitud"]))
         except (KeyError, TypeError):
             continue
+        if "propaga" in str(st.get("nombre")).lower():   # a model propagated to a port, not a real buoy
+            continue
         if st.get("disponible") and d <= BUOY_MAX_KM:
             near.append((d, st))
     near.sort(key=lambda x: x[0])
     log("Portus buoys within", BUOY_MAX_KM, "km:", [(st["nombre"], round(d)) for d, st in near])
-    rows, failed = [], 0
+    rows, raw, failed = [], [], 0
     for d, st in near[:BUOY_MAX]:
         try:
             t, v = portus_reading(st["id"])
@@ -1154,6 +1159,8 @@ def fetch_buoys():
             log("buoy", st["id"], "failed:", repr(e))
             failed += 1
             continue
+        if v:
+            raw.append([iso(t), str(st["id"]), st["nombre"], json.dumps({k: round(x, 3) for k, x in sorted(v.items())}, separators=(",", ":"))])
         if "hm0" not in v:
             continue
         rows.append([iso(t), str(st["id"]), st["nombre"], st["latitud"], st["longitud"], r(v["hm0"], 2),
@@ -1169,6 +1176,9 @@ def fetch_buoys():
     new = [row for row in rows if (row[1], row[0]) not in seen]
     append_csv(path, BUOY_COLS, new)
     log("buoys: +", len(new))
+    path = os.path.join(DATA, "log", "buoys_raw.csv")
+    seen = {(o["station_id"], o["time_utc"]) for o in read_csv(path)}
+    append_csv(path, BUOY_RAW_COLS, [row for row in raw if (row[1], row[0]) not in seen])
 
 
 def buoy_series():
@@ -1177,7 +1187,7 @@ def buoy_series():
     out = {}
     for o in read_csv(os.path.join(DATA, "log", "buoys.csv")):
         t = from_iso(o["time_utc"])
-        if t < cut:
+        if t < cut or km(BUOY_CENTRE, (float(o["lat"]), float(o["lon"]))) > BUOY_PAGE_KM:
             continue
         b = out.setdefault(o["station_id"], {"id": o["station"], "lat": num(o["lat"]), "lon": num(o["lon"]),
                                              "src": "Puertos del Estado", "series": []})
