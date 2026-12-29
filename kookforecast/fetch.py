@@ -155,6 +155,7 @@ SPOTS = {
 }
 # Real data for each spot: AEMET stations (the first one with a recent reading is the main one; if none has, the page takes the nearest),
 # the buoy, and the harbour of the official tide tables. By zone, and then what is different for a spot.
+# Main buoy: 2442 for every spot (Bob, 29 Dec 2026); perhaps another from June to August, when the NE wind sea rules.
 # Buoys: 2442 Gran Canaria (north, open ocean), 1414 Las Palmas Este, 1421 Santa Cruz de Tenerife, 2446 Tenerife Sur.
 ZONES = {
     "fuerte-n": {"st": ["C259X"], "buoy": "2442", "port": "ptorosario"},
@@ -169,19 +170,23 @@ ZONES = {
 SPOT_LIVE = {
     "Puerto Lajas": {"st": ["C249I", "C259X"]},
     "La Pared": {"st": ["C239N", "C229J"]},
+    "Famara": {"st": ["C839X", "C029O"]},            # La Graciosa's heliport: same side, open to the north
+    "La Santa": {"st": ["C839X", "C029O"]},
+    "Costa Teguise": {"st": ["C029R", "C029O"]},
     "Las Canteras": {"st": ["C669B", "C659M"]},
-    "El Frontón": {"st": ["C669B", "C619X"], "port": "ptolasnieves"},
-    "Vargas": {"buoy": "1414", "port": "arinaga"},
-    "Pozo Izquierdo": {"buoy": "1414", "port": "arinaga"},
+    "El Frontón": {"st": ["C619X", "C669B"], "port": "ptolasnieves"},
+    "Vargas": {"port": "arinaga"},
+    "Pozo Izquierdo": {"st": ["C639U", "C649I"], "port": "arinaga"},
     "Maspalomas": {"st": ["C689E"], "port": "pasitoblanco"},
-    "Punta Hidalgo": {"st": ["C459Z"]},
-    "Puerto de la Cruz": {"st": ["C459Z"], "port": "ptocruz"},
-    "El Médano": {"buoy": "2446", "port": "granadilla"},
-    "Las Américas": {"buoy": "2446", "port": "loscristianos"},
-    "La Nueva": {"st": ["C129Z"]},
-    "Bujarén": {"st": ["C129Z"]},
+    "Punta Hidalgo": {"st": ["C459Z", "C449C"]},
+    "Puerto de la Cruz": {"st": ["C459Z", "C469E"],     # C459Z was silent on 29 Dec 2026; Garachico is on the same coast
+                          "port": "ptocruz"},
+    "El Médano": {"port": "granadilla"},
+    "Las Américas": {"port": "loscristianos"},
+    "La Nueva": {"st": ["C129Z", "C139E"]},
+    "Bujarén": {"st": ["C129Z", "C139E"]},
     "Hermigua": {"st": ["C328W", "C329Z"]},
-    "Valle Gran Rey": {"st": ["C329B", "C329Z"]},
+    "Valle Gran Rey": {"st": ["C319W", "C329Z"]},
     "El Verodal": {"st": ["C939T", "C929I"]},
 }
 SPOT_STATIONS = {i for z in list(ZONES.values()) + list(SPOT_LIVE.values()) for i in z.get("st", [])}
