@@ -10,15 +10,15 @@ Fetches:
   - Puertos del Estado Canary Islands wave model, Fuerteventura tide gauge
   - Wave buoys of the Canary Islands (Puertos del Estado, Portus)
   - AEMET HARMONIE-AROME 2.5 km (Canarias): wind, gusts, direction, rain, lightning, cloud per spot (in bands)
-  - AEMET hourly forecast for La Oliva (exact wind, gusts, sky, rain)
+  - AEMET hourly forecast for La Oliva (exact wind, gusts, sky, rain; shown only for north Fuerteventura)
   - Official tide tables (Instituto Hidrografico de la Marina), a whole year at a time, once a year
 
 Writes into the data folder (published to the kook-data branch by the workflow):
   forecast.json            everything the page shows
   log/observations.csv     every station reading, appended
-  log/forecasts.csv        model forecasts at the stations, twice a day (for calibration)
+  log/forecasts.csv        model forecasts at the stations around north Fuerteventura, 3 times a day (for calibration)
   log/wave_forecasts.csv   wave model forecasts at the buoys, 3 times a day (for calibration, against buoys.csv)
-  tides/ptorosario_YYYY.json   official highs and lows for the year; tides/coef_YYYY.json   tide coefficients
+  tides/PORT_YYYY.json     one per harbour (ptorosario, morrojable, arrecife...): official highs and lows for the year; tides/coef_YYYY.json   tide coefficients
   log/wave_parts.csv       total sea, both swells and wind sea of every wave model, at the buoys and three spots, 3 times a day
   log/tidegauge.csv        tide gauge readings (10-min means), to find its fixed zero against the official tables
   log/sessions.csv         copy of the Sessions tab
@@ -73,7 +73,9 @@ WAVE_MODELS = {
 }
 
 AEMET_EXTRA_IDS = ["C249I"]                 # Fuerteventura airport, always included
-OBS_BOX = (28.55, -14.20, 29.00, -13.40)    # AEMET stations in this box: south, west, north, east
+OBS_BOX = (27.50, -18.30, 29.50, -13.30)    # AEMET stations in this box: south, west, north, east (all the Canary Islands)
+OBS_MAX_ALT = 200                           # metres: higher ones say little about the coast. A spot's own stations (ZONES, SPOT_LIVE) always count
+CAL_BOX = (28.55, -14.20, 29.00, -13.40)    # only here the wind models are logged against the stations (north Fuerteventura; the log would grow too much)
 DROPPED_IDS = {"C258K", "GCFV", "GCRR"}     # not used (Bob, 23 Dec 2026): La Oliva is inland and sheltered; the airports' METARs repeat AEMET's own stations
 LOG_RUN_HOURS_UTC = (8, 14, 20)             # when model forecasts at the stations are saved (models published ~5-7 h after 00/06/12 UTC)
 LOG_MAX_LEAD, LOG_STEP = 48, 3
@@ -88,28 +90,101 @@ TIDE_NAME = "Fuerteventura (Puerto del Rosario)"
 TIDE_INVERT = True
 TIDE_POS = (28.49, -13.86)
 
-# The spots, from east to west: name, lat, lon, the way it faces (degrees), notes. Kept here since 23 Dec 2026; the Sheet's Spots tab is no longer read.
-SPOTS = [
-    ("Puerto Lajas", 28.5388, -13.8371, 90, "position from mondo.surf, ok Bob"),
-    ("El Burro", 28.7060, -13.8365, 80, "ok, Bob"),
-    ("Entubadera", 28.7170, -13.8374, 60, "position from mondo.surf, ok Bob"),
-    ("Punta Elena", 28.7335, -13.8558, 30, "position from Wannasurf, ok Bob"),
-    ("Bunker", 28.7290, -13.8520, 30, "ok, Bob"),
-    ("Lobos", 28.7488, -13.8357, 247.5, "ok, Bob"),
-    ("Muelle", 28.7395, -13.8645, 20, "ok, Bob"),
-    ("Bristol", 28.7440, -13.8790, 350, "ok, Bob"),
-    ("Generoso", 28.7547, -13.8856, 0, "position from Wannasurf, ok Bob"),
-    ("Mejillones", 28.7520, -13.9030, 0, "ok, Bob"),
-    ("Caleta outside", 28.7480, -13.9180, 0, "ok, Bob"),
-    ("Majanicho", 28.7445, -13.9370, 0, "ok, Bob"),
-    ("La Derecha", 28.7421, -13.9515, 345, "The Bubble; position from Wannasurf, ok Bob"),
-    ("Alemanes", 28.7392, -13.9553, 345, "position from Wannasurf, ok Bob"),
-    ("El Hierro", 28.7440, -13.9580, 345, "ok, Bob"),
-    ("Punta Blanca", 28.7254, -13.9899, 340, "position from mondo.surf, ok Bob"),
-    ("Punta Gorda", 28.71975, -13.99808, 315, "Bob's coordinates"),
-    ("Cotillo playa", 28.6800, -14.0130, 270, "ok, Bob"),
-    ("Esquinzo", 28.63514, -14.02638, 292.5, "Bob's coordinates"),
-]
+# The spots by zone: name, lat, lon, the way it faces (degrees), notes. Kept here since 23 Dec 2026; the Sheet's Spots tab is no longer read.
+# "to check" = position estimated from maps, still to be confirmed by Bob.
+SPOTS = {
+    "fuerte-n": [
+        ("Puerto Lajas", 28.5388, -13.8371, 90, "position from mondo.surf, ok Bob"),
+        ("El Burro", 28.7060, -13.8365, 80, "ok, Bob"),
+        ("Entubadera", 28.7170, -13.8374, 60, "position from mondo.surf, ok Bob"),
+        ("Punta Elena", 28.7335, -13.8558, 30, "position from Wannasurf, ok Bob"),
+        ("Bunker", 28.7290, -13.8520, 30, "ok, Bob"),
+        ("Lobos", 28.7488, -13.8357, 247.5, "ok, Bob"),
+        ("Muelle", 28.7395, -13.8645, 20, "ok, Bob"),
+        ("Bristol", 28.7440, -13.8790, 350, "ok, Bob"),
+        ("Generoso", 28.7547, -13.8856, 0, "position from Wannasurf, ok Bob"),
+        ("Mejillones", 28.7520, -13.9030, 0, "ok, Bob"),
+        ("Caleta outside", 28.7480, -13.9180, 0, "ok, Bob"),
+        ("Majanicho", 28.7445, -13.9370, 0, "ok, Bob"),
+        ("La Derecha", 28.7421, -13.9515, 345, "The Bubble; position from Wannasurf, ok Bob"),
+        ("Alemanes", 28.7392, -13.9553, 345, "position from Wannasurf, ok Bob"),
+        ("El Hierro", 28.7440, -13.9580, 345, "ok, Bob"),
+        ("Punta Blanca", 28.7254, -13.9899, 340, "position from mondo.surf, ok Bob"),
+        ("Punta Gorda", 28.71975, -13.99808, 315, "Bob's coordinates"),
+        ("Cotillo playa", 28.6800, -14.0130, 270, "ok, Bob"),
+        ("Esquinzo", 28.63514, -14.02638, 292.5, "Bob's coordinates"),
+    ],
+    "fuerte-s": [
+        ("La Pared", 28.2140, -14.2220, 292.5, "to check"),
+        ("Costa Calma", 28.1604, -14.2243, 112.5, "surf guide"),
+        ("Morro Jable", 28.0462, -14.3330, 157.5, "surf guide"),
+        ("Salinas", 28.07637, -14.46967, 202.5, "Bob's coordinates"),
+        ("Punta del Tigre", 28.0700, -14.5000, 225, "to check"),
+    ],
+    "lanzarote": [
+        ("Famara", 29.1193, -13.5526, 315, "surf guide"),
+        ("La Santa", 29.1116, -13.6648, 315, "surf guide"),
+        ("Costa Teguise", 28.9985, -13.4870, 135, "to check"),
+    ],
+    "gran-canaria": [
+        ("Las Canteras", 28.1381, -15.4425, 315, "surf guide"),
+        ("El Frontón", 28.1651, -15.6542, 337.5, "surf guide"),
+        ("Vargas", 27.8880, -15.3880, 90, "to check"),
+        ("Pozo Izquierdo", 27.8219, -15.4228, 112.5, "surf guide"),
+        ("Maspalomas", 27.7350, -15.5982, 225, "surf guide"),
+    ],
+    "tenerife": [
+        ("Punta Hidalgo", 28.5700, -16.3400, 315, "surf guide, within 1 km"),
+        ("Puerto de la Cruz", 28.4175, -16.5411, 0, "surf guide"),
+        ("El Médano", 28.0407, -16.5427, 135, "surf guide"),
+        ("Las Américas", 28.0600, -16.7330, 247.5, "to check"),
+    ],
+    "la-palma": [
+        ("Los Nogales", 28.7620, -17.7330, 67.5, "to check"),
+        ("Bujarén", 28.82723, -17.96148, 337.5, "Bob's coordinates"),
+        ("La Nueva", 28.6040, -17.9220, 270, "to check"),
+    ],
+    "la-gomera": [
+        ("Hermigua", 28.1800, -17.1830, 0, "to check"),
+        ("Valle Gran Rey", 28.0950, -17.3450, 270, "to check"),
+    ],
+    "el-hierro": [
+        ("El Verodal", 27.7510, -18.1550, 270, "to check"),
+        ("Timijiraque", 27.7700, -17.9150, 90, "to check"),
+    ],
+}
+# Real data for each spot: AEMET stations (the first one with a recent reading is the main one; if none has, the page takes the nearest),
+# the buoy, and the harbour of the official tide tables. By zone, and then what is different for a spot.
+# Buoys: 2442 Gran Canaria (north, open ocean), 1414 Las Palmas Este, 1421 Santa Cruz de Tenerife, 2446 Tenerife Sur.
+ZONES = {
+    "fuerte-n": {"st": ["C259X"], "buoy": "2442", "port": "ptorosario"},
+    "fuerte-s": {"st": ["C229J", "C239N"], "buoy": "2442", "port": "morrojable"},
+    "lanzarote": {"st": ["C029O"], "buoy": "2442", "port": "arrecife"},
+    "gran-canaria": {"st": ["C649I"], "buoy": "2442", "port": "ptolaluz"},
+    "tenerife": {"st": ["C429I"], "buoy": "2442", "port": "stacruztenerife"},
+    "la-palma": {"st": ["C139E"], "buoy": "2442", "port": "stacruzpalma"},
+    "la-gomera": {"st": ["C329Z"], "buoy": "2442", "port": "sansebastiangomera"},
+    "el-hierro": {"st": ["C929I"], "buoy": "2442", "port": "ptolaestaca"},
+}
+SPOT_LIVE = {
+    "Puerto Lajas": {"st": ["C249I", "C259X"]},
+    "La Pared": {"st": ["C239N", "C229J"]},
+    "Las Canteras": {"st": ["C669B", "C659M"]},
+    "El Frontón": {"st": ["C669B", "C619X"], "port": "ptolasnieves"},
+    "Vargas": {"buoy": "1414", "port": "arinaga"},
+    "Pozo Izquierdo": {"buoy": "1414", "port": "arinaga"},
+    "Maspalomas": {"st": ["C689E"], "port": "pasitoblanco"},
+    "Punta Hidalgo": {"st": ["C459Z"]},
+    "Puerto de la Cruz": {"st": ["C459Z"], "port": "ptocruz"},
+    "El Médano": {"buoy": "2446", "port": "granadilla"},
+    "Las Américas": {"buoy": "2446", "port": "loscristianos"},
+    "La Nueva": {"st": ["C129Z"]},
+    "Bujarén": {"st": ["C129Z"]},
+    "Hermigua": {"st": ["C328W", "C329Z"]},
+    "Valle Gran Rey": {"st": ["C329B", "C329Z"]},
+    "El Verodal": {"st": ["C939T", "C929I"]},
+}
+SPOT_STATIONS = {i for z in list(ZONES.values()) + list(SPOT_LIVE.values()) for i in z.get("st", [])}
 SEA_SIDE = {"Lobos": 315}   # where the open water is, when it isn't straight ahead: 4 km WSW of Lobos is Corralejo
 
 OBS_COLS = ["time_utc", "source", "station_id", "station", "lat", "lon", "wind_kn", "gust_kn", "dir"]
@@ -160,7 +235,15 @@ def sheet_csv(url):
 
 
 def load_spots():
-    return [dict({"name": n, "lat": la, "lon": lo, "facing": float(d), "notes": no}, **({"sea": SEA_SIDE[n]} if n in SEA_SIDE else {})) for n, la, lo, d, no in SPOTS]
+    out = []
+    for zone, rows in SPOTS.items():
+        for n, la, lo, d, no in rows:
+            sp = dict({"name": n, "lat": la, "lon": lo, "facing": float(d), "notes": no, "zone": zone}, **ZONES[zone])
+            sp.update(SPOT_LIVE.get(n, {}))
+            if n in SEA_SIDE:
+                sp["sea"] = SEA_SIDE[n]
+            out.append(sp)
+    return out
 
 
 def copy_sessions():
@@ -401,8 +484,8 @@ def aemet():
     s, w, n, e = OBS_BOX
     out = []
     for o in data:
-        inbox = s <= o.get("lat", 0) <= n and w <= o.get("lon", 0) <= e
-        if not (inbox or o.get("idema") in AEMET_EXTRA_IDS) or o.get("idema") in DROPPED_IDS or o.get("vv") is None:
+        inbox = s <= o.get("lat", 0) <= n and w <= o.get("lon", 0) <= e and (o.get("alt") is None or o["alt"] <= OBS_MAX_ALT)
+        if not (inbox or o.get("idema") in SPOT_STATIONS or o.get("idema") in AEMET_EXTRA_IDS) or o.get("idema") in DROPPED_IDS or o.get("vv") is None:
             continue
         t = str(o["fint"])
         if len(t) >= 5 and t[-5] in "+-" and t[-4:].isdigit():
@@ -469,13 +552,15 @@ def recent_obs(all_rows, hours=36):
 
 
 def stations_from(all_rows, days=7):
+    """The stations whose wind is compared with the models."""
     cut = dt.datetime.now(UTC).timestamp() - days * 86400
     st = {}
     for o in all_rows:
         if from_iso(o["time_utc"]) >= cut and o["station_id"] not in DROPPED_IDS:
             st[(o["source"], o["station_id"])] = {"src": o["source"], "id": o["station_id"],
                                                   "lat": num(o["lat"]), "lon": num(o["lon"])}
-    return [s for s in st.values() if np.isfinite(s["lat"]) and np.isfinite(s["lon"])]
+    s_, w, n, e = CAL_BOX
+    return [s for s in st.values() if (s_ <= s["lat"] <= n and w <= s["lon"] <= e) or s["id"] in AEMET_EXTRA_IDS]
 
 
 # ---------------------------------------------------------------- Open-Meteo
@@ -499,9 +584,18 @@ class OMLimit(Exception):
     pass
 
 
+OM_WAITS = [65, 65, 65]     # Open-Meteo also has a limit per minute, and every spot counts: wait for the next minute, three times at most per run
+
+
 def om_get(url, params):
-    resp = requests.get(url, params=params, headers=UA, timeout=90)
-    j = resp.json()
+    import time
+    while True:
+        resp = requests.get(url, params=params, headers=UA, timeout=90)
+        j = resp.json()
+        if OM_WAITS and isinstance(j, dict) and "minutely" in str(j.get("reason", "")).lower():
+            time.sleep(OM_WAITS.pop())
+            continue
+        break
     if resp.status_code != 200 or (isinstance(j, dict) and j.get("error")):
         reason = j.get("reason") if isinstance(j, dict) else f"HTTP {resp.status_code}"
         if "limit" in str(reason).lower() or resp.status_code == 429:
@@ -962,7 +1056,10 @@ def log_tide_gauge(tide):
 # chart zero. Corralejo is not in the API; its official times are Puerto del Rosario's minus 7-8 min (the page does that).
 # Tides are astronomy, so each year is downloaded once and kept in tides/. Next year's file is fetched in December.
 IHM_URL = "https://ideihm.covam.es/api-ihm/getmarea"
-IHM_PORT, IHM_NAME = 54, "ptorosario"
+IHM_NAME = "ptorosario"
+IHM_PORTS = {"arrecife": 53, "ptorosario": 54, "morrojable": 55, "ptolaluz": 56, "arinaga": 57, "pasitoblanco": 58, "ptolasnieves": 59, "stacruztenerife": 60,
+             "ptocruz": 62, "loscristianos": 63, "granadilla": 64, "sansebastiangomera": 65, "stacruzpalma": 66, "ptolaestaca": 67}
+PORTS_MAX_MINUTES = 3     # time per run to download the other harbours' tables: what's missing is asked in the next runs
 COEF_URL = "https://armada.defensa.gob.es/ihm/Documentacion/Mareas/docs/coeficientes_{Y}.pdf"
 TIDES_BACK_D, TIDES_AHEAD_D = 3, 17     # days sent to the page (enough to find the next springs or neaps)
 
@@ -977,17 +1074,19 @@ def _get_es(url, **k):
     return resp
 
 
-def tide_year(year):
+def tide_year(year, port=IHM_NAME, download_it=True):
     """[[time, height, 1 = high / 0 = low], ...] for the whole year. Returns (list, was it downloaded now)."""
-    path = os.path.join(DATA, "tides", f"{IHM_NAME}_{year}.json")
+    path = os.path.join(DATA, "tides", f"{port}_{year}.json")
     try:
         with open(path, encoding="utf-8") as f:
             return json.load(f)["tides"], False
     except (OSError, ValueError, KeyError):
         pass
+    if not download_it:
+        return None, False
     out = []
     for month in range(1, 13):
-        j = _get_es(IHM_URL, params={"request": "gettide", "id": IHM_PORT, "format": "json", "month": f"{year}{month:02d}"}).json()
+        j = _get_es(IHM_URL, params={"request": "gettide", "id": IHM_PORTS[port], "format": "json", "month": f"{year}{month:02d}"}).json()
         for e in j["mareas"]["datos"]["marea"]:
             t = dt.datetime.strptime(f"{e['fecha']} {e['hora'][:5]}", "%Y-%m-%d %H:%M").replace(tzinfo=UTC)
             out.append([int(t.timestamp()), round(num(e["altura"]), 3), 1 if e["tipo"].lower().startswith("pl") else 0])
@@ -996,11 +1095,11 @@ def tide_year(year):
     good = len(out) > 1350 and all(a[2] != b[2] and 4 * 3600 < b[0] - a[0] < 9 * 3600 and (a[1] > b[1]) == (a[2] == 1)
                                    for a, b in zip(out, out[1:]))
     if not good:
-        raise RuntimeError(f"tide table for {year} incomplete")
+        raise RuntimeError(f"tide table for {port} {year} incomplete")
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with open(path, "w", encoding="utf-8") as f:
-        json.dump({"port": IHM_NAME, "year": year, "src": "Instituto Hidrografico de la Marina", "tides": out}, f, separators=(",", ":"))
-    log("official tides:", year, "saved,", len(out), "tides")
+        json.dump({"port": port, "year": year, "src": "Instituto Hidrografico de la Marina", "tides": out}, f, separators=(",", ":"))
+    log("official tides:", port, year, "saved,", len(out), "tides")
     return out, True
 
 
@@ -1099,6 +1198,32 @@ def official_tides(now):
             "neap": r(np.percentile(ranges, 30), 2), "spring": r(np.percentile(ranges, 70), 2)}   # this year's small and big ranges
 
 
+def port_tides(now, ports):
+    """The same tables for the other islands' harbours: {port: {tides, neap, spring}}. The coefficient is the same for all of them."""
+    a, b = now - dt.timedelta(days=TIDES_BACK_D), now + dt.timedelta(days=TIDES_AHEAD_D)
+    years = sorted({now.year, a.year, b.year} | ({now.year + 1} if now.month == 12 else set()))
+    deadline = dt.datetime.now(UTC) + dt.timedelta(minutes=PORTS_MAX_MINUTES)
+    asking, have = True, {}
+    for y in sorted(years, key=lambda y: (y != now.year, y)):     # this year first, for every harbour
+        for p in ports:
+            try:
+                t, _ = tide_year(y, p, asking and dt.datetime.now(UTC) < deadline)
+            except Exception as e:
+                log("official tides", p, y, "failed:", repr(e))
+                asking, t = isinstance(e, RuntimeError), None     # the server is down: don't insist in this run
+            if t:
+                have.setdefault(p, {})[y] = t
+    out, lo, hi = {}, a.timestamp(), b.timestamp()
+    for p, by in have.items():
+        if now.year not in by:
+            continue
+        ranges = [abs(x[1] - z[1]) for x, z in zip(by[now.year], by[now.year][1:])]
+        out[p] = {"tides": [x for y in sorted(by) for x in by[y] if lo <= x[0] <= hi],
+                  "neap": r(np.percentile(ranges, 30), 2), "spring": r(np.percentile(ranges, 70), 2)}
+    log("official tides: harbours ready", len(out), "of", len(ports))
+    return out
+
+
 # ---------------------------------------------------------------- buoys (Puertos del Estado, Portus)
 # Portus' own web-app API: not documented, so it may change without notice. Format checked against
 # the code and test data of an open-source project that reads it (github.com/michaelnisi/patrol).
@@ -1106,7 +1231,6 @@ def official_tides(now):
 PORTUS_API = "https://portus.puertos.es/portussvr/api"
 BUOY_CENTRE = (28.72, -13.90)        # north Fuerteventura
 BUOY_MAX_KM = 350                    # logged: all the Canary Islands buoys (Gran Canaria, Las Palmas Este, Santa Cruz de Tenerife, Tenerife Sur)
-BUOY_PAGE_KM = 200                   # shown on the page: only the near ones
 BUOY_MAX = 8
 BUOY_COLS = ["time_utc", "station_id", "station", "lat", "lon", "hs_m", "hmax_m", "tp_s", "dir", "wind_kn", "wind_dir"]
 BUOY_RAW_COLS = ["time_utc", "station_id", "station", "values"]
@@ -1187,9 +1311,9 @@ def buoy_series():
     out = {}
     for o in read_csv(os.path.join(DATA, "log", "buoys.csv")):
         t = from_iso(o["time_utc"])
-        if t < cut or km(BUOY_CENTRE, (float(o["lat"]), float(o["lon"]))) > BUOY_PAGE_KM:
+        if t < cut:
             continue
-        b = out.setdefault(o["station_id"], {"id": o["station"], "lat": num(o["lat"]), "lon": num(o["lon"]),
+        b = out.setdefault(o["station_id"], {"id": o["station"], "sid": o["station_id"], "lat": num(o["lat"]), "lon": num(o["lon"]),
                                              "src": "Puertos del Estado", "series": []})
         def n(k):
             v = num(o[k]) if o.get(k) else float("nan")
@@ -1332,6 +1456,7 @@ def main():
             tide = old
     extra["tide"] = tide
     extra["tides"] = run("official tides", official_tides, now)
+    extra["ports"] = run("harbour tides", port_tides, now, sorted({s["port"] for s in spots} - {IHM_NAME})) or (prev.get("extra") or {}).get("ports") or {}
     run("buoys", fetch_buoys)
     extra["buoys"] = buoy_series()
     run("wave forecast log", log_wave_forecasts, now)
