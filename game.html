@@ -831,7 +831,7 @@ else if(tw>.5){ // flowers printed round the body: nc columns, every other row s
  float rad=max(.02,length(d-tu*dot(d,tu)));vec2 e=(vec2(u-co,v-ro)-.5-.22*(vec2(h1,h2)-.5))*vec2(6.28318*rad/nc,H);
  float a=atan(e.y,e.x)+h1*6.,l=length(e),R=.021+.011*h2,pe=R*(.62+.38*abs(cos(2.5*a)));
  float lf=max(length((e-vec2(R*.95,-R*.75))*vec2(1.,1.9)),0.);b=mix(b,vec3(.30,.66,.50),smoothstep(.0165,.0145,lf));
- vec3 fc=h1<.45?vec3(1.,.93,.90):h1<.75?vec3(1.,.62,.74):vec3(1.,.80,.42);b=mix(b,fc,smoothstep(pe+.0012,pe-.0012,l));b=mix(b,h1<.75?vec3(.98,.72,.20):vec3(.86,.34,.30),smoothstep(R*.32,R*.24,l));}float l=dot(n,normalize(vec3(-.35,.75,.35)))*.5+.5;vec3 k=b*mix(.6,1.08,smoothstep(.36,.64,l));k+=vec3(1.,.72,.4)*.28*smoothstep(.5,.9,1.-max(dot(n,ey),0.))*step(0.,-n.x);o=vec4(k,1.);}`);
+ bool gr=tw>1.1;if(gr)b=mix(c,c*.72,smoothstep(.0165,.0145,lf));vec3 fc=gr?vec3(.175,.45,.275):h1<.45?vec3(1.,.93,.90):h1<.75?vec3(1.,.62,.74):vec3(1.,.80,.42);b=mix(b,fc,smoothstep(pe+.0012,pe-.0012,l));b=mix(b,gr?c*.8:h1<.75?vec3(.98,.72,.20):vec3(.86,.34,.30),smoothstep(R*.32,R*.24,l));}float l=dot(n,normalize(vec3(-.35,.75,.35)))*.5+.5;vec3 k=b*mix(.6,1.08,smoothstep(.36,.64,l));k+=vec3(1.,.72,.4)*.28*smoothstep(.5,.9,1.-max(dot(n,ey),0.))*step(0.,-n.x);o=vec4(k,1.);}`);
 const vL=vao(()=>{buf(new Float32Array(lv));att(pL,'a',4,4,0);buf(new Uint16Array(li),gl.STATIC_DRAW,gl.ELEMENT_ARRAY_BUFFER)});
 // board: 2.9 m log with a wide nose, square tail and a little rocker
 const bv=[],bi=[];{const U=30,V=14;for(let a=0;a<=U;a++){const s=sin((a/U-.5)*PI),x=s*HB,wd_=.275*(s>0?Math.sqrt(max(0,1-s**5)):1-.36*s*s*abs(s)),th=.036*(1-.5*s*s)*(a===U||a===0?.2:1),rk=.10*max(0,s)**3+.05*max(0,-s)**3;
@@ -890,17 +890,18 @@ const tatT=(()=>{const k=document.createElement('canvas'),g=k.getContext('2d');k
   for(const a of[-2.95,-2.35,-1.75,-1.15,-.55,.1,3.4]){const L=46*z,ex=tx+cos(a)*L,ey=ty+sin(a)*L*.62+16*z;g.lineWidth=9*z;g.beginPath();g.moveTo(tx,ty);g.quadraticCurveTo(tx+cos(a)*L*.6,ty+sin(a)*L*.95-6*z,ex,ey);g.stroke()}};
  palm(66,206,84,74,1.05);palm(196,206,166,50,1.15);
  const T=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,T);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);return T})();
-const LOCAL={size:.94,skin:[.66,.39,.24],lip:[.52,.28,.21],iris:[.30,.46,.56],brow:[.74,.72,.68],shorts:[.86,.24,.17],band:[.97,.93,.84],hair:[[.96,.95,.92],[.88,.87,.84],[1,.99,.96]],root:[.80,.79,.76],fin:[1,.76,.10],pocket:[.10,.27,.66]};
+const LOCAL={size:.94,skin:[.66,.39,.24],lip:[.52,.28,.21],iris:[.30,.46,.56],brow:[.50,.48,.45],suit:[.10,.105,.12],seam:[.27,.28,.31],shorts:[.10,.34,.20],band:[.07,.25,.15],hair:[[.60,.59,.57],[.45,.44,.42],[.69,.68,.65]],root:[.37,.36,.34],fin:[.30,.31,.33],pocket:[.075,.078,.085]};
 const RID={ // hair: brown at the root, bleached by sun and salt towards the tips
- dolphin:{size:.95,skin:[.80,.52,.35],lip:[.66,.33,.27],nail:[.90,.68,.56],iris:[.34,.18,.08],brow:[.30,.19,.11],cap:[.315,.200,.120],suit:[.085,.09,.11],trim:[.24,.26,.30],root:[.33,.21,.125],hair:[[.86,.65,.35],[.76,.54,.28],[.92,.74,.44]]},
+ dolphin:{size:.95,skin:[.80,.52,.35],lip:[.66,.33,.27],nail:[.90,.68,.56],iris:[.34,.18,.08],brow:[.30,.19,.11],cap:[.315,.200,.120],suit:[.085,.09,.11],trim:[.24,.26,.30],root:[.33,.21,.125],hair:[[.86,.65,.35],[.76,.54,.28],[.92,.74,.44]],tip:[1,.88,.58]},
  gull:{size:.87,skin:[.84,.56,.39],lip:[.78,.34,.34],nail:[.62,.36,.80],iris:[.14,.52,.26],brow:[.36,.23,.13],cap:[.34,.215,.125],suit:[.43,.20,.64],trim:[.80,.60,.95],root:[.36,.225,.13],hair:[[.90,.70,.39],[.80,.58,.30],[.95,.79,.49]]}};
 // hair: strands that hang, blow back with the speed and lag behind the head
-const strand=(a,d,len,segs,r0,r1,col,wind,curl,ph,keep,root)=>{let p=a,v=d,prev=a;const L=len/segs,at=x=>mx(root,col,ss(.025,.23,x));for(let j=0;j<segs;j++){const k=(j+1)/segs;v=nrm(add(add(v,[0,-1,0],.34),wind,.30));p=add(p,v,L);if(keep)p=keep(p);
+let TIP=0; // the longest hair is the most sun-bleached
+const strand=(a,d,len,segs,r0,r1,col,wind,curl,ph,keep,root)=>{let p=a,v=d,prev=a;const L=len/segs,at=x=>{const c=mx(root,col,ss(.025,.23,x));return TIP?mx(c,TIP,.8*ss(.075,.18,x)):c};for(let j=0;j<segs;j++){const k=(j+1)/segs;v=nrm(add(add(v,[0,-1,0],.34),wind,.30));p=add(p,v,L);if(keep)p=keep(p);
   let q=p;if(curl){const e1=nrm(cross(v,[.3,.2,1])),e2=cross(v,e1),A=ph+j*2.2;q=add(add(p,e1,curl*cos(A)*(.5+k)),e2,curl*sin(A)*(.5+k))}
   limb(prev,q,mix(r0,r1,(k-1/segs))*(curl?1+.22*(j%2):1),mix(r0,r1,k)*(curl?1+.22*((j+1)%2):1),at(j*L),at((j+1)*L));prev=q}};
 const LIP=[.47,.22,.16],EYE=[.90,.87,.81],INK=[.07,.05,.05],NAIL=[.74,.50,.36];
 function limb(p,q,r1,r2,c,c2){gl.uniform3fv(pL.u.c2,c2||c);gl.uniform3fv(pL.u.p,p);gl.uniform3fv(pL.u.q,q);gl.uniform2f(pL.u.r,r1*RK,r2*RK);gl.uniform3fv(pL.u.c,c);gl.drawElements(gl.TRIANGLES,li.length,gl.UNSIGNED_SHORT,0)}
-const surfer=(t,dt)=>{RK=RID[who].size;const P=body(t,dt);RK=.93;return P};
+const surfer=(t,dt)=>{RK=RID[who].size;TIP=RID[who].tip||0;const P=body(t,dt);RK=.93;TIP=0;return P};
 const PLAS={clear:[.66,.87,.93],label:[.15,.42,.82],cap:[.88,.17,.14],bag:[.92,.95,.97],jug:[.97,.76,.13],lid:[.16,.36,.78],sole:[.98,.42,.55],strap:[.12,.62,.62]};
 function trashDraw(k,p,d,u,s,t){const w=nrm(cross(d,u)),H=(a,b=0,c=0)=>add(add(add(p,d,a*s),u,b*s),w,c*s),l=(a,b,r1,r2,c)=>limb(a,b,r1*s,r2*s,c);
  if(k==='bottle'){l(H(-.11),H(.05),.046,.046,PLAS.clear);l(H(-.06),H(.0),.049,.049,PLAS.label);l(H(.06),H(.13),.044,.017,PLAS.clear);l(H(.135),H(.155),.021,.021,PLAS.cap)}
@@ -1246,31 +1247,32 @@ function localDraw(h,t,dt){if(h.gone||h.rel>15)return;RK=LOCAL.size;const x=h.rx
  const on=p=>add(add(add(O,f,p[0]*k),u,p[1]*k),r_,p[2]*k),bd=p=>add(add(add(O,fw,p[0]*k),Yw,p[1]*k),sd,p[2]*k); // on the board, or in the body that stands over it
  gl.useProgram(pD.p);gl.uniformMatrix4fv(pD.u.m,false,M);gl.uniform4f(pD.u.tint,.055,.058,.066,2);gl.uniform3fv(pD.u.o,O);gl.uniform3fv(pD.u.f,f);gl.uniform3fv(pD.u.u,u);gl.uniform3fv(pD.u.r,r_);gl.bindVertexArray(vK);gl.drawElements(gl.TRIANGLES,ki.length,gl.UNSIGNED_SHORT,0);
  gl.useProgram(pL.p);gl.uniformMatrix4fv(pL.u.m,false,M);gl.uniform3fv(pL.u.ey,eyeD);gl.uniform1f(pL.u.tw,0);gl.bindVertexArray(vL);
- const S=LOCAL.skin,Z=LOCAL.shorts,w=j*(1-j)*0,tw=ss(.7,1,j),dy=[0,-low,0],hip=bd(add(dkAt('hip',j),dy)),ch=bd(add(add(dkAt('ch',j),dy),[.10*bt*tw,-.12*bt*tw,(.16*bt-.10*tt)*tw])),hd=bd(add(add(dkAt('hd',j),dy),[.16*bt*tw,-.17*bt*tw,(.24*bt-.16*tt)*tw]));
+ const S=LOCAL.skin,Z=LOCAL.shorts,N_=LOCAL.suit,flo=(a,b,n)=>{const t_=nrm(sub(b,a)),q=nrm(sub(fw,mul(t_,dot(fw,t_))));gl.uniform1f(pL.u.tw,1.2);gl.uniform3fv(pL.u.to,a);gl.uniform3fv(pL.u.tu,t_);gl.uniform3fv(pL.u.tb,q);gl.uniform3fv(pL.u.ta,cross(q,t_));gl.uniform1f(pL.u.nc,n)},plain=()=>gl.uniform1f(pL.u.tw,0),w=j*(1-j)*0,tw=ss(.7,1,j),dy=[0,-low,0],hip=bd(add(dkAt('hip',j),dy)),ch=bd(add(add(dkAt('ch',j),dy),[.10*bt*tw,-.12*bt*tw,(.16*bt-.10*tt)*tw])),hd=bd(add(add(dkAt('hd',j),dy),[.16*bt*tw,-.17*bt*tw,(.24*bt-.16*tt)*tw]));
  const uT=nrm(sub(ch,hip)),aT=nrm(mx(sd,cross(uT,cross(sd,uT)),.5)),fT=nrm(cross(aT,uT)),lk0=nrm(add(add(fw,sd,.18+.9*(bt-tt)*tw),Yw,-.06)),hu=nrm(mx(Yw,uT,.25)),lk=nrm(sub(lk0,mul(hu,dot(lk0,hu)))),hs=cross(lk,hu);
  // legs, with fins
  const blades=[]; [['ff','fk',-1],['bf','bk',1]].forEach(([a,b,q])=>{const fin=q<0?tw:0,p=dkAt(a,j),h0=add(hip,sd,.085*q*k),pl=dkAt(b,j),[kn,an]=ik(h0,on(p),.41*k,.41*k,add(add(mul(fw,pl[0]),Yw,pl[1]),sd,pl[2]));
-  limb(h0,mx(h0,kn,.6),.094,.078,S);limb(mx(h0,kn,.6),kn,.078,.058,S);const cf=mx(kn,an,.32);limb(kn,cf,.056,.063,S);limb(cf,an,.063,.036,S);limb(add(h0,Yw,.01),mx(h0,kn,.74),.112,.103,Z);limb(mx(h0,kn,.72),mx(h0,kn,.76),.106,.105,LOCAL.band);
+  limb(h0,mx(h0,kn,.6),.094,.078,S);limb(mx(h0,kn,.6),kn,.078,.058,S);const cf=mx(kn,an,.32);limb(kn,cf,.056,.063,S);limb(cf,an,.063,.036,S);limb(mx(h0,kn,.5),mx(h0,kn,.80),.092,.079,N_);limb(mx(h0,kn,.79),mx(h0,kn,.81),.0805,.0795,LOCAL.seam);flo(h0,kn,6);limb(add(h0,Yw,.01),mx(h0,kn,.60),.113,.107,Z);plain();limb(mx(h0,kn,.60),mx(h0,kn,.62),.108,.108,LOCAL.band);
   const flat=nrm(add(add(f,r_,.55),u,.11)),back=nrm(add(add(mul(f,-1),u,.10+.10*sin(t*7+q)*(1-tw)),r_,.18*q)),d=nrm(mx(back,flat,q<0?ss(.42,.62,j):0)),sw=nrm(cross(d,u));
   const up2=nrm(cross(sw,d));limb(add(an,d,-.02),add(an,d,.03),.046,.048,LOCAL.pocket);for(const z of[-1,1])limb(add(add(an,d,.02),sw,.014*z),add(add(an,d,.125),sw,.022*z),.040,.030,LOCAL.pocket);blades.push([an,d,up2,mul(cross(up2,d),-q)])});
  gl.useProgram(pD.p);gl.uniform4f(pD.u.tint,...LOCAL.fin,2);gl.bindVertexArray(vN);for(const[o,a,b,c]of blades){gl.uniform3fv(pD.u.o,o);gl.uniform3fv(pD.u.f,a);gl.uniform3fv(pD.u.u,b);gl.uniform3fv(pD.u.r,c);gl.drawElements(gl.TRIANGLES,ni.length,gl.UNSIGNED_SHORT,0)}
  gl.useProgram(pL.p);gl.bindVertexArray(vL);
- // hips, bare back and chest
- limb(add(hip,sd,-.05),add(hip,sd,.05),.118,.118,Z);limb(hip,add(hip,uT,.08),.126,.122,Z);limb(add(hip,uT,.10),add(hip,uT,.115),.122,.120,LOCAL.band);
- limb(add(hip,uT,.11),add(ch,uT,-.03),.116,.142,S);limb(add(ch,aT,-.14),add(ch,aT,.14),.084,.084,S);for(const z of[-1,1]){limb(add(add(ch,aT,.075*z),fT,.055),add(add(ch,aT,.06*z),add(mul(fT,.05),uT,-.05)),.066,.062,S);limb(add(add(ch,uT,.10),aT,.03*z),add(add(ch,uT,.04),aT,.15*z),.050,.058,S)}
+ // hips in flowered boardshorts, over a short wetsuit
+ flo(hip,add(hip,uT),8);limb(add(hip,sd,-.05),add(hip,sd,.05),.118,.118,Z);limb(hip,add(hip,uT,.08),.126,.122,Z);plain();limb(add(hip,uT,.10),add(hip,uT,.115),.122,.120,LOCAL.band);
+ limb(add(hip,uT,.11),add(ch,uT,-.03),.116,.142,N_);limb(add(ch,aT,-.14),add(ch,aT,.14),.084,.084,N_);for(const z of[-1,1]){limb(add(add(ch,aT,.075*z),fT,.055),add(add(ch,aT,.06*z),add(mul(fT,.05),uT,-.05)),.066,.062,N_);limb(add(add(ch,uT,.10),aT,.03*z),add(add(ch,uT,.04),aT,.15*z),.050,.058,N_)}
+ limb(add(ch,uT,.095),add(ch,uT,.115),.066,.064,LOCAL.seam);
  limb(add(ch,uT,.07),add(hd,hu,.01),.060,.056,S);
  // face: fifty years of sun, no beard
  limb(add(hd,lk,.012),add(add(hd,hu,.08),lk,-.01),.076,.093,S);const H=(a,b,d)=>add(add(add(hd,hs,a),hu,b),lk,d);
  limb(H(0,-.012,.03),H(0,-.036,.054),.058,.037,S);limb(H(0,.056,.084),H(0,.024,.101),.0098,.0150,S);limb(H(0,-.008,.078),H(0,-.010,.080),.019,.019,S);
  for(const z of[-1,1]){limb(H(.027*z,.048,.0765),H(.039*z,.048,.0705),.0100,.0090,EYE);limb(H(.032*z,.048,.0805),H(.032*z,.047,.0805),.0084,.0084,LOCAL.iris);limb(H(.032*z,.048,.0842),H(.032*z,.0475,.0842),.0052,.0052,INK);limb(H(.022*z,.060,.080),H(.046*z,.057,.069),.0105,.0095,S);
   limb(H(.013*z,.073,.087),H(.050*z,.076,.071),.0085,.0060,LOCAL.brow);limb(H(.024*z,.020,.083),H(.036*z,-.006,.073),.0055,.0045,mul(S,.78));limb(H(0,-.013,.0935),H(.024*z,-.014,.082),.0062,.0045,LOCAL.lip);limb(H(.088*z,.056,-.004),H(.086*z,.024,.002),.019,.014,S)}
- // long white hair, wet and blown back
+ // grey hair to the shoulders, wet and blown back
  const back=mul(lk,-1),C=H(0,.060,-.022),wind=add([-.85*(1+.3*sin(t*7.3)+.2*sin(t*11.9)),.10*sin(t*9),.12*sin(t*5.1)],mul(ty,cl(h.om*.12,-.4,.4)));limb(H(0,.103,-.022),H(0,.03,-.056),.0945,.088,LOCAL.root);
- for(let n=0;n<19;n++){const q=n/18*2-1,a=q*1.85,n_=add(mul(back,cos(a)),hs,sin(a));strand(add(add(C,n_,.074),hu,.05-.05*cos(a*.9)+.03*sin(n*7)),nrm(add(add(n_,hu,-.4),back,.4)),.40+.07*sin(n*5.3),7,.030,.011,LOCAL.hair[n%3],mul(wind,.55),.008,n*1.7,p=>{const e=dot(sub(p,ch),fT),g=dot(sub(p,ch),uT);return g<.10&&e>-.13&&e<.10?add(p,fT,-(e+.13)*.8):p},LOCAL.root)}
- for(let n=0;n<7;n++){const z=(n-3)/3;strand(H(.05*z,.130-.016*z*z,.016-.03*abs(z)),nrm(add(add(back,hs,.7*z),hu,.2)),.26,5,.029,.015,LOCAL.hair[(n+1)%3],mul(wind,.4),.006,n*2.3,0,LOCAL.root)}
+ for(let n=0;n<14;n++){const q=n/13*2-1,a=q*1.8,n_=add(mul(back,cos(a)),hs,sin(a));strand(add(add(C,n_,.074),hu,.05-.05*cos(a*.9)+.03*sin(n*7)),nrm(add(add(n_,hu,-.4),back,.4)),.32+.06*sin(n*5.3),7,.0235,.008,LOCAL.hair[n%3],mul(wind,.55),.008,n*1.7,p=>{const e=dot(sub(p,ch),fT),g=dot(sub(p,ch),uT);return g<.10&&e>-.13&&e<.10?add(p,fT,-(e+.13)*.8):p},LOCAL.root)}
+ for(let n=0;n<7;n++){const z=(n-3)/3;strand(H(.05*z,.130-.016*z*z,.016-.03*abs(z)),nrm(add(add(back,hs,.7*z),hu,.2)),.21,5,.025,.012,LOCAL.hair[(n+1)%3],mul(wind,.4),.006,n*2.3,0,LOCAL.root)}
  // arms: hands on the board, then the front one low ahead of the knee and the back one out for balance; it drags in the wave on the bottom turn
  [['fh',-1],['bh',1]].forEach(([a,q])=>{const sh=add(add(ch,aT,.185*q*k),uT,.03),p=dkAt(a,j),low_=on(p),fr=bd(add(add(p,dy),q<0?[.10*tt-.05*bt,.22*tt-.12*bt+.03*sin(t*2.3),.40*tt+.05*bt]:[.20*bt-.18*tt,-.42*bt+.20*tt+.04*sin(t*1.9),.18*bt-.05*tt])),T=mx(low_,fr,ss(.62,.9,j)),pole=add(add(mul(Yw,-.6),aT,.8*q),fw,-.35),[e,ha]=ik(sh,T,.28*k,.27*k,pole);
-  limb(sh,e,.058,.046,S);limb(e,mx(e,ha,.35),.046,.046,S);limb(mx(e,ha,.35),ha,.046,.030,S);const d=nrm(add(sub(ha,e),f,.12*(1-tw)));limb(ha,add(ha,d,.075),.034,.026,S);for(const z of[-1,0,1])limb(add(add(ha,d,.06),sd,.016*z),add(add(ha,d,.145),sd,.024*z),.0125,.0095,S)});
+  limb(sh,e,.058,.046,S);limb(sh,mx(sh,e,.58),.064,.057,N_);limb(mx(sh,e,.57),mx(sh,e,.60),.058,.0575,LOCAL.seam);limb(e,mx(e,ha,.35),.046,.046,S);limb(mx(e,ha,.35),ha,.046,.030,S);const d=nrm(add(sub(ha,e),f,.12*(1-tw)));limb(ha,add(ha,d,.075),.034,.026,S);for(const z of[-1,0,1])limb(add(add(ha,d,.06),sd,.016*z),add(add(ha,d,.145),sd,.024*z),.0125,.0095,S)});
  // spray off the rail
  if(random()<.6)emit(add(O,f,-.4),[-1.2-random(),.6+random()*1.2,.6+random()],.3+random()*.25);
  if(abs(h.ro)>.18)for(let n=0;n<16*up_;n++){const z=-Math.sign(h.ro),v=1.4+random()*3;fling(add(add(O,f,-.45+random()*.4),r_,-.22*z),add(add(mul(f,-.5-random()*1.4),r_,z*v*.7),[0,1,0],.8+v*.6),.3+random()*.35)}
