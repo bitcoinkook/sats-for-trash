@@ -126,7 +126,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .d0 { border-left: 2px solid #e6e6e6; }
 .kook-trash .c { color: #10212b; }
 .kook-trash .c b { display: block; font-family: var(--font-mono); font-size: 13px; font-weight: 700; }
-.kook-trash .c small { font-family: var(--font-mono); font-size: 10px; opacity: .75; }
+.kook-trash .c small { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; }
 .kook-trash .ar { display: inline-block; font-size: 11px; line-height: 1; }
 .kook-trash .ang { font-size: 10px; font-weight: 700; color: #10212b; }
 .kook-trash .kf-note { font-size: 0.95em; color: #555; margin: 12px 0 0; line-height: 1.55; }
@@ -191,13 +191,13 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-ovmain { flex-direction: column; align-items: stretch; gap: 10px; }
 .kook-trash .kf-ovtop { display: flex; align-items: center; gap: 14px; }
 .kook-trash .kf-ovtop .kf-compass { width: 104px; height: 104px; }
-.kook-trash .kf-ovlist { font-size: 0.82rem; display: grid; grid-template-columns: 34px 1fr auto; column-gap: 6px; row-gap: 5px; align-items: baseline; border-top: 1px solid #dfe9f2; padding-top: 10px; }
+.kook-trash .kf-ovlist { font-size: 0.82rem; display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; column-gap: 6px; row-gap: 5px; align-items: baseline; border-top: 1px solid #dfe9f2; padding-top: 10px; }
 .kook-trash .kf-ovlist .i { white-space: nowrap; }
 .kook-trash .kf-ovlist div.past { color: #9aa5ad; } .kook-trash .kf-ovlist div.now { color: var(--brand-blue); font-weight: 700; }
 /* side by side (tablet, desktop): both cards the same height; the tide chart takes the space that is left */
 .kook-trash .kf-tidewrap { display: flex; flex-direction: column; flex: 1 0 auto; } .kook-trash .kf-tidebox { flex: 1 0 70px; }
 .kook-trash .kf-ovlist .i .kf-dot { width: 7px; height: 7px; margin-right: 2px; vertical-align: 1px; }
-.kook-trash .kf-ovlist .l { color: #444; }
+.kook-trash .kf-ovlist .l { color: #444; } .kook-trash .kf-ovlist .one { white-space: nowrap; } .kook-trash .kf-ovlist .n { margin-left: 3px; font-size: 12px; color: #777; } .kook-trash .kf-ovlist .one.low { white-space: normal; } .kook-trash .kf-ovlist .low .n { display: block; margin-left: 0; }
 .kook-trash .kf-ovlist .v { font-family: var(--font-mono); font-weight: 700; color: #111; white-space: nowrap; text-align: right; word-spacing: -0.32em; }
 .kook-trash .kf-ovlist .s { grid-column: 2 / -1; margin-top: -4px; font-size: 0.75rem; color: #777; }
 .kook-trash .kf-rmore { font-size: 0.78rem; min-height: 32px; padding: 4px 12px; font-family: var(--font-sans); }
@@ -238,10 +238,10 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash th, .kook-trash td { min-width: 30px; }
 .kook-trash .kf-wrap table { font-size: 11px; }
 .kook-trash tr.g td { font-size: 11.5px; height: 28px; }
-.kook-trash tr.g.en td { font-size: 9.5px; letter-spacing: -0.02em; }
+.kook-trash tr.g.en td { font-size: 10.5px; font-weight: 700; letter-spacing: -0.03em; }
 .kook-trash .c b { font-size: 12px; }
-.kook-trash .c small { font-size: 9px; }
-.kook-trash .c small.en { font-size: 9px; letter-spacing: -0.02em; }
+.kook-trash .c small { font-size: 10px; }
+.kook-trash .c small.en { font-size: 10px; letter-spacing: -0.03em; }
 .kook-trash tr.hr th { font-size: 10px; }
 @media (max-width: 852px) {
   .kook-trash .kf-wrap { margin: 0 -16px; border-left: 0; border-right: 0; border-radius: 0; }
@@ -262,7 +262,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-box:focus-within, .kook-trash .kf-box:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
 .kook-trash .kf-ovpick { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 0 0 8px; }
 .kook-trash td.w { height: 62px; }
-.kook-trash .c small.en { display: block; font-size: 9.5px; opacity: .8; }
+.kook-trash .c small.en { display: block; font-size: 10px; }
 .kook-trash tr.sep td { text-align: left; padding-left: 6px; }
 .kook-trash .kf-map { margin: 0 -16px; }
 .kook-trash .kf-map iframe { display: block; width: 100%; height: 420px; border: 0; }
@@ -543,7 +543,12 @@ function col(stops, v) {
   }
   return stops[stops.length - 1][1];
 }
-const ink = (v, lim) => v != null && v >= lim ? '#fff' : '#10212b';
+// Text on a coloured box: black or white, whichever has more contrast with that box (WCAG formula). It goes by lightness, not hue, so it also works for colour-blind people
+const ink = bg => {
+  const c = bg[0] === '#' ? hex(bg) : (bg.match(/\d+/g) || []).slice(0, 3).map(Number); if (c.length < 3) return '#000';
+  const [r, g, b] = c.map(x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b < 0.179 ? '#fff' : '#000';
+};
 const arrow = d => d == null ? '' : '<span class="ar" style="transform:rotate(' + ((d + 180) % 360) + 'deg)">↑</span>';
 
 const fH = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', hour12: false });
@@ -1078,7 +1083,7 @@ function render() {
   const inStep = k => { const out = []; for (let j = Math.max(0, k - step + 1); j <= k; j++) out.push(j); return out; };   // the hours a column stands for
   const numRow = (label, arr, scale, fmt, white) => '<tr class="g">' + lab(label) + cols.map(k => {
       const v = arr ? arr[k] : null;
-      return '<td class="' + dc(k).trim() + '" style="background:' + (v == null ? 'transparent' : col(scale, v)) + ';color:' + (v != null && white != null && v >= white ? '#fff' : '#10212b') + '">' + (v == null ? '' : fmt(v)) + '</td>';
+      return '<td class="' + dc(k).trim() + '" style="background:' + (v == null ? 'transparent' : col(scale, v)) + ';color:' + (v == null ? '#000' : ink(col(scale, v))) + '">' + (v == null ? '' : fmt(v)) + '</td>';
     }).join('') + '</tr>';
   const dirRow = (label, arr) => '<tr class="g gd">' + lab(label) + cols.map(k => '<td class="' + dc(k).trim() + '">' + (arr ? arrow(arr[k]) : '') + '</td>').join('') + '</tr>';
 
@@ -1089,7 +1094,7 @@ function render() {
   const compRow = (label, hA, pA, dA) => !hA || !cols.some(k => hA[k] != null && hA[k] > 0) ? '' :
     '<tr class="cp">' + lab(label) + cols.map(k => {
       const v = hA[k], p = pA ? pA[k] : null;
-      return v == null ? '<td class="' + dc(k).trim() + '"></td>' : '<td class="v' + dc(k) + '" style="background:' + col(SW, v) + '"><div class="c" style="color:' + ink(v, 2.5) + '">' +
+      return v == null ? '<td class="' + dc(k).trim() + '"></td>' : '<td class="v' + dc(k) + '" style="background:' + col(SW, v) + '"><div class="c" style="color:' + ink(col(SW, v)) + '">' +
         arrow(dA ? dA[k] : null) + '<b>' + v.toFixed(1) + '</b><small>' + (p == null ? '' : Math.round(p) + 's') + '</small></div></td>';
     }).join('') + '</tr>';
   const angleRow = dirs => sp.facing == null ? '' : '<tr class="g">' + lab(t('angle')) + cols.map(k => {
@@ -1113,7 +1118,7 @@ function render() {
     }).join('') + '</tr>';
     m += '<tr class="g cl">' + lab(t('hCloud')) + cols.map(k => {
       const b = c[k]; if (!b || b[1] === 0) return cell(k);
-      const s_ = Math.round(250 - (b[0] + 5) * 1.5); return cell(k, 'rgb(' + s_ + ',' + s_ + ',' + (s_ + 4) + ')', b[0] >= 70 ? '#fff' : '#333', b[1] == null ? b[0] + '+' : String((b[0] + b[1]) / 2));
+      const s_ = Math.round(250 - (b[0] + 5) * 1.5); return cell(k, 'rgb(' + s_ + ',' + s_ + ',' + (s_ + 4) + ')', ink('rgb(' + s_ + ',' + s_ + ',' + (s_ + 4) + ')'), b[1] == null ? b[0] + '+' : String((b[0] + b[1]) / 2));
     }).join('') + '</tr>';
     m += '<tr class="g rng">' + lab(t('hRain')) + cols.map(k => {   // the wettest hour in the column
       const b = inStep(k).map(j => r[j]).filter(x => x && x[1] !== 0).sort((x, y) => y[0] - x[0])[0];
@@ -1152,7 +1157,7 @@ function render() {
       const cloudRow = (label, arr) => '<tr class="g cl">' + lab(label) + cols.map(k => {
         const v = arr[k]; if (v == null || v < 5) return '<td class="' + dc(k).trim() + '"></td>';
         const g = Math.round(250 - v * 1.5);
-        return '<td class="' + dc(k).trim() + '" style="background:rgb(' + g + ',' + g + ',' + (g + 4) + ');color:' + (v > 70 ? '#fff' : '#333') + '">' + Math.round(v) + '</td>';
+        return '<td class="' + dc(k).trim() + '" style="background:rgb(' + g + ',' + g + ',' + (g + 4) + ');color:' + ink('rgb(' + g + ',' + g + ',' + (g + 4) + ')') + '">' + Math.round(v) + '</td>';
       }).join('') + '</tr>';
       m += cloudRow(t('rCloudH'), WX[6]) + cloudRow(t('rCloudM'), WX[5]) + cloudRow(t('rCloudL'), WX[4]);
       m += '<tr class="g">' + lab(t('rRain')) + cols.map(k => {
@@ -1196,7 +1201,7 @@ function render() {
     const a = S.wind[mm][spot];
     h += '<tr>' + lab(esc(L[mm] || mm) + age(mm) + mdesc(mm)) + cols.map(k => {
       const v = a[0][k], g = a[1][k];
-      return '<td class="v' + dc(k) + '" style="background:' + col(WS, v) + '"><div class="c" style="color:' + ink(v, 28) + '">' +
+      return '<td class="v' + dc(k) + '" style="background:' + col(WS, v) + '"><div class="c" style="color:' + ink(col(WS, v)) + '">' +
         arrow(a[2][k]) + '<b>' + (v == null ? '' : v) + '</b><small>' + (g == null ? '' : g) + '</small></div></td>';
     }).join('') + '</tr>';
   });
@@ -1206,7 +1211,7 @@ function render() {
       if (!vs.length) return '<td class="v' + dc(k) + '"></td>';
       const avg = Math.round(vs.reduce((a, b) => a + b, 0) / vs.length), spr = Math.round((Math.max(...vs) - Math.min(...vs)) / 2);
       const dir = meanDir(S.windModels.map(mm => S.wind[mm][spot][2][k]));
-      return '<td class="v' + dc(k) + '" style="background:' + col(WS, avg) + '"><div class="c" style="color:' + ink(avg, 28) + '">' +
+      return '<td class="v' + dc(k) + '" style="background:' + col(WS, avg) + '"><div class="c" style="color:' + ink(col(WS, avg)) + '">' +
         arrow(dir) + '<b>' + avg + '</b><small>±' + spr + '</small></div></td>';
     }).join('') + '</tr>';
   }
@@ -1224,13 +1229,13 @@ function render() {
       if (!b) return '<td class="v' + dc(k) + '"></td>';
       const lo = Math.round(KN(b[0])), hi = b[1] == null ? null : Math.round(KN(b[1])), mid = hi == null ? lo : Math.round((lo + hi) / 2);
       const gs = g ? (g[1] == null ? '≥' + Math.round(KN(g[0])) : Math.round(KN(g[0])) + '–' + Math.round(KN(g[1]))) : '';
-      return '<td class="v' + dc(k) + '" style="background:' + col(WS, mid) + '"><div class="c" style="color:' + ink(mid, 28) + '">' +
+      return '<td class="v' + dc(k) + '" style="background:' + col(WS, mid) + '"><div class="c" style="color:' + ink(col(WS, mid)) + '">' +
         arrow(hmAt('d', k)) + '<b>' + (hi == null ? '≥' + lo : lo + '–' + hi) + '</b><small>' + gs + '</small></div></td>';
     }).join('') + '</tr>';
     if (LO) h += '<tr>' + lab('AEMET La Oliva' + mdesc('laoliva')) + cols.map(k => {
       const v = loAt('kn', k), g = loAt('gust', k);
       if (v == null) return '<td class="v' + dc(k) + '"></td>';
-      return '<td class="v' + dc(k) + '" style="background:' + col(WS, v) + '"><div class="c" style="color:' + ink(v, 28) + '">' +
+      return '<td class="v' + dc(k) + '" style="background:' + col(WS, v) + '"><div class="c" style="color:' + ink(col(WS, v)) + '">' +
         arrow(loAt('dir', k)) + '<b>' + v + '</b><small>' + (g == null ? '' : g) + '</small></div></td>';
     }).join('') + '</tr>';
   }
@@ -1252,7 +1257,7 @@ function render() {
     h += '<tr>' + lab(esc(row.label) + (row.tag || '')) + cols.map(k => {
       const v = a[0][k], p = a[1][k];
       const en = v == null ? null : row.en(k);
-      return '<td class="v w' + dc(k) + '" style="background:' + col(SW, v) + '"><div class="c" style="color:' + ink(v, 2.5) + '">' +
+      return '<td class="v w' + dc(k) + '" style="background:' + col(SW, v) + '"><div class="c" style="color:' + ink(col(SW, v)) + '">' +
         arrow(a[2][k]) + '<b>' + (v == null ? '' : v.toFixed(1)) + '</b><small>' + (p == null ? '' : p + 's') + '</small><small class="en">' + fEn(en) + '</small></div></td>';
     }).join('') + '</tr>';
     if (A) h += (compRow(t('rSw1'), A[0], A[1], A[2]) + compRow(t('rSw2'), A[9], A[10], A[11]) + compRow(t('rWsea'), A[6], A[7], A[8])).replace(/<tr class="cp">/g, '<tr class="cp part">');
@@ -1266,7 +1271,7 @@ function render() {
       const avg = hs.reduce((a, b) => a + b, 0) / hs.length, per = ps.length ? Math.round(ps.reduce((a, b) => a + b, 0) / ps.length) : null;
       const dir = meanDir(use.map(w => w.a[2][k]));
       const es_ = use.map(w => w.en(k)).filter(v => v != null), en = es_.length ? Math.round(es_.reduce((a, b) => a + b, 0) / es_.length) : null;
-      return '<td class="v w' + dc(k) + '" style="background:' + col(SW, avg) + '"><div class="c" style="color:' + ink(avg, 2.5) + '">' +
+      return '<td class="v w' + dc(k) + '" style="background:' + col(SW, avg) + '"><div class="c" style="color:' + ink(col(SW, avg)) + '">' +
         arrow(dir) + '<b>' + avg.toFixed(1) + '</b><small>' + (per == null ? '' : per + 's') + '</small><small class="en">' + fEn(en) + '</small></div></td>';
     }).join('') + '</tr>';
   }
@@ -1403,7 +1408,7 @@ function drawOverview(S, i, k0, nowS, day) {
     '<div class="kf-small">' + (n ? '' : '<span class="kf-dot sw"></span>') + t(q.sea ? 'windSeaWord' : n && !mq.sea ? 'secondSwell' : 'mainSwell') + ' · ' + fEn(energy(q.h, q.p)) + ' kJ</div>';
   const seaTop = top.length ? top.map(line).join('') + (th != null ? '<div class="kf-small tot">' + t('totalSea') + ' <b>' + th.toFixed(1) + ' m</b></div>' : '')
     : th != null ? '<div class="kf-big">' + th.toFixed(1) + '<span> m</span>' + (tp != null ? '<span> · ' + Math.round(tp) + ' s</span>' : '') + '</div><div class="kf-small">' + t('waveWord') + (en != null ? '<br>' + t('energy') + ' ' + fEn(en) + ' kJ' : '') + '</div>' : '';
-  const it = (ico, label, val, sub) => val ? '<div class="i">' + ico + '</div><div class="l">' + label + '</div><div class="v">' + val + '</div>' + (sub ? '<div class="s">' + sub + '</div>' : '') : '';
+  const it = (ico, label, val, sub) => val ? '<div class="i">' + ico + '</div><div class="l' + (sub ? ' one' : '') + '">' + label + (sub ? ' <span class="n">' + sub + '</span>' : '') + '</div><div class="v">' + val + '</div>' : '';
   const hp = (h, p, d) => h == null ? '' : h.toFixed(1) + ' m' + (p != null ? ' · ' + Math.round(p) + ' s' : '') + (d != null ? ' · ' + compass(d) : '');
   const dot = c => '<span class="kf-dot ' + c + '"></span>';
   // third box: the days ahead at 6, 12 and 18 h, the main swell (height and period of the same wave, as at the top of the first box); no split in the model: total sea
@@ -1424,7 +1429,7 @@ function drawOverview(S, i, k0, nowS, day) {
       const hs = x.q.filter(Boolean).map(q => q.h.toFixed(1)).sort((a, b) => a - b), lo = hs[0], hi = hs[hs.length - 1];
       return '<div class="kf-wd' + (x.we ? ' we' : '') + '"><div class="d">' + x.wd + '<small>' + x.dt + '</small></div>' +
         three('h', H, h => '<span>' + h + 'h</span>') +
-        three('', x.q, q => !q || q.w == null ? '<span></span>' : '<span class="w" style="background:' + col(WS, q.w) + ';color:' + ink(q.w, 28) + '">' + arrow(q.d) + '<b>' + Math.round(q.w) + '</b><small>' + (q.g == null ? '' : Math.round(q.g)) + '</small></span>') +
+        three('', x.q, q => !q || q.w == null ? '<span></span>' : '<span class="w" style="background:' + col(WS, q.w) + ';color:' + ink(col(WS, q.w)) + '">' + arrow(q.d) + '<b>' + Math.round(q.w) + '</b><small>' + (q.g == null ? '' : Math.round(q.g)) + '</small></span>') +
         three('b', x.q, q => q ? '<span>' + q.h.toFixed(1) + '<i style="height:' + Math.max(3, Math.round(q.h / top * 74)) + 'px"></i></span>' : '<span></span>') +
         '<div class="r">' + three('v', x.q, q => '<span>' + (q ? arrow(q.v) : '') + '</span>') + three('', x.q, q => '<span>' + (q && q.p != null ? Math.round(q.p) + 's' : '') + '</span>') + '<b>' + (lo === hi ? lo : lo + '–' + hi) + ' m</b></div></div>';
     }).join('') + '</div></div>';
@@ -1434,7 +1439,7 @@ function drawOverview(S, i, k0, nowS, day) {
     '<div class="kf-ovcard kf-ovmain"><div class="kf-ovtop">' + compassSVG(sp.facing, mq ? mq.d : sdir != null ? sdir : (wv ? wv[2][k0] : null), wd) +
       '<div class="kf-swells">' + seaTop + '</div></div>' +
       '<div class="kf-ovlist">' +
-        (ws != null ? it(dot('wi') + '💨', wg != null ? t('windGust') : t('windW'), ws + (wg != null ? '/' + wg : '') + ' kn · ' + compass(wd), speedWord(ws) + (rel ? ', ' + t('rel')[rel[0]] : '')) : '') +
+        (ws != null ? it(dot('wi') + '💨', wg != null ? t('windGust') : t('windW'), ws + (wg != null ? '/' + wg : '') + ' kn · ' + compass(wd), rel ? '<span>' + speedWord(ws) + ', </span>' + t('rel')[rel[0]] : speedWord(ws)) : '') +
         (sw2 && !top.includes(sw2) ? it('<span style="letter-spacing:-2px">🥈🌊</span>', t('swell2Word'), hp(s2h, s2p, s2d)) : '') +
         (wsh != null && wsh >= 0.2 && !(top.length && mq.sea) ? it('<span style="letter-spacing:-2px">🌬️🌊</span>', t('windSeaWord'), hp(wsh, wsp, wsd)) : '') +
         it('<span style="letter-spacing:-2px">🌡️🌊</span>', t('airSea'), (air != null ? Math.round(air) + '°' : '–') + ' / ' + (sst != null ? Math.round(sst) + '°C' : '–')) +
@@ -1449,6 +1454,7 @@ function drawOverview(S, i, k0, nowS, day) {
         it('🌇', t('sunset') + ' / <span style="white-space:nowrap">🌙 ' + t('lastLight') + '</span>', hm(sun.set) + ' / ' + hm(sun.dusk)) +
       '</div></div>' + weekBox();
   if ($('week')) $('week').scrollLeft = weekAt;
+  fitNotes();
   if (!day) $('report').innerHTML = radioBox(sayUnits(radio), { tom: sayUnits(radioT), we: sayUnits(radioWE) }, isNight);
 }
 
@@ -1551,7 +1557,7 @@ function hourStrip(series, rows, step, dir) {   // dir: which column has the dir
     return '<div class="kf-spark">' + slots.map(t0 => {
       const hit = series.filter(p => p[0] >= t0 && p[0] < t0 + step * 3600 && r.pick(p) != null).pop();
       const v = hit ? r.pick(hit) : null;
-      return v == null ? '<i class="gap">–</i>' : '<i style="background:' + col(r.scale, v) + ';color:' + ink(v, r.inkMax) + '">' + r.fmt(v) + '</i>';
+      return v == null ? '<i class="gap">–</i>' : '<i style="background:' + col(r.scale, v) + ';color:' + ink(col(r.scale, v)) + '">' + r.fmt(v) + '</i>';
     }).join('') + '</div>';
   };
   let dirs = '';
@@ -1580,6 +1586,20 @@ function latestLine(st, buoy, nowS) {
     b && '<b>' + b[1].toFixed(1) + ' m' + (b[2] != null ? ' / ' + Math.round(b[2]) + ' s' : '') + from(b[3]) + '</b>'].filter(Boolean).join(', ');
   fitLatest();
 }
+function fitNotes() {   // the grey notes beside their labels, all the same size: first whole, then without the wind's strength (the knots already say it), and under the label only if there's no other way
+  const L = [...document.querySelectorAll('#ov .one')].map(l => ({ l, n: l.querySelector('.n'), v: l.nextElementSibling })), R = document.createRange();
+  const edge = (el, side) => { R.selectNodeContents(el); return R.getBoundingClientRect()[side]; };
+  const fits = x => edge(x.n, 'right') + 4 <= edge(x.v, 'left'), size = px => L.forEach(x => { x.n.style.fontSize = px + 'px'; });
+  L.forEach(x => { x.l.classList.remove('low'); x.n.firstElementChild && (x.n.firstElementChild.hidden = false); });
+  for (let px = 12; px >= 11; px -= 0.5) { size(px); if (L.every(fits)) return; }
+  L.forEach(x => { if (!fits(x) && x.n.firstElementChild) x.n.firstElementChild.hidden = true; });
+  for (let px = 12; px >= 10; px -= 0.5) { size(px); if (L.every(fits)) return; }
+  L.forEach(x => { if (!fits(x)) x.l.classList.add('low'); });
+  L.forEach(x => { if (x.l.classList.contains('low') && x.n.firstElementChild) x.n.firstElementChild.hidden = false; });
+  for (let px = 12; px >= 10; px -= 0.5) { size(px); if (L.every(x => x.l.classList.contains('low') || fits(x))) return; }
+}
+window.addEventListener('resize', fitNotes);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNotes);
 function fitLatest() {   // one line: the letters get a little smaller only when it doesn't fit
   const el = $('latest'); if (el.hidden) return;
   el.style.whiteSpace = 'nowrap'; el.style.fontSize = '';
