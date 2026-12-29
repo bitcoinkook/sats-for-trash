@@ -6,7 +6,7 @@ Reads (only things Bob types by hand live in Google Sheets):
 
 Fetches:
   - Open-Meteo wind models, wave models and modelled tide, per spot
-  - Live wind: AEMET stations (env AEMET_API_KEY)
+  - Live wind: AEMET stations (env AEMET_API_KEY) and the Canary Islands Government's, by GRAFCAN (env GRAFCAN_API_KEY)
   - Puertos del Estado Canary Islands wave model, Fuerteventura tide gauge
   - Wave buoys of the Canary Islands (Puertos del Estado, Portus)
   - AEMET HARMONIE-AROME 2.5 km (Canarias): wind, gusts, direction, rain, lightning, cloud per spot (in bands)
@@ -21,6 +21,7 @@ Writes into the data folder (published to the kook-data branch by the workflow):
   tides/PORT_YYYY.json     one per harbour (ptorosario, morrojable, arrecife...): official highs and lows for the year; tides/coef_YYYY.json   tide coefficients
   log/wave_parts.csv       total sea, both swells and wind sea of every wave model, at the buoys and three spots, 3 times a day
   log/tidegauge.csv        tide gauge readings (10-min means), to find its fixed zero against the official tables
+  log/station_check.csv    ECMWF's wind at every station, 3 times a day (to find the sheltered and the useless ones)
   log/sessions.csv         copy of the Sessions tab
   log/buoys.csv            every buoy reading, appended
   log/buoys_raw.csv        the same readings with everything each buoy sends (peak direction, spread, mean period...), as JSON
@@ -505,6 +506,105 @@ def aemet():
     return out
 
 
+# GRAFCAN: the Canary Islands Government's weather stations (free key, asked for by email). Their API follows the OGC SensorThings model:
+# things = stations, locations = where they are (the name ends with the height: "Gran Canaria, Agaete, El Risco (109 m)"),
+# observations_last/?thing=ID = the latest value of everything a station measures, with its name and unit.
+GRAFCAN_API = "https://sensores.grafcan.es/api/v1.0/"
+GRAFCAN_MAX_MINUTES = 2
+
+
+def grafcan(now):
+    import re
+    key = os.environ.get("GRAFCAN_API_KEY", "").strip()
+    if not key:
+        log("GRAFCAN_API_KEY not set: skipping GRAFCAN stations")
+        return []
+    head = dict(UA, Accept="application/json", Authorization="Api-Key " + key)
+
+    def ask(path):
+        resp = requests.get(GRAFCAN_API + path, headers=head, timeout=30)
+        resp.raise_for_status()
+        return resp.json()
+
+    def everything(what):
+        out, path = [], f"{what}/?page_size=1000"
+        for _ in range(20):
+            j = ask(path)
+            if isinstance(j, list):
+                return j
+            out += j.get("results") or []
+            nxt = str(j.get("next") or "").replace("http://", "https://", 1)
+            if not nxt.startswith(GRAFCAN_API):     # the key only goes to them
+                break
+            path = nxt[len(GRAFCAN_API):]
+        return out
+
+    where = {}
+    for loc in everything("locations"):
+        g = loc.get("location")
+        try:
+            g = json.loads(g) if isinstance(g, str) else g
+            lon, lat = (g.get("coordinates") or g["geometry"]["coordinates"])[:2]
+            where[loc["id"]] = (float(lat), float(lon), str(loc.get("name") or ""))
+        except (AttributeError, KeyError, TypeError, ValueError):
+            continue
+    s, w, n, e = OBS_BOX
+    todo = []
+    for th in everything("things"):
+        for ref in th.get("location_set") or []:
+            m = re.search(r"(\d+)/?$", str(ref.get("id") if isinstance(ref, dict) else ref))
+            p = where.get(int(m.group(1))) if m else None
+            if p:
+                alt = re.search(r"\((-?[\d.,]+)\s*m\)\s*$", p[2])
+                sid = f"G{th['id']}"
+                if s <= p[0] <= n and w <= p[1] <= e and (sid in SPOT_STATIONS or (alt and num(alt.group(1)) <= OBS_MAX_ALT)):
+                    parts = [x.strip() for x in re.sub(r"\s*\([^()]*\)\s*$", "", p[2]).split(",")]
+                    todo.append((th["id"], sid, "-".join(parts[1:]) or p[2], p[0], p[1]))   # without the island's name
+                break
+    out, failed, deadline = [], 0, dt.datetime.now(UTC) + dt.timedelta(minutes=GRAFCAN_MAX_MINUTES)
+    for tid, sid, name, lat, lon in todo:
+        if failed >= 4 or dt.datetime.now(UTC) > deadline:
+            errors.append("GRAFCAN: slow or failing, some stations missing")
+            break
+        try:
+            obs = (ask(f"observations_last/?thing={tid}") or {}).get("observations") or []
+        except Exception as e_:
+            log("GRAFCAN", sid, name, "failed:", short(e_))
+            failed += 1
+            continue
+        got, when = {}, None
+        for o in obs:
+            q, v = str(o.get("name") or "").lower(), num(o.get("value"))
+            if "wind" not in q or not np.isfinite(v):
+                continue
+            unit = str(o.get("unitOfMeasurement") or "").lower()
+            if "dir" in q:
+                if "avg" in q or "dir" not in got:
+                    got["dir"] = r0(v % 360)
+                continue
+            if "speed" not in q:
+                continue
+            kn = v / 1.852 if "km" in unit else v if "kn" in unit else v * KN_PER_MS
+            if "avg" in q:
+                got["kn"], when = kn, o.get("resultTime")
+            elif "max" in q:
+                got["gust"] = kn
+        if "kn" not in got or not when:
+            continue
+        t = dt.datetime.fromisoformat(str(when).replace(" ", "T").replace("Z", "+00:00"))
+        t = (t if t.tzinfo else t.replace(tzinfo=UTC)).timestamp()
+        if not 0 <= now.timestamp() - t < 6 * 3600:     # a station that stopped reporting
+            continue
+        # A reading every 10 minutes, but we ask once an hour: one from just before the hour counts as the hour's, like AEMET's
+        hour = math.ceil(t / 3600) * 3600
+        if hour - t <= 900 and hour <= now.timestamp():
+            t = hour
+        out.append({"t": t, "src": "GRAFCAN", "id": sid, "name": name, "lat": round(lat, 5), "lon": round(lon, 5),
+                    "kn": got["kn"], "gust": got.get("gust"), "dir": got.get("dir")})
+    log("GRAFCAN stations:", len(todo), "with wind now:", [(o["id"], o["name"]) for o in out])
+    return out
+
+
 def read_csv(path):
     if not os.path.exists(path):
         return []
@@ -565,7 +665,7 @@ def stations_from(all_rows, days=7):
             st[(o["source"], o["station_id"])] = {"src": o["source"], "id": o["station_id"],
                                                   "lat": num(o["lat"]), "lon": num(o["lon"])}
     s_, w, n, e = CAL_BOX
-    return [s for s in st.values() if (s_ <= s["lat"] <= n and w <= s["lon"] <= e) or s["id"] in AEMET_EXTRA_IDS]
+    return [s for s in st.values() if s["src"] == "AEMET" and (s_ <= s["lat"] <= n and w <= s["lon"] <= e or s["id"] in AEMET_EXTRA_IDS)]
 
 
 # ---------------------------------------------------------------- Open-Meteo
@@ -729,6 +829,34 @@ def log_forecasts(at_stations, stations, times, now):
                              "" if a[1][k] is None else r(a[1][k]), "" if a[2][k] is None else r0(a[2][k])])
     append_csv(path, FC_COLS, rows)
     log("forecast log: +", len(rows))
+
+
+CHECK_LEADS = (0, 2, 4, 6)
+CHECK_COLS = ["run_utc", "source", "station_id", "valid_utc", "lead_h", "wind_kn", "dir"]
+
+
+def log_station_check(now, all_rows):
+    """ECMWF's wind at every station of the islands for the next hours, 3 times a day. Against observations.csv, and against the stations
+    nearby, it tells which ones are exposed, sheltered (low, but moving with the others: they show the wind shadow) or no use (on their own)."""
+    due = log_due(now)
+    if not due or last_logged_run("station_check.csv") >= due.timestamp():
+        return
+    cut, st = now.timestamp() - 86400, {}
+    for o in all_rows:
+        if from_iso(o["time_utc"]) >= cut and o["station_id"] not in DROPPED_IDS:
+            st[(o["source"], o["station_id"])] = (num(o["lat"]), num(o["lon"]))
+    if not st:
+        return
+    base = int(now.replace(minute=0, second=0, microsecond=0).timestamp())
+    times = [base + h * 3600 for h in CHECK_LEADS]
+    arr = om_get("https://api.open-meteo.com/v1/forecast", dict(om_points(list(st.values())), timeformat="unixtime", forecast_days=2,
+                 models="ecmwf_ifs", hourly="wind_speed_10m,wind_direction_10m", wind_speed_unit="kn"))
+    rows = []
+    for (src, sid), p in zip(st, arr):
+        kn, d = (series(p.get("hourly"), v, times) for v in ("wind_speed_10m", "wind_direction_10m"))
+        rows += [[iso(base), src, sid, iso(t), h, r(kn[k]), "" if d[k] is None else r0(d[k])] for k, (h, t) in enumerate(zip(CHECK_LEADS, times)) if kn[k] is not None]
+    append_csv(os.path.join(DATA, "log", "station_check.csv"), CHECK_COLS, rows)
+    log("station check log: +", len(rows))
 
 
 def log_wave_forecasts(now):
@@ -1431,7 +1559,7 @@ def main():
     names = [s["name"] for s in spots]
     run("sessions", copy_sessions)
 
-    obs = run("AEMET", aemet) or []
+    obs = (run("AEMET", aemet) or []) + (run("GRAFCAN", grafcan, now) or [])
     all_obs = run("observations log", save_observations, obs) or []
     stations = stations_from(all_obs)
 
@@ -1464,6 +1592,7 @@ def main():
     extra["ports"] = run("harbour tides", port_tides, now, sorted({s["port"] for s in spots} - {IHM_NAME})) or (prev.get("extra") or {}).get("ports") or {}
     run("buoys", fetch_buoys)
     extra["buoys"] = buoy_series()
+    run("station check log", log_station_check, now, all_obs)
     run("wave forecast log", log_wave_forecasts, now)
     run("wave parts log", log_wave_parts, now, spots, om, times, extra["wave"])
     extra["waveLog"] = {"t": int(now.timestamp()), "msg": wave_log} if wave_log else (prev.get("extra") or {}).get("waveLog")
