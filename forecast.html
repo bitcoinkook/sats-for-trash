@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
 <title>Kookforecast — Sats for Trash</title>
-<meta name="description" content="Wind, swell and live station readings for surf and kite spots in the north of Fuerteventura.">
+<meta name="description" content="Wind, swell and live station readings for surf and kite spots in the Canary Islands.">
 <meta property="og:title" content="Kookforecast — Sats for Trash">
-<meta property="og:description" content="Wind, swell and live station readings for surf and kite spots in the north of Fuerteventura.">
+<meta property="og:description" content="Wind, swell and live station readings for surf and kite spots in the Canary Islands.">
 <meta property="og:image" content="https://satsfortrash.com/og_image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -211,7 +211,8 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-bar .kf-tog button { min-height: 28px; padding: 2px 8px; font-size: 0.72rem; }
 .kook-trash .kf-bar > span:not(.kf-tog) b { font-size: 0.72rem; margin-right: 0; }
 .kook-trash .kf-spark + .kf-spark { margin-top: 2px; }
-.kook-trash .kf-camcard { margin-top: 10px; }
+.kook-trash .kf-st .top span + span { white-space: nowrap; flex-shrink: 0; }
+.kook-trash .kf-camcard { margin-top: 10px; } .kook-trash .kf-camcard[hidden] { display: none; }
 .kook-trash .kf-camcard .kf-cams { margin: 8px 0 2px; }
 .kook-trash .kf-camcard .kf-cams a { background: #fff; }
 .kook-trash .kf-upd { margin: 0 0 10px; }
@@ -260,7 +261,8 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-menu { position: fixed; inset: 0; z-index: 50; background: rgba(10,20,30,.45); display: flex; align-items: center; justify-content: center; padding: 8px; touch-action: none; }
 .kook-trash .kf-menu > div { background: #fff; border-radius: 12px; overflow-y: auto; max-height: 100%; min-width: min(240px, 100%); max-width: 100%; padding: 6px 0; box-shadow: 0 8px 30px rgba(0,0,0,.3); touch-action: pan-y; overscroll-behavior: contain; }
 .kook-trash .kf-menu button { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; height: var(--rh, 34px); padding: 0 16px; border: 0; border-top: 1px solid #eef2f5; background: none; color: #222; font: 500 14px/1.1 var(--font-sans); text-align: left; white-space: nowrap; cursor: pointer; }
-.kook-trash .kf-menu button:first-child { border-top: 0; }
+.kook-trash .kf-menu button:first-child, .kook-trash .kf-menu .grp + button { border-top: 0; }
+.kook-trash .kf-menu .grp { position: sticky; top: -6px; z-index: 1; padding: 9px 16px 7px; background: #eaf2f9; color: #33475a; font: 700 12px/1.2 var(--font-sans); letter-spacing: .04em; text-transform: uppercase; }
 .kook-trash .kf-menu button[aria-selected=true] { background: var(--brand-blue-soft); color: var(--brand-blue); font-weight: 700; } .kook-trash .kf-menu button[aria-selected=true]::after { content: '✓'; }
 .kook-trash .kf-menu button:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: -2px; }
 .kook-trash .kf-box:focus-within, .kook-trash .kf-box:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 2px; }
@@ -319,14 +321,14 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 
   <h1><span class="kook-title-accent">Kook</span> Forecast</h1>
   <span class="kook-kicker">RESPECT · THE · LOCALS</span>
-  <p class="kook-positioning" data-lang-es="">Previsión de viento y olas; estaciones meteo, boyas y links a webcams en directo, todo para la costa norte.</p>
-  <p class="kook-positioning" data-lang-en="">Wind and wave forecasts; weather stations, buoys and live webcam links, everything for the north shore.</p>
+  <p class="kook-positioning" data-lang-es="">Viento y olas en las Islas Canarias: previsión, estaciones y boyas en directo.</p>
+  <p class="kook-positioning" data-lang-en="">Wind and waves around the Canary Islands: forecasts, live stations and buoys.</p>
 
   <div data-lang-es="">
     <button type="button" class="kook-manifesto-toggle" id="toggleNewEs" aria-expanded="false" aria-controls="newEs" onclick="toggleNew('es')">► ¿Primera vez aquí? Qué son estos números</button>
     <div class="kook-manifesto-content" id="newEs">
       <div class="kook-hook" style="margin-top:10px;">
-        <p>Esto es una previsión al estilo de Windguru o Surf-Forecast, pero solo del norte de Fuerteventura, de momento.</p>
+        <p>Esto es una previsión al estilo de Windguru o Surf-Forecast, pero solo de las Islas Canarias, de momento.</p>
         <p><strong>Vista General</strong>: cómo está el spot que elijas, hoy o cualquiera de los 7 días siguientes. Olas, viento y mareas. Si vas con prisa, con eso te vale.</p>
         <p><strong>Surf Report</strong>: lo mismo contado con palabras, para hoy, mañana y el finde.</p>
         <p><strong>Previsión</strong>: las dos primeras tablas son las que te recomiendo. En la primera, el viento es del modelo europeo (ECMWF), que suele ser el que más acierta, y las olas son de Météo-France, que separa bien cada swell. La segunda es HARMONIE, de AEMET. Solo llega a 48 horas, pero es mucho más fino y nota mejor las islas.</p>
@@ -349,7 +351,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
     <button type="button" class="kook-manifesto-toggle" id="toggleNewEn" aria-expanded="false" aria-controls="newEn" onclick="toggleNew('en')">► New here? What the heck are these numbers</button>
     <div class="kook-manifesto-content" id="newEn">
       <div class="kook-hook" style="margin-top:10px;">
-        <p>This is a forecast in the style of Windguru or Surf-Forecast, but only for the north of Fuerteventura, for now.</p>
+        <p>This is a forecast in the style of Windguru or Surf-Forecast, but only for the Canary Islands, for now.</p>
         <p><strong>Overview</strong>: what the spot you pick is doing, today or any of the next 7 days. Waves, wind and tides. If you're in a hurry, that's all you need.</p>
         <p><strong>Surf Report</strong>: the same thing in words, for today, tomorrow and the weekend.</p>
         <p><strong>Forecast</strong>: the first two tables are the ones I'd go with. In the first one, the wind comes from the European model (ECMWF), usually the one that gets it right most often, and the waves from Météo-France, which does a good job of splitting up the swells. The second is HARMONIE, from AEMET, the Spanish met office. It only goes 48 hours out, but it's much finer and picks up the islands better.</p>
@@ -383,7 +385,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <p class="kook-meta kf-upd" data-lang-es="">Las estaciones y boyas llegan con 2 a 4 h de retraso.</p>
   <p class="kook-meta kf-upd" data-lang-en="">Stations and buoys arrive 2 to 4 h late.</p>
   <div class="kf-live" id="live"></div>
-  <div class="kf-st kf-camcard">
+  <div class="kf-st kf-camcard" id="cams">
     <div class="top"><span>📹 <span data-lang-es="">Cámaras de</span><span data-lang-en="">Cameras by</span> FuerteventuraPlayas</span></div>
     <div class="kf-cams">
       <a href="https://www.fuerteventuraplayas.com/en/webcams/hierro/" target="_blank" rel="noopener">Hierro</a>
@@ -586,7 +588,11 @@ function meanDir(ds) {
 // ---------- small helpers
 const isMaja = n => /^maja(nicho)?$/i.test(String(n).trim());
 const showName = n => isMaja(n) ? 'Majanicho' : String(n).replace(/(^|\s)(\p{L})/gu, (m, a, b) => a + b.toUpperCase());   // every word with a capital
-const TAGS = [['☠️Only Locals☠️', ['bristol', 'caleta outside', 'bunker', 'la derecha', 'puerto lajas']], ['🤙Kook Friendly🤙', ['generoso', 'punta elena', 'punta blanca', 'cotillo playa']]];
+const TAGS = [['☠️Only Locals☠️', ['bristol', 'caleta outside', 'bunker', 'la derecha', 'puerto lajas', 'punta del tigre', 'la santa', 'el frontón', 'punta hidalgo']], ['🤙Kook Friendly🤙', ['generoso', 'punta elena', 'punta blanca', 'cotillo playa', 'famara', 'las canteras']]];
+// Zones, in the order of the list. Older data has no zones: all of it was north Fuerteventura
+const ZONES = [['fuerte-n', 'Fuerteventura Norte', 'North Fuerteventura'], ['fuerte-s', 'Fuerteventura Sur', 'South Fuerteventura'], ['lanzarote', 'Lanzarote'], ['gran-canaria', 'Gran Canaria'],
+  ['tenerife', 'Tenerife'], ['la-palma', 'La Palma'], ['la-gomera', 'La Gomera'], ['el-hierro', 'El Hierro']];
+const zoneOf = sp => sp && sp.zone || 'fuerte-n';
 const menuName = n => { const g = TAGS.find(x => x[1].includes(String(n).trim().toLowerCase())); return showName(n) + '.' + (g ? ' ' + g[0] : ''); };   // only in the open list
 const TIDE_S = [[0.2,'#f5c37c'],[1,'#f7e6c6'],[1.8,'#bcdaf2'],[2.8,'#6fb0e0']];   // tide: sand at low, blue at high (green and red look the same to many colour-blind people)
 const PS = [[5,'#fdf3f3'],[9,'#fbdcdc'],[12,'#f7c0c0'],[15,'#ef8f8f'],[18,'#e65c5c'],[21,'#cc2e2e']];
@@ -879,32 +885,37 @@ function sunTimes(date, lat, lng) {
 const TIDE_IHM = -7 * 60, TIDE_LAG = 18 * 60, TIDE_LAG_GAUGE = 25 * 60;   // seconds
 const TIDE_ZERO = 1.75, TIDE_MID = 1.5;   // metres: from the model's zero to the chart zero of the tables; mid-tide in the tables
 let tideMemo = {};
-function officialTide(shift) {   // { t, v } every 10 min, half a cosine between each high and low; v.turns = the table itself
-  const T = X && X.tides && X.tides.tides;
-  if (!T || T.length < 4 || Date.now() / 1000 > T[T.length - 1][0] - 86400) return null;
-  if (tideMemo.src !== T) tideMemo = { src: T };
-  if (!tideMemo[shift]) {
+// Every spot uses its harbour's table. The page's first one, Puerto del Rosario's, is apart (X.tides); the others are in X.ports
+const HOME_PORT = 'ptorosario';
+const tideTable = port => { const o = !X ? null : !port || port === HOME_PORT ? X.tides : X.ports && X.ports[port]; return o && o.tides && o.tides.length > 3 && Date.now() / 1000 <= o.tides[o.tides.length - 1][0] - 86400 ? o : null; };
+const tideShift = port => !port || port === HOME_PORT ? TIDE_IHM : 0;
+function officialTide(port, shift) {   // { t, v } every 10 min, half a cosine between each high and low; v.turns = the table itself
+  const o = tideTable(port), T = o && o.tides;
+  if (!T) return null;
+  if (tideMemo.src !== X) tideMemo = { src: X };
+  const key = (port || HOME_PORT) + shift;
+  if (!tideMemo[key]) {
     const t = [], v = [];
     for (let k = 0; k < T.length - 1; k++) {
       const [a, ha] = T[k], [b, hb] = T[k + 1];
       for (let x = a; x < b; x += 600) { t.push(x + shift); v.push((ha + hb) / 2 + (ha - hb) / 2 * Math.cos(Math.PI * (x - a) / (b - a))); }
     }
     v.turns = T.map(x => ({ t: x[0] + shift, v: x[1], high: !!x[2] }));
-    tideMemo[shift] = { t, v };
+    tideMemo[key] = { t, v };
   }
-  return tideMemo[shift];
+  return tideMemo[key];
 }
 function tideOf(S, i, gauge) {   // { t: times, v: metres } for spot i, or for the gauge in Puerto del Rosario
-  const o = officialTide(gauge ? 0 : TIDE_IHM);
+  const port = S.spots[i].port, o = gauge ? officialTide(HOME_PORT, 0) : officialTide(port, tideShift(port));
   if (o) return o;
   const f = S.tideFull && S.tideFull.v && S.tideFull.v[i], tm = f ? S.tideFull.times : S.times, v = f || (S.tide && S.tide[i]);
   return v ? { t: tm.map(x => x + (gauge ? TIDE_LAG_GAUGE : TIDE_LAG)), v: v.map(y => y == null ? null : y + TIDE_ZERO) } : null;
 }
 const tideM = (v, n) => { const x = v.toFixed(n); return +x === 0 ? x.replace('-', '') : x.replace('-', '−'); };
 // Springs and neaps from the table's own ranges (a day's average), with the official coefficient when there is one
-function tideSize(nowS) {
-  const o = X && X.tides, T = o && o.tides;
-  if (!officialTide(0) || !o.spring) return '';
+function tideSize(nowS, port) {
+  const o = tideTable(port), T = o && o.tides, coef = X && X.tides && X.tides.coef;   // the coefficient is the same everywhere
+  if (!o || !o.spring) return '';
   const R = [];
   for (let k = 0; k + 4 < T.length; k++) {
     let sum = 0; for (let j = 0; j < 4; j++) sum += Math.abs(T[k + j][1] - T[k + j + 1][1]);
@@ -917,7 +928,7 @@ function tideSize(nowS) {
     const w = R.slice(k - 3, k + 4).map(x => x[1]);
     if (R[k][1] === Math.max(...w) || R[k][1] === Math.min(...w)) e = k;
   }
-  const u = new Date(nowS * 1000), c = o.coef && o.coef[u.toISOString().slice(0, 10)], cf = c && c[u.getUTCHours() < 12 ? 0 : 1];
+  const u = new Date(nowS * 1000), c = coef && coef[u.toISOString().slice(0, 10)], cf = c && c[u.getUTCHours() < 12 ? 0 : 1];
   const out = [];
   if (e >= 0) {
     const top = R[e][1] >= R[Math.max(0, e - 3)][1];
@@ -1027,9 +1038,13 @@ function render() {
   };
   const errs = (S.errors || []).concat(X && X.errors ? X.errors : []);
   $('err').textContent = errs.length ? t('skipped') + errs.join(' · ') : '';
-  const order = S.spots.map((x, i) => i).sort((a, b) => showName(S.spots[a].name).localeCompare(showName(S.spots[b].name), 'es'));   // alphabetical
-  $('spotSel').innerHTML = order.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(menuName(S.spots[i].name)) + '</option>').join('');
-  $('ovSel').innerHTML = order.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(menuName(S.spots[i].name)) + '</option>').join('');   // same spot as the forecast's picker
+  const order = S.spots.map((x, i) => i).sort((a, b) => showName(S.spots[a].name).localeCompare(showName(S.spots[b].name), 'es'));   // by zone, alphabetical
+  const list = ZONES.map(z => {
+    const L = order.filter(i => zoneOf(S.spots[i]) === z[0]);
+    return L.length ? '<optgroup label="' + esc(currentLang === 'es' ? z[1] : z[2] || z[1]) + '">' + L.map(i => '<option value="' + i + '"' + (i === spot ? ' selected' : '') + '>' + esc(menuName(S.spots[i].name)) + '</option>').join('') + '</optgroup>' : '';
+  }).join('');
+  $('spotSel').innerHTML = list; $('ovSel').innerHTML = list;   // both pickers have the same spot
+  $('cams').hidden = zoneOf(S.spots[spot]) !== 'fuerte-n';   // the webcams are all there, for now
   $('spotSelName').textContent = showName(S.spots[spot].name);
   $('ovSelName').textContent = showName(S.spots[spot].name);
   document.querySelectorAll('.kf-tog button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s === step));
@@ -1083,7 +1098,7 @@ function render() {
   const xs = X && X.spotNames ? X.spotNames.indexOf(sp.name) : -1;
   const HM = X && X.harmonie && xs >= 0 && X.harmonie.spots[xs] ? X.harmonie : null;
   const hmAt = (key, k) => { if (!HM) return null; const j = HM.times.indexOf(S.times[k]); const a = HM.spots[xs][key]; return j < 0 || !a ? null : a[j]; };   // a field can be missing in older data
-  const LO = X && X.laOliva && X.laOliva.t ? X.laOliva : null;
+  const LO = zoneOf(sp) === 'fuerte-n' && X && X.laOliva && X.laOliva.t ? X.laOliva : null;   // that municipality only
   const loAt = (key, k) => { if (!LO) return null; const j = LO.t.indexOf(S.times[k]); return j < 0 ? null : LO[key][j]; };
   const inStep = k => { const out = []; for (let j = Math.max(0, k - step + 1); j <= k; j++) out.push(j); return out; };   // the hours a column stands for
   const numRow = (label, arr, scale, fmt, white) => '<tr class="g">' + lab(label) + cols.map(k => {
@@ -1454,7 +1469,7 @@ function drawOverview(S, i, k0, nowS, day) {
       '</div></div>' +
     '<div class="kf-ovcard kf-ovtide">' +
       curve +
-      '<div class="kf-ovlist">' + tides + tideSize(nowS) +
+      '<div class="kf-ovlist">' + tides + tideSize(nowS, sp.port) +
         it('🌅', t('firstLight') + ' / <span style="white-space:nowrap">☀️ ' + t('sunrise') + '</span>', hm(sun.dawn) + ' / ' + hm(sun.rise)) +
         it('🌇', t('sunset') + ' / <span style="white-space:nowrap">🌙 ' + t('lastLight') + '</span>', hm(sun.set) + ' / ' + hm(sun.dusk)) +
       '</div></div>' + weekBox();
@@ -1664,13 +1679,16 @@ function renderLive(S, i, k0, nowS, L) {
   const stations = (D.obs || []).filter(o => o.src !== 'METAR' && o.id !== 'C258K' && o.series.length && isFinite(o.lat)).map(o => Object.assign({ km: dist(sp, o) }, o)).sort((a, b) => a.km - b.km);
   const buoys = (X && X.buoys || []).filter(b => b.series && b.series.length && b.series[b.series.length - 1][1] != null)
     .map(b => Object.assign({ km: dist(sp, b) }, b)).sort((a, b) => a.km - b.km);
-  // Defaults: Puerto de Corralejo for wind, the open-ocean Gran Canaria buoy (facing north) for waves
-  const mainSt = stations.find(o => /corralejo/i.test(o.name)) || stations[0];
-  const mainBuoy = buoys.find(b => /gran canaria/i.test(b.id) && !/palmas/i.test(b.id)) || buoys[0];
+  // The spot's own best sources (fetch.py picks them: sp.st, sp.buoy). A silent one gives way to the next, then to the nearest
+  const fresh = (o, h) => nowS - o.series[o.series.length - 1][0] < h * 3600, near = stations.filter(o => o.km <= 45);
+  const own = (sp.st || ['C259X']).map(id => stations.find(o => o.id === id)).filter(Boolean);
+  const mainSt = own.find(o => fresh(o, 6)) || near.find(o => fresh(o, 6)) || own[0] || near[0];
+  const north = buoys.find(b => /gran canaria/i.test(b.id) && !/palmas/i.test(b.id)), ownB = sp.buoy && buoys.find(b => b.sid === sp.buoy);
+  const mainBuoy = (ownB && fresh(ownB, 12) ? ownB : north) || buoys[0];
   latestLine(mainSt, mainBuoy, nowS);
-  const tg = X && X.tide && X.tide.series && X.tide.series.length ? X.tide : null;
-  // Default: main station and main buoy. Show all: every station, then every buoy, then the tide gauge.
-  const otherSt = stations.filter(o => o !== mainSt), otherBuoys = buoys.filter(b => b !== mainBuoy);
+  const tg = /^fuerte/.test(zoneOf(sp)) && X && X.tide && X.tide.series && X.tide.series.length ? X.tide : null;   // the gauge is in Puerto del Rosario
+  // Folded: main station and main buoy. Unfolded: the sources nearby too (up to 5 stations and 3 buoys), and the tide gauge
+  const otherSt = near.filter(o => o !== mainSt).slice(0, 4), otherBuoys = buoys.filter(b => b !== mainBuoy).slice(0, 2);
   const rest = otherSt.concat(otherBuoys, tg ? [tg] : []);
   let html = mainSt ? windCard(mainSt) : '<div class="kf-st"><div class="top"><span>' + esc(t('noLive')) + '</span></div></div>';
   if (liveAll) html += otherSt.map(o => windCard(o)).join('');
@@ -1711,21 +1729,25 @@ function openMenu(box) {
   const sel = box.querySelector('select'), opts = [...sel.options]; if (!opts.length || document.querySelector('.kf-menu')) return;
   const m = document.createElement('div'), p = document.createElement('div');
   m.className = 'kf-menu'; p.setAttribute('role', 'listbox'); p.setAttribute('aria-label', sel.getAttribute('aria-label'));
-  p.style.setProperty('--rh', Math.max(28, Math.min(38, Math.floor((window.innerHeight - 30) / opts.length))) + 'px');   // all of them on one screen
+  const long = !!sel.querySelector('optgroup + optgroup');
+  p.style.setProperty('--rh', (long ? 36 : Math.max(28, Math.min(38, Math.floor((window.innerHeight - 30) / opts.length)))) + 'px');   // days and times: all on one screen. Spots: by zone, it scrolls
   const close = () => { m.remove(); document.removeEventListener('keydown', key); box.focus({ preventScroll: true }); };
   const key = e => {
     if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); close(); return; }
     const d = { ArrowDown: 1, ArrowUp: -1 }[e.key]; if (!d) return;
-    e.preventDefault(); const b = [...p.children], i = b.indexOf(document.activeElement); b[(i + d + b.length) % b.length].focus();
+    e.preventDefault(); const b = [...p.querySelectorAll('button')], i = b.indexOf(document.activeElement); b[(i + d + b.length) % b.length].focus();
   };
+  let group = null;
   opts.forEach(o => {
+    const g = o.parentNode;
+    if (long && g !== group) { group = g; const h = document.createElement('div'); h.className = 'grp'; h.setAttribute('role', 'presentation'); h.textContent = g.label; p.appendChild(h); }
     const b = document.createElement('button'), v = o.value; b.type = 'button'; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', o.selected); b.textContent = o.textContent;
     b.addEventListener('click', () => { const was = sel.value; close(); sel.value = v; if (sel.value !== v) sel.value = was; else if (v !== was) sel.dispatchEvent(new Event('change')); });
     p.appendChild(b);
   });
   m.addEventListener('click', e => { if (e.target === m) close(); });
   m.appendChild(p); document.querySelector('.kook-trash').appendChild(m); document.addEventListener('keydown', key);
-  const on = p.querySelector('[aria-selected=true]'); if (on) { on.focus({ preventScroll: true }); on.scrollIntoView({ block: 'nearest' }); }
+  const on = p.querySelector('[aria-selected=true]'); if (on) { on.focus({ preventScroll: true }); on.scrollIntoView({ block: long ? 'center' : 'nearest' }); }
 }
 document.querySelectorAll('.kf-box').forEach(box => {
   const sel = box.querySelector('select'); sel.tabIndex = -1; sel.setAttribute('aria-hidden', 'true');
