@@ -114,7 +114,7 @@ html, body {
 .kook-trash h2 {
   font-size: var(--text-h2);
   font-weight: 600;
-  margin: 2.4em 0 0.7em 0;
+  margin: 1.7em 0 0.7em 0;
   color: #111;
   border-bottom: 1px solid #f0f0f0;
   padding-bottom: 6px;
@@ -528,6 +528,9 @@ html, body {
   text-align: right; white-space: nowrap;
 }
 .kook-trash table.kook-data tfoot tr { background: var(--brand-orange); color: #fff; font-weight: 700; }
+/* Subtotal row (current page) above TOTAL, shown only when there's more than one page */
+.kook-trash table.kook-data tfoot tr.kook-subtotal { background: #fde7c8; color: #8a4b00; }
+.kook-trash table.kook-data tfoot .kook-foot-count { margin-left: 8px; opacity: 0.85; }
 .kook-trash table.kook-data tfoot td { padding: 10px 12px; font-family: var(--font-mono); font-size: var(--text-meta); }
 /* Outing cell — date links to the Nostr note, outing number underneath */
 .kook-trash table.kook-data .kook-outing-cell { white-space: nowrap; }
@@ -1233,8 +1236,13 @@ html, body {
           <th class="kook-num"><span data-lang-es="">Sats</span><span data-lang-en="">Sats</span></th>
         </tr></thead>
         <tbody id="dataBody"></tbody>
-        <tfoot><tr>
-          <td><span data-lang-es="">TOTAL</span><span data-lang-en="">TOTAL</span></td>
+        <tfoot><tr class="kook-subtotal" id="subRow" style="display:none;">
+          <td>SUBTOTAL<span class="kook-foot-count" id="subCount"></span></td>
+          <td class="kook-num" id="subZappers">—</td>
+          <td class="kook-num" id="subZapCount">—</td>
+          <td class="kook-num" id="subSats">—</td>
+        </tr><tr>
+          <td>TOTAL<span class="kook-foot-count" id="footCount"></span></td>
           <td class="kook-num" id="footZappers">—</td>
           <td class="kook-num" id="footZapCount">—</td>
           <td class="kook-num" id="footSats">—</td>
@@ -1257,8 +1265,13 @@ html, body {
           <th class="kook-num"><span data-lang-es="">Sats</span><span data-lang-en="">Sats</span></th>
         </tr></thead>
         <tbody id="extraBody"></tbody>
-        <tfoot><tr>
-          <td><span data-lang-es="">TOTAL</span><span data-lang-en="">TOTAL</span></td>
+        <tfoot><tr class="kook-subtotal" id="subExtraRow" style="display:none;">
+          <td>SUBTOTAL<span class="kook-foot-count" id="subExtraCount"></span></td>
+          <td class="kook-num" id="subExtraZappers">—</td>
+          <td class="kook-num" id="subExtraZapCount">—</td>
+          <td class="kook-num" id="subExtraSats">—</td>
+        </tr><tr>
+          <td>TOTAL<span class="kook-foot-count" id="footExtraCount"></span></td>
           <td class="kook-num" id="footExtraZappers">—</td>
           <td class="kook-num" id="footExtraZapCount">—</td>
           <td class="kook-num" id="footExtraSats">—</td>
@@ -1282,8 +1295,13 @@ html, body {
           <th class="kook-num"><span data-lang-es="">Sats</span><span data-lang-en="">Sats</span></th>
         </tr></thead>
         <tbody id="tmbBody"></tbody>
-        <tfoot><tr>
-          <td><span data-lang-es="">TOTAL</span><span data-lang-en="">TOTAL</span></td>
+        <tfoot><tr class="kook-subtotal" id="subTmbRow" style="display:none;">
+          <td>SUBTOTAL<span class="kook-foot-count" id="subTmbCount"></span></td>
+          <td class="kook-num" id="subTmbZappers">—</td>
+          <td class="kook-num" id="subTmbZapCount">—</td>
+          <td class="kook-num" id="subTmbSats">—</td>
+        </tr><tr>
+          <td>TOTAL<span class="kook-foot-count" id="footTmbCount"></span></td>
           <td class="kook-num" id="footTmbZappers">—</td>
           <td class="kook-num" id="footTmbZapCount">—</td>
           <td class="kook-num" id="footTmbSats">—</td>
@@ -2134,6 +2152,25 @@ function onSortChange() {
   renderTabla(currentLang);
 }
 
+// Footer helpers for the three logs: TOTAL shows how many items, and a
+// SUBTOTAL row sums the page on screen whenever there's more than one page.
+function fillLogFoot(P, pageItems, allItems) {
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const zappers = items => new Set(items.flatMap(n => n.zaps.map(z => z.npub)).filter(Boolean)).size;
+  const zaps = items => items.reduce((t, n) => t + n.zaps.length, 0);
+  const sats = items => items.reduce((t, n) => t + totalSats(n), 0);
+  set("foot"+P+"Count", fmtNum(allItems.length));
+  const row = document.getElementById("sub"+P+"Row");
+  if (!row) return;
+  const multi = allItems.length > pageItems.length;
+  row.style.display = multi ? "" : "none";
+  if (!multi) return;
+  set("sub"+P+"Count", fmtNum(pageItems.length));
+  set("sub"+P+"Zappers", zappers(pageItems));
+  set("sub"+P+"ZapCount", zaps(pageItems));
+  set("sub"+P+"Sats", fmtNum(sats(pageItems)));
+}
+
 function renderTabla(lang) {
   const body=document.getElementById("dataBody");
   if (!body) return;
@@ -2153,7 +2190,9 @@ function renderTabla(lang) {
   };
   const ordenadas=[...source].sort(sorters[activeSort] || byDateDesc);
   body.innerHTML="";
-  ordenadas.slice(pageNotas*PAGE_SIZE_TABLE,(pageNotas+1)*PAGE_SIZE_TABLE).forEach(n=>{
+  const pageItems=ordenadas.slice(pageNotas*PAGE_SIZE_TABLE,(pageNotas+1)*PAGE_SIZE_TABLE);
+  fillLogFoot("", pageItems, ordenadas);
+  pageItems.forEach(n=>{
     const sats=totalSats(n);
     // Sort zaps for consistent ordering (largest first)
     const sortedZaps = [...n.zaps].sort((a,b)=>b.sats-a.sats);
@@ -2220,7 +2259,9 @@ function renderNotesLog(lang, cfg) {
   const totalPages=Math.ceil(list.length/PAGE_SIZE_EXTRA);
   if (page>totalPages-1) page=totalPages-1;
   body.innerHTML="";
-  list.slice(page*PAGE_SIZE_EXTRA,(page+1)*PAGE_SIZE_EXTRA).forEach(n=>{
+  const pageItems=list.slice(page*PAGE_SIZE_EXTRA,(page+1)*PAGE_SIZE_EXTRA);
+  fillLogFoot(cfg.kind==="tmb"?"Tmb":"Extra", pageItems, list);
+  pageItems.forEach(n=>{
     const sortedZaps=[...n.zaps].sort((a,b)=>b.sats-a.sats);
     const rows=sortedZaps.map(z=>
       '<span class="kook-zap-name">'+zapperLink(z.npub)+'</span>'+
