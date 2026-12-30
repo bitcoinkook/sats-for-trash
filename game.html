@@ -1493,9 +1493,16 @@ const chirps=(sec,L)=>{const n=floor(SR*sec),o=new Float32Array(n);for(const[at,
  gullS=()=>{const L=[];for(let i=0;i<4;i++){const f=1250+random()*200;L.push([.1+i*.34,.27,.6*(1-i*.17),[[0,f*.8],[.25,f*1.28],[1,f*.72]],1])}return chirps(1.6,L)};
 // whimbrel: ten short whistles, .118 s apart, each one falling a little, the whole song sliding down (notes measured from Bob's clip)
 const whimS=()=>{const L=[],F=[2230,2420,2400,2330,2310,2380,2260,2190,2150,1700,1620];F.forEach((f,i)=>{const at=.02+i*.118,a=.5*(i?1:.7)*(i>8?.6:1);L.push([at,.085,a,[[0,f*.80],[.22,f*1.06],[1,f*.90]]],[at-.012,.062,a*.26,i>8?[[0,f*1.75],[.4,f*2],[1,f*1.75]]:[[0,f*1.2],[1,f*1.62]]])});return chirps(1.55,L)},
-// raven: three deep, rolling croaks. A rough buzz through the throat and the hollow of the bill
- ravenS=()=>{const n=floor(SR*1.5),o=new Float32Array(n);[[.02,.24,1],[.42,.25,.95],[.83,.29,.85]].forEach(([at,d,a],c)=>{const m=floor(d*SR),q=floor(at*SR);let ph=0,j=0;const z=[[620,.965,1],[1180,.955,.9],[1950,.93,.4]].map(([f,R,g])=>({c:2*R*cos(2*PI*f/SR),r:R*R,g:g*(1-R),a:0,b:0}));
-  for(let i=0;i<m;i++){const u=i/m;j+=((random()*2-1)-j)*.02;const f=(205-c*8)*(1+.12*sin(PI*u)-.14*u)*(1+j*.9);ph+=f/SR;const p=ph%1,src=(p<.18?1-p/.18:0)-.09+(random()-.5)*.16,roll=.55+.45*sin(2*PI*31*i/SR+c),e=ss(0,.08,u)*(1-ss(.62,1,u));let v=0;for(const k of z){const y=src+k.c*k.a-k.r*k.b;k.b=k.a;k.a=y;v+=y*k.g}o[q+i]+=v*roll*e*a}});return level(o,.75)};
+// raven: "kook, kook, kook". The throat of a raven (a rough, rolling buzz) through the shape of the word: a hard k, a deep oo, the bill shut, a last k
+ ravenS=()=>{const n=floor(SR*1.75),o=new Float32Array(n);[[.02,.215,1],[.50,.215,.95],[.98,.26,.88]].forEach(([at,d,a],c)=>{
+  const q=floor(at*SR),V=.030,end=V+d,gap=.050,tot=floor((end+gap+.075)*SR),z=[[0,1,0],[0,.8,0],[0,.22,0]].map(k=>({g:k[1],a:0,b:0})),kb={a:0,b:0};let ph=0,j=0,w1=0;
+  for(let i=0;i<tot&&q+i<n;i++){const t=i/SR,u=cl((t-V)/d),w=random()*2-1;j+=(w-j)*.03;w1+=(w-w1)*.5;
+   // the two k: short bursts of air high in the throat, the last one after a moment of silence
+   const b1=ss(0,.002,t)*Math.exp(-t/.013),t2=t-end-gap,b2=t2>0?ss(0,.002,t2)*Math.exp(-t2/.017)*.75:0,kf=t<end?1500:1150,R=.93,ky=(w)*(b1+b2)+2*R*cos(2*PI*kf/SR)*kb.a-R*R*kb.b;kb.b=kb.a;kb.a=ky;
+   // the oo: buzz with the flutter of a raven, the mouth closing from oh to oo
+   const f=(238-c*10)*(1+.16*sin(PI*min(1,u*1.25))-.17*u)*(1+j*.55);ph+=f/SR;const p=ph%1,on=ss(V-.006,V+.022,t)*(1-ss(end-.022,end,t)),src=((p<.16?1-p/.16:0)-.08+w*.10)*on,roll=.68+.32*sin(2*PI*36*t+c),F=[mix(520,390,ss(0,.6,u)),mix(1130,830,ss(0,.7,u)),2350],BW=[85,120,260];
+   let v=0;for(let k=0;k<3;k++){const r=Math.exp(-PI*BW[k]/SR),y=src+2*r*cos(2*PI*F[k]/SR)*z[k].a-r*r*z[k].b;z[k].b=z[k].a;z[k].a=y;v+=y*z[k].g*(1-r)}
+   o[q+i]+=(v*roll*1.6+Math.tanh(v*3)*.12*roll+ky*.13)*a}});return level(o,.75)};
 window.__birds=()=>[whimS(),ravenS()];window.__water=()=>[streamS(),splashS(),yewS()];
 const gain=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g},filt=(t,f,q,to)=>{const n=ac.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q;n.connect(to);return n};
 let roar,hiss,wind,rail,fR,fRail,stream,splashB,yewB,dolB,gulB,ravB,whiB;
