@@ -301,6 +301,7 @@ let LG='en';const say=t=>LG==='es'&&t?(ES[t]??(t.endsWith(' in the barrel')?t.re
 const CFG={
   // face height in metres | how fast everything moves compared with head high | open barrels or not | how much a barrel section jacks up
   praiseFloat:3,praiseReef:.6, // seconds up on a floater that earn the big red praise; how often a reef does
+  whaleEvery:[65,115], // seconds of riding between two jumps of the sperm whale, far out (about 90 on average)
   sizes:{waist:[1.1,.84,0,0],chest:[1.45,.92,1,.26],head:[1.85,1,1,.05],over:[2.45,1.13,1,.06]},
   peel:5.0,           // speed of the breaking curl along the wave, m/s
   drive:2.35,         // push from the wave face at its best spot
@@ -326,7 +327,7 @@ const CFG={
   hazReef:.4,         // share of close-outs that break over a dry reef: float it or hit it
   hazGap:[9,15],      // seconds between them after that: rare on purpose
   hazBarrel:.25,      // share of barrel sections where a kook goes over the falls
-  overClose:[.75,.5,.9,1.1], // the same over a close-out: how tippy (1 is a normal floater), from when to when the thumb starts to count (the swipe that got him up must not tip him), how far he may lean
+  overClose:[.9,.45,.85,1.05], // the same over a close-out: how tippy (1 is a normal floater), from when to when the thumb starts to count (the swipe that got him up must not tip him), how far he may lean
   balance:[2.1,.75,.85,3.9], // floater: how tippy, how much worse per second, how much the foam shakes, how strong the thumb is
   floatDrag:.52,       // speed lost per second while floating over a closed section
   tubeEdge:1.5,       // metres behind the lip where the foam ball starts to pull at you
@@ -812,8 +813,8 @@ const artT=gl.createTexture(),paint=()=>{const k=document.createElement('canvas'
  g.fillStyle='#12366b';g.font='400 104px Shrikhand,Georgia,serif';g.textBaseline='middle';g.fillText('Kookstorm',210,168,520);
  gl.bindTexture(gl.TEXTURE_2D,artT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)};
 paint();document.fonts&&document.fonts.load('400 118px Shrikhand','Kookstorm').then(paint,()=>{});
-const pP=prog(`in vec4 a;in float z;uniform mat4 m;uniform float s;out float A,Z;void main(){A=a.w;Z=z;gl_Position=m*vec4(a.xyz,1.);gl_PointSize=max(1.5,s*abs(z)*(.45+.9*(1.-a.w))/gl_Position.w);}`,
-`in float A,Z;out vec4 o;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float k=smoothstep(.5,0.,d);if(Z<0.){o=vec4(mix(vec3(.78,.05,.06),vec3(.52,.01,.03),d*2.),-Z>1.2?k*A*.5:smoothstep(.5,.3,d)*min(1.,A*2.));return;}o=vec4(1.,.97,.91,Z>1.2?k*k*A*.30:smoothstep(.5,.2,d)*min(1.,A*1.8)*.8);}`);
+const pP=prog(`in vec4 a;in float z;uniform mat4 m;uniform float s;out float A,Z;void main(){A=a.w;Z=z;gl_Position=m*vec4(a.xyz,1.);gl_PointSize=max(1.5,s*(z>20.?z-20.:abs(z))*(.45+.9*(1.-a.w))/gl_Position.w);}`,
+`in float A,Z;out vec4 o;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float k=smoothstep(.5,0.,d);if(Z<0.){o=vec4(mix(vec3(.78,.05,.06),vec3(.52,.01,.03),d*2.),-Z>1.2?k*A*.5:smoothstep(.5,.3,d)*min(1.,A*2.));return;}if(Z>20.){o=vec4(1.,.97,.92,smoothstep(.5,.12,d)*min(1.,A*1.6)*.85);return;}o=vec4(1.,.97,.91,Z>1.2?k*k*A*.30:smoothstep(.5,.2,d)*min(1.,A*1.8)*.8);}`);
 const pT=prog(`in vec4 a;in vec2 uv;uniform mat4 m;out float A;out vec2 T;void main(){A=a.w;T=uv;gl_Position=m*vec4(a.xyz,1.);}`,
 `in float A;in vec2 T;out vec4 o;uniform sampler2D wt;void main(){float s=abs(T.y),l=texture(wt,vec2(T.x*.33,T.y*.16)).g*.6+texture(wt,vec2(T.x*.8,T.y*.4+.3)).g*.4;float e=smoothstep(1.,.62,s),rim=smoothstep(.35,.85,s)*e;float f=smoothstep(1.05-A,1.35-A,l+rim*.28+(1.-s)*A*.35)*e;o=vec4(1.,.975,.92,f*min(1.,A*1.7));}`);
 const pS=prog(`in vec4 a;uniform mat4 m;out float A;void main(){A=a.w;gl_Position=m*vec4(a.xyz,1.);}`,`in float A;out vec4 o;void main(){o=vec4(1.,.98,.93,A);}`);
@@ -1271,16 +1272,53 @@ function dolphinsDraw(t,dt){podT-=dt;const near=W.hz.some(h=>h.X-W.xc>-3&&h.X-W.
    if(k<1){const big=p.k==='back',L=leap([p.x,0,p.z],[p.v<0?1:1,0,0],[0,1,0],k,big?2.7:.62,big&&p.flip&&hop===p.hops-1);L.o[0]+=big?(k-.5)*2.2:0;const sc=big?1.35:1.1;beastDraw(dolphinM,L.o,L.f,L.u,sc,[.06,t*8,.10,0]);eyes(L.o,nrm(L.f),nrm(L.u),sc,.62,.015,.135);if(big&&random()<.5)fling(add(L.o,nrm(L.f),-.8),[random()-.5,-.5,.2],.35)}
    for(const e of[0,1])if((p.mark??-1)<hop*2+e&&k>=e){p.mark=hop*2+e;splash([p.x+(e?1.1:-1.1),.05,p.z],p.k==='back'?16:8);if(e&&p.k==='back')snd('splash',.12);}}}
  pods=pods.filter(p=>!p.gone&&abs(p.x-cam.p[0])<40)}
-// birds just pass by
+// the sperm whale: far out, now and then, one jump. Head first and blunt, leaning over, flat on the water, and the tail last (from the photos of jara.natura)
+const wTop=[.22,.21,.22],wMid=[.29,.27,.26],wBel=[.37,.34,.31];
+const whaleM=beast([[1,.05,.035,.035],[.985,.105,.07,.03],[.94,.145,.105,.02],[.84,.165,.13,.008],[.66,.178,.15,0],[.44,.18,.165,-.005],[.2,.18,.17,-.006],[-.05,.165,.155,0],[-.3,.135,.12,.008],[-.52,.098,.08,.012],[-.72,.062,.046,.014],[-.88,.036,.026,.014],[-.97,.012,.012,.014]],wTop,wMid,wBel,.25,
+ fin=>{fin([[-.26,.12,0],[-.36,.185,0],[-.45,.13,0],[-.5,.14,0],[-.56,.09,0]],wTop,2);for(const z of[1,-1]){fin([[-.84,.02,0],[-.95,.02,.14*z],[-1.12,.02,.31*z],[-1.10,.02,.12*z],[-1.03,.02,0]],wTop,1);fin([[.42,-.08,.13*z],[.30,-.17,.23*z],[.19,-.20,.25*z],[.24,-.12,.15*z]],wTop,1)}},
+ loft=>loft([[.80,.010,.018,-.150],[.74,.022,.030,-.158],[.56,.034,.045,-.165],[.38,.03,.06,-.150]],()=>[.55,.52,.48],0)); // the narrow lower jaw, paler
+let whale=0,whaleT=CFG.whaleEvery[0]*.6+random()*40;const WS=4.6;
+function whaleDraw(t,dt){if(mode==='ride')whaleT-=dt;if(!whale&&whaleT<0&&mode==='ride'&&!G.inB){whaleT=CFG.whaleEvery[0]+random()*(CFG.whaleEvery[1]-CFG.whaleEvery[0]);whale={x:cam.p[0]+4+random()*15,z:-40-random()*9,D:random()<.5?1:-1,t:0,s:random()*9,m:0}}
+ const w=whale;if(!w)return;w.t+=dt;const T=w.t,UP=1.05,FALL=2.35,D=w.D;
+ // xb: which part of the body is at the surface. a: how steep he stands
+ const xb=T<UP?mix(1.12,-.42,1-(1-T/UP)**2):mix(-.42,-.12,ss(UP,FALL,T)),a=T<UP?mix(1.12,.86,T/UP):T<FALL?mix(.86,.03,((T-UP)/(FALL-UP))**1.7):mix(.03,-.34,ss(FALL,FALL+1.1,T)),sink=T<FALL?0:.35*ss(0,.25,T-FALL)+1.15*ss(.5,2.6,T-FALL);
+ if(T>FALL+3){whale=0;return}
+ const f=[D*cos(a),sin(a),.10],f_=nrm(f),u=nrm([-D*sin(a),cos(a),.42*ss(.3,1.6,T)]),b=[w.x+D*T*.9,-.1-sink*WS*.42,w.z],o=add(b,f_,-xb*WS);
+ if(T<FALL+2.6){beastDraw(whaleM,o,f_,u,WS,[.035,t*3,.05*ss(.4,1.2,T),0]);if(T<FALL)eyes(o,f_,nrm(sub(u,mul(f_,dot(u,f_)))),WS,.50,-.055,.158)}
+ const foam=(p,v,l,z)=>{if(parts.length<MP-60)parts.push({p,v,l,m:l,z})};
+ if(T<FALL){ // water breaking around him and running off his back
+  for(let j=0;j<2;j++)foam([b[0]+(random()-.5)*2.6,.1,w.z+.6+random()],[(random()-.5)*1.6,.8+random()*2.2,.2],.5+random()*.6,21.5+random()*3);
+  if(random()<.8){const q=add(o,f_,(xb+random()*(.95-xb))*WS);foam(add(q,[(random()-.5)*.8,-.3,.8]),[(random()-.5)*.4,-.8,0],.4+random()*.4,21+random()*1.2)}}
+ if(!w.m&&T>.05){w.m=1;for(let j=0;j<26;j++)foam([b[0]+(random()-.5)*2,.1,w.z+.5],[(random()-.5)*3,1.5+random()*3,.2],.6+random()*.7,22+random()*3.5)}
+ if(w.m===1&&T>FALL-.06){w.m=2;snd('whale'); // the slam: a curtain of water along the whole body, higher at the head
+  for(let j=0;j<190;j++){const k=random(),x=b[0]+D*(k*1.15-.1)*WS*1.05;foam([x+(random()-.5),.1,w.z+(random()-.3)*1.8],[D*(1.2*k+(random()-.4)*2),(1.2+random()*3.4)*(.45+.8*k),(random()-.4)*1.2],1+random()*1.3,22+random()*(3+5*k))}}
+ if(w.m===2&&T<FALL+1.8&&random()<.9)for(let j=0;j<3;j++){const x=b[0]+D*(random()*1.1-.2)*WS;foam([x,.05,w.z+random()*1.4],[(random()-.5)*.8,.2+random()*.7,.1],.8+random()*.9,21.5+random()*3)}}
+// birds just pass by: seagulls, a couple of ravens, one whimbrel on its own. Sizes in metres, then looks and flight
+const BIRD={gull:{k:1,W:[.95,.93,.88],T:[.55,.58,.60],K:[.16,.16,.18],bill:[.95,.62,.15],flap:9,g:1,sp:1},
+ raven:{k:1.12,W:[.075,.075,.095],T:[.095,.095,.12],K:[.055,.055,.07],bill:[.05,.05,.06],flap:6.2,g:.9,sp:.92},
+ whim:{k:.94,W:[.90,.87,.79],T:[.42,.32,.22],K:[.25,.19,.14],bill:[.20,.15,.13],flap:12.5,g:1.5,sp:1.18}};
 let birds=[],birdT=3;
-function birdsDraw(t,dt){birdT-=dt;if(birdT<0&&birds.length<1){birdT=8+random()*13;const n=1+floor(random()*random()*5),low=n===1&&random()<.5,dir=random()<.6?1:-1,z=low?-2.2:-9-random()*16,y=low?W.H+1.0:4.5+random()*4,v=(low?8.6:7+random()*2.5);
-   for(let j=0;j<n;j++)birds.push({x:-dir*(low?16:16-z*.9)-dir*j*1.3+cam.p[0],y:y+(j%2?.25:0)-j*.1,z:z-(j%2?1:-1)*ceil_(j/2)*1.1,v:dir*(v-(dir>0?0:3)),s:random()*9,g:low?.35:1});snd('gull')}
+let birdBag=[];
+function birdsDraw(t,dt){birdT-=dt;if(birdT<0&&birds.length<1){birdT=7+random()*10;
+   if(!birdBag.length){birdBag=['gull','gull','raven','whim'];for(let i=3;i>0;i--){const j=floor(random()*(i+1));[birdBag[i],birdBag[j]]=[birdBag[j],birdBag[i]]}}
+   const k=birdBag.pop(),n=k==='raven'?2:k==='whim'?1:1+floor(random()*random()*5),low=k==='whim'?random()<.6:n===1&&random()<.5,dir=random()<.6?1:-1,z=low?-2.2:k==='gull'?-9-random()*16:-6-random()*6,y=low?W.H+(k==='whim'?1.5:1.0):4.2+random()*(k==='gull'?4:2),v=(low?8.6:7+random()*2.5)*BIRD[k].sp*(k==='gull'?1:.8);
+   for(let j=0;j<n;j++)birds.push({k,x:-dir*(low?16:16-z*.9)-dir*j*(k==='raven'?2.3:1.3)+cam.p[0],y:y+(j%2?(k==='raven'?-.55:.25):0)-j*.1,z:z-(j%2?1:-1)*ceil_(j/2)*1.1,v:dir*(v-(dir>0?0:k==='gull'?3:1.6)),s:random()*9,g:low&&k==='gull'?.35:1,sing:k==='gull'?0:k==='raven'?(j?2:11):9});if(k==='gull')snd('gull')}
  gl.useProgram(pL.p);gl.uniformMatrix4fv(pL.u.m,false,M);gl.uniform3fv(pL.u.ey,eyeD);gl.uniform1f(pL.u.tw,0);gl.bindVertexArray(vL);
- for(const b of birds){b.x+=(b.v-(mode==='ride'?W.vp*0:0))*dt;const D=Math.sign(b.v),fl=ss(-.35,.5,sin(t*.7+b.s))*b.g,a=sin(t*9+b.s)*.75*fl+.12,o=[b.x,b.y+.10*sin(t*1.3+b.s)-.05*a,b.z],P=(x,y,z)=>add(o,[x*D,y,z]),W_=[.95,.93,.88],Gy=[.55,.58,.60],K_=[.16,.16,.18];
-  limb(P(-.20,0,0),P(.10,.01,0),.045,.085,W_);limb(P(.10,.01,0),P(.24,.05,0),.07,.052,W_);limb(P(.25,.05,0),P(.36,.03,0),.018,.008,[.95,.62,.15]);limb(P(-.18,0,0),P(-.34,.01,0),.04,.05,W_);
-  for(const g of[1,-1]){const e=P(.05,.03+.30*sin(a),.34*g*cos(a)),h=P(-.10,.03+.30*sin(a)+.34*sin(a*.5-.12),(.34*cos(a)+.38)*g);for(const k of[0,-.07,-.13]){limb(P(.05+k,.04,.05*g),add(e,[k*D,0,0]),.030,.026,Gy);limb(add(e,[k*D,0,0]),add(h,[k*.35*D,0,0]),.026,.010,k?Gy:K_)}}}
+ for(const b of birds){b.x+=b.v*dt;const D=Math.sign(b.v),B=BIRD[b.k],S=B.k,raven=b.k==='raven',whim=b.k==='whim',fl=min(1,ss(-.35,.5,sin(t*.7+b.s))*b.g*B.g+(whim?.55:0)),a=sin(t*B.flap+b.s)*.75*fl+.12,o=[b.x,b.y+.10*sin(t*1.3+b.s)-.05*a,b.z],P=(x,y,z)=>add(o,[x*D*S,y*S,z*S]),W_=B.W,Gy=B.T,K_=B.K,l=(p,q,r1,r2,c,c2)=>limb(p,q,r1*S,r2*S,c,c2);
+  // they sing when they are well inside the picture
+  if(b.sing&&(b.x-cam.p[0])*D>-b.sing*.5-2){if(mode!=='menu')snd(b.k,b.sing===2?.8:1);b.sing=0}
+  if(whim){ // brown and streaked above, pale below, a long bill that bends down, feet just past the tail
+   l(P(-.20,-.015,0),P(.10,-.010,0),.045,.078,W_);l(P(-.24,.026,0),P(.09,.034,0),.042,.074,Gy);l(P(.08,.012,0),P(.23,.055,0),.055,.034,Gy,[.62,.51,.38]);l(P(.22,.058,0),P(.265,.060,0),.046,.036,[.60,.49,.36]);l(P(.215,.092,0),P(.28,.085,0),.018,.012,K_);
+   l(P(.28,.052,0),P(.38,.044,0),.015,.011,B.bill);l(P(.38,.044,0),P(.46,.018,0),.011,.009,B.bill);l(P(.46,.018,0),P(.52,-.028,0),.009,.006,B.bill);
+   l(P(-.18,.012,0),P(-.31,.010,0),.036,.040,[.74,.66,.55]);l(P(-.28,-.012,0),P(-.39,-.016,0),.009,.007,[.45,.50,.50])}
+  else if(raven){ // heavy head and bill, shaggy throat, wedge tail
+   l(P(-.20,0,0),P(.10,.01,0),.052,.088,W_);l(P(.10,.01,0),P(.25,.04,0),.076,.060,W_);l(P(.14,-.03,0),P(.24,.0,0),.050,.040,K_);l(P(.28,.045,0),P(.40,.022,0),.032,.010,B.bill);for(const z of[-.045,0,.045])l(P(-.18,0,0),P(z?-.36:-.43,.005,z),.040,.030,W_)}
+  else{l(P(-.20,0,0),P(.10,.01,0),.045,.085,W_);l(P(.10,.01,0),P(.24,.05,0),.07,.052,W_);l(P(.25,.05,0),P(.36,.03,0),.018,.008,B.bill);l(P(-.18,0,0),P(-.34,.01,0),.04,.05,W_)}
+  const w1=raven?.36:whim?.30:.34,w2=raven?.36:whim?.40:.38;
+  for(const g of[1,-1]){const e=P(.05,.03+.30*sin(a),w1*g*cos(a)),h=P(-.10,.03+.30*sin(a)+.34*sin(a*.5-.12),(w1*cos(a)+w2)*g);for(const k of raven?[.02,-.05,-.12,-.19]:[0,-.07,-.13]){l(P(.05+k,.04,.05*g),add(e,[k*D*S,0,0]),.046,.042,Gy);
+   const tip=raven?add(h,[(k*1.05+.05)*D*S,(k*.25)*S,k*.55*g*S]):add(h,[k*.35*D*S,0,0]);l(add(e,[k*D*S,0,0]),tip,raven?.042:.040,raven?.016:.012,k&&!raven?Gy:K_)}}}
  birds=birds.filter(b=>abs(b.x-cam.p[0])<34+abs(b.z)*1.2)}
-const ceil_=Math.ceil;
+const ceil_=Math.ceil;window.__pj=p=>{const v=[0,1,2,3].map(i=>M[i]*p[0]+M[4+i]*p[1]+M[8+i]*p[2]+M[12+i]);return[v[0]/v[3],v[1]/v[3]]};window.__sky=k=>{if(k==='whale'){whaleT=-1;whale=0}else if(k){birds=[];birdT=-1;birdBag=[k]}return{whale,birds,whaleT}};
 /* ---- the reef: black lava rock, wet at the foot, dry on top ---- */
 const rockMesh=sd=>{const v=[],U=15,V=8,rnd=(a,b)=>{const q=sin(a*127.1+b*311.7+sd*74.7)*43758.5;return q-floor(q)},
  pt=(i,j)=>{i=(i+U)%U;const a=(i+.35*rnd(i,j))/U*2*PI,e=j/V,k=j===V?0:cos(e*PI/2)**.62,n=.80+.42*rnd(i*1.7,j+3)+.16*sin(a*2+sd)+.10*sin(a*5+sd*2);return[cos(a)*k*n*1.12,(-.35+1.35*sin(e*PI/2)**.85*(j===V?1:.86+.26*rnd(i,j+9))),sin(a)*k*n]};
@@ -1380,7 +1418,7 @@ function frame(t,dt){
  gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.useProgram(pSky.p);gl.uniform3fv(pSky.u.r,r);gl.uniform3fv(pSky.u.u,u);gl.uniform3fv(pSky.u.f,f);gl.uniform2f(pSky.u.k,-Math.tan(fy/2)*asp,Math.tan(fy/2));gl.bindVertexArray(vSky);gl.drawArrays(gl.TRIANGLES,0,3);
  gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);water(t);
  for(const c of W.secs)if(c.k==='close'&&c.q>.3&&c.q<1)for(let j=0;j<5;j++){const X=c.a+random()*(c.b-c.a),q=shutQ(c,X);if(q>.5&&q<.85&&X-W.xc<14){const p=[X-W.xc,.12,1.15*W.H];splash(p,2);emit(p,[(random()-.5),1.5+random()*1.8,.6+random()],.5+random()*.5)}}
- const intro=mode==='menu'&&!$('panel').hidden;if(!intro||G.why!==''){const w=who;if(mode!=='ride'&&G.who)who=G.who;if(G.dz>.02&&mode==='ride')gl.depthRange(0,1-.0035*G.dz);surfer(t,dt);gl.depthRange(0,1);who=w}for(const h of W.hz)if(h.k==='local'&&h.on)localDraw(h,t,dt);kooksDraw(t);dropsDraw(dt);birdsDraw(t,dt);dolphinsDraw(t,dt);
+ const intro=mode==='menu'&&!$('panel').hidden;if(!intro||G.why!==''){const w=who;if(mode!=='ride'&&G.who)who=G.who;if(G.dz>.02&&mode==='ride')gl.depthRange(0,1-.0035*G.dz);surfer(t,dt);gl.depthRange(0,1);who=w}for(const h of W.hz)if(h.k==='local'&&h.on)localDraw(h,t,dt);kooksDraw(t);dropsDraw(dt);birdsDraw(t,dt);dolphinsDraw(t,dt);whaleDraw(t,dt);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  gl.useProgram(pW.p);gl.bindTexture(gl.TEXTURE_2D,waterT);gl.uniform3fv(pW.u.bo,board.o);gl.uniform3fv(pW.u.bf,board.f);gl.uniformMatrix4fv(pW.u.m,false,M);gl.uniform3fv(pW.u.eye,e);gl.uniform1f(pW.u.t,t%1000);gl.uniform1f(pW.u.xc,W.xc%4000);gl.uniform1f(pW.u.see,bar);{const b=G.blood;let q=[0,0,0];if(b){const B=BODY,c=add(mx(B.ch,B.hip,.4),[0,0,.08]);if(b.n&&(!G.cut||B.L)){window.__bleed(c,b.n);b.n=0}b.t+=dt;
   if(B.L){if(b.t<2.4)for(const p of[c,add(B.L,[0,.1,.05])])if(random()<.55)window.__bleed(p,1)}else if(B.on&&b.t<1.8&&random()<.6)window.__bleed(c,1); // it follows him, never the board
@@ -1453,13 +1491,18 @@ const yewS=()=>{const n=floor(SR*2.1),o=new Float32Array(n),F=[[0,270,2350,3050]
 const chirps=(sec,L)=>{const n=floor(SR*sec),o=new Float32Array(n);for(const[at,d,a,f,sq]of L){const m=floor(d*SR),q=floor(at*SR);let ph=0;for(let i=0;i<m&&q+i<n;i++){const u=i/m;let j=0;while(j<f.length-2&&u>f[j+1][0])j++;const k=cl((u-f[j][0])/(f[j+1][0]-f[j][0]));ph+=2*PI*f[j][1]*(f[j+1][1]/f[j][1])**k/SR;const v=sin(ph);o[q+i]+=(sq?.6*v+.25*sin(2*ph)+.15*sin(3*ph):v)*a*ss(0,.18,u)*(1-ss(.65,1,u))}}return o},
  dolphinS=()=>chirps(1.25,[...Array.from({length:14},(_,i)=>[i*.028,.012,.30,[[0,2600],[1,1900]],1]),[.40,.36,.55,[[0,3000],[.35,4800],[.6,3900],[1,5400]]],[.82,.26,.38,[[0,3800],[.5,5200],[1,3500]]]]),
  gullS=()=>{const L=[];for(let i=0;i<4;i++){const f=1250+random()*200;L.push([.1+i*.34,.27,.6*(1-i*.17),[[0,f*.8],[.25,f*1.28],[1,f*.72]],1])}return chirps(1.6,L)};
-window.__water=()=>[streamS(),splashS(),yewS()];
+// whimbrel: ten short whistles, .118 s apart, each one falling a little, the whole song sliding down (notes measured from Bob's clip)
+const whimS=()=>{const L=[],F=[2230,2420,2400,2330,2310,2380,2260,2190,2150,1700,1620];F.forEach((f,i)=>{const at=.02+i*.118,a=.5*(i?1:.7)*(i>8?.6:1);L.push([at,.085,a,[[0,f*.80],[.22,f*1.06],[1,f*.90]]],[at-.012,.062,a*.26,i>8?[[0,f*1.75],[.4,f*2],[1,f*1.75]]:[[0,f*1.2],[1,f*1.62]]])});return chirps(1.55,L)},
+// raven: three deep, rolling croaks. A rough buzz through the throat and the hollow of the bill
+ ravenS=()=>{const n=floor(SR*1.5),o=new Float32Array(n);[[.02,.24,1],[.42,.25,.95],[.83,.29,.85]].forEach(([at,d,a],c)=>{const m=floor(d*SR),q=floor(at*SR);let ph=0,j=0;const z=[[620,.965,1],[1180,.955,.9],[1950,.93,.4]].map(([f,R,g])=>({c:2*R*cos(2*PI*f/SR),r:R*R,g:g*(1-R),a:0,b:0}));
+  for(let i=0;i<m;i++){const u=i/m;j+=((random()*2-1)-j)*.02;const f=(205-c*8)*(1+.12*sin(PI*u)-.14*u)*(1+j*.9);ph+=f/SR;const p=ph%1,src=(p<.18?1-p/.18:0)-.09+(random()-.5)*.16,roll=.55+.45*sin(2*PI*31*i/SR+c),e=ss(0,.08,u)*(1-ss(.62,1,u));let v=0;for(const k of z){const y=src+k.c*k.a-k.r*k.b;k.b=k.a;k.a=y;v+=y*k.g}o[q+i]+=v*roll*e*a}});return level(o,.75)};
+window.__birds=()=>[whimS(),ravenS()];window.__water=()=>[streamS(),splashS(),yewS()];
 const gain=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g},filt=(t,f,q,to)=>{const n=ac.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q;n.connect(to);return n};
-let roar,hiss,wind,rail,fR,fRail,stream,splashB,yewB,dolB,gulB;
+let roar,hiss,wind,rail,fR,fRail,stream,splashB,yewB,dolB,gulB,ravB,whiB;
 const build=()=>{ac=new(window.AudioContext||window.webkitAudioContext)();const out=ac.createDynamicsCompressor();out.connect(gain(.42,ac.destination));const m=gain(.9,out);gM=gain(0,m);fM=filt('lowpass',9000,.5,gM);gN=gain(amb,m);
  N=ac.createBuffer(1,SR*5,SR);{const d=N.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=random()*2-1;for(let i=0;i<2000;i++)d[i]=mix(d[d.length-2000+i],d[i],i/2000)}
  const loop=(to,rate=1)=>{const s=ac.createBufferSource();s.buffer=N;s.loop=true;s.playbackRate.value=rate;s.connect(to);s.start(0,random()*4)};
- roar=gain(0,gN);fR=filt('lowpass',420,.4,roar);loop(fR,.8);hiss=gain(0,gN);loop(filt('bandpass',3600,.5,hiss));wind=gain(0,gN);loop(filt('bandpass',520,1.1,wind),.6);rail=gain(0,gN);fRail=filt('lowpass',1500,.3,rail);{const mk=d=>{const b=ac.createBuffer(1,d.length,SR);b.getChannelData(0).set(d);return b};splashB=mk(splashS());yewB=mk(yewS());dolB=mk(dolphinS());gulB=mk(gullS());stream=ac.createBufferSource();stream.buffer=mk(streamS());stream.loop=true;stream.connect(fRail);stream.start()}
+ roar=gain(0,gN);fR=filt('lowpass',420,.4,roar);loop(fR,.8);hiss=gain(0,gN);loop(filt('bandpass',3600,.5,hiss));wind=gain(0,gN);loop(filt('bandpass',520,1.1,wind),.6);rail=gain(0,gN);fRail=filt('lowpass',1500,.3,rail);{const mk=d=>{const b=ac.createBuffer(1,d.length,SR);b.getChannelData(0).set(d);return b};splashB=mk(splashS());yewB=mk(yewS());dolB=mk(dolphinS());gulB=mk(gullS());ravB=mk(ravenS());whiB=mk(whimS());stream=ac.createBufferSource();stream.buffer=mk(streamS());stream.loop=true;stream.connect(fRail);stream.start()}
  gM.gain.setTargetAtTime(mus*.30,ac.currentTime,1.2);playTune=()=>{if(!raw||tuneB)return;tuneB=ac.createBuffer(1,raw.length,SR);tuneB.getChannelData(0).set(raw);const s=ac.createBufferSource();s.buffer=tuneB;s.loop=true;s.connect(fM);s.start()};playTune()};
 const wake=()=>{if(!amb&&!mus)return;try{if(!ac)build();else if(ac.state!=='running')ac.resume()}catch(e){amb=mus=0;show()}};window.__wake=wake;
 const flick=k=>()=>{if(k==='amb')amb=amb?0:1;else mus=mus?0:1;try{localStorage.setItem('lb-'+k,k==='amb'?amb:mus)}catch(e){}show();if(amb||mus)wake();else if(ac)ac.suspend();if(ac){const t=ac.currentTime;gN.gain.setTargetAtTime(amb,t,.08);gM.gain.setTargetAtTime(mus*.26,t,.08)}$(k).blur()};$('amb').onclick=flick('amb');$('mus').onclick=flick('mus');
@@ -1468,7 +1511,11 @@ const tone=(type,f,t0,d,a,to=gN)=>{const o=ac.createOscillator(),g=gain(0,to),T=
 const wash=(f0,f1,d,a,t0=0,type='lowpass')=>{const s=ac.createBufferSource(),g=gain(0,gN),q=filt(type,f0,.6,g),T=ac.currentTime+t0;s.buffer=N;q.frequency.setValueAtTime(f0,T);q.frequency.exponentialRampToValueAtTime(f1,T+d);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(a,T+.015);g.gain.setTargetAtTime(0,T+.05,d*.3);s.connect(q);s.start(T,random()*3);s.stop(T+d*1.6)};
 const pour=(a,rate,t0=0)=>{const q=ac.createBufferSource();q.buffer=splashB;q.playbackRate.value=rate;q.connect(gain(a,gN));q.start(ac.currentTime+t0)}; // a splash; slower is bigger
 const call=(b,a,rate)=>{const q=ac.createBufferSource();q.buffer=b;q.playbackRate.value=rate;q.connect(gain(a,gN));q.start()};
-const FX={gull:()=>call(gulB,.085,.94+random()*.14),
+const FX={raven:v=>call(ravB,.11*(v||1),(v<1?.88:1)*(.96+random()*.08)),
+ whim:v=>call(whiB,.10,.97+random()*.06),
+ // far away: only the deep part of the splash gets here, late and soft under the waves and the wind
+ whale:()=>{const q=ac.createBufferSource();q.buffer=splashB;q.playbackRate.value=.42;q.connect(filt('lowpass',520,.5,gain(.30,gN)));q.start(ac.currentTime+.12);wash(240,60,1.5,.16,.12)},
+ gull:()=>call(gulB,.085,.94+random()*.14),
  dolphin:v=>call(dolB,.085*(v||1),.92+random()*.14),
  yew:()=>{const q=ac.createBufferSource();q.buffer=yewB;q.playbackRate.value=(who==='gull'?1.20:.97)+random()*.07;q.connect(gain(.62,gN));q.start()},
  shark:()=>{const o=tone('sawtooth',[[0,46],[1,74]],0,1.0,.34,filt('lowpass',190,1,gN));wash(900,300,.8,.30)},
@@ -1481,7 +1528,7 @@ window.__shout=(text,pitch)=>{try{const y=window.speechSynthesis;if(!amb||!y)ret
   const w=text.split(' '),cut=ask?w.length-2:0,parts=cut>0?[[w.slice(0,cut).join(' ')+',',pitch,1.05],[(es?'¿':'')+w.slice(cut).join(' '),min(2,pitch*1.35),.82]]:[[text,pitch,1.12]];
   for(const[t,p,q]of parts){const u=new SpeechSynthesisUtterance(t.replace(/^¿¿/,'¿'));u.lang=es?'es-ES':'en-US';if(best)u.voice=best;u.pitch=p;u.rate=q;u.volume=.85;y.speak(u)}}catch(e){}};
 // the same sound never piles up on itself
-const GAP={dolphin:1.1,gull:2,splash:.18},lastS={};
+const GAP={dolphin:1.1,gull:2,raven:.9,whim:1.5,whale:3,splash:.18},lastS={};
 window.__snd=(k,v)=>{if(!ac||!amb||ac.state!=='running'||!FX[k])return;const T=ac.currentTime;if(T-(lastS[k]??-9)<(GAP[k]||.05))return;lastS[k]=T;FX[k](v)};
 // the sea follows what is happening: louder near the curl, hollow inside the tube, hissing with speed
 setInterval(()=>{if(!ac||ac.state!=='running')return;const t=ac.currentTime,S=(g,v,k=.18)=>g.setTargetAtTime(v,t,k),ride=mode==='ride',near=1-ss(0,9,G.x),tube=G.inB?1:0,sp=ride?ss(2,8,G.S):0;
@@ -1602,7 +1649,7 @@ const tick=dt=>{clock+=dt;if(inp.free){inp.since+=dt;if(inp.since>CFG.swipeHold)
  else{W.xc+=W.vp*dt;hzDrift(dt);if(mode==='menu'&&G.why!=='')G.fallT+=dt;if(G.why!==''){G.y+=(-.12-G.y)*min(1,dt*1.6);G.th+=(.25*sin(clock*.9)-G.th)*min(1,dt*1.5);G.om=0;G.fz*=.95}if(mode==='fall'){G.fallT+=dt;if(G.fallT<1.5)G.x-=dt*1.2;if(G.fallT>(G.up?G.up.at+2.1:1.5))over()}}
  if(mode==='menu'&&!$('panel').hidden&&G.why===''){G.y=.6;G.th=0;G.x=1.9;G.n=G.from=7;G.st=1;G.clean=5}
  hud()};
-window.game={showAct:(k,a)=>window.__act(k,a),cast,tick,begin,step,flip,mkKook,hazards,fall,get goofy(){return goofy},set goofy(v){goofy=v},inp,get G(){return G},get W(){return W},get mode(){return mode},get bars(){return bars},tourOn,get tour(){return tour},get goal(){return{done:done_,q:gq,g:goal}},set goals(v){done_=v;goalStart()},goalCard,get clues(){return clues},set clues(v){clues=v},frame:(t,d)=>window.__frame(t,d),get clock(){return clock}};
+window.game={sky:k=>window.__sky(k),showAct:(k,a)=>window.__act(k,a),cast,tick,begin,step,flip,mkKook,hazards,fall,get goofy(){return goofy},set goofy(v){goofy=v},inp,get G(){return G},get W(){return W},get mode(){return mode},get bars(){return bars},tourOn,get tour(){return tour},get goal(){return{done:done_,q:gq,g:goal}},set goals(v){done_=v;goalStart()},goalCard,get clues(){return clues},set clues(v){clues=v},frame:(t,d)=>window.__frame(t,d),get clock(){return clock}};
 // if the phone can't hold a smooth frame rate, draw at a slightly lower sharpness instead of stuttering
 let slow=0;window.SHARP=2;
 let rot_=rot;const loop=t=>{if(innerWidth!==fw_||innerHeight!==fh_)fit();if(rot!==rot_){rot_=rot;L=R=null;inp.arm=0} // some phones report the new size late: follow it on every picture
