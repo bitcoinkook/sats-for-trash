@@ -950,8 +950,9 @@ const vD=vao(()=>{buf(new Float32Array(bv));att(pD,'a',3,6,0);att(pD,'n',3,6,3);
 // bodyboard: 1.1 m, square nose, widest a bit forward of the middle, crescent tail
 const kv=[],ki=[];{const U=16,V=12;for(let a=0;a<=U;a++){const q=a/U,x=mix(-.55,.55,q),w=q<.62?mix(.215,.285,sin(q/.62*PI/2)):mix(.285,.155,((q-.62)/.38)**1.7),th=.028*(a===0||a===U?.75:1),rk=.055*max(0,(q-.6)/.4)**2;
  for(let b=0;b<=V;b++){const g=b/V*2*PI,c=cos(g),y=sin(g),z=Math.sign(c)*abs(c)**.6*w;kv.push(x+(a===0?.055*(1-(z/w)**2):0),rk+Math.sign(y)*abs(y)**.6*th,z,0,y,c*.6)}}
- for(let a=0;a<U;a++)for(let b=0;b<V;b++){const k=a*(V+1)+b;ki.push(k,k+V+1,k+1,k+1,k+V+1,k+V+2)}
- for(const[e,x,y,n]of[[0,-.495,0,-1],[U,.55,.055,1]]){const c=kv.length/6;kv.push(x,y,0,n,.2,0);for(let b=0;b<V;b++)ki.push(c,e*(V+1)+b,e*(V+1)+b+1)}}
+ for(const[e,x,y,n]of[[0,-.495,0,-1],[U,.55,.055,1]]){const c=kv.length/6;kv.push(x,y,0,n,.2,0);for(let b=0;b<V;b++)ki.push(c,e*(V+1)+b,e*(V+1)+b+1)}
+ for(const h of[0,V/2])for(let a=0;a<U;a++)for(let b=h;b<h+V/2;b++){const k=a*(V+1)+b;ki.push(k,k+V+1,k+1,k+1,k+V+1,k+V+2)}} // the lower half comes last: it has its own colour
+const kB=16*6*6; // how many of ki are the bottom
 const vK=vao(()=>{buf(new Float32Array(kv));att(pD,'a',3,6,0);att(pD,'n',3,6,3);buf(new Uint16Array(ki),gl.STATIC_DRAW,gl.ELEMENT_ARRAY_BUFFER)});
 // swim fin blade: widens from the toes, longer on one side, thick rails
 const nv=[],ni=[];{const E=[[.06,-.046,.046],[.14,-.056,.058],[.24,-.076,.082],[.31,-.088,.098],[.37,.02,.104]];for(const y of[1,-1])for(const[x,a,b]of E)for(const z of[a,a+.012,b-.012,b])nv.push(x,y*((z===a||z===b)?.013:.006)*(1.25-x*2),z,0,y,0);
@@ -997,7 +998,7 @@ const tatT=(()=>{const k=document.createElement('canvas'),g=k.getContext('2d');k
   for(const a of[-2.95,-2.35,-1.75,-1.15,-.55,.1,3.4]){const L=46*z,ex=tx+cos(a)*L,ey=ty+sin(a)*L*.62+16*z;g.lineWidth=9*z;g.beginPath();g.moveTo(tx,ty);g.quadraticCurveTo(tx+cos(a)*L*.6,ty+sin(a)*L*.95-6*z,ex,ey);g.stroke()}};
  palm(66,206,84,74,1.05);palm(196,206,166,50,1.15);
  const T=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,T);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);return T})();
-const LOCAL={size:.94,skin:[.66,.39,.24],lip:[.52,.28,.21],iris:[.30,.46,.56],brow:[.50,.48,.45],shorts:[.10,.34,.20],band:[.07,.25,.15],hair:[[.60,.59,.57],[.45,.44,.42],[.69,.68,.65]],root:[.37,.36,.34],fin:[.30,.31,.33],pocket:[.075,.078,.085]};
+const LOCAL={size:.94,skin:[.66,.39,.24],lip:[.52,.28,.21],iris:[.30,.46,.56],brow:[.50,.48,.45],shorts:[.10,.34,.20],band:[.07,.25,.15],hair:[[.60,.59,.57],[.45,.44,.42],[.69,.68,.65]],root:[.37,.36,.34],fin:[.30,.31,.33],slick:[.88,.13,.09],pocket:[.075,.078,.085]};
 const RID={ // hair: brown at the root, bleached by sun and salt towards the tips
  dolphin:{size:.95,skin:[.80,.52,.35],lip:[.66,.33,.27],nail:[.90,.68,.56],iris:[.34,.18,.08],brow:[.30,.19,.11],cap:[.315,.200,.120],suit:[.085,.09,.11],trim:[.24,.26,.30],root:[.33,.21,.125],hair:[[.86,.65,.35],[.76,.54,.28],[.92,.74,.44]],tip:[1,.88,.58]},
  gull:{size:.87,skin:[.84,.56,.39],lip:[.78,.34,.34],nail:[.62,.36,.80],iris:[.14,.52,.26],brow:[.36,.23,.13],cap:[.34,.215,.125],suit:[.43,.20,.64],trim:[.80,.60,.95],root:[.36,.225,.13],hair:[[.90,.70,.39],[.80,.58,.30],[.95,.79,.49]]}};
@@ -1461,7 +1462,7 @@ function localDraw(h,t,dt){if(h.gone||h.rel>15)return;RK=LOCAL.size;const x=h.rx
  let f=nrm(add(add(mul(tx,cos(th)),ty,sin(th)),U,.07)),u=nrm(add(sub(U,mul(f,dot(U,f))),[0,1,0],.25));u=nrm(sub(u,mul(f,dot(u,f))));let r_=cross(u,f);u=nrm(add(u,r_,-Math.tan(h.ro)*.8));r_=cross(u,f);
  const O=add(B,U,.05+.012*sin(t*9)),k=LOCAL.size,Yw=nrm(mx(u,[0,1,0],.45*j)),fw=nrm(sub(f,mul(Yw,dot(f,Yw)))),sd=cross(Yw,fw),low=.05*ss(.5,1,j)*(up_+.4*sin(t*2.1)),bt=max(0,h.ro),tt=max(0,-h.ro);
  const on=p=>add(add(add(O,f,p[0]*k),u,p[1]*k),r_,p[2]*k),bd=p=>add(add(add(O,fw,p[0]*k),Yw,p[1]*k),sd,p[2]*k); // on the board, or in the body that stands over it
- gl.useProgram(pD.p);gl.uniformMatrix4fv(pD.u.m,false,M);gl.uniform4f(pD.u.tint,.055,.058,.066,2);gl.uniform3fv(pD.u.o,O);gl.uniform3fv(pD.u.f,f);gl.uniform3fv(pD.u.u,u);gl.uniform3fv(pD.u.r,r_);gl.bindVertexArray(vK);gl.drawElements(gl.TRIANGLES,ki.length,gl.UNSIGNED_SHORT,0);
+ gl.useProgram(pD.p);gl.uniformMatrix4fv(pD.u.m,false,M);gl.uniform4f(pD.u.tint,.055,.058,.066,2);gl.uniform3fv(pD.u.o,O);gl.uniform3fv(pD.u.f,f);gl.uniform3fv(pD.u.u,u);gl.uniform3fv(pD.u.r,r_);gl.bindVertexArray(vK);gl.drawElements(gl.TRIANGLES,ki.length-kB,gl.UNSIGNED_SHORT,0);gl.uniform4f(pD.u.tint,...LOCAL.slick,2);gl.drawElements(gl.TRIANGLES,kB,gl.UNSIGNED_SHORT,(ki.length-kB)*2);
  gl.useProgram(pL.p);gl.uniformMatrix4fv(pL.u.m,false,M);gl.uniform3fv(pL.u.ey,eyeD);gl.uniform1f(pL.u.tw,0);gl.bindVertexArray(vL);
  const S=LOCAL.skin,Z=LOCAL.shorts,flo=(a,b,n)=>{const t_=nrm(sub(b,a)),q=nrm(sub(fw,mul(t_,dot(fw,t_))));gl.uniform1f(pL.u.tw,1.2);gl.uniform3fv(pL.u.to,a);gl.uniform3fv(pL.u.tu,t_);gl.uniform3fv(pL.u.tb,q);gl.uniform3fv(pL.u.ta,cross(q,t_));gl.uniform1f(pL.u.nc,n)},plain=()=>gl.uniform1f(pL.u.tw,0),w=j*(1-j)*0,tw=ss(.7,1,j),dy=[0,-low,0],hip=bd(add(dkAt('hip',j),dy)),ch=bd(add(add(dkAt('ch',j),dy),[.10*bt*tw,-.12*bt*tw,(.16*bt-.10*tt)*tw])),hd=bd(add(add(dkAt('hd',j),dy),[.16*bt*tw,-.17*bt*tw,(.24*bt-.16*tt)*tw]));
  const uT=nrm(sub(ch,hip)),aT=nrm(mx(sd,cross(uT,cross(sd,uT)),.5)),fT=nrm(cross(aT,uT)),lk0=nrm(add(add(fw,sd,.18+.9*(bt-tt)*tw),Yw,-.06)),hu=nrm(mx(Yw,uT,.25)),lk=nrm(sub(lk0,mul(hu,dot(lk0,hu)))),hs=cross(lk,hu);
