@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Real Kook — Sats for Trash</title>
-<meta name="description" content="Real Kook: a longboard game on an endless wave. Trim, cross-step, hang ten, get barreled.">
-<meta property="og:title" content="Real Kook — Sats for Trash">
+<title>True Kook — Sats for Trash</title>
+<meta name="description" content="True Kook: a longboard game on an endless wave. Trim, cross-step, hang ten, get barreled.">
+<meta property="og:title" content="True Kook — Sats for Trash">
 <meta property="og:description" content="A longboard game on an endless wave. Trim, cross-step, hang ten, get barreled.">
 <meta property="og:image" content="https://satsfortrash.com/og_image.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -111,7 +111,7 @@ html[lang=es] #btns #sizes button{white-space:normal;width:min-content;line-heig
 </div>
 <button id="inf" class="snd" aria-label="Instructions" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 11v7.5M12 5.6v.1"/></svg></button><button id="amb" class="snd" aria-label="Ambient sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0M3 15.5c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0"/><path class="off" d="M4 3.5l16 17"/></svg></button><button id="mus" class="snd" aria-label="Music"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 17.5V5.5l9.5-2v12"/><ellipse cx="7" cy="17.5" rx="2.6" ry="2.2" fill="currentColor"/><ellipse cx="16.500" cy="15.500" rx="2.6" ry="2.2" fill="currentColor"/><path class="off" d="M4 3.5l16 17"/></svg></button>
 <div id="panel">
-<div id="lft"><h1 id="ttl">Real Kook</h1><p id="msg">Stay near the pocket, walk the board, hang ten.</p><div id="goal"><div><b id="grk"></b><i id="gdt"></i></div><p id="gtx"></p><small id="gtp"></small></div>
+<div id="lft"><h1 id="ttl">True Kook</h1><p id="msg">Stay near the pocket, walk the board, hang ten.</p><div id="goal"><div><b id="grk"></b><i id="gdt"></i></div><p id="gtx"></p><small id="gtp"></small></div>
 <dl id="how"><dt>Left thumb</dt><dd>Swipe left to walk to the nose, right to walk back. Double tap to switch stance.</dd></dl></div>
 <div id="who" role="group" aria-label="Rider"><button data-w="dolphin"><b>Dolphin Kid</b></button><button data-w="gull"><b>Seagull Woman</b></button></div>
 <div id="rgt"><p id="tip" hidden><b>Tip</b> <span>Stand in the middle or further back and go high before the close-out throws. The board climbs onto the foam and you float over it.</span></p><dl id="how2"><dt>Right thumb</dt><dd>Swipe up or down to turn, again to turn harder. Turn back to level out. Swipe right to brake.</dd>
@@ -178,6 +178,10 @@ const ES={
  "Goal": "Meta",
  "Your goal": "Tu meta",
  "Coach": "Coach",
+ "Check it out! Full Mason Ho!": "¡Mira eso! ¡A lo Mason Ho!",
+ "Pure Mason Ho!": "¡Estilo Mason Ho!",
+ "Wow! Full Andy Irons!": "¡Guau! ¡A lo Andy Irons!",
+ "Pure Andy Irons!": "¡Estilo Andy Irons!",
  "Paused. Tap to go on.": "Pausa. Toca para seguir.",
  "(Chest high or bigger.)": "(Desde pecho.)",
  "Ride for 20 seconds.": "Surfea 20 segundos.",
@@ -296,6 +300,7 @@ let LG='en';const say=t=>LG==='es'&&t?(ES[t]??(t.endsWith(' in the barrel')?t.re
 /* ============ TUNING: every "feel" number lives here ============ */
 const CFG={
   // face height in metres | how fast everything moves compared with head high | open barrels or not | how much a barrel section jacks up
+  praiseFloat:3,praiseReef:.6, // seconds up on a floater that earn the big red praise; how often a reef does
   sizes:{waist:[1.1,.84,0,0],chest:[1.45,.92,1,.26],head:[1.85,1,1,.05],over:[2.45,1.13,1,.06]},
   peel:5.0,           // speed of the breaking curl along the wave, m/s
   drive:2.35,         // push from the wave face at its best spot
@@ -451,7 +456,9 @@ const goalStart=()=>{goal=goalAt(done_);gq={d:0,b:0,v:0,out:0,ev:'',won:0,t:0}},
 const goalCard=()=>{const c=$('goal'),n=done_,k=rankOf(n),g=goalAt(n),won=gq.won&&mode==='menu'&&G.why!=='';c.className=won&&gq.up?'up':won?'won':'';
  $('grk').textContent=(won&&gq.up?tr_('New rank')+': ':'')+tr_(RANKS[k]);$('gdt').innerHTML=n<15?[0,1,2].map(i=>'<s'+(i<n%3?' class="d"':'')+'></s>').join(''):'★ '+(n-15);
  $('gtx').textContent=(won?tr_('Goal done!')+' ':'')+tr_(won?'Next':'Goal')+': '+tr_(g.g)+(g.big&&!CFG.sizes[size][2]?' '+tr_('(Chest high or bigger.)'):'');$('gtp').textContent=tr_(g.tip);const after=$('how').hidden,to=$(after?'rgt':'lft');if(c.parentNode!==to)after?to.prepend(c):to.insertBefore(c,$('how'))};
-const dodge=(n,p)=>{if(typeof mode!=='undefined'&&mode==='ride')goalEv(n);G.tr=n;G.trX='';G.trP=p;G.trT=1.7;G.score+=p};
+// praise in the name of a great one: it takes the place of the big red words. A reef is always Mason Ho, a floater without a reef always Andy Irons
+const PRAISE={reef:['Check it out! Full Mason Ho!','Pure Mason Ho!'],float:['Wow! Full Andy Irons!','Pure Andy Irons!']},prN={},praise=k=>{prN[k]=prN[k]===undefined?floor(random()*2):1-prN[k];G.px=PRAISE[k][prN[k]]};
+const dodge=(n,p)=>{G.px='';if(typeof mode!=='undefined'&&mode==='ride')goalEv(n);G.tr=n;G.trX='';G.trP=p;G.trT=1.7;G.score+=p};
 // ---- the shark comes swimming towards you ----
 function sea(h,dt,d,ii){const Xs=h.X-d;if(h.px!==undefined&&dt>0)h.vs+=((Xs-h.px)/dt-h.vs)*min(1,dt*6);h.px=Xs;
  const rad=.62*min(1,W.H/1.5),v=1.8;h.X-=v*dt;
@@ -527,7 +534,7 @@ function hazards(dt,Xs,SP){
   if(h.k==='local'){local(h,dt,Xs);if(mode!=='ride')return;continue}
   if(h.k==='reef'){if(!G.fl&&d<1.2&&d>-.8)return fall('You hit the reef.',knock(G.S,.25));
    if(G.fl&&d<1.2&&d>-1.2&&!h.near_){h.near_=1;snd('splash',.35)}
-   if(!h.done&&d<-1.4&&!G.fl&&mode==='ride'){h.done=1;dodge('Over the reef',400)}
+   if(!h.done&&d<-1.4&&mode==='ride'){h.done=1;const m=random()<CFG.praiseReef;if(G.fl){G.rf=G.t+2.6;goalEv('Over the reef');G.score+=400;G.trP+=400;if(m)praise('reef');else G.px='Over the reef'}else{dodge('Over the reef',400);if(m){praise('reef');G.trT=2.6}}} // it counts as he passes it, also while he is still up on the foam
    continue}
   if(h.k==='dolphin'){jumper(h,dt);if(mode!=='ride')return;continue}
   if(h.k==='shark'){sea(h,dt,d,ii);if(mode!=='ride')return;continue}
@@ -679,7 +686,7 @@ function sim(dt){
  // up there: fb is his lean, 1 off the back, -1 down the face. It grows by itself, the foam shakes it, the thumb brings it back.
  // Over a close-out it is easier to stay up, because there is nowhere to come down
  if(G.fl&&!G.flE){const B=CFG.balance,e_=G.flB?1:.5,T=G.flT;G.fv+=((B[0]+B[1]*T)*e_*G.fb*(G.fb>0&&G.flB?.45:1)+B[2]*e_*(1+.4*T)*(sin(G.t*1.9+G.sd)+.7*sin(G.t*3.3+G.sd*2))+B[3]*inp.steer*ss(.2,.6,T)-(G.flB?.62:0))*dt;G.fv*=max(0,1-1.8*dt);G.fb+=G.fv*dt}
- const land=v=>{G.fl=0;G.flB=G.flE=0;G.flx=.9;G.score+=v;G.trP+=v;G.trT=1.8};
+ const land=v=>{G.fl=0;G.flB=G.flE=0;G.flx=.9;G.score+=v;G.trP+=v;G.trT=G.px?2.4:1.8};
  if(G.fl&&G.flB){G.flT+=dt;G.y+=(.96-G.y)*dt*5;G.x+=((W.vp-G.S)*SP+(G.flE?(1.9-G.x)*4.5:G.flT<.3?0:(-.65-G.x)*1.7))*dt;if(random()<.5)window.__fling&&window.__fling(add(surf(G.x-1.2+random()*.8,rideI()),[0,.05,.1]),[(random()-.5)*.8,.6+random()*1.2,.4+random()],.3+random()*.3);
   const q=W.secs.find(c=>Xs>=c.a&&Xs<c.b);
   if(!G.flE&&co){G.flB=0;G.fc=co} // it runs into a close-out: he stays up
@@ -693,6 +700,7 @@ function sim(dt){
   if(!co){shuts=0;const q=W.secs.find(c=>Xs>=c.a&&Xs<c.b);
    if(q&&q.k!=='flat'&&q.k!=='barrel'&&G.S>3.4&&G.fb>-.6){G.flB=q;G.score+=300;G.trP+=300} // past the close-out: he may stay up for as long as he keeps his balance
    else{if(G.x<.3){G.bt=.7;G.bw=4}land(300);G.y=.86;G.th=-.42;G.S+=1}}}
+ if(!G.fl)G.rf=0;
  G.fz+=((G.fl?1:0)-G.fz)*min(1,dt*(G.flB?12:G.fl?9:G.flx>0?3.4:7));G.fi+=((G.fl&&G.flB&&W.h>.45?11.3:G.fl?topI(G.x):6.7)-G.fi)*min(1,dt*(G.fl?14:3));G.flx=max(0,G.flx-dt);if(G.flx>0)G.th=max(G.th,-.8);G.dz+=((G.fl&&G.flT<.5||G.flx>0?1:G.fl?.10:near&&G.y>.5&&G.th>.2?.7:.6*G.wf)-G.dz)*min(1,dt*12); // over a barrel he rides the roof, not the inside
  // noseriding: water over the tail in the pocket holds the nose up
  G.lock=G.fl?0:max(.95*G.nf,pr[5]*(1-ss(CFG.noseIn,CFG.noseOut,G.x))*ss(.18,.42,G.y)*(1-ss(.9,1.02,G.y))*(n>5?1-ss(-.3,-.8,G.x)*ss(.55,.75,G.y):1));
@@ -710,12 +718,12 @@ function sim(dt){
  G.clean=tr&&ok?G.clean+dt:0;
  if(G.fl){tr=G.flB&&G.flB.k==='barrel'?'Floater over the barrel':'Floater';r=(G.flB?220:160)*(1+.35*min(4,G.flT))}
  if(G.inB){G.barT+=dt;r=(r?r*2:0)+220;tr=tr&&!G.fl?tr+' in the barrel':'Barrel'}else{if(G.barT>CFG.claim)G.made=.35;G.barT=0}if(G.made>0){G.made=G.inB?0:G.made-dt;if(G.made<0){G.claim=2.1;dodge('Yewww!',300);snd('yew')}}G.claim=max(0,G.claim-dt);
- if(tr){r*=close*(G.clean>3.2?1.6:G.clean>1.3?1.3:1)*(ok?1:.4);if(G.tr!==tr){G.tr=tr;G.trP=0}G.trX=(G.inB?G.barT:G.fl?G.flT:G.noseT).toFixed(1)+' s';G.trP+=r*dt;G.score+=r*dt;G.trT=1.3}
- else{G.trT-=dt;if(G.trT<0)G.tr='';if(G.x>-.2&&G.x<4&&G.y>.35)G.score+=8*dt}
+ if(tr){r*=close*(G.clean>3.2?1.6:G.clean>1.3?1.3:1)*(ok?1:.4);if(G.tr!==tr){G.tr=tr;G.trP=0;if(!G.rf)G.px=''}if(G.fl){if(G.rf){if(G.t>G.rf)G.px=''}else if(G.flT<CFG.praiseFloat)G.px='';else if(!G.px&&!W.hz.some(h=>h.k==='reef'&&abs(h.X-G.x-W.xc)<12))praise('float')}else G.px='';G.trX=(G.inB?G.barT:G.fl?G.flT:G.noseT).toFixed(1)+' s';G.trP+=r*dt;G.score+=r*dt;G.trT=1.3}
+ else{G.trT-=dt;if(G.trT<0)G.tr=G.px='';if(G.x>-.2&&G.x<4&&G.y>.35)G.score+=8*dt}
  // carves: one long arc with the speed kept
  const sg=Math.sign(G.om),tn=abs(G.om)>.45&&G.n<3&&!G.fl&&!G.inB;
  if(tn&&(G.arc===0||sg===Math.sign(G.arc))){if(!G.arc)G.arcS=G.S;G.arc+=G.om*dt;G.arcM=min(G.arcM,G.th)}
- else if(G.arc){const k=abs(G.arc);if(k>1.35&&G.S>4){const cut=G.arc<0&&G.arcM<-1.75,pts=Math.round(k*(cut?80:55)*cl(G.S/G.arcS,.5,1.3)*close);G.trX=Math.round(k*57.3)+'°';G.tr=cut?'Cutback':G.arc>0?'Bottom turn':'Carve';goalEv(G.tr);G.trP=pts;G.trT=1.5;G.score+=pts}G.arc=0;G.arcM=0}
+ else if(G.arc){const k=abs(G.arc);if(k>1.35&&G.S>4){const cut=G.arc<0&&G.arcM<-1.75,pts=Math.round(k*(cut?80:55)*cl(G.S/G.arcS,.5,1.3)*close);G.trX=Math.round(k*57.3)+'°';G.tr=cut?'Cutback':G.arc>0?'Bottom turn':'Carve';goalEv(G.tr);G.trP=pts;G.trT=1.5;G.px='';G.score+=pts}G.arc=0;G.arcM=0}
  hazards(dt,G.x+W.xc,SP);if(mode!=='ride')return;
  if(!tour)goalTick(dt);
  // endings
@@ -1524,7 +1532,7 @@ let last_=null;const result=()=>{const[s,w,nb]=last_;$('ttl').textContent=s.toLo
 const over=()=>{mode='menu';if(/closed out|reef/.test(G.why))shuts++;$('tip').hidden=!(shuts>=3&&/closed out|reef/.test(G.why));if(!$('tip').hidden)shuts=0;const s=Math.round(G.score),nb=s>best;if(nb){best=s;try{localStorage.setItem(bk(),s)}catch(e){}}
  last_=[s,G.why,nb];result();$('how').hidden=$('how2').hidden=true;goalCard();put($('go'),'Paddle back out');$('panel').hidden=false};
 // back to the first screen, as if the page had just loaded
-$('inf').onclick=()=>{if(mode!=='menu')return;start();G.t=3;$('ttl').textContent='Real Kook';last_=null;put($('msg'),'Stay near the pocket, walk the board, hang ten.');put($('go'),'Paddle in');$('how').hidden=$('how2').hidden=false;$('tip').hidden=true;gq.won=0;goalCard();$('inf').blur()};
+$('inf').onclick=()=>{if(mode!=='menu')return;start();G.t=3;$('ttl').textContent='True Kook';last_=null;put($('msg'),'Stay near the pocket, walk the board, hang ten.');put($('go'),'Paddle in');$('how').hidden=$('how2').hidden=false;$('tip').hidden=true;gq.won=0;goalCard();$('inf').blur()};
 // what is coming, at a glance: green is good, yellow needs care, red is dangerous
 const NAME={normal:['','Open face',''],flat:['🐌','Flat','care'],steep:['','Steep wall',''],barrel:['🤙','Barrel','good'],close:['⚠️','Close-out','care'],
   trash:['♻️','Trash','good'],local:['👴','Local legend','care'],dolphin:['🐬','Dolphin','care'],reef:['☠️','Reef','bad'],pier:['⚠️','Pier','care'],shark:['🦈','Shark','bad'],kook:['🤪','Kook','care']},
@@ -1568,7 +1576,7 @@ let tour=0;const touch_=!(window.matchMedia&&matchMedia('(hover:hover) and (poin
  tourHud=()=>{const q=tour,L=LESSON[min(q.i,LESSON.length-1)];return{say:q.end?'You are ready. Stay close to the breaking part: the push is there.':q.win?YES[q.i%YES.length]:L.say,key:q.end||q.win||touch_?'':L.k==='↑'&&L.g==='R sm'?(G.th>0?'↓':'↑'):L.k,g:q.end||q.win?'':L.g}};
 let toured=0;try{toured=+localStorage.getItem('lb-tour')||0}catch(e){}
 const hud=()=>{R_.classList.toggle('first',mode==='menu'&&!$('how').hidden);$('inf').hidden=mode!=='menu'||!$('how').hidden;$('best').style.opacity=mode==='menu'&&!$('how').hidden&&VH<370?0:1;$('best').classList.toggle('menu',mode==='menu');$('score').textContent=Math.round(G.score).toLocaleString(LG);$('score').style.opacity=mode==='menu'?0:1;$('best').style.top=mode==='menu'?(bars&&!side_?'54px':'14px'):'';$('best').style.left=mode==='menu'&&bars&&side_?'16px':'';$('best').textContent=best?say('Best')+' '+best.toLocaleString(LG):'';
- const T=$('trick');T.style.opacity=G.tr&&mode!=='menu'?1:0;if(G.tr){T.children[0].textContent=say(G.tr);T.children[1].textContent=(G.trP<0?'':'+')+Math.round(G.trP).toLocaleString(LG)+(G.trX?'  ·  '+(LG==='es'?G.trX.replace('.',','):G.trX):'')}
+ const T=$('trick');T.style.opacity=G.tr&&mode!=='menu'?1:0;if(G.tr){T.children[0].textContent=say(G.px||G.tr);T.children[0].style.fontSize=G.px?'29px':'';T.children[1].textContent=(G.trP<0?'':'+')+Math.round(G.trP).toLocaleString(LG)+(G.trX?'  ·  '+(LG==='es'?G.trX.replace('.',','):G.trX):'')}
  const kv=G.S*CFG.sizes[size][1]*3.6,wv=W.vp*CFG.sizes[size][1]*3.6,pc=v=>cl(v/36),gain=G.S-W.vp;G.kv=G.kv===undefined?kv:G.kv+(kv-G.kv)*.25;
  $('spd').style.opacity=mode==='ride'?1:0;$('kmh').textContent=Math.round(G.kv);$('arc').setAttribute('stroke-dasharray',pc(G.kv)*100+' 200');$('arc').setAttribute('stroke',gain<-.35?'#ff6a4d':gain>.9?'#8ff0c4':'#ffd27a');$('tick').setAttribute('transform',`rotate(${pc(wv)*180} 66 72)`)
  $('knob').setAttribute('cx',42+inp.sd*inp.arm*22);$('knob').setAttribute('cy',42-inp.steer*22);
