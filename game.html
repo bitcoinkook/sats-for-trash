@@ -77,8 +77,13 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 .ff #spd{filter:none}
 /* full screen button in the corner, the others next to it */
 #mus{right:64px}#amb{right:116px}#pau{right:168px}#lea{right:220px}#ful .ex,#ful.on .in{display:none}#ful.on .ex{display:inline}#ful[hidden]{display:none}
-#panel:not([hidden])~.snd,#root:has(#panel:not([hidden])) .snd:not(#inf){top:10px}
-.tiny .snd,.mini.first .snd{width:38px;height:38px;min-height:38px;padding:8px}.tiny #mus{right:56px}.tiny #amb,.mini.first #amb{right:100px}.tiny #pau{right:144px}.tiny #lea{right:188px}#root.tiny:has(#panel:not([hidden])) .snd:not(#inf){top:6px}
+/* buttons in the corner, points under them */
+#trick b,#trick span{text-shadow:0 0 2px #fff4dc,0 0 4px #fff4dc,0 0 7px #fff4dc,0 0 12px #fff4dcc0}
+.snd:not(#inf){top:10px}.pts{top:62px}#best:not(.menu){top:103px}#trick{top:112px}.low #trick{top:64px}.tiny .pts{top:50px;font-size:36px}.tiny #best:not(.menu){top:87px}
+#coach.tour,.low #coach.tour,.tiny #coach.tour{left:calc(50% - 138px);max-width:min(58%,470px,calc(100% - 296px))}.tiny #coach.tour{left:calc(50% - 118px);max-width:min(62%,calc(100% - 256px))}
+/* a near miss around the start button still starts: its touch area is larger than what you see, but never covers another button */
+#go{position:relative}#go::after{content:'';position:absolute;inset:-24px -44px -14px -12px}#sizes,#dq,#les,#vsb,#spon a{position:relative;z-index:2}#btns{position:relative;z-index:1}#rgt{position:relative;z-index:2;pointer-events:none}#rgt button{pointer-events:auto}
+.tiny .snd,.mini.first .snd{width:38px;height:38px;min-height:38px;padding:8px}.tiny #mus{right:56px}.tiny #amb,.mini.first #amb{right:100px}.tiny #pau{right:144px}.tiny #lea{right:188px}.tiny .snd:not(#inf){top:6px}
 .tiny #les,.tiny #vsb{min-height:32px;padding:3px 14px;font-size:13px;margin-top:6px}
 /* very low screens: the lesson teaches the thumbs, so the two texts make room */
 .mini #how,.mini #how2{display:none}.tiny #btns{gap:8px}.tiny #btns #go{font-size:16px;padding:0 10px}.tiny #who b{font-size:15px;padding-left:8px;padding-right:8px}#root.tiny:has(#panel:not([hidden])) #inf{top:34px}
@@ -1672,7 +1677,7 @@ addEventListener('keyup',e=>{if(e.key.startsWith('Arrow')){keys[e.key]=0;ks()}})
 /* ============ SCREENS AND LOOP ============ */
 const pick=v=>{size=v;W.H=CFG.sizes[v][0];try{localStorage.setItem('lb-size',v)}catch(e){}getBest();$('goal')&&goalCard();document.querySelectorAll('#sizes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===v))};
 const cast=v=>{who=v;try{localStorage.setItem('lb-who',v)}catch(e){}document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===v))};cast(who);
-$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(e.detail){const r=b.getBoundingClientRect(),x=rot?(e.clientY-r.top)/r.height:(e.clientX-r.left)/r.width,y=rot?(r.right-e.clientX)/r.width:(e.clientY-r.top)/r.height;if(y<.25||y>.7||abs(x-.5)>.34)return}cast(b.dataset.w)}; // only a tap on the body, around the belly: the name is too close to the paddle button
+$('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;cast(b.dataset.w)};
 $('sizes').onclick=e=>{const v=e.target.dataset.s;if(v)pick(v)};
 let clues=1; // the coach is always there; tests can silence him
 goalCard();
