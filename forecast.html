@@ -619,7 +619,8 @@ function sortSwells(A, pk) {
   for (let k = 0; k < n; k++) {
     const P = [0, 9, 6].map(j => ({ h: get(j, k), p: get(j + 1, k), d: get(j + 2, k) }));
     const peak = pk ? pk(k) : null;   // models that only give average periods: the peak goes to the part it belongs to
-    if (peak != null && !P.some(q => e(q) && Math.abs(q.p - peak) <= 0.1 * peak)) {
+    const big = 0.25 * Math.max(...P.map(e));   // a tiny second swell doesn't own the peak, even if its period fits
+    if (peak != null && !P.some(q => e(q) && e(q) >= big && Math.abs(q.p - peak) <= 0.1 * peak)) {
       const f = P.filter(q => e(q) && peak > q.p && peak <= 1.5 * q.p).sort((a, b) => e(b) - e(a))[0];
       if (f) f.p = Math.round(peak);
     }
