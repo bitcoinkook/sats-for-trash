@@ -984,7 +984,7 @@ function body(t,dt){
  const tu=pose.turn,bt=max(0,tu),tt=max(0,-tu),Yw=[0,1,0];
  let up=nrm(add(mx(u,Yw,.66),r,bt*.46-tt*.34+.20*tube)),fw=nrm(sub(f,mul(up,dot(f,up)))),toe=cross(up,fw),Y=pose.yaw,fc=nrm(add(mul(toe,(1-Y)*g-.10*tube),fw,Y+.1*tube)),ax=cross(fc,up),c=min(1.2,max(0,G.cmp+.12*bk_+.62*tube+.10*(1-pose.sk)+pose.leg-.14*pose.sh+.045*drift(t,1.5,1)+.22*pose.wb+.12*pose.wt*trimS.hard));
  c=mix(c,mix(.82,.42,bk_),kR);
- const pu=SHOW?SHOW.pump:0,tn_=SHOW?SHOW.turn:0,sf=SHOW?SHOW.self:0,lc=SHOW?SHOW.lick:0,lo_=SHOW?SHOW.look:0,ph=SHOW?SHOW.a*3.6*2*PI:0,ya=tn_*1.95,rot2=(v,a)=>[v[0]*cos(a)+v[2]*sin(a),v[1],-v[0]*sin(a)+v[2]*cos(a)];
+ const pu=SHOW?SHOW.pump:0,re=SHOW?SHOW.rest:0,ha0=SHOW?SHOW.hair:-1,hr=ha0<0?0:ss(0,.75,ha0)*(1-ss(3.3,4.1,ha0)),tn_=SHOW?SHOW.turn:0,sf=SHOW?SHOW.self:0,lc=SHOW?SHOW.lick:0,lo_=SHOW?SHOW.look:0,ph=SHOW?SHOW.a*3.6*2*PI:0,ya=tn_*1.95,rot2=(v,a)=>[v[0]*cos(a)+v[2]*sin(a),v[1],-v[0]*sin(a)+v[2]*cos(a)];
  if(SHOW){up=[0,1,0];fc=rot2(nrm([-.22*sd_,0,1]),ya);fw=fc;toe=cross(up,fw);ax=cross(fc,up);c=0}
  if(FL){const T=fq.t;up=nrm(add([.16*sin(T*1.7+fq.s),1,.08*sin(T*1.3)],nrm(cross(sub(surf(fq.x+.5,1.8),surf(fq.x-.5,1.8)),sub(surf(fq.x,2.1),surf(fq.x,1.5)))),fq.k==='foam'?.5:0));fc=[.9*sin(fq.s*3+T*.35),0,1];fc=nrm(sub(fc,mul(up,dot(fc,up))));fw=fc;toe=cross(up,fw);ax=cross(fc,up);c=0}
  ez('leg',dead||n>5?0:.20*ss(.15,.6,-sin(G.th))-.20*ss(.12,.55,sin(G.th)),4);
@@ -999,7 +999,7 @@ function body(t,dt){
  const sw_=cl(pose.sw,-1.3,1.3)*loose*(1-tube);
  let uT=nrm(mx(up,Yw,.22*max(bt,tt))),Yt=cl(Y+.14-.16*bt+.1*tt,.1,1),ck=(1-Yt)*g+bk_*(.62*bt-.12*tt-.16*tube)-pose.sh*(g>0?.95:.10)+g*.42*sw_-bk_*.26*(1-max(pose.wb,pose.wt))*(1-pose.pelv),f0=nrm(add(mul(toe,ck),fw,max(.25,1-abs(ck)*.75))),fT=nrm(sub(f0,mul(uT,dot(f0,uT)))),aT=cross(fT,uT),lk=nrm(add(add(fw,fT,.35-.2*bk_),r,tu*(.5+.35*bk_)));
  if(FL){uT=up;fT=fc;aT=ax;lk=nrm(add(add(fc,[0,-.05,0]),aT,.45*sin(fq.t*1.4+fq.s)))}
- if(SHOW){uT=nrm([-.05*sd_+.012*sin(t*.9)-.10*sf+.05*pu*sin(ph),1,-.03+.10*pu+.05*sf]);fT=rot2(nrm([-.16*sd_+.22*pu,0,1]),ya*.72);fT=nrm(sub(fT,mul(uT,dot(fT,uT))));aT=cross(fT,uT);lk=nrm([.10*sin(t*.6+sd_)*(1-sf)-.05*sd_-.16*sf-.05*lo_+.14*pu,-.03+.05*pu*cos(ph)+.12*sf-.34*lo_,1])}
+ if(SHOW){uT=nrm([-.05*sd_-.035*re*(1-pu)-.05*hr+.012*sin(t*.9)-.10*sf+.05*pu*sin(ph),1,-.03+.10*pu+.05*sf]);fT=rot2(nrm([-.16*sd_+.22*pu,0,1]),ya*.72);fT=nrm(sub(fT,mul(uT,dot(fT,uT))));aT=cross(fT,uT);lk=nrm([.10*sin(t*.6+sd_)*(1-sf)-.05*sd_-.16*sf-.05*lo_+.14*pu+.30*re*(1-pu)-.22*hr,-.03+.05*hr+.05*pu*cos(ph)+.12*sf-.34*lo_,1])}
  const rk=x=>.036+.10*max(0,x/HB)**3+.05*max(0,-x/HB)**3,[xa_,xb_]=feetX(),la=A_[G.from]!==A_[n]?sin(e*PI)*.13:0,lb=B_[G.from]!==B_[n]?sin(e*PI)*.13:0;
  const wd=(n>0&&n<4?1:0)*max(bt,tt)*pose.sk,xa=xa_-.05*wd,xb=xb_-.34*wd,side=k=>(n===7?e*k:G.from===7?(1-e)*k:0)*g;
  const pt=(x,l,s)=>add(add(add(O,f,x),u,rk(x)+.05+l),r,s);let fa=pt(xa-.02,la,side(-.09)-.02),fb=pt(xb-.02,lb,side(.09)+(lb?.10*sin(e*PI)*g:0));
@@ -1021,7 +1021,7 @@ function body(t,dt){
  if(FL&&bit){const c=add(hip,up,.085);CUT={c,n:up,uo:Z3,ua:bit.ua,lo:sub(bit.l,c),la:bit.la,part:0};bit.w=c}
  if(!SHOW)BODY={ch,hip,on:!dead||!!FL||ft<1.2,L:FL&&bit?bit.l:0};
  if(SHOW){const b=.004*sin(t*1.7);hip=[.035*sd_,.925*RK,0];ch=add(add(hip,uT,.45*RK+b),fT,.01);hd=add(add(ch,uT,.25*RK),lk,.035);
-  hip=add(hip,[.055*sf,-.012*sf-.012*pu*(1+cos(ph*.5)),0]);fa=[-.10,.015,sd_>0?.05:-.01];fb=[.12,.015,sd_>0?-.01:.05];da=[-1,-.30];db=[-1,.30];ha_=1;hb_=-1;ka=kb=0;
+  hip=add(hip,[.055*sf+.020*re*(1-pu)+.022*hr,-.012*sf-.012*pu*(1+cos(ph*.5)),0]);fa=[-.10,.015,sd_>0?.05:-.01];fb=[.12,.015,sd_>0?-.01:.05];da=[-1,-.30];db=[-1,.30];ha_=1;hb_=-1;ka=kb=0;
    if(tn_>0){const lf=sin(tn_*PI)*.05;fa=rot2(fa,ya);fb=rot2(fb,ya);fa[1]+=lf;fb[1]+=.3*lf;fa=add(fa,[-.02*sf,0,.05*sf]);const tr=d=>{const a=Math.atan2(d[1],-d[0])+ya;return[-cos(a),sin(a)]};da=tr(da);db=tr(db)}}
  gl.useProgram(pL.p);gl.uniformMatrix4fv(pL.u.m,false,M);gl.uniform3fv(pL.u.ey,eyeD);gl.bindVertexArray(vL);gl.bindTexture(gl.TEXTURE_2D,tatT);gl.uniform1f(pL.u.tw,0);gl.uniform3fv(pL.u.sk,SK);
  
@@ -1124,13 +1124,15 @@ function body(t,dt){
   if(dead)T=o(.4,.35*sin(ft*9+s),.1);
   if(FL){const a=fq.t*3.4+(s>0?0:.5),hi=fq.wave&&s>0?ss(.9,1.4,fq.t)*(1-ss(3.4,4,fq.t)):0; // sculling with both hands; sometimes one goes up: all good
    T=mx(o(.34+.10*sin(a),-.05+.05*sin(a*2),.24+.12*cos(a)),o(.12+.13*sin(fq.t*7),.54,.08),hi)}
-  const bs=SHOW&&s===-sd_,hipH=SHOW&&gal&&!bs;if(SHOW)T=bs?[.30*sd_+.235*sd_,1.17,-.21]:gal?mx(mx(add(add(add(hip,ax,.150*s),up,.095),fc,.03),add(ch,[-.20,.36,.36]),sf),add(ch,[-.17,.05,.31]),lo_*sf):mx(o(.20,-.02,.26),o(.205-.085*cos(ph+.9),.13+.27*cos(ph),.17-.05*sin(ph)),pu);
+  const bs=SHOW&&s===-sd_,hipH=SHOW&&gal&&!bs;if(SHOW)T=bs?[.30*sd_+.235*sd_,1.17,-.21]:gal?mx(mx(add(add(add(hip,ax,.150*s),up,.095),fc,.03),add(ch,[-.20,.36,.36]),sf),add(ch,[-.17,.05,.31]),lo_*sf):mx(mx(o(.20,-.02,.26),o(.10+.008*sin(t*1.1),-.505,.045+.015*sin(t*.8)),re),o(.205-.085*cos(ph+.9),.13+.27*cos(ph),.17-.05*sin(ph)),pu);
   if(tk){const nk=add(ch,uT,.125); // the wave-side hand takes the trash to the neck while the other one pulls the neck open
    if(q<0){T=mx(T,tk.p,ss(0,.36,kt)*(1-ss(.46,.8,kt)));T=mx(T,mx(add(add(nk,uT,-.02),fT,.25),add(add(nk,uT,-.05),fT,.11),ss(1.08,1.42,kt)),kN)}
    else T=mx(T,add(add(nk,fT,.10+.085*ss(.9,1.08,kt)*(1-ss(1.45,1.65,kt))),aT,.03),kN)}
   const wing=(1-lead)*ss(-.3,-.02,A.p[1]);let pole=add(add(mul(uT,mix(-.7,-.28,wing)),aT,s*mix(.35,.8,wing)),fT,-.12);pole=mx(pole,add(mul(fc,-.7),ax,s*.9),pose.back);pole=mx(pole,add(mul(aT,s),fT,.25),pose.up);
   if(kN>.01)pole=mx(pole,add(add(mul(aT,s*.9),uT,-.55),fT,.25),kN);
+  if(hr>0&&hipH){const k=hairAt(ha0);T=mx(T,add(add(add(hd,aT,k[0]*s),uT,k[1]),fT,k[2]),hr)}
   if(SHOW)pole=hipH?mx(add(mul(aT,s),fT,-.45),[-.75,-.65,.1],sf):bs?add(mul(uT,-1),aT,s*.7):mx(add(mul(uT,-1),aT,s*.7),add(mul(aT,s),uT,.10-.42*cos(ph)),pu);
+  if(hr>0&&hipH)pole=mx(pole,add(add(mul(aT,s),uT,.10),fT,.35),hr);if(re>0&&!bs)pole=mx(pole,add(mul(fT,-.8),aT,s*.55),re*(1-pu));
   const[el,ha]=ik(sh,T,.29*RK,.28*RK,pole);const slv=(a,b)=>{if(!gal)return;const y=nrm(sub(b,a)),z0=nrm(add(sub(el,mx(sh,ha,.5)),fT,-.06)),z=nrm(sub(z0,mul(y,dot(z0,y))));tex(1,a,cross(z,y),y,z,4)};
   if(tk&&q<0)tkH=ha;
   slv(sh,el);if(!gal){const y=mx(sh,el,.5);limb(sh,y,.064,.060,SU)}limb(sh,el,gal?.048:.058,gal?.039:.046,SU);tex(0);limb(el,ha,gal?.039:.046,.030,SK);{const cu_=mx(el,ha,.86);slv(el,ha);limb(el,cu_,gal?.0405:.0485,.0345,SU);tex(0);limb(mx(el,ha,.83),cu_,.0355,.035,rd.trim)}
@@ -1144,7 +1146,7 @@ function body(t,dt){
    for(const b of[.050,.034])limb(Q(.019,b,-.009),Q(.019,b,-.011),.0068,.0068,[.35,.38,.45]);
    limb(ha,add(ha,v,.030),.029,.026,SK);for(let j=0;j<4;j++)limb(add(add(ha,v,.020+.017*j),w,.030),add(add(add(ha,v,.022+.017*j),w,.034),e,.026),.0095,.0085,SK);limb(add(add(ha,v,.02),w,-.024),add(add(add(ha,v,.060),w,-.034),e,.018),.012,.0095,SK);
    if(lc>.9){const fl_=(t*1.1)%1;if(SHOW.a>2.2&&SHOW.a<2.34||SHOW.a>2.75&&SHOW.a<2.87){limb(Q(.019,.05,-.02),Q(.019,.05,-.022),.030,.030,[1.6,1.6,1.5])}}}
-  else if(SHOW?!gal&&!bs:pose.sh>.35){ // shaka: thumb and little finger out, the other three folded, back of the hand to the camera, shaking
+  else if(SHOW?!gal&&!bs&&re<.5:pose.sh>.35){ // shaka: thumb and little finger out, the other three folded, back of the hand to the camera, shaking
    const k=1.45,wig=.32*sin(t*17+s*.6),eye_=nrm([.15,.1,1]),d1=nrm(add(mx(d,[-.12*s,1,0],.7),[1,0,0],wig)),l1=nrm(mul(cross(d1,eye_),s*(g>0?1:-1))),p1=nrm(cross(l1,d1)),H=(a,b)=>add(add(ha,d1,a*k),l1,b*k);
    limb(H(0,0),H(.05,0),.030*k,.036*k,SK);for(const w of[-.016,.016])limb(H(.01,w*.6),H(.060,w),.023*k,.022*k,SK);
    for(const w of[.022,.004,-.013]){const kn=H(.082,w);limb(H(.06,w),kn,.0125*k,.0125*k,SK);limb(kn,add(H(.058,w),p1,-.026*k),.012*k,.010*k,SK)}
@@ -1296,12 +1298,18 @@ const mm=(a,b)=>{const o=new Float32Array(16);for(let i=0;i<4;i++)for(let j=0;j<
 // the first screen: both riders stand in the middle with their boards, each one over their own button
 // the kid: elbow out, a loose fist whipping from the chest to over the head, 3.6 times a second, mouth wide open (from Bob's clip)
 // the girl: turns away, selfie over the shoulder with her tongue out, checks the picture, turns back
-const ACT={dolphin:3.3,gull:6.4},calm_=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);let act={k:'dolphin',t:-1};
-window.__act=(k,t)=>{act={k,t,w:who}};const actAt=(q,t)=>{const a=act.k===q.k&&act.t>=0&&!calm_?t-act.t:-1;q.a=a;q.pump=q.k==='dolphin'&&a>=0?ss(0,.3,a)*(1-ss(2.8,3.3,a)):0;q.turn=q.k==='gull'&&a>=0?ss(.1,.9,a)*(1-ss(5.5,6.3,a)):0;q.self=q.turn*ss(.6,1.2,a)*(1-ss(5.2,5.8,a));q.lick=q.k==='gull'&&a>=0?ss(1.3,1.6,a)*(1-ss(3.1,3.35,a)):0;q.look=q.k==='gull'&&a>=0?ss(3.3,3.8,a)*(1-ss(5.1,5.6,a)):0};
+// what they do on the first screen, each on their own clock (seconds). He: shaka, arm down, the whip, arm down, shaka. She: hand on the hip, hair, hip, selfie, hip
+const LOOP={dolphin:12.8,gull:17.2},WHIP=6.7,HAIR=2.6,SELF=9.2,calm_=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);let tapped=who;
+window.__act=(k,a)=>{cards.find(q=>q.k===k).c=(k==='gull'?SELF:WHIP)+a};
+const actAt=(q,dt)=>{if(q.c===undefined)q.c=q.k==='gull'?0:1.2;if(!calm_)q.c=(q.c+dt)%LOOP[q.k];const c=q.c,kid=q.k==='dolphin',on=(a,b,d,e)=>ss(a,b,c)*(1-ss(d,e,c));
+ q.rest=kid?on(3.8,4.8,11.7,12.7):0;q.pump=kid?on(WHIP,WHIP+.5,WHIP+2.9,WHIP+3.6):0;const a=q.a=c-(kid?WHIP:SELF);q.hair=kid||c<HAIR||c>HAIR+4.2?-1:c-HAIR;
+ const g=(x,y,z,w)=>kid?0:ss(x,y,a)*(1-ss(z,w,a));q.turn=g(.1,.9,5.5,6.3);q.self=q.turn*g(.6,1.2,5.2,5.8);q.lick=g(1.3,1.6,3.1,3.35);q.look=g(3.3,3.8,5.1,5.6)};
+// her hand runs through her hair: out, up and ahead of the middle of the head, by the second
+const HAIRK=[[.55,.17,-.10,.16],[1.05,.125,.055,.045],[1.6,.10,.115,-.045],[2.2,.125,.03,-.115],[2.8,.17,-.13,-.07],[3.35,.23,-.27,.05]],hairAt=a=>{const K=HAIRK,n=K.length;if(a<=K[0][0])return K[0].slice(1);if(a>=K[n-1][0])return K[n-1].slice(1);let i=0;while(a>K[i+1][0])i++;const p=K[max(0,i-1)],b=K[i],c=K[i+1],d=K[min(n-1,i+2)],u=(a-b[0])/(c[0]-b[0]);return[1,2,3].map(k=>.5*(2*b[k]+(c[k]-p[k])*u+(2*p[k]-5*b[k]+4*c[k]-d[k])*u*u+(3*b[k]-p[k]-3*c[k]+d[k])*u*u*u))};
 const STILL={sk:0,lost:0,tk:0,flx:0,dz:0,th:0,om:0,n:2,from:2,st:1,S:2.4,w:0,p:0,arm:0,inB:0,rail:0,go:0,sw:0,claim:0,why:'',fz:0,cmp:0,deep:0,clean:0,x:3,y:.6,fallT:0,kick:0,blood:0,cut:0,fl:0},
  cards=[...document.querySelectorAll('#who button')].map(b=>({b,k:b.dataset.w,z:b.dataset.w===who?1:0,pose:{...pose,hv:[0,0,0],arm:{}}}));
-function showRiders(t,dt,dp){const g=G,p0=pose,w0=who,f0=goofy,M0=M,e0=eyeD,b0=bar;gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.clear(gl.DEPTH_BUFFER_BIT);goofy=0;if(act.w!==w0){if(act.w!==undefined)act={k:w0,t};act.w=w0}else if(act.t<0)act.t=t+.8;else if(t>act.t+ACT[act.k]+1.7)act={k:act.k==='gull'?'dolphin':'gull',t,w:w0}; // whoever is tapped goes first
- for(const q of cards){actAt(q,t);q.z+=((q.k===w0?1:0)-q.z)*min(1,dt*9);let x=0,y=0;for(let e=q.b;e&&e.id!=='root';e=e.offsetParent){x+=e.offsetLeft+(e===q.b?0:e.clientLeft);y+=e.offsetTop}
+function showRiders(t,dt,dp){const g=G,p0=pose,w0=who,f0=goofy,M0=M,e0=eyeD,b0=bar;gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.clear(gl.DEPTH_BUFFER_BIT);goofy=0;if(tapped!==w0){tapped=w0;const q=cards.find(q=>q.k===w0),idle=w0==='gull'?q.c<HAIR||q.hair<0&&q.c<SELF:q.c<3.8;if(idle)q.c=w0==='gull'?SELF:3.8} // whoever is tapped does something, unless already at it
+ for(const q of cards){actAt(q,dt);q.z+=((q.k===w0?1:0)-q.z)*min(1,dt*9);let x=0,y=0;for(let e=q.b;e&&e.id!=='root';e=e.offsetParent){x+=e.offsetLeft+(e===q.b?0:e.clientLeft);y+=e.offsetTop}
   const bw=q.b.offsetWidth,nm=q.b.firstElementChild.offsetHeight,bot=y+q.b.offsetHeight-nm-4,H=max(60,bot),tall=mix(2.06,1.90,q.z)*H/max(60,bot-y),fy=.30,d=tall/2/Math.tan(fy/2),pad=bw*.25,W_=bw+2*pad;
   gl.viewport((x-pad)*dp,cv.height-bot*dp,W_*dp,H*dp);const e=[0,tall/2-.05,d],a=W_/H;eyeD=[0,0,1];M=mm(persp(fy,a,.5,40),[1,0,0,0,0,1,0,0,0,0,1,0,-e[0],-e[1],-e[2],1]);
   G={...g,...STILL,bd:0};pose=q.pose;who=q.k;SHOW=q;surfer(t,dt)}
@@ -1585,7 +1593,7 @@ const tick=dt=>{clock+=dt;if(inp.free){inp.since+=dt;if(inp.since>CFG.swipeHold)
  else{W.xc+=W.vp*dt;hzDrift(dt);if(mode==='menu'&&G.why!=='')G.fallT+=dt;if(G.why!==''){G.y+=(-.12-G.y)*min(1,dt*1.6);G.th+=(.25*sin(clock*.9)-G.th)*min(1,dt*1.5);G.om=0;G.fz*=.95}if(mode==='fall'){G.fallT+=dt;if(G.fallT<1.5)G.x-=dt*1.2;if(G.fallT>(G.up?G.up.at+2.1:1.5))over()}}
  if(mode==='menu'&&!$('panel').hidden&&G.why===''){G.y=.6;G.th=0;G.x=1.9;G.n=G.from=7;G.st=1;G.clean=5}
  hud()};
-window.game={showAct:(k,a)=>window.__act(k,clock-a),cast,tick,begin,step,flip,mkKook,hazards,fall,get goofy(){return goofy},set goofy(v){goofy=v},inp,get G(){return G},get W(){return W},get mode(){return mode},get bars(){return bars},tourOn,get tour(){return tour},get goal(){return{done:done_,q:gq,g:goal}},set goals(v){done_=v;goalStart()},goalCard,get clues(){return clues},set clues(v){clues=v},frame:(t,d)=>window.__frame(t,d),get clock(){return clock}};
+window.game={showAct:(k,a)=>window.__act(k,a),cast,tick,begin,step,flip,mkKook,hazards,fall,get goofy(){return goofy},set goofy(v){goofy=v},inp,get G(){return G},get W(){return W},get mode(){return mode},get bars(){return bars},tourOn,get tour(){return tour},get goal(){return{done:done_,q:gq,g:goal}},set goals(v){done_=v;goalStart()},goalCard,get clues(){return clues},set clues(v){clues=v},frame:(t,d)=>window.__frame(t,d),get clock(){return clock}};
 // if the phone can't hold a smooth frame rate, draw at a slightly lower sharpness instead of stuttering
 let slow=0;window.SHARP=2;
 let rot_=rot;const loop=t=>{if(innerWidth!==fw_||innerHeight!==fh_)fit();if(rot!==rot_){rot_=rot;L=R=null;inp.arm=0} // some phones report the new size late: follow it on every picture
