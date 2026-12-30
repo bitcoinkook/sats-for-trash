@@ -75,14 +75,25 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 #hud{left:var(--sl,0px);right:var(--sr,0px);bottom:var(--sb,0px)}#panel{border:0 solid transparent;border-width:0 var(--sr,0px) var(--sb,0px) var(--sl,0px);background-origin:border-box;background-repeat:no-repeat}.snd{margin-right:var(--sr,0px)}#inf{margin-left:var(--sl,0px)}
 #ring{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid #fff4dc;opacity:0;transition:opacity .2s,border-color .1s}#ring.on{opacity:.75}#ring.can{opacity:1;border:5px solid #8ff0c4;box-shadow:0 0 0 6px #8ff0c455}
 .ff #spd{filter:none}
+/* full screen button in the corner, the others next to it */
+#mus{right:64px}#amb{right:116px}#pau{right:168px}#lea{right:220px}#ful .ex,#ful.on .in{display:none}#ful.on .ex{display:inline}#ful[hidden]{display:none}
+#panel:not([hidden])~.snd,#root:has(#panel:not([hidden])) .snd:not(#inf){top:10px}
+.tiny .snd,.mini.first .snd{width:38px;height:38px;min-height:38px;padding:8px}.tiny #mus{right:56px}.tiny #amb,.mini.first #amb{right:100px}.tiny #pau{right:144px}.tiny #lea{right:188px}#root.tiny:has(#panel:not([hidden])) .snd:not(#inf){top:6px}
+.tiny #les,.tiny #vsb{min-height:32px;padding:3px 14px;font-size:13px;margin-top:6px}.tiny:not(.mini) #vsb{white-space:nowrap}
+/* the podium after a duel: the two names become blocks, the riders stand on them */
+.dend #who{gap:0}.dend #who button b,.dend #who button[aria-pressed=true] b{flex:1;height:66px;padding:0 4px;border-radius:8px 8px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#e9eeec,#aebbb9);color:var(--ink);text-shadow:none;box-shadow:inset 0 4px 0 #ffffffa0}.dend #who button b::before{content:'2';font-size:26px;line-height:1}
+.dend #who button.w1 b,.dend #who button.w1[aria-pressed=true] b{height:96px;background:linear-gradient(#ffdf96,#eda93a)}.dend #who button.w1 b::before{content:'1';font-size:38px}
+.low.dend #who button b,.low.dend #who button[aria-pressed=true] b{height:44px;font-size:15px}.low.dend #who button.w1 b,.low.dend #who button.w1[aria-pressed=true] b{height:64px}.low.dend #who button b::before{font-size:18px}.low.dend #who button.w1 b::before{font-size:28px}
+.mini.dend #who button b,.mini.dend #who button[aria-pressed=true] b{font-size:12.5px}
+#conf{position:absolute;inset:0;overflow:hidden;pointer-events:none}#conf i{position:absolute;top:-16px;width:8px;height:13px;animation:cfall linear infinite}@keyframes cfall{to{transform:translate(var(--dx),calc(100vmax + 30px)) rotate3d(1,.6,.3,var(--r))}}
 
 /* site menu: same as the other pages, hidden while you ride */
 #kookTrash{position:fixed;left:0;right:0;top:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);z-index:5;background:#fff;color:#222;--font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;--brand-orange:#f7931a;transition:transform .25s;touch-action:manipulation}
 html[lang=es] #btns #sizes button{white-space:normal;width:min-content;line-height:1.1;font-size:15px}html[lang=es] .low #btns #sizes button{font-size:13px;padding:0 12px}
 #kookTrash.away{transform:translateY(-110%);visibility:hidden}
-/* a phone held horizontal: the menu stands at the left end, just like in the turned picture */
-#kookTrash.land{right:auto;width:var(--w);transform-origin:0 0;transform:translateY(var(--w)) rotate(-90deg) translateY(0);padding:env(safe-area-inset-left,0px) env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)!important}
-#kookTrash.land.away{transform:translateY(var(--w)) rotate(-90deg) translateY(-110%)}
+/* a phone held sideways: the menu is a column at the left, with upright words */
+#kookTrash.land{right:auto;bottom:0;width:calc(88px + env(safe-area-inset-left,0px));padding:0 0 env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+#kookTrash.land.away{transform:translateX(-110%)}
 .kook-header{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:820px;margin:0 auto;padding:9px 16px;border-bottom:1px solid #f0f0f0}
 .kook-nav{display:flex;align-items:center;gap:20px;white-space:nowrap;font:600 12px var(--font-sans);letter-spacing:.06em;text-transform:uppercase}
 .kook-nav a{color:#888;text-decoration:none;padding:6px 0}.kook-nav a.active{color:var(--brand-orange)}
@@ -91,7 +102,8 @@ html[lang=es] #btns #sizes button{white-space:normal;width:min-content;line-heig
 #kookTrash .kook-lang button.active{background:var(--brand-orange);color:#fff;border-color:var(--brand-orange)}
 #kookTrash [data-lang-en],#kookTrash.lang-en [data-lang-es]{display:none}#kookTrash.lang-en [data-lang-en]{display:inline}
 @media(max-width:480px){.kook-header{gap:8px}.kook-nav{gap:clamp(6px,2.1vw,11px);font-size:clamp(9.5px,2.75vw,12px);letter-spacing:.01em}.kook-lang{gap:3px}#kookTrash .kook-lang button{padding:3px 5px;font-size:clamp(9.5px,2.75vw,12px);letter-spacing:.02em}}
-#kookTrash.land .kook-header{gap:8px}#kookTrash.land .kook-nav{gap:clamp(5px,calc(var(--w)*.021),11px);font-size:clamp(8.5px,calc(var(--w)*.0275),12px);letter-spacing:.01em}#kookTrash.land .kook-lang{gap:3px}#kookTrash.land .kook-lang button{padding:3px 5px;font-size:clamp(8.5px,calc(var(--w)*.0275),12px);letter-spacing:.02em}
+#kookTrash.land .kook-header{flex-direction:column;align-items:stretch;height:100%;gap:6px;padding:12px 8px 10px;border:0;border-right:1px solid #f0f0f0}#kookTrash.land .kook-nav{flex:1;flex-direction:column;align-items:stretch;justify-content:space-between;gap:0;font-size:11.5px;letter-spacing:.02em;text-align:center}#kookTrash.land .kook-nav a{flex:1;display:flex;align-items:center;justify-content:center;padding:0}#kookTrash.land .kook-lang{gap:5px}#kookTrash.land .kook-lang button{flex:1;min-height:32px;padding:0;font-size:12px}
+#root.side.bars:not(.up) #panel{padding-left:104px}#root.side.bars:not(.up) #hud{margin-left:88px}#root.side.bars:not(.up) #inf{left:104px}#root.tiny.side.bars:not(.up) #panel{padding-left:100px}
 </style></head><body><div id="safe"></div>
 <div class="kook-trash lang-en" id="kookTrash"><div class="kook-header">
 <nav class="kook-nav">
@@ -115,8 +127,8 @@ html[lang=es] #btns #sizes button{white-space:normal;width:min-content;line-heig
 <svg id="steer" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#0b3d4455" stroke="#fff4dc" stroke-width="2"/>
 <path d="M34 16l8-8 8 8M34 68l8 8 8-8M68 34l8 8-8 8" fill="none" stroke="#fff4dc" stroke-width="3"/><circle id="knob" cx="42" cy="42" r="13" fill="#fff4dc"/></svg>
 </div>
-<button id="inf" class="snd" aria-label="Instructions" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 11v7.5M12 5.6v.1"/></svg></button><button id="lea" class="snd" aria-label="Leave the wave" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="pau" class="snd" aria-label="Pause" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="ii" d="M8.5 6v12M15.5 6v12"/><path class="go" fill="currentColor" stroke-linejoin="round" d="M8.500 6l9 6-9 6z"/></svg></button><button id="amb" class="snd" aria-label="Ambient sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0M3 15.5c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0"/><path class="off" d="M4 3.5l16 17"/></svg></button><button id="mus" class="snd" aria-label="Music"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 17.5V5.5l9.5-2v12"/><ellipse cx="7" cy="17.5" rx="2.6" ry="2.2" fill="currentColor"/><ellipse cx="16.500" cy="15.500" rx="2.6" ry="2.2" fill="currentColor"/><path class="off" d="M4 3.5l16 17"/></svg></button>
-<div id="panel">
+<button id="ful" class="snd" aria-label="Full screen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="in" d="M5 9.500V5h4.500M14.500 5H19v4.500M19 14.500V19h-4.500M9.500 19H5v-4.500"/><path class="ex" d="M9.500 5v4.500H5M19 9.500h-4.500V5M14.500 19v-4.500H19M5 14.500h4.500V19"/></svg></button><button id="inf" class="snd" aria-label="Instructions" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 11v7.5M12 5.6v.1"/></svg></button><button id="lea" class="snd" aria-label="Leave the wave" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="pau" class="snd" aria-label="Pause" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="ii" d="M8.5 6v12M15.5 6v12"/><path class="go" fill="currentColor" stroke-linejoin="round" d="M8.500 6l9 6-9 6z"/></svg></button><button id="amb" class="snd" aria-label="Ambient sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0M3 15.5c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0"/><path class="off" d="M4 3.5l16 17"/></svg></button><button id="mus" class="snd" aria-label="Music"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 17.5V5.5l9.5-2v12"/><ellipse cx="7" cy="17.5" rx="2.6" ry="2.2" fill="currentColor"/><ellipse cx="16.500" cy="15.500" rx="2.6" ry="2.2" fill="currentColor"/><path class="off" d="M4 3.5l16 17"/></svg></button>
+<div id="conf" aria-hidden="true"></div><div id="panel">
 <div id="lft"><div id="dl"></div><h1 id="ttl">True Kook</h1><p id="msg">Stay near the pocket, walk the board, hang ten.</p><p id="ctip" hidden><b>Coach</b> <span></span></p><div id="goal"><div><b id="grk"></b><i id="gdt"></i></div><p id="gtx"></p><small id="gtp"></small></div>
 <dl id="how"><dt>Left thumb</dt><dd>Swipe left to walk to the nose, right to walk back. Double tap to switch stance.</dd></dl></div>
 <div id="who" role="group" aria-label="Rider"><button data-w="dolphin"><b>Dolphin Kid</b></button><button data-w="gull"><b>Seagull Woman</b></button></div>
@@ -216,6 +228,8 @@ const ES={
  "One wave, one surfer. Look before you go.": "Una ola, un surfista. Mira antes de remar.",
  "Feet crossed! One more swipe.": "¡Pies cruzados! Desliza otra vez.",
  "You left the wave.": "Saliste de la ola.",
+ "Full screen": "Pantalla completa",
+ "Exit full screen": "Salir de pantalla completa",
  "Pause": "Pausa",
  "Leave the wave": "Salir de la ola",
  "Check it out! Full Mason Ho!": "¡Mira eso! ¡A lo Mason Ho!",
@@ -646,11 +660,11 @@ let G,mode='menu',best=0;
 const bk=()=>size==='head'?'lb-best':'lb-best-'+size,getBest=()=>{best=0;try{best=+localStorage.getItem(bk())||0}catch(e){}};getBest();
 const inp={steer:0,arm:0,sd:1,free:0,since:0,pow:0}; // pow: how hard repeated quick swipes are driving the turn
 // the stage: always horizontal. On an upright screen the whole game is turned a quarter turn
-let VW=1,VH=1,rot=0,bars=1,side_=0,fw_=0,fh_=0; // bars: 1 while the browser bar and the site menu show | side_: on a phone the menu is always at the left end of the picture
+let VW=1,VH=1,rot=0,bars=1,full=0,side_=0,fw_=0,fh_=0; // bars: 1 while the site menu shows (on the menu, out of full screen) | full: full screen, only the button #ful changes it | side_: on a phone the menu is always at the left end of the picture
 const mouse_=!!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches);
 let SL=0;
 const R_=$('root'),fit=()=>{const w=innerWidth,h=innerHeight,R=$('root'),tall=h>w;fw_=w;fh_=h;rot=tall?1:0;side_=rot||!mouse_;{const q=getComputedStyle($('safe')),v=k=>parseFloat(q['padding'+k])||0,S=rot?[v('Top'),v('Bottom'),v('Left')]:[v('Left'),v('Right'),v('Bottom')];SL=S[0];['--sl','--sr','--sb'].forEach((k,j)=>R.style.setProperty(k,S[j]+'px'))}VW=rot?h:w;VH=rot?w:h;R.style.width=VW+'px';R.style.height=VH+'px';R.style.transform=rot?`translate(${w}px,0) rotate(90deg)`:'none';
- {const K=$('kookTrash'),l=!!side_&&!rot;K.style.setProperty('--w',h+'px');if(K.classList.contains('land')!==l){K.style.transition='none';K.classList.toggle('land',l);K.offsetWidth;K.style.transition=''}K.classList.toggle('away',!bars)}R.classList.toggle('low',VH<480);R.classList.toggle('tiny',VH<370);R.classList.toggle('mini',VH<315);R.classList.toggle('side',!!side_);R.classList.toggle('bars',!!bars)};
+ {const K=$('kookTrash'),l=!!side_&&!rot;K.style.setProperty('--w',h+'px');if(K.classList.contains('land')!==l){K.style.transition='none';K.classList.toggle('land',l);K.offsetWidth;K.style.transition=''}K.classList.toggle('away',!bars)}R.classList.toggle('low',VH<480);R.classList.toggle('tiny',VH<370);R.classList.toggle('mini',VH<315);R.classList.toggle('side',!!side_);R.classList.toggle('up',!!rot);R.classList.toggle('bars',!!bars)};
 const at=e=>rot?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
 addEventListener('resize',fit);fit();
 const snd=(k,v)=>window.__snd&&window.__snd(k,v);
@@ -1196,13 +1210,16 @@ function body(t,dt){
   const wing=(1-lead)*ss(-.3,-.02,A.p[1]);let pole=add(add(mul(uT,mix(-.7,-.28,wing)),aT,s*mix(.35,.8,wing)),fT,-.12);pole=mx(pole,add(mul(fc,-.7),ax,s*.9),pose.back);pole=mx(pole,add(mul(aT,s),fT,.25),pose.up);
   if(kN>.01)pole=mx(pole,add(add(mul(aT,s*.9),uT,-.55),fT,.25),kN);
   if(hr>0&&hipH){const k=hairAt(ha0);T=mx(T,add(add(add(hd,aT,k[0]*s),uT,k[1]),fT,k[2]),hr)}
+  const cp_=SHOW&&!bs&&SHOW.cup||0,c1_=cp_&&SHOW.gold;if(cp_){const y=.03*sin(t*(c1_?5.2:1.3));T=mx(T,c1_?o(.13+.03*sin(t*2.6),.43+y,.12):o(.05,-.20+.4*y,.31),cp_)}
   if(SHOW)pole=hipH?mx(add(mul(aT,s),fT,-.45),[-.75,-.65,.1],sf):bs?add(mul(uT,-1),aT,s*.7):mx(add(mul(uT,-1),aT,s*.7),add(mul(aT,s),uT,.10-.42*cos(ph)),pu);
   if(hr>0&&hipH)pole=mx(pole,add(add(mul(aT,s),uT,.10),fT,.35),hr);if(re>0&&!bs)pole=mx(pole,add(mul(fT,-.8),aT,s*.55),re*(1-pu));
+  if(cp_)pole=mx(pole,c1_?add(mul(aT,s),fT,.25):add(mul(uT,-1),aT,s*.8),cp_);
   const[el,ha]=ik(sh,T,.29*RK,.28*RK,pole);const slv=(a,b)=>{if(!gal)return;const y=nrm(sub(b,a)),z0=nrm(add(sub(el,mx(sh,ha,.5)),fT,-.06)),z=nrm(sub(z0,mul(y,dot(z0,y))));tex(1,a,cross(z,y),y,z,4)};
   if(tk&&q<0)tkH=ha;
   slv(sh,el);if(!gal){const y=mx(sh,el,.5);limb(sh,y,.066,.0525,SU)}limb(sh,el,gal?.048:.058,gal?.039:.046,SU);tex(0);limb(el,ha,gal?.039:.046,.030,SK);{const cu_=mx(el,ha,.86);slv(el,ha);limb(el,cu_,gal?.0405:.0485,.0345,SU);tex(0);limb(mx(el,ha,.83),cu_,.0355,.035,rd.trim)}
   const flop=(1-max(pose.back,G.arm,dead?1:0)),d=nrm(add(add(nrm(sub(ha,el)),vel,-.13*flop),uT,-.16*flop*(1-pose.up))),v0=add(mul(fT,1),uT,.55),la=nrm(sub(v0,mul(d,dot(v0,d)))),pn=mul(cross(d,la),s),cu=pose.back>.5?.045:.014;
-  if(SHOW&&!bs&&pu>.35){ // a loose fist, thumb on top
+  if(cp_>.05)cupDraw(add(ha,d,.05),nrm(mx([0,1,0],[.22*sin(t*2.6),1,0],c1_?1:0)),c1_,min(1,cp_*1.6));
+  if(SHOW&&!bs&&(pu>.35||cp_>.3)){ // a loose fist, thumb on top
    const e=nrm(add(d,uT,-.35*(1-cos(ph)*.6))),w=nrm(cross(e,[0,0,1])),v=cross(w,e);limb(ha,add(ha,e,.052),.031,.038,SK);
    for(let j=0;j<4;j++){const k=add(add(ha,e,.082-.004*j),w,.029-.0195*j);limb(k,add(add(k,e,-.012),v,.036),.0155,.0135,SK)}limb(add(add(ha,e,.02),w,.026),add(add(add(ha,e,.066),w,.030),v,.030),.0135,.011,SK)}
   else if(SHOW&&hipH&&sf>.3){ // the phone, screen towards her
@@ -1313,6 +1330,11 @@ function seaDraw(h,t){const x=h.X-W.xc,q=cl(h.i,.6,6.4),tx=nrm(sub(surf(x+.6,q),
 let pods=[],podT=18;
 const leap=(o,fw,u0,k,h,flip,t,s_)=>{ // k 0..1 through the air
  const y=4*k*(1-k)*h,a=(.5-k)*2.4+(flip?2*PI*ss(.18,.86,k):0),b=nrm(sub(u0,mul(fw,dot(u0,fw))));return{o:add(o,[0,y-.15,0]),f:add(mul(fw,cos(a)),b,sin(a)),u:add(mul(b,cos(a)),fw,-sin(a))}};
+// the podium: dolphins jump all around if the kid wins, gulls fly over if the woman wins, both after a draw. A lot at first, then calmer
+let ptT=0,ptN=0,ptS=0;function party(dt){const w=window.__win;if(!w){ptT=ptN=ptS=0;return}ptT+=dt;ptN-=dt;ptS-=dt;const kid=w==='dolphin'||w==='both'&&ptT%5<2.5,hot=ptT<11;
+ if(ptS<0){ptS=hot?1.9+random()*.5:5+random()*3;snd(kid?'dolphin':'gull',hot?2.6:1.5)}
+ if(ptN<0){ptN=hot?.55:1.8;if(kid){if(pods.length<7)pods.push({k:'back',x:cam.p[0]+1.5+(random()<.5?1:-1)*(2.5+random()*10),z:-7-random()*9,v:-1.4,t:0,s:random()*9,flip:random()<.55,hops:1,u:0,hop:0})}
+  else if(birds.length<14){const D=random()<.55?1:-1,z=-1-random()*9;birds.push({k:'gull',x:cam.p[0]-D*(9-z*.9),y:3.1+random()*2.6-z*.12,z,v:D*(4.5+random()*2.5),s:random()*9,g:1,sing:0})}}}
 function dolphinsDraw(t,dt){podT-=dt;const near=W.hz.some(h=>h.X-W.xc>-3&&h.X-W.xc<30);
  if(podT<0&&!pods.length&&!(near&&mode==='ride')){podT=50+random()*40;const kinds=mode==='ride'&&G.x<8?['back','face','face','inside']:['back','inside'],k=any(kinds),n=k==='face'?1:1+(random()<.4);
   for(let j=0;j<n;j++)pods.push(k==='face'?{k,x:G.x+7.5+j*2.2,i:3.6+random()*1.2,t:-j*.5,len:5+random()*3,s:random()*9,flip:random()<.5,u:0}
@@ -1410,9 +1432,16 @@ const actAt=(q,dt)=>{if(q.c===undefined)q.c=q.k==='gull'?0:1.2;if(!calm_)q.c=(q.
 const HAIRK=[[.55,.17,-.10,.16],[1.05,.125,.055,.045],[1.6,.10,.115,-.045],[2.2,.125,.03,-.115],[2.8,.17,-.13,-.07],[3.35,.23,-.27,.05]],hairAt=a=>{const K=HAIRK,n=K.length;if(a<=K[0][0])return K[0].slice(1);if(a>=K[n-1][0])return K[n-1].slice(1);let i=0;while(a>K[i+1][0])i++;const p=K[max(0,i-1)],b=K[i],c=K[i+1],d=K[min(n-1,i+2)],u=(a-b[0])/(c[0]-b[0]);return[1,2,3].map(k=>.5*(2*b[k]+(c[k]-p[k])*u+(2*p[k]-5*b[k]+4*c[k]-d[k])*u*u+(3*b[k]-p[k]-3*c[k]+d[k])*u*u*u))};
 const STILL={sk:0,lost:0,tk:0,flx:0,dz:0,th:0,om:0,n:2,from:2,st:1,S:2.4,w:0,p:0,arm:0,inB:0,rail:0,go:0,sw:0,claim:0,why:'',fz:0,cmp:0,deep:0,clean:0,x:3,y:.6,fallT:0,kick:0,blood:0,cut:0,fl:0},
  cards=[...document.querySelectorAll('#who button')].map(b=>({b,k:b.dataset.w,z:b.dataset.w===who?1:0,pose:{...pose,hv:[0,0,0],arm:{}}}));
-function showRiders(t,dt,dp){const g=G,p0=pose,w0=who,f0=goofy,M0=M,e0=eyeD,b0=bar;gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.clear(gl.DEPTH_BUFFER_BIT);goofy=0;if(tapped!==w0){tapped=w0;const q=cards.find(q=>q.k===w0),idle=w0==='gull'?q.c<HAIR||q.hair<0&&q.c<SELF:q.c<3.8;if(idle)q.c=w0==='gull'?SELF:3.8} // whoever is tapped does something, unless already at it
- for(const q of cards){if(window.__win&&(window.__win===q.k||window.__win==='both')){const a=q.k==='gull'?SELF:WHIP,z=a+(q.k==='gull'?6.4:3.7);if(!(q.c>=a-.4&&q.c<z))q.c=a-.4}else if(window.__win&&q.c>LOOP[q.k]*.2)q.c=q.k==='gull'?0:7+3.4;actAt(q,dt);q.z+=((q.k===w0?1:0)-q.z)*min(1,dt*9);let x=0,y=0;for(let e=q.b;e&&e.id!=='root';e=e.offsetParent){x+=e.offsetLeft+(e===q.b?0:e.clientLeft);y+=e.offsetTop}
-  const bw=q.b.offsetWidth,nm=q.b.firstElementChild.offsetHeight,bot=y+q.b.offsetHeight-nm-4,H=max(60,bot),tall=mix(2.06,1.90,q.z)*H/max(60,bot-y),fy=.30,d=tall/2/Math.tan(fy/2),pad=bw*.25,W_=bw+2*pad;
+// a cup made of tapered pieces: foot, stem, bowl, rim and two ears. p is where the fist holds the stem
+const cupDraw=(p,u,gold,k)=>{const C=gold?[1.12,.76,.20]:[.80,.85,.88],D=mul(C,.62),H=mul(C,1.22),z=nrm(sub([0,0,1],mul(u,u[2]))),x=cross(u,z),Q=(a,b,c=0)=>add(add(add(p,x,a*k),u,b*k),z,c*k);
+ for(const a of[-.03,0,.03])limb(Q(a,-.082),Q(a,-.076),.030*k,.026*k,D);limb(Q(0,-.075),Q(0,.075),.020*k,.017*k,C);limb(Q(0,.075),Q(0,.085),.028*k,.030*k,H);
+ limb(Q(0,.125),Q(0,.200),.044*k,.074*k,C);limb(Q(-.030,.150,.052),Q(-.040,.215,.058),.008*k,.011*k,mul(C,1.6));
+ for(let i=0;i<14;i++){const a=i/14*2*PI,b=(i+1)/14*2*PI;limb(Q(.078*cos(a),.238,.078*sin(a)),Q(.078*cos(b),.238,.078*sin(b)),.011*k,.011*k,H)}
+ for(const s of[-1,1]){let q=null;for(let i=0;i<=6;i++){const a=-1.25+i/6*2.6,w=Q(s*(.070+.052*cos(a)),.175+.052*sin(a));if(q)limb(q,w,.0095*k,.0095*k,H);q=w}}};
+function showRiders(t,dt,dp){const pod=!!window.__win;let ppm=0;if(pod)for(const q of cards){let y=0;for(let e=q.b;e&&e.id!=='root';e=e.offsetParent)y+=e.offsetTop+(e===q.b?0:e.clientTop);const m=(y+q.b.offsetHeight-q.b.firstElementChild.offsetHeight)/2.34;ppm=ppm?min(ppm,m):m}
+ const g=G,p0=pose,w0=who,f0=goofy,M0=M,e0=eyeD,b0=bar;gl.enable(gl.DEPTH_TEST);gl.disable(gl.BLEND);gl.clear(gl.DEPTH_BUFFER_BIT);goofy=0;if(tapped!==w0){tapped=w0;const q=cards.find(q=>q.k===w0),idle=w0==='gull'?q.c<HAIR||q.hair<0&&q.c<SELF:q.c<3.8;if(idle)q.c=w0==='gull'?SELF:3.8} // whoever is tapped does something, unless already at it
+ for(const q of cards){if(pod){q.gold=window.__win===q.k||window.__win==='both';q.pt=(q.pt||0)+dt;q.cup=ss(q.gold?.5:.2,q.gold?1.2:.9,q.pt);q.c=0;q.a=q.pt*.28;q.rest=0;q.pump=q.gold&&q.k==='dolphin'?.6*q.cup:0;q.hair=-1;q.turn=q.self=q.lick=q.look=0}else{if(q.pt){q.pt=q.cup=0;q.c=undefined}actAt(q,dt)}q.z+=((q.k===w0?1:0)-q.z)*min(1,dt*9);let x=0,y=0;for(let e=q.b;e&&e.id!=='root';e=e.offsetParent){x+=e.offsetLeft+(e===q.b?0:e.clientLeft);y+=e.offsetTop}
+  const bw=q.b.offsetWidth,nm=q.b.firstElementChild.offsetHeight,bot=y+q.b.offsetHeight-nm-(pod?-2:4),H=max(60,bot),tall=pod?H/ppm:mix(2.06,1.90,q.z)*H/max(60,bot-y),fy=.30,d=tall/2/Math.tan(fy/2),pad=bw*.25,W_=bw+2*pad;
   gl.viewport((x-pad)*dp,cv.height-bot*dp,W_*dp,H*dp);const e=[0,tall/2-.05,d],a=W_/H;eyeD=[0,0,1];M=mm(persp(fy,a,.5,40),[1,0,0,0,0,1,0,0,0,0,1,0,-e[0],-e[1],-e[2],1]);
   G={...g,...STILL,bd:0};pose=q.pose;who=q.k;SHOW=q;surfer(t,dt)}
  SHOW=0;G=g;pose=p0;who=w0;goofy=f0;M=M0;eyeD=e0;gl.viewport(0,0,cv.width,cv.height)}
@@ -1473,7 +1502,7 @@ function frame(t,dt){
  gl.disable(gl.BLEND);gl.disable(gl.DEPTH_TEST);gl.useProgram(pSky.p);gl.uniform3fv(pSky.u.r,r);gl.uniform3fv(pSky.u.u,u);gl.uniform3fv(pSky.u.f,f);gl.uniform2f(pSky.u.k,-Math.tan(fy/2)*asp,Math.tan(fy/2));gl.bindVertexArray(vSky);gl.drawArrays(gl.TRIANGLES,0,3);
  gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);water(t);
  for(const c of W.secs)if(c.k==='close'&&c.q>.3&&c.q<1)for(let j=0;j<5;j++){const X=c.a+random()*(c.b-c.a),q=shutQ(c,X);if(q>.5&&q<.85&&X-W.xc<14){const p=[X-W.xc,.12,1.15*W.H];splash(p,2);emit(p,[(random()-.5),1.5+random()*1.8,.6+random()],.5+random()*.5)}}
- const intro=mode==='menu'&&!$('panel').hidden;if(!intro||G.why!==''){const w=who;if(mode!=='ride'&&G.who)who=G.who;if(G.dz>.02&&mode==='ride')gl.depthRange(0,1-.0035*G.dz);surfer(t,dt);gl.depthRange(0,1);who=w}for(const h of W.hz)if(h.k==='local'&&h.on)localDraw(h,t,dt);kooksDraw(t);dropsDraw(dt);birdsDraw(t,dt);dolphinsDraw(t,dt);whaleDraw(t,dt);
+ const intro=mode==='menu'&&!$('panel').hidden;if(!intro||G.why!==''){const w=who;if(mode!=='ride'&&G.who)who=G.who;if(G.dz>.02&&mode==='ride')gl.depthRange(0,1-.0035*G.dz);surfer(t,dt);gl.depthRange(0,1);who=w}for(const h of W.hz)if(h.k==='local'&&h.on)localDraw(h,t,dt);kooksDraw(t);dropsDraw(dt);party(dt);birdsDraw(t,dt);dolphinsDraw(t,dt);whaleDraw(t,dt);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
  gl.useProgram(pW.p);gl.bindTexture(gl.TEXTURE_2D,waterT);gl.uniform3fv(pW.u.bo,board.o);gl.uniform3fv(pW.u.bf,board.f);gl.uniformMatrix4fv(pW.u.m,false,M);gl.uniform3fv(pW.u.eye,e);gl.uniform1f(pW.u.t,t%1000);gl.uniform1f(pW.u.xc,W.xc%4000);gl.uniform1f(pW.u.see,bar);{const b=G.blood;let q=[0,0,0];if(b){const B=BODY,c=add(mx(B.ch,B.hip,.4),[0,0,.08]);if(b.n&&(!G.cut||B.L)){window.__bleed(c,b.n);b.n=0}b.t+=dt;
   if(B.L){if(b.t<2.4)for(const p of[c,add(B.L,[0,.1,.05])])if(random()<.55)window.__bleed(p,1)}else if(B.on&&b.t<1.8&&random()<.6)window.__bleed(c,1); // it follows him, never the board
@@ -1558,11 +1587,22 @@ const whimS=()=>{const L=[],F=[2230,2420,2400,2330,2310,2380,2260,2190,2150,1700
    const f=(172-c*7)*(1+.14*sin(PI*min(1,u*1.25))-.17*u)*(1+j*.55);ph+=f/SR;const p=ph%1,on=ss(V-.006,V+.022,t)*(1-ss(end-.022,end,t)),src=((p<.16?1-p/.16:0)-.08+w*.10)*on,roll=.68+.32*sin(2*PI*36*t+c),F=[mix(570,440,ss(0,.6,u)),mix(1220,900,ss(0,.7,u)),2350],BW=[95,110,240];
    let v=0;for(let k=0;k<3;k++){const r=Math.exp(-PI*BW[k]/SR),y=src+2*r*cos(2*PI*F[k]/SR)*z[k].a-r*r*z[k].b;z[k].b=z[k].a;z[k].a=y;v+=y*z[k].g*(1-r)}
    o[q+i]+=(v*roll*1.6+Math.tanh(v*6)*.16*roll+ky*.2)*a}});return level(o,.75)};
-window.__birds=()=>[whimS(),ravenS()];window.__water=()=>[streamS(),splashS(),yewS()];
+// fanfare for the podium, in D like the tune: brass in three voices, a drum roll, a cymbal and people clapping
+const fanS=()=>{const n=floor(SR*7.2),o=new Float32Array(n),B=.5,hz=m=>440*2**((m-69)/12),
+  note=(at,d,m,a)=>{const f=hz(m),q=floor(at*SR),k=floor((d+.16)*SR);let ph=random();for(let i=0;i<k&&q+i<n;i++){const t=i/SR,e=ss(0,.028,t)*(1-ss(d-.02,d+.15,t))*(.72+.28*Math.exp(-t*5)),br=1.15+1.5*(1-ss(.02,.09,t))+.35*ss(.3,1.2,t);ph+=f*(1+.006*sin(t*2*PI*5.3)*ss(.25,.6,t)-.012*Math.exp(-t*45))/SR;let v=0;for(let h=1;h<11&&h*f<7500;h++)v+=sin(2*PI*h*ph)*h**-br*(h===2||h===3?1.3:1);o[q+i]+=v*e*a}},
+  hit=(at,a,dec,k)=>{const q=floor(at*SR);let l=0;for(let i=0;i<dec*6*SR&&q+i<n;i++){const w=random()*2-1;l+=(w-l)*k;o[q+i]+=(w-l)*a*Math.exp(-i/SR/dec)}},
+  drum=(at,a)=>{const q=floor(at*SR);let ph=0;for(let i=0;i<.35*SR&&q+i<n;i++){const t=i/SR;ph+=(62+70*Math.exp(-t*28))/SR;o[q+i]+=sin(2*PI*ph)*a*Math.exp(-t*11)}};
+ // [beat, length in beats, top, middle, low]
+ for(const[b,l,x,y,z]of[[0,.30,69,66,62],[.333,.30,69,66,62],[.667,.30,69,66,62],[1,.9,74,69,66],[2,.45,69,66,62],[2.5,.45,74,69,66],[3,.9,78,74,69],[4,.62,79,74,71],[4.667,.30,78,74,71],[5,.9,76,71,67],[6,.45,73,69,64],[6.5,.45,76,73,69],[7,3.6,81,78,74]]){note(b*B,l*B,x,.30);note(b*B,l*B,y,.20);note(b*B,l*B,z,.20)}
+ for(const[b,l,m]of[[1,.9,50],[3,.9,50],[4,.9,43],[5,.9,43],[6,.9,45],[7,3.6,38],[7,3.6,50]]){note(b*B,l*B,m,.26);drum(b*B,.7)}
+ for(let i=0;i<16;i++)hit(3+i*.031,.05+.013*i,.022,.35);hit(.5,.30,.25,.75);hit(3.5,.55,.75,.75);
+ for(let i=0;i<330;i++){const t=3.4+3.6*random()**1.1;hit(t,.16*(1-ss(5.4,7,t))*(.4+random()),.007,.25+random()*.3)}
+ for(const[d,g]of[[.11,.16],[.23,.10]]){const k=floor(d*SR);for(let i=n-1;i>=k;i--)o[i]+=o[i-k]*g}for(let i=0;i<SR*.4;i++)o[n-1-i]*=i/(SR*.4);return level(o,.8)};
+window.__fanS=fanS;window.__birds=()=>[whimS(),ravenS()];window.__water=()=>[streamS(),splashS(),yewS()];
 const gain=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g},filt=(t,f,q,to)=>{const n=ac.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q;n.connect(to);return n};
 let roar,hiss,wind,rail,fR,fRail,stream;
 // every sound is worked out away from the picture, so the first tap does not freeze the game. SB holds them as they get ready
-const SB={},RAW_={},MAKE={splash:splashS,dolphin:dolphinS,gull:gullS,raven:ravenS,whim:whimS,yew:yewS,stream:streamS},
+const SB={},RAW_={},MAKE={splash:splashS,dolphin:dolphinS,gull:gullS,raven:ravenS,whim:whimS,yew:yewS,fan:fanS,stream:streamS},
  ready=k=>{if(!ac||!RAW_[k]||SB[k])return;const d=RAW_[k],b=SB[k]=ac.createBuffer(1,d.length,SR);b.getChannelData(0).set(d);if(k==='stream'){stream=ac.createBufferSource();stream.buffer=b;stream.loop=true;stream.connect(fRail);stream.start()}},
  got_=(k,d)=>{if(!RAW_[k]){RAW_[k]=d;ready(k)}};
 {const L=Object.keys(MAKE),here=()=>{const k=L.find(k=>!RAW_[k]);if(k){got_(k,MAKE[k]());setTimeout(here,60)}};
@@ -1573,7 +1613,10 @@ const build=()=>{{const A=window.AudioContext||window.webkitAudioContext;try{ac=
  N=ac.createBuffer(1,SR*5,SR);{const d=N.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=random()*2-1;for(let i=0;i<2000;i++)d[i]=mix(d[d.length-2000+i],d[i],i/2000)}
  const loop=(to,rate=1)=>{const s=ac.createBufferSource();s.buffer=N;s.loop=true;s.playbackRate.value=rate;s.connect(to);s.start(0,random()*4)};
  roar=gain(0,gN);fR=filt('lowpass',420,.4,roar);loop(fR,.8);hiss=gain(0,gN);loop(filt('bandpass',3600,.5,hiss));wind=gain(0,gN);loop(filt('bandpass',520,1.1,wind),.6);rail=gain(0,gN);fRail=filt('lowpass',1500,.3,rail);for(const k in RAW_)ready(k);
- playTune=()=>{if(!raw||tuneB)return;tuneB=ac.createBuffer(1,raw.length,SR);tuneB.getChannelData(0).set(raw);const s=ac.createBufferSource();s.buffer=tuneB;s.loop=true;s.connect(fM);s.start()};playTune()};
+ playTune=()=>{if(!raw||tuneB)return;tuneB=ac.createBuffer(1,raw.length,SR);tuneB.getChannelData(0).set(raw);const s=ac.createBufferSource();s.buffer=tuneB;s.loop=true;tuneG=gain(1,fM);s.connect(tuneG);s.start()};playTune()};
+// the tune makes room for the fanfare and comes back afterwards
+let tuneG=null,fan_=null;window.__fan=on=>{if(!ac)return;const T=ac.currentTime,g=tuneG&&tuneG.gain;if(fan_){fan_.g.gain.setTargetAtTime(0,T,.12);fan_.q.stop(T+.8);fan_=null}if(g){g.cancelScheduledValues(T);g.setTargetAtTime(1,T,.4)}
+ if(!on||!mus||!SB.fan)return;if(g){g.cancelScheduledValues(T);g.setTargetAtTime(0,T,.12);g.setTargetAtTime(1,T+6.4,.7)}const q=ac.createBufferSource(),v=gain(1.3,fM);q.buffer=SB.fan;q.connect(v);q.start(T+.35);fan_={q,g:v}};
 const wake=()=>{if(!amb&&!mus)return;try{if(!ac)build();else if(ac.state!=='running')ac.resume()}catch(e){amb=mus=0;show()}};window.__wake=wake;
 const flick=k=>()=>{if(k==='amb')amb=amb?0:1;else mus=mus?0:1;try{localStorage.setItem('lb-'+k,k==='amb'?amb:mus)}catch(e){}show();if(amb||mus)wake();else if(ac)ac.suspend();if(ac){const t=ac.currentTime;gN.gain.setTargetAtTime(amb,t,.08);const g=gM.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(mus*.26,t+.2);g._r={x:mus*.26,t:t+.2}}$(k).blur()};$('amb').onclick=flick('amb');$('mus').onclick=flick('mus');
 document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(amb||mus)ac.resume()});
@@ -1585,7 +1628,7 @@ const FX={raven:v=>call(SB.raven,1.6*(v||1),(v<1?.88:1)*(.96+random()*.08)),
  whim:v=>call(SB.whim,.15,.97+random()*.06),
  // far away: only the deep part of the splash gets here, late and soft under the waves and the wind
  whale:()=>{if(!SB.splash)return;const q=ac.createBufferSource();q.buffer=SB.splash;q.playbackRate.value=.42;q.connect(filt('lowpass',520,.5,gain(.30,gN)));q.start(ac.currentTime+.12);wash(240,60,1.5,.16,.12)},
- gull:()=>call(SB.gull,.085,.94+random()*.14),
+ gull:v=>call(SB.gull,.085*(v||1),.94+random()*.14),
  dolphin:v=>call(SB.dolphin,.085*(v||1),.92+random()*.14),
  yew:()=>{if(!SB.yew)return;const q=ac.createBufferSource();q.buffer=SB.yew;q.playbackRate.value=(who==='gull'?1.20:.97)+random()*.07;q.connect(gain(.62,gN));q.start()},
  shark:()=>{const o=tone('sawtooth',[[0,46],[1,74]],0,1.0,.34,filt('lowpass',190,1,gN));wash(900,300,.8,.30)},
@@ -1626,7 +1669,7 @@ const setLang=l=>{LG=l;$('kookTrash').classList.toggle('lang-en',l==='en');docum
  document.querySelectorAll('#les,#vsb,#skip,#panel dt,#panel dd,#msg,#tip b,#tip span,#who b,#sizes button,#go').forEach(e=>{if(e._en)e.textContent=say(e._en)});$('amb').setAttribute('aria-label',say('Ambient sound'));$('mus').setAttribute('aria-label',say('Music'));$('inf').setAttribute('aria-label',say('Instructions'));$('pau').setAttribute('aria-label',say('Pause'));$('lea').setAttribute('aria-label',say('Leave the wave'));if(last_&&mode==='menu')result();goalCard();$('cnm')._t=''};
 const chose=l=>{setLang(l);try{localStorage.setItem('sats4trash-lang',l)}catch(e){}};$('btnEn').onclick=()=>chose('en');$('btnEs').onclick=()=>chose('es');
 const keys={},ks=()=>{inp.free=0;inp.steer=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0);inp.arm=keys.ArrowRight?1:0;if(inp.steer)hints.r=1};
-addEventListener('keydown',e=>{if(paused()){if(!e.repeat&&(e.key.startsWith('Arrow')||/^[adge ]$/i.test(e.key))){e.preventDefault();setBars(0)}return}if(e.key.startsWith('Arrow')){e.preventDefault();keys[e.key]=1;ks()}if(!e.repeat){const k=e.key.toLowerCase();if(k==='a')step(1);if(k==='d')step(-1);if(k==='g')flip();if(k===' '||k==='e'){if(grab())e.preventDefault()}}});
+addEventListener('keydown',e=>{if(paused()){if(!e.repeat&&(e.key.startsWith('Arrow')||/^[adge ]$/i.test(e.key))){e.preventDefault();hold=0}return}if(e.key.startsWith('Arrow')){e.preventDefault();keys[e.key]=1;ks()}if(!e.repeat){const k=e.key.toLowerCase();if(k==='a')step(1);if(k==='d')step(-1);if(k==='g')flip();if(k===' '||k==='e'){if(grab())e.preventDefault()}}});
 addEventListener('keyup',e=>{if(e.key.startsWith('Arrow')){keys[e.key]=0;ks()}});
 
 /* ============ SCREENS AND LOOP ============ */
@@ -1636,24 +1679,28 @@ $('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(e.detail
 $('sizes').onclick=e=>{const v=e.target.dataset.s;if(v)pick(v)};
 let clues=1; // the coach is always there; tests can silence him
 goalCard();
-// one switch for both bars: gone when the ride starts, back with a tap on the top of the screen (or when the phone leaves full screen by itself)
-let wasFull=0;let hold=0;const paused=()=>mode==='ride'&&(bars||hold),setBars=on=>{bars=on?1:0;hold=0;fit();const D=document;
- try{if(!on&&!D.fullscreenElement&&D.fullscreenEnabled)D.documentElement.requestFullscreen({navigationUI:'hide'}).then(()=>{const o=screen.orientation;return o&&o.lock&&o.lock(rot?o.type:'landscape')}).catch(()=>{});
-  else if(on&&D.fullscreenElement)D.exitFullscreen().catch(()=>{})}catch(e){}};
-document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement){wasFull=1;if(bars)document.exitFullscreen().catch(()=>{})}else{if(wasFull&&!bars){bars=1;L=R=null;inp.steer=inp.arm=0}wasFull=0}fit()});
-let topT=null;addEventListener('pointerdown',e=>{const[x,y]=at(e);topT=e.target.closest('button,a,#kookTrash')?null:paused()?{id:e.pointerId,x,y,go:1}:y<46||mode==='menu'&&rot&&x<30?{id:e.pointerId,x,y,t:e.timeStamp}:null});
-addEventListener('pointerup',e=>{const q=topT;if(!q||e.pointerId!==q.id)return;topT=null;const[x,y]=at(e);if(hypot(x-q.x,y-q.y)<16&&(q.go||e.timeStamp-q.t<400)){if(hold&&!bars){hold=0;return}if(!bars){L=R=null;inp.steer=inp.arm=0}setBars(!bars)}});
-$('pau').onclick=()=>{if(mode!=='ride')return;L=R=null;inp.steer=inp.arm=0;if(paused()){if(bars)setBars(0);hold=0}else hold=1;$('pau').blur()};
+// full screen is the player's choice: only the button (or the phone itself) goes in and out, a change while riding pauses the ride
+let hold=0;const paused=()=>mode==='ride'&&!!hold,setFull=on=>{full=on?1:0;if(mode==='ride'){hold=1;L=R=null;inp.steer=inp.arm=0}bars=mode==='menu'&&!full?1:0;fit()};
+$('ful').hidden=!document.fullscreenEnabled&&!$('kookTrash');
+$('ful').onclick=()=>{const D=document;$('ful').blur();if(!D.fullscreenEnabled){setFull(!full);return}(D.fullscreenElement?D.exitFullscreen():D.documentElement.requestFullscreen({navigationUI:'hide'})).catch(()=>{})}; // iPhone has no full screen for pages: there it only hides the site menu
+document.addEventListener('fullscreenchange',()=>setFull(!!document.fullscreenElement));
+let topT=null;addEventListener('pointerdown',e=>{const[x,y]=at(e);topT=paused()&&!e.target.closest('button,a')?{id:e.pointerId,x,y}:null});
+addEventListener('pointerup',e=>{const q=topT;if(!q||e.pointerId!==q.id)return;topT=null;const[x,y]=at(e);if(hypot(x-q.x,y-q.y)<16)hold=0});
+$('pau').onclick=()=>{if(mode!=='ride')return;L=R=null;inp.steer=inp.arm=0;hold=hold?0:1;$('pau').blur()};
 // out of the wave at once: the points stay, no wipeout
 $('lea').onclick=()=>{$('lea').blur();if(mode!=='ride')return;if(tour)tourOff();hold=0;G.why='You left the wave.';G.up='';G.kick=1;G.fallT=9;G.blood=0;over()};
 const begin=()=>{bars=0;hold=0;fit();tour=0;coachReset();goalStart();start();mode='ride';L=R=null;inp.steer=inp.arm=inp.free=inp.pow=0;$('panel').hidden=true;$('go').blur()};
-$('go').onclick=()=>{window.__wake&&window.__wake();if(vsS){if(vsS==='turn')setBars(0);vsGo();return}setBars(0);begin();if(!toured){toured=1;tourOn()}};
-$('skip').onclick=()=>{if(tour)tourOff();$('skip').blur()};$('les').onclick=()=>{window.__wake&&window.__wake();setBars(0);toured=1;begin();tourOn()};
+$('go').onclick=()=>{window.__wake&&window.__wake();if(vsS){vsGo();return}begin();if(!toured){toured=1;tourOn()}};
+$('skip').onclick=()=>{if(tour)tourOff();$('skip').blur()};$('les').onclick=()=>{window.__wake&&window.__wake();toured=1;begin();tourOn()};
 let shuts=0;
 const NM={dolphin:'Dolphin Kid',gull:'Seagull Woman'},other=k=>k==='gull'?'dolphin':'gull',sum=a=>a.reduce((p,v)=>p+v,0),num=n=>n.toLocaleString(document.documentElement.lang==='es'?'es':'en'),
  LIMIT=60,vsWho=()=>VS.turn?other(VS.first):VS.first;
 let vsS='',vsMe='',vsWas=null; // which duel screen, who was chosen before, the last ride
-const vsShow=(s_)=>{vsS=s_;R_.classList.toggle('duel',!!s_);R_.classList.toggle('dset',s_==='set');window.__win=s_==='end'?vsWin():'';if(s_){mode='menu';$('panel').hidden=false;$('tip').hidden=true;if(s_==='turn')cast(vsWho());vsDraw();const g=$('go');g.disabled=s_!=='set';setTimeout(()=>g.disabled=false,900)}}, // a moment before the button works: the last tap of the ride must not start the next one
+// the podium: blocks, confetti and the fanfare
+const podium=on=>{R_.classList.toggle('dend',on);document.querySelectorAll('#who button').forEach(b=>b.classList.toggle('w1',on&&(window.__win===b.dataset.w||window.__win==='both')));
+ const c=$('conf');c.textContent='';if(on&&!matchMedia('(prefers-reduced-motion: reduce)').matches)for(let i=0;i<46;i++){const e=document.createElement('i'),d=3.2+random()*2.6;e.style.cssText=`left:${random()*100}%;background:${['#ffd27a','#d43c2a','#8ff0c4','#fff4dc','#7a4fd0','#1f6fd0'][i%6]};animation-duration:${d}s;animation-delay:${.3+random()*d}s;--dx:${floor(random()*120-60)}px;--r:${floor(700+random()*900)}deg`;c.append(e)}
+ if(window.__fan)window.__fan(on)};
+const vsShow=(s_)=>{vsS=s_;R_.classList.toggle('duel',!!s_);R_.classList.toggle('dset',s_==='set');window.__win=s_==='end'?vsWin():'';podium(s_==='end');if(s_){mode='menu';$('panel').hidden=false;$('tip').hidden=true;if(s_==='turn')cast(vsWho());vsDraw();const g=$('go');g.disabled=s_!=='set';setTimeout(()=>g.disabled=false,900)}}, // a moment before the button works: the last tap of the ride must not start the next one
  vsWin=()=>{const a=sum(VS.pts.dolphin),b=sum(VS.pts.gull);return a>b?'dolphin':b>a?'gull':'both'},
  vsDraw=()=>{if(!vsS)return;const D=$('dl'),k=vsWho(),t=tr_,h=x=>'<h2>'+x+'</h2>',p=(x,c)=>'<p'+(c?' class="'+c+'"':'')+'>'+x+'</p>',wv=n=>n+' '+t(n>1?'waves':'wave'),fill=(x,o)=>t(x).replace(/\{(\w)\}/g,(_,q)=>o[q]);
   if(vsS==='set')D.innerHTML=h(t('Dolphin Kid vs Seagull Woman'))+p(t('One phone, two surfers. You both ride the same wave, 60 seconds at most. The most points in total wins.'))+'<div class="seg" id="dw">'+[1,2,3].map(n=>'<button data-n="'+n+'" aria-pressed="'+(n===VS.waves)+'">'+wv(n)+'</button>').join('')+'</div>';
@@ -1743,6 +1790,7 @@ const hud=()=>{R_.classList.toggle('first',mode==='menu'&&!$('how').hidden);$('i
  {let k='',d=99;if(nx){k=nx.k;d=nx.a-sx;if(k==='close'&&W.hz.some(h=>h.k==='reef'&&h.X>nx.a&&h.X<nx.b))k='reef'}
   if(hzN&&hzN.k!=='reef'){const e=hzN.k==='local'||hzN.k==='dolphin'?null:max(0,hzN.X-sx);if(e===null||e<d||e<9){k=NAME[hzN.k]?hzN.k:'kook';d=e}}
   const N=$('note'),C=$('coach'),on=mode==='ride'&&k;N.style.opacity=on?1:0;if(on){N.className=NAME[k][2];N.textContent=noteText(k,d)}
+  {const F=$('ful'),w=tr_(full?'Exit full screen':'Full screen');if(F._t!==w){F._t=w;F.setAttribute('aria-label',w);F.classList.toggle('on',!!full)}}
   {const r_=mode!=='ride';if($('pau').hidden!==r_)$('pau').hidden=$('lea').hidden=r_;$('pau').classList.toggle('on',!!paused())}
   if(tour)N.style.opacity=0;if(paused()){N.style.opacity=1;N.className='';N.textContent=tr_('Paused. Tap to go on.')}const q=tour&&mode==='ride'?tourHud():0,gm=q||mode!=='ride'?'':gq.won&&gq.t<4.2?(gq.up?'New rank':'Goal done! +500'):!gq.won&&clues&&gq.t>1&&gq.t<5.8&&!W.secs.some(c=>c.k==='close'&&c.b>sx&&c.a-sx<30)&&!VS.on?'Your goal':'',c=q?q.say:gm?gq.won?gq.up?RANKS[rankOf(done_)]:goal.g:goal.g:on&&clues?coach(k,d===null?0:d):'';C.className=(c?'on':'')+(q?' tour'+(tour.win?' yes':''):gq.won&&gm?' yes':'');{const L_=gm||'Coach',B_=$('cnm');if(B_._t!==L_){B_._t=L_;B_.textContent=tr_(L_)}}if(c&&C._t!==LG+c+(q&&q.key)){C._t=LG+c+(q&&q.key);$('ctx').textContent=say(c)+(q&&q.key?'  ['+q.key+']':'')}
   $('skip').hidden=!q||!!tour.end;const g=$('ghost');g.className=q&&q.g?'on '+q.g:'';if(q){if(q.g==='R sm'){const e=G.th>0?1:-1;g.style.setProperty('--a',-16*e+'px');g.style.setProperty('--b',16*e+'px')}const n=tour.i+(tour.win||tour.end?1:0);if($('cpr')._n!==n){$('cpr')._n=n;$('cpr').innerHTML=LESSON.map((_,i)=>'<s class="'+(i<n?'d':i===n?'n':'')+'"></s>').join('')}}}
@@ -1755,7 +1803,7 @@ const tick=dt=>{clock+=dt;if(inp.free){inp.since+=dt;if(inp.since>CFG.swipeHold)
 window.game={VS,get duel(){return vsS},sky:k=>window.__sky(k),showAct:(k,a)=>window.__act(k,a),cast,tick,begin,step,flip,mkKook,hazards,fall,get goofy(){return goofy},set goofy(v){goofy=v},inp,get G(){return G},get W(){return W},get mode(){return mode},get bars(){return bars},tourOn,get tour(){return tour},get goal(){return{done:done_,q:gq,g:goal}},set goals(v){done_=v;goalStart()},goalCard,get clues(){return clues},set clues(v){clues=v},frame:(t,d)=>window.__frame(t,d),get clock(){return clock}};
 // if the phone can't hold a smooth frame rate, draw at a slightly lower sharpness instead of stuttering
 let slow=0;window.SHARP=FFX?1.5:2;
-let rot_=rot;const loop=t=>{if(innerWidth!==fw_||innerHeight!==fh_)fit();if(rot!==rot_){rot_=rot;L=R=null;inp.arm=0} // some phones report the new size late: follow it on every picture
+let rot_=rot;const loop=t=>{const b_=mode==='menu'&&!full?1:0;if(b_!==bars||innerWidth!==fw_||innerHeight!==fh_){bars=b_;fit()}if(rot!==rot_){rot_=rot;L=R=null;inp.arm=0} // some phones report the new size late: follow it on every picture
  const raw=(t-last)/1000;if(last&&raw<.25){slow=max(0,slow+(raw>.0225?1:-.6));if(slow>(FFX?24:50)&&window.SHARP>(FFX?.75:1)){window.SHARP-=.25;slow=0}}
  const dt=min(.05,(t-last)/1000||.016);last=t;if(!window.STOP){if(paused())hud();else tick(dt);window.__frame&&window.__frame(clock,dt)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
 }
