@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>True Kook — Sats for Trash</title>
+<link rel="manifest" href="game.webmanifest"><link rel="apple-touch-icon" href="game-icon-192.png"><link rel="icon" type="image/png" href="game-icon-192.png"><meta name="theme-color" content="#0a3b44">
 <meta name="description" content="True Kook: a longboard game on an endless wave. Trim, cross-step, hang ten, get barreled.">
 <meta property="og:title" content="True Kook — Sats for Trash">
 <meta property="og:description" content="A longboard game on an endless wave. Trim, cross-step, hang ten, get barreled.">
@@ -76,7 +77,7 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 #ring{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid #fff4dc;opacity:0;transition:opacity .2s,border-color .1s}#ring.on{opacity:.75}#ring.can{opacity:1;border:5px solid #8ff0c4;box-shadow:0 0 0 6px #8ff0c455}
 .ff #spd{filter:none}
 /* full screen button in the corner, the others next to it */
-#mus{right:64px}#amb{right:116px}#pau{right:168px}#lea{right:220px}#ful .ex,#ful.on .in{display:none}#ful.on .ex{display:inline}#ful[hidden]{display:none}
+#mus{right:64px}#amb{right:116px}#pau{right:168px}#lea{right:220px}#ful .ex,#ful.on .in{display:none}#ful.on .ex{display:inline}#ful[hidden]{display:none}#ful[hidden]~.snd:not(#inf){margin-right:calc(var(--sr,0px) - 52px)}.tiny #ful[hidden]~.snd:not(#inf){margin-right:calc(var(--sr,0px) - 44px)}
 /* buttons in the corner, points under them */
 #trick b,#trick span{text-shadow:0 0 2px #fff4dc,0 0 4px #fff4dc,0 0 7px #fff4dc,0 0 12px #fff4dcc0}
 .snd:not(#inf){top:10px}.pts{top:62px}#best:not(.menu){top:103px}#trick{top:112px}.low #trick{top:64px}.tiny .pts{top:50px;font-size:36px}.tiny #best:not(.menu){top:87px}
@@ -1683,8 +1684,9 @@ let clues=1; // the coach is always there; tests can silence him
 goalCard();
 // full screen is the player's choice: only the button (or the phone itself) goes in and out, a change while riding pauses the ride
 let hold=0;const paused=()=>mode==='ride'&&!!hold,setFull=on=>{full=on?1:0;if(mode==='ride'){hold=1;L=R=null;inp.steer=inp.arm=0}bars=mode==='menu'&&!full?1:0;fit()};
-$('ful').hidden=!document.fullscreenEnabled&&!$('kookTrash');
-$('ful').onclick=()=>{const D=document;$('ful').blur();if(!D.fullscreenEnabled){setFull(!full);return}(D.fullscreenElement?D.exitFullscreen():D.documentElement.requestFullscreen({navigationUI:'hide'})).catch(()=>{})}; // iPhone has no full screen for pages: there it only hides the site menu
+// opened from its own icon it is already in full screen: the button then only shows and hides the site menu (pages, language), and only on the menu
+const app_=!!navigator.standalone||['fullscreen','standalone'].some(k=>matchMedia('(display-mode: '+k+')').matches),noFs=()=>app_||!document.fullscreenEnabled;if(app_)setFull(1);
+$('ful').onclick=()=>{const D=document;$('ful').blur();if(noFs()){setFull(!full);return}(D.fullscreenElement?D.exitFullscreen():D.documentElement.requestFullscreen({navigationUI:'hide'})).catch(()=>{})}; // iPhone has no full screen for pages: there it only hides the site menu
 document.addEventListener('fullscreenchange',()=>setFull(!!document.fullscreenElement));
 let topT=null;addEventListener('pointerdown',e=>{const[x,y]=at(e);topT=paused()&&!e.target.closest('button,a')?{id:e.pointerId,x,y}:null});
 addEventListener('pointerup',e=>{const q=topT;if(!q||e.pointerId!==q.id)return;topT=null;const[x,y]=at(e);if(hypot(x-q.x,y-q.y)<16)hold=0});
@@ -1792,7 +1794,7 @@ const hud=()=>{R_.classList.toggle('first',mode==='menu'&&!$('how').hidden);$('i
  {let k='',d=99;if(nx){k=nx.k;d=nx.a-sx;if(k==='close'&&W.hz.some(h=>h.k==='reef'&&h.X>nx.a&&h.X<nx.b))k='reef'}
   if(hzN&&hzN.k!=='reef'){const e=hzN.k==='local'||hzN.k==='dolphin'?null:max(0,hzN.X-sx);if(e===null||e<d||e<9){k=NAME[hzN.k]?hzN.k:'kook';d=e}}
   const N=$('note'),C=$('coach'),on=mode==='ride'&&k;N.style.opacity=on?1:0;if(on){N.className=NAME[k][2];N.textContent=noteText(k,d)}
-  {const F=$('ful'),w=tr_(full?'Exit full screen':'Full screen');if(F._t!==w){F._t=w;F.setAttribute('aria-label',w);F.classList.toggle('on',!!full)}}
+  {const F=$('ful'),h_=noFs()&&(mode!=='menu'||!$('kookTrash')),w=tr_(full?'Exit full screen':'Full screen');if(F.hidden!==h_)F.hidden=h_;if(F._t!==w){F._t=w;F.setAttribute('aria-label',w);F.classList.toggle('on',!!full)}}
   {const r_=mode!=='ride';if($('pau').hidden!==r_)$('pau').hidden=$('lea').hidden=r_;$('pau').classList.toggle('on',!!paused())}
   if(tour)N.style.opacity=0;if(paused()){N.style.opacity=1;N.className='';N.textContent=tr_('Paused. Tap to go on.')}const q=tour&&mode==='ride'?tourHud():0,gm=q||mode!=='ride'?'':gq.won&&gq.t<4.2?(gq.up?'New rank':'Goal done! +500'):!gq.won&&clues&&gq.t>1&&gq.t<5.8&&!W.secs.some(c=>c.k==='close'&&c.b>sx&&c.a-sx<30)&&!VS.on?'Your goal':'',c=q?q.say:gm?gq.won?gq.up?RANKS[rankOf(done_)]:goal.g:goal.g:on&&clues?coach(k,d===null?0:d):'';C.className=(c?'on':'')+(q?' tour'+(tour.win?' yes':''):gq.won&&gm?' yes':'');{const L_=gm||'Coach',B_=$('cnm');if(B_._t!==L_){B_._t=L_;B_.textContent=tr_(L_)}}if(c&&C._t!==LG+c+(q&&q.key)){C._t=LG+c+(q&&q.key);$('ctx').textContent=say(c)+(q&&q.key?'  ['+q.key+']':'')}
   $('skip').hidden=!q||!!tour.end;const g=$('ghost');g.className=q&&q.g?'on '+q.g:'';if(q){if(q.g==='R sm'){const e=G.th>0?1:-1;g.style.setProperty('--a',-16*e+'px');g.style.setProperty('--b',16*e+'px')}const n=tour.i+(tour.win||tour.end?1:0);if($('cpr')._n!==n){$('cpr')._n=n;$('cpr').innerHTML=LESSON.map((_,i)=>'<s class="'+(i<n?'d':i===n?'n':'')+'"></s>').join('')}}}
@@ -1809,5 +1811,7 @@ let rot_=rot;const loop=t=>{const b_=mode==='menu'&&!full?1:0;if(b_!==bars||inne
  const raw=(t-last)/1000;if(last&&raw<.25){slow=max(0,slow+(raw>.0225?1:-.6));if(slow>(FFX?24:50)&&window.SHARP>(FFX?.75:1)){window.SHARP-=.25;slow=0}}
  const dt=min(.05,(t-last)/1000||.016);last=t;if(!window.STOP){if(paused())hud();else tick(dt);window.__frame&&window.__frame(clock,dt)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
 }
+// a copy on the phone, to play without internet. Only for this page
+if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>{navigator.serviceWorker.register('game-sw.js',{scope:'/game.html'}).catch(()=>{});if(!matchMedia('(display-mode: browser)').matches&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})});
 </script><script data-goatcounter="https://kookforecast.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>

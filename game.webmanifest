@@ -1,0 +1,45 @@
+{
+ "id": "/game.html",
+ "name": "True Kook",
+ "short_name": "True Kook",
+ "description": "A longboard game on an endless wave. Trim, cross-step, hang ten, get barreled.",
+ "start_url": "/game.html",
+ "scope": "/game.html",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "background_color": "#0a3b44",
+ "theme_color": "#0a3b44",
+ "categories": [
+  "games",
+  "sports"
+ ],
+ "icons": [
+  {
+   "src": "/game-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/game-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "/game-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/game-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
