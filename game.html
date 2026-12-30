@@ -69,6 +69,7 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 #safe{position:fixed;visibility:hidden;pointer-events:none;width:0;height:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
 #hud{left:var(--sl,0px);right:var(--sr,0px);bottom:var(--sb,0px)}#panel{border:0 solid transparent;border-width:0 var(--sr,0px) var(--sb,0px) var(--sl,0px);background-origin:border-box;background-repeat:no-repeat}.snd{margin-right:var(--sr,0px)}#inf{margin-left:var(--sl,0px)}
 #ring{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid #fff4dc;opacity:0;transition:opacity .2s,border-color .1s}#ring.on{opacity:.75}#ring.can{opacity:1;border:5px solid #8ff0c4;box-shadow:0 0 0 6px #8ff0c455}
+.ff #spd{filter:none}
 
 /* site menu: same as the other pages, hidden while you ride */
 #kookTrash{position:fixed;left:0;right:0;top:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);z-index:5;background:#fff;color:#222;--font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;--brand-orange:#f7931a;transition:transform .25s;touch-action:manipulation}
@@ -384,6 +385,7 @@ const SEC={//    reach wall top  thr  drive lock hgt  vp   hol   length  wide
   close: [1.4, .6,  1,   .5,  1.05, .8,  1.0, 1,   0,   6.5,8.5, 0]};
 // a close-out only ever follows an open or a flat section: time to walk back to the tail
 const NEXT={normal:['flat','steep','barrel','barrel','close'],flat:['steep','barrel','normal','barrel','close'],steep:['barrel','flat','barrel','normal'],barrel:['normal','flat','steep'],close:['normal','steep','barrel','flat']};
+const FFX=/firefox/i.test(navigator.userAgent);if(FFX)document.documentElement.classList.add('ff');
 let who='dolphin';try{const v=localStorage.getItem('lb-who');if(v==='gull')who=v}catch(e){}
 let size='head';try{const v=localStorage.getItem('lb-size');if(v in CFG.sizes)size=v}catch(e){}
 let W={H:CFG.sizes[size][0],xc:0,vp:CFG.peel,D:1,h:0,jump:0,hz:[],secs:[]};
@@ -744,7 +746,9 @@ function sim(dt){
 }
 
 /* ============ WEBGL ============ */
-const cv=$('c'),gl=cv.getContext('webgl2',{antialias:true,alpha:false});
+const cv=$('c'),gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+// handing over three numbers is much cheaper than handing over a list, above all in Firefox
+if(gl){const u3=gl.uniform3f.bind(gl);gl.uniform3fv=(l,v)=>{if(l)u3(l,v[0],v[1],v[2])}}
 if(!gl){$('msg').textContent='This browser has no WebGL 2, so the game cannot draw here.'}
 else{
 const prog=(v,f)=>{const p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([t,s])=>{const h=gl.createShader(t);gl.shaderSource(h,'#version 300 es\nprecision highp float;precision highp int;\n'+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h),s);gl.attachShader(p,h)});
@@ -1495,31 +1499,32 @@ const chirps=(sec,L)=>{const n=floor(SR*sec),o=new Float32Array(n);for(const[at,
 const whimS=()=>{const L=[],F=[2230,2420,2400,2330,2310,2380,2260,2190,2150,1700,1620];F.forEach((f,i)=>{const at=.02+i*.118,a=.5*(i?1:.7)*(i>8?.6:1);L.push([at,.085,a,[[0,f*.80],[.22,f*1.06],[1,f*.90]]],[at-.012,.062,a*.26,i>8?[[0,f*1.75],[.4,f*2],[1,f*1.75]]:[[0,f*1.2],[1,f*1.62]]])});return chirps(1.55,L)},
 // raven: "kook, kook, kook". The throat of a raven (a rough, rolling buzz) through the shape of the word: a hard k, a deep oo, the bill shut, a last k
  ravenS=()=>{const n=floor(SR*1.75),o=new Float32Array(n);[[.02,.215,1],[.50,.215,.95],[.98,.26,.88]].forEach(([at,d,a],c)=>{
-  const q=floor(at*SR),V=.030,end=V+d,gap=.050,tot=floor((end+gap+.075)*SR),z=[[0,1,0],[0,.8,0],[0,.22,0]].map(k=>({g:k[1],a:0,b:0})),kb={a:0,b:0};let ph=0,j=0,w1=0;
+  const q=floor(at*SR),V=.030,end=V+d,gap=.050,tot=floor((end+gap+.075)*SR),z=[[0,.8,0],[0,1.5,0],[0,.75,0]].map(k=>({g:k[1],a:0,b:0})),kb={a:0,b:0};let ph=0,j=0,w1=0;
   for(let i=0;i<tot&&q+i<n;i++){const t=i/SR,u=cl((t-V)/d),w=random()*2-1;j+=(w-j)*.03;w1+=(w-w1)*.5;
    // the two k: short bursts of air high in the throat, the last one after a moment of silence
    const b1=ss(0,.002,t)*Math.exp(-t/.013),t2=t-end-gap,b2=t2>0?ss(0,.002,t2)*Math.exp(-t2/.017)*.75:0,kf=t<end?1500:1150,R=.93,ky=(w)*(b1+b2)+2*R*cos(2*PI*kf/SR)*kb.a-R*R*kb.b;kb.b=kb.a;kb.a=ky;
    // the oo: buzz with the flutter of a raven, the mouth closing from oh to oo
-   const f=(238-c*10)*(1+.16*sin(PI*min(1,u*1.25))-.17*u)*(1+j*.55);ph+=f/SR;const p=ph%1,on=ss(V-.006,V+.022,t)*(1-ss(end-.022,end,t)),src=((p<.16?1-p/.16:0)-.08+w*.10)*on,roll=.68+.32*sin(2*PI*36*t+c),F=[mix(520,390,ss(0,.6,u)),mix(1130,830,ss(0,.7,u)),2350],BW=[85,120,260];
+   const f=(305-c*12)*(1+.16*sin(PI*min(1,u*1.25))-.17*u)*(1+j*.55);ph+=f/SR;const p=ph%1,on=ss(V-.006,V+.022,t)*(1-ss(end-.022,end,t)),src=((p<.16?1-p/.16:0)-.08+w*.10)*on,roll=.68+.32*sin(2*PI*36*t+c),F=[mix(640,500,ss(0,.6,u)),mix(1380,1010,ss(0,.7,u)),2650],BW=[95,110,240];
    let v=0;for(let k=0;k<3;k++){const r=Math.exp(-PI*BW[k]/SR),y=src+2*r*cos(2*PI*F[k]/SR)*z[k].a-r*r*z[k].b;z[k].b=z[k].a;z[k].a=y;v+=y*z[k].g*(1-r)}
-   o[q+i]+=(v*roll*1.6+Math.tanh(v*3)*.12*roll+ky*.13)*a}});return level(o,.75)};
+   o[q+i]+=(v*roll*1.6+Math.tanh(v*6)*.16*roll+ky*.2)*a}});return level(o,.75)};
 window.__birds=()=>[whimS(),ravenS()];window.__water=()=>[streamS(),splashS(),yewS()];
 const gain=(v,to)=>{const g=ac.createGain();g.gain.value=v;g.connect(to);return g},filt=(t,f,q,to)=>{const n=ac.createBiquadFilter();n.type=t;n.frequency.value=f;n.Q.value=q;n.connect(to);return n};
 let roar,hiss,wind,rail,fR,fRail,stream,splashB,yewB,dolB,gulB,ravB,whiB;
-const build=()=>{ac=new(window.AudioContext||window.webkitAudioContext)();const out=ac.createDynamicsCompressor();out.connect(gain(.42,ac.destination));const m=gain(.9,out);gM=gain(0,m);fM=filt('lowpass',9000,.5,gM);gN=gain(amb,m);
+const build=()=>{{const A=window.AudioContext||window.webkitAudioContext;try{ac=new A({latencyHint:FFX?'playback':'balanced'})}catch(e){ac=new A()}} // a slightly longer buffer: a busy phone does not cut the sound
+ const out=ac.createDynamicsCompressor();out.connect(gain(.42,ac.destination));const m=gain(.9,out);gM=gain(0,m);fM=filt('lowpass',9000,.5,gM);gN=gain(amb,m);
  N=ac.createBuffer(1,SR*5,SR);{const d=N.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=random()*2-1;for(let i=0;i<2000;i++)d[i]=mix(d[d.length-2000+i],d[i],i/2000)}
  const loop=(to,rate=1)=>{const s=ac.createBufferSource();s.buffer=N;s.loop=true;s.playbackRate.value=rate;s.connect(to);s.start(0,random()*4)};
  roar=gain(0,gN);fR=filt('lowpass',420,.4,roar);loop(fR,.8);hiss=gain(0,gN);loop(filt('bandpass',3600,.5,hiss));wind=gain(0,gN);loop(filt('bandpass',520,1.1,wind),.6);rail=gain(0,gN);fRail=filt('lowpass',1500,.3,rail);{const mk=d=>{const b=ac.createBuffer(1,d.length,SR);b.getChannelData(0).set(d);return b};splashB=mk(splashS());yewB=mk(yewS());dolB=mk(dolphinS());gulB=mk(gullS());ravB=mk(ravenS());whiB=mk(whimS());stream=ac.createBufferSource();stream.buffer=mk(streamS());stream.loop=true;stream.connect(fRail);stream.start()}
- gM.gain.setTargetAtTime(mus*.30,ac.currentTime,1.2);playTune=()=>{if(!raw||tuneB)return;tuneB=ac.createBuffer(1,raw.length,SR);tuneB.getChannelData(0).set(raw);const s=ac.createBufferSource();s.buffer=tuneB;s.loop=true;s.connect(fM);s.start()};playTune()};
+ playTune=()=>{if(!raw||tuneB)return;tuneB=ac.createBuffer(1,raw.length,SR);tuneB.getChannelData(0).set(raw);const s=ac.createBufferSource();s.buffer=tuneB;s.loop=true;s.connect(fM);s.start()};playTune()};
 const wake=()=>{if(!amb&&!mus)return;try{if(!ac)build();else if(ac.state!=='running')ac.resume()}catch(e){amb=mus=0;show()}};window.__wake=wake;
-const flick=k=>()=>{if(k==='amb')amb=amb?0:1;else mus=mus?0:1;try{localStorage.setItem('lb-'+k,k==='amb'?amb:mus)}catch(e){}show();if(amb||mus)wake();else if(ac)ac.suspend();if(ac){const t=ac.currentTime;gN.gain.setTargetAtTime(amb,t,.08);gM.gain.setTargetAtTime(mus*.26,t,.08)}$(k).blur()};$('amb').onclick=flick('amb');$('mus').onclick=flick('mus');
+const flick=k=>()=>{if(k==='amb')amb=amb?0:1;else mus=mus?0:1;try{localStorage.setItem('lb-'+k,k==='amb'?amb:mus)}catch(e){}show();if(amb||mus)wake();else if(ac)ac.suspend();if(ac){const t=ac.currentTime;gN.gain.setTargetAtTime(amb,t,.08);const g=gM.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(mus*.26,t+.2);g._r={x:mus*.26,t:t+.2}}$(k).blur()};$('amb').onclick=flick('amb');$('mus').onclick=flick('mus');
 document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(amb||mus)ac.resume()});
 const tone=(type,f,t0,d,a,to=gN)=>{const o=ac.createOscillator(),g=gain(0,to),T=ac.currentTime+t0;o.type=type;f.forEach(([x,h],i)=>i?o.frequency.exponentialRampToValueAtTime(h,T+x*d):o.frequency.setValueAtTime(h,T));g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(a,T+min(.03,d*.25));g.gain.setTargetAtTime(0,T+d*.7,d*.12);o.connect(g);o.start(T);o.stop(T+d+.3);return o};
 const wash=(f0,f1,d,a,t0=0,type='lowpass')=>{const s=ac.createBufferSource(),g=gain(0,gN),q=filt(type,f0,.6,g),T=ac.currentTime+t0;s.buffer=N;q.frequency.setValueAtTime(f0,T);q.frequency.exponentialRampToValueAtTime(f1,T+d);g.gain.setValueAtTime(0,T);g.gain.linearRampToValueAtTime(a,T+.015);g.gain.setTargetAtTime(0,T+.05,d*.3);s.connect(q);s.start(T,random()*3);s.stop(T+d*1.6)};
 const pour=(a,rate,t0=0)=>{const q=ac.createBufferSource();q.buffer=splashB;q.playbackRate.value=rate;q.connect(gain(a,gN));q.start(ac.currentTime+t0)}; // a splash; slower is bigger
 const call=(b,a,rate)=>{const q=ac.createBufferSource();q.buffer=b;q.playbackRate.value=rate;q.connect(gain(a,gN));q.start()};
-const FX={raven:v=>call(ravB,.11*(v||1),(v<1?.88:1)*(.96+random()*.08)),
- whim:v=>call(whiB,.10,.97+random()*.06),
+const FX={raven:v=>call(ravB,.95*(v||1),(v<1?.88:1)*(.96+random()*.08)),
+ whim:v=>call(whiB,.15,.97+random()*.06),
  // far away: only the deep part of the splash gets here, late and soft under the waves and the wind
  whale:()=>{const q=ac.createBufferSource();q.buffer=splashB;q.playbackRate.value=.42;q.connect(filt('lowpass',520,.5,gain(.30,gN)));q.start(ac.currentTime+.12);wash(240,60,1.5,.16,.12)},
  gull:()=>call(gulB,.085,.94+random()*.14),
@@ -1538,8 +1543,10 @@ window.__shout=(text,pitch)=>{try{const y=window.speechSynthesis;if(!amb||!y)ret
 const GAP={dolphin:1.1,gull:2,raven:.9,whim:1.5,whale:3,splash:.18},lastS={};
 window.__snd=(k,v)=>{if(!ac||!amb||ac.state!=='running'||!FX[k])return;const T=ac.currentTime;if(T-(lastS[k]??-9)<(GAP[k]||.05))return;lastS[k]=T;FX[k](v)};
 // the sea follows what is happening: louder near the curl, hollow inside the tube, hissing with speed
-setInterval(()=>{if(!ac||ac.state!=='running')return;const t=ac.currentTime,S=(g,v,k=.18)=>g.setTargetAtTime(v,t,k),ride=mode==='ride',near=1-ss(0,9,G.x),tube=G.inB?1:0,sp=ride?ss(2,8,G.S):0;
- S(roar.gain,(.16+.34*near*(.5+.5*W.H/1.85)+.22*tube)*(.85+.15*sin(t*.7)));S(fR.frequency,tube?240:380+260*near);S(hiss.gain,.018+.05*near+.03*sp);S(wind.gain,(.05+.07*sp)*(1+.6*sin(t*.43)+.3*sin(t*1.1)));{const tn_=ss(.12,1.4,abs(G.om));S(rail.gain,ride?.05*sp+.42*sp*tn_+.16*G.arm:0,.12);S(fRail.frequency,700+3000*tn_+900*G.arm,.12);S(stream.playbackRate,.85+.35*tn_,.15)}
+setInterval(()=>{if(!ac||ac.state!=='running')return;const t=ac.currentTime,
+ // one unbroken chain of short ramps per knob: every browser plays that without clicks
+ S=(g,v,k=.18)=>{const o=g._r||(g._r={x:g.value,t:0});const x=o.x+(v-o.x)*(1-Math.exp(-.09/k));if(abs(x-o.x)<=abs(o.x)*.004+1e-5)return;const a=max(t+.02,o.t),b=max(t+.14,a+.06);if(o.t<t+.02)g.setValueAtTime(o.x,a);g.linearRampToValueAtTime(x,b);o.x=x;o.t=b},ride=mode==='ride',near=1-ss(0,9,G.x),tube=G.inB?1:0,sp=ride?ss(2,8,G.S):0;
+ S(roar.gain,(.16+.34*near*(.5+.5*W.H/1.85)+.22*tube)*(.85+.15*sin(t*.7)));S(fR.frequency,tube?240:380+260*near);S(hiss.gain,.018+.05*near+.03*sp);S(wind.gain,(.05+.07*sp)*(1+.6*sin(t*.43)+.3*sin(t*1.1)));{const tn_=ss(.12,1.4,abs(G.om));S(rail.gain,ride?.05*sp+.42*sp*tn_+.16*G.arm:0,.12);S(fRail.frequency,700+3000*tn_+900*G.arm,.12);if(!FFX)S(stream.playbackRate,.85+.35*tn_,.15)}
  S(fM.frequency,tube?700:9000,.25);S(gM.gain,mus*(ride?.24:.30),mus?.6:.08)},90)}
 
 /* ============ INPUT ============ */
@@ -1658,10 +1665,10 @@ const tick=dt=>{clock+=dt;if(inp.free){inp.since+=dt;if(inp.since>CFG.swipeHold)
  hud()};
 window.game={sky:k=>window.__sky(k),showAct:(k,a)=>window.__act(k,a),cast,tick,begin,step,flip,mkKook,hazards,fall,get goofy(){return goofy},set goofy(v){goofy=v},inp,get G(){return G},get W(){return W},get mode(){return mode},get bars(){return bars},tourOn,get tour(){return tour},get goal(){return{done:done_,q:gq,g:goal}},set goals(v){done_=v;goalStart()},goalCard,get clues(){return clues},set clues(v){clues=v},frame:(t,d)=>window.__frame(t,d),get clock(){return clock}};
 // if the phone can't hold a smooth frame rate, draw at a slightly lower sharpness instead of stuttering
-let slow=0;window.SHARP=2;
+let slow=0;window.SHARP=FFX?1.5:2;
 let rot_=rot;const loop=t=>{if(innerWidth!==fw_||innerHeight!==fh_)fit();if(rot!==rot_){rot_=rot;L=R=null;inp.arm=0} // some phones report the new size late: follow it on every picture
- const raw=(t-last)/1000;if(last&&raw<.25){slow=max(0,slow+(raw>.0225?1:-.6));if(slow>50&&window.SHARP>1){window.SHARP-=.25;slow=0}}
- const dt=min(.034,(t-last)/1000||.016);last=t;if(!window.STOP){if(paused())hud();else tick(dt);window.__frame&&window.__frame(clock,dt)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ const raw=(t-last)/1000;if(last&&raw<.25){slow=max(0,slow+(raw>.0225?1:-.6));if(slow>(FFX?24:50)&&window.SHARP>(FFX?.75:1)){window.SHARP-=.25;slow=0}}
+ const dt=min(.05,(t-last)/1000||.016);last=t;if(!window.STOP){if(paused())hud();else tick(dt);window.__frame&&window.__frame(clock,dt)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
 }
 </script><script data-goatcounter="https://kookforecast.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
