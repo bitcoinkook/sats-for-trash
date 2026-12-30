@@ -326,6 +326,7 @@ const CFG={
   hazReef:.4,         // share of close-outs that break over a dry reef: float it or hit it
   hazGap:[9,15],      // seconds between them after that: rare on purpose
   hazBarrel:.25,      // share of barrel sections where a kook goes over the falls
+  overClose:[.75,.5,.9,1.1], // the same over a close-out: how tippy (1 is a normal floater), from when to when the thumb starts to count (the swipe that got him up must not tip him), how far he may lean
   balance:[2.1,.75,.85,3.9], // floater: how tippy, how much worse per second, how much the foam shakes, how strong the thumb is
   floatDrag:.52,       // speed lost per second while floating over a closed section
   tubeEdge:1.5,       // metres behind the lip where the foam ball starts to pull at you
@@ -679,13 +680,13 @@ function sim(dt){
  // floater: go high before the section shuts, ride over the foam, drop back in
  // two ways onto the foam: a high line, standing in the middle or further back, or a turn up with the back foot on the tail. Anything else and it shuts on you
  G.pop=n===0&&G.st>.6&&(inp.steer>.3||G.th>.2)||n<4&&G.st>.6&&G.y>.70&&G.th>-.2?CFG.popUp:n<4?max(0,G.pop-dt):0;
- if(co&&!G.fl){const cq=shutQ(co,Xs);if(G.pop>0&&G.y>.58&&cq<.95){G.fl=1;G.flB=G.flE=0;G.fi=6.7;G.flT=0;G.fb=.03;G.fv=0;G.th=cl(G.th,-.6,.6)}
+ if(co&&!G.fl){const cq=shutQ(co,Xs);if(G.pop>0&&G.y>.58&&cq<.95){G.fl=1;G.fc=G.flB=G.flE=0;G.fi=6.7;G.flT=0;G.fb=.03;G.fv=0;G.th=cl(G.th,-.6,.6)}
   else if(cq>.72||Xs>co.b-1)return W.hz.some(h=>h.k==='reef'&&abs(h.X-Xs)<3.2)?fall('You hit the reef.',knock(G.S,.25)):fall('The section closed out on you.')}
  // the same move over the lip of a barrel or a steep section, or over the foam behind the curl anywhere
- if(!co&&!G.fl&&!G.inB&&n<3&&G.st>.6&&inp.steer>.3&&G.th>.2&&G.y>.84&&G.x<3.4&&!W.hz.some(h=>h.k==='local'&&h.on&&!h.done)){const q=W.secs.find(c=>Xs>c.a-(c.k==='barrel'?.5:0)&&Xs<c.b-(c.k==='barrel'?6:0)&&(c.k==='barrel'||c.k==='steep'&&G.x<2.6||c.k==='normal'&&G.x<.3));if(q){G.fl=1;G.flB=q;G.flT=G.flE=0;G.fb=.03;G.fv=0;G.th=cl(G.th,-.6,.6)}}
+ if(!co&&!G.fl&&!G.inB&&n<3&&G.st>.6&&inp.steer>.3&&G.th>.2&&G.y>.84&&G.x<3.4&&!W.hz.some(h=>h.k==='local'&&h.on&&!h.done)){const q=W.secs.find(c=>Xs>c.a-(c.k==='barrel'?.5:0)&&Xs<c.b-(c.k==='barrel'?6:0)&&(c.k==='barrel'||c.k==='steep'&&G.x<2.6||c.k==='normal'&&G.x<.3));if(q){G.fl=1;G.flB=q;G.fc=G.flT=G.flE=0;G.fb=.03;G.fv=0;G.th=cl(G.th,-.6,.6)}}
  // up there: fb is his lean, 1 off the back, -1 down the face. It grows by itself, the foam shakes it, the thumb brings it back.
  // Over a close-out it is easier to stay up, because there is nowhere to come down
- if(G.fl&&!G.flE){const B=CFG.balance,e_=G.flB?1:.5,T=G.flT;G.fv+=((B[0]+B[1]*T)*e_*G.fb*(G.fb>0&&G.flB?.45:1)+B[2]*e_*(1+.4*T)*(sin(G.t*1.9+G.sd)+.7*sin(G.t*3.3+G.sd*2))+B[3]*inp.steer*ss(.2,.6,T)-(G.flB?.62:0))*dt;G.fv*=max(0,1-1.8*dt);G.fb+=G.fv*dt}
+ if(G.fl&&!G.flE){const B=CFG.balance,C_=CFG.overClose,e_=G.flB?1:C_[0],T=G.flT;G.fv+=((B[0]+B[1]*T)*e_*G.fb*(G.fb>0&&G.flB?.45:1)+B[2]*e_*(1+.4*T)*(sin(G.t*1.9+G.sd)+.7*sin(G.t*3.3+G.sd*2))+B[3]*inp.steer*(G.flB&&!G.fc?ss(.2,.6,T):ss(C_[1],C_[2],T)*(G.flB?1:.75))-(G.flB?.62:0))*dt;G.fv*=max(0,1-1.8*dt);G.fb+=G.fv*dt}
  const land=v=>{G.fl=0;G.flB=G.flE=0;G.flx=.9;G.score+=v;G.trP+=v;G.trT=G.px?2.4:1.8};
  if(G.fl&&G.flB){G.flT+=dt;G.y+=(.96-G.y)*dt*5;G.x+=((W.vp-G.S)*SP+(G.flE?(1.9-G.x)*4.5:G.flT<.3?0:(-.65-G.x)*1.7))*dt;if(random()<.5)window.__fling&&window.__fling(add(surf(G.x-1.2+random()*.8,rideI()),[0,.05,.1]),[(random()-.5)*.8,.6+random()*1.2,.4+random()],.3+random()*.3);
   const q=W.secs.find(c=>Xs>=c.a&&Xs<c.b);
@@ -695,11 +696,11 @@ function sim(dt){
    if(!G.flE&&(G.fb<-1||G.S<2.9||G.flB.k==='flat'&&Xs>G.flB.a+3||G.flB.k==='barrel'&&Xs>G.flB.b-3))G.flE=.001; // down the face: he slides ahead of the lip, then drops with it
    if(G.flE&&((G.flE+=dt)>1||G.x>1)){land(400);G.y=.9;G.th=-.6;G.S=max(5.2,G.S+1.4);snd('splash',.25)}}}
  else if(G.fl){G.flT+=dt;G.y+=(.92-G.y)*dt*5;const c=co||G.fc;G.fc=c;const jx=max(0,min(c.b-1.2,G.x+W.xc-1.7)-W.xc)*dt*2.5;W.xc+=jx;G.x-=jx;W.jump+=jx;if(G.x<-1.1)G.x+=min(3.5,(-1.1-G.x)*4)*dt; // the foam carries him along, so he never lands far behind it
-  if(G.S<2.6)return fall('You ran out of speed on top of the foam.');
-  if(co&&abs(G.fb)>1&&Xs<c.b-1.2)return fall('You lost your balance up there and the close-out took you.');
+  G.S=max(G.S,co?2.9:0);if(G.S<2.6)return fall('You ran out of speed on top of the foam.');
+  if(co&&abs(G.fb)>CFG.overClose[3]&&Xs<c.b-1.5)return fall('You lost your balance up there and the close-out took you.');
   if(!co){shuts=0;const q=W.secs.find(c=>Xs>=c.a&&Xs<c.b);
-   if(q&&q.k!=='flat'&&q.k!=='barrel'&&G.S>3.4&&G.fb>-.6){G.flB=q;G.score+=300;G.trP+=300} // past the close-out: he may stay up for as long as he keeps his balance
-   else{if(G.x<.3){G.bt=.7;G.bw=4}land(300);G.y=.86;G.th=-.42;G.S+=1}}}
+   if(q&&q.k!=='flat'&&q.k!=='barrel'&&G.S>3.4&&G.fb>-.3&&G.fb<.5&&inp.steer>.25){G.flB=q;G.score+=300;G.trP+=300} // past the close-out: he drops back onto the wave, unless he is in balance and swipes up to stay
+   else{if(G.x<.3){G.bt=.7;G.bw=4}land(300);G.y=.84;G.th=-.42;G.S=max(5,G.S+1);G.w=min(G.w,.3)}}}
  if(!G.fl)G.rf=0;
  G.fz+=((G.fl?1:0)-G.fz)*min(1,dt*(G.flB?12:G.fl?9:G.flx>0?3.4:7));G.fi+=((G.fl&&G.flB&&W.h>.45?11.3:G.fl?topI(G.x):6.7)-G.fi)*min(1,dt*(G.fl?14:3));G.flx=max(0,G.flx-dt);if(G.flx>0)G.th=max(G.th,-.8);G.dz+=((G.fl&&G.flT<.5||G.flx>0?1:G.fl?.10:near&&G.y>.5&&G.th>.2?.7:.6*G.wf)-G.dz)*min(1,dt*12); // over a barrel he rides the roof, not the inside
  // noseriding: water over the tail in the pocket holds the nose up
