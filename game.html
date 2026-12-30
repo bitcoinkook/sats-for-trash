@@ -1055,7 +1055,7 @@ function body(t,dt){
    limb(add(add(ch,aT,.093*s),uT,-.08),add(add(hip,ax,.083*s),up,.10),.022,.022,rd.trim);tex(1,ch,aT,uT,fT,8)}
   limb(add(hip,up,.085),add(add(hip,up,.045),fc,.004),.110,.118,SU);limb(add(add(hip,up,.04),fc,.030),add(add(hip,up,-.060),fc,.040),.098,.050,SU);limb(add(add(hip,up,.060),fc,-.058),add(add(hip,up,-.045),fc,-.088),.084,.036,SU);if(tn_>.02){const z=.90+.10*ss(0,.4,tn_);for(const s of[-1,1]){limb(add(add(add(hip,ax,.052*s),fc,-.050),up,.030),add(add(add(hip,ax,.050*s),fc,-.060),up,-.030),.106*z,.102*z,SU);limb(add(add(hip,ax,.050*s),up,.045),add(add(hip,ax,.066*s),up,-.004),.108*z,.109*z,SU)}}tex(0);
  }else{ // full black suit
-  limb(hip,add(hip,up,.07),.120,.112,SU);tex(tr2,add(add(ch,aT,.062),uT,-.085),aT,uT,fT);limb(add(hip,up,.09),add(ch,uT,-.02),.116,.152,SU);limb(add(ch,aT,-.155),add(ch,aT,.155),.088,.088,SU);for(const s of[-1,1])limb(add(add(ch,aT,.03*s),uT,.10),add(add(ch,aT,.15*s),uT,.045),.050,.058,SU);
+  limb(hip,add(hip,up,.07),.120,.112,SU);tex(tr2,add(add(ch,aT,.062),uT,-.085),aT,uT,fT);limb(add(hip,up,.09),add(ch,uT,-.02),.116,.152,SU);limb(add(add(ch,aT,-.135),uT,.032),add(add(ch,aT,.135),uT,.032),.066,.066,SU);for(const s of[-1,1])limb(add(add(ch,aT,.088*s),uT,.0),add(add(ch,aT,.050*s),uT,-.22),.086,.074,SU);for(const s of[-1,1])limb(add(add(ch,aT,.03*s),uT,.10),add(add(ch,aT,.15*s),uT,.045),.050,.058,SU);
   for(const s of[-1,1]){limb(add(add(add(ch,aT,.052*s),fT,.066),uT,-.03),add(add(add(ch,aT,.084*s),fT,.058),uT,-.012),.070,.066,SU);tex(0);limb(add(add(ch,aT,.112*s),uT,-.07),add(add(hip,ax,.092*s),up,.09),.032,.034,rd.trim);tex(tr2,add(add(ch,aT,.062),uT,-.085),aT,uT,fT)}tex(0);
   limb(add(add(ch,uT,.055),fT,-.066),add(add(ch,uT,-.15),fT,-.104),.012,.012,rd.trim)}
  if(CUT)CUT.part=1;
@@ -1145,7 +1145,7 @@ function body(t,dt){
   if(hr>0&&hipH)pole=mx(pole,add(add(mul(aT,s),uT,.10),fT,.35),hr);if(re>0&&!bs)pole=mx(pole,add(mul(fT,-.8),aT,s*.55),re*(1-pu));
   const[el,ha]=ik(sh,T,.29*RK,.28*RK,pole);const slv=(a,b)=>{if(!gal)return;const y=nrm(sub(b,a)),z0=nrm(add(sub(el,mx(sh,ha,.5)),fT,-.06)),z=nrm(sub(z0,mul(y,dot(z0,y))));tex(1,a,cross(z,y),y,z,4)};
   if(tk&&q<0)tkH=ha;
-  slv(sh,el);if(!gal){const y=mx(sh,el,.5);limb(sh,y,.064,.060,SU)}limb(sh,el,gal?.048:.058,gal?.039:.046,SU);tex(0);limb(el,ha,gal?.039:.046,.030,SK);{const cu_=mx(el,ha,.86);slv(el,ha);limb(el,cu_,gal?.0405:.0485,.0345,SU);tex(0);limb(mx(el,ha,.83),cu_,.0355,.035,rd.trim)}
+  slv(sh,el);if(!gal){const y=mx(sh,el,.5);limb(sh,y,.066,.0525,SU)}limb(sh,el,gal?.048:.058,gal?.039:.046,SU);tex(0);limb(el,ha,gal?.039:.046,.030,SK);{const cu_=mx(el,ha,.86);slv(el,ha);limb(el,cu_,gal?.0405:.0485,.0345,SU);tex(0);limb(mx(el,ha,.83),cu_,.0355,.035,rd.trim)}
   const flop=(1-max(pose.back,G.arm,dead?1:0)),d=nrm(add(add(nrm(sub(ha,el)),vel,-.13*flop),uT,-.16*flop*(1-pose.up))),v0=add(mul(fT,1),uT,.55),la=nrm(sub(v0,mul(d,dot(v0,d)))),pn=mul(cross(d,la),s),cu=pose.back>.5?.045:.014;
   if(SHOW&&!bs&&pu>.35){ // a loose fist, thumb on top
    const e=nrm(add(d,uT,-.35*(1-cos(ph)*.6))),w=nrm(cross(e,[0,0,1])),v=cross(w,e);limb(ha,add(ha,e,.052),.031,.038,SK);
