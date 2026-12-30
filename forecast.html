@@ -175,7 +175,14 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-w3 .w .ar { font-size: 14px; font-weight: 800; }
 .kook-trash .kf-w3.b { height: 92px; align-items: end; margin-top: 4px; font-weight: 700; } .kook-trash .kf-w3.b i { display: block; background: #3a8fd0; border-radius: 2px 2px 0 0; }
 .kook-trash .kf-wd .r { background: var(--brand-blue); color: #fff; padding: 3px 0 6px; } .kook-trash .kf-wd.we .r { background: #094a80; }
-.kook-trash .kf-wd .r .kf-w3 { color: #dcebf8; } .kook-trash .kf-wd .r .kf-w3.v { color: #fff; height: 19px; align-items: center; } .kook-trash .kf-wd .r .ar { font-size: 15px; font-weight: 800; } .kook-trash .kf-wd .r .kf-w3.e { color: #fff; font-weight: 700; margin-top: 2px; } .kook-trash .kf-w3.e .lg { font-size: 9px; line-height: 14px; } .kook-trash .kf-wd .r small { display: block; font-size: 10px; line-height: 1.2; color: #dcebf8; }
+.kook-trash .kf-wd .r .kf-w3 { color: #dcebf8; } .kook-trash .kf-wd .r .kf-w3.v { color: #fff; height: 19px; align-items: center; } .kook-trash .kf-wd .r .ar { font-size: 15px; font-weight: 800; } .kook-trash .kf-wd .r .kf-w3.e { color: #fff; font-weight: 700; margin-top: 2px; } .kook-trash .kf-w3.e .lg { font-size: 9px; line-height: 14px; }
+/* The names of the rows: a strip on the left that opens and closes; it stays put while the days are swiped */
+.kook-trash .kf-wrow { display: flex; min-width: 0; } .kook-trash .kf-wrow .kf-week { flex: 1; min-width: 0; }
+.kook-trash .kf-wn { position: relative; flex: none; width: 26px; border: 0; border-right: 1px solid #dfe9f2; padding: 0; background: linear-gradient(var(--brand-blue), var(--brand-blue)) 0 var(--blue, 999px) / 100% 100% no-repeat; font-family: var(--font-sans); text-align: left; cursor: pointer; overflow: hidden; }
+.kook-trash .kf-wn.on { width: 78px; }
+.kook-trash .kf-wn i { position: absolute; top: 8px; left: 3px; width: 20px; height: 24px; display: flex; align-items: center; justify-content: center; border: 1px solid #ddd; background: #fff; color: var(--brand-blue); border-radius: 4px; font: 700 16px/1 var(--font-sans); }
+.kook-trash .kf-wn span { display: none; position: absolute; left: 4px; right: 2px; transform: translateY(-50%); font-size: 10.5px; font-weight: 500; line-height: 1.1; white-space: nowrap; color: #44525c; } .kook-trash .kf-wn.on span { display: block; }
+.kook-trash .kf-wn span.lt { color: #fff; }
 /* Live: show all */
 .kook-trash .kf-more { font-family: var(--font-sans); font-size: 0.8rem; font-weight: 500; border: 1px solid #ddd; background: #fff; color: #444; border-radius: 999px; padding: 4px 12px; min-height: 32px; cursor: pointer; }
 /* Forecast */
@@ -1446,14 +1453,17 @@ function drawOverview(S, i, k0, nowS, day) {
     if (!days.length) return '';
     const top = Math.max(2, ...days.flatMap(x => x.q.filter(Boolean).map(q => q.h)));
     const three = (cls, q, f) => '<div class="kf-w3 ' + cls + '">' + q.map(f).join('') + '</div>';
-    return '<div class="kf-ovcard kf-ovweek"><div class="kf-week" id="week" tabindex="0" role="group" aria-label="' + (es ? 'Los próximos días' : 'The days ahead') + '">' + days.map(x => {
+    const names = [['.h', 'Hora', 'Hour'], ['.w .ar', 'Dir. viento', 'Wind dir.'], ['.w b', 'Viento (kn)', 'Wind (kn)'], ['.w small', 'Rachas (kn)', 'Gusts (kn)'], ['.b', 'Olas (m)', 'Waves (m)'],
+      ['.r .v', 'Dir. olas', 'Wave dir.'], ['.r .p', 'Periodo (s)', 'Period (s)'], ['.r .e', 'Energía (kJ)', 'Energy (kJ)']];
+    return '<div class="kf-ovcard kf-ovweek"><div class="kf-wrow"><button type="button" class="kf-wn' + (weekNames ? ' on' : '') + '" id="weekNames" aria-expanded="' + weekNames + '" aria-label="' + (es ? 'Qué es cada fila' : 'What each row is') + '"><i>' + (weekNames ? '‹' : '›') + '</i>' +
+      names.map(n => '<span data-of="' + n[0] + '"' + (n[0].startsWith('.r') ? ' class="lt"' : '') + '>' + n[es ? 1 : 2] + '</span>').join('') + '</button><div class="kf-week" id="week" tabindex="0" role="group" aria-label="' + (es ? 'Los próximos días' : 'The days ahead') + '">' + days.map(x => {
       return '<div class="kf-wd' + (x.we ? ' we' : '') + '"><div class="d">' + x.wd + '<small>' + x.dt + '</small></div>' +
         three('h', H, h => '<span>' + h + 'h</span>') +
         three('', x.q, q => !q || q.w == null ? '<span></span>' : '<span class="w" style="background:' + col(WS, q.w) + ';color:' + ink(col(WS, q.w)) + '">' + arrow(q.d) + '<b>' + Math.round(q.w) + '</b><small>' + (q.g == null ? '' : Math.round(q.g)) + '</small></span>') +
         three('b', x.q, q => q ? '<span>' + q.h.toFixed(1) + '<i style="height:' + Math.max(3, Math.round(q.h / top * 74)) + 'px"></i></span>' : '<span></span>') +
-        '<div class="r">' + three('v', x.q, q => '<span>' + (q ? arrow(q.v) : '') + '</span>') + three('', x.q, q => '<span>' + (q && q.p != null ? Math.round(q.p) + 's' : '') + '</span>') +
-        three('e', x.q, q => { const e = q ? fEn(q.e) : ''; return '<span' + (e.length > 4 ? ' class="lg"' : '') + '>' + e + '</span>'; }) + '<small>kJ</small></div></div>';
-    }).join('') + '</div></div>';
+        '<div class="r">' + three('v', x.q, q => '<span>' + (q ? arrow(q.v) : '') + '</span>') + three('p', x.q, q => '<span>' + (q && q.p != null ? Math.round(q.p) + 's' : '') + '</span>') +
+        three('e', x.q, q => { const e = q ? fEn(q.e) : ''; return '<span' + (e.length > 4 ? ' class="lg"' : '') + '>' + e + '</span>'; }) + '</div></div>';
+    }).join('') + '</div></div></div>';
   };
   const weekAt = $('week') ? $('week').scrollLeft : 0;   // the box is redrawn every minute: stay on the same day
   $('ov').innerHTML =
@@ -1616,7 +1626,21 @@ function balanceTop() {   // side by side: compass and main numbers as big as th
   for (let k = 1.7; k > 1; k -= 0.05) { m.style.setProperty('--k', k.toFixed(2)); if (m.offsetHeight <= room && top.scrollWidth <= top.clientWidth) break; m.style.setProperty('--k', 1); }
   m.style.alignSelf = d.style.alignSelf = '';
 }
-function fitNotes() { sizeNotes(); balanceTop(); }
+// The week's row names, each one level with its row (of the first day that has everything)
+let weekNames = false; try { weekNames = localStorage.getItem('kf_weeknames') === '1'; } catch (e) {}
+function placeNames() {
+  const box = $('weekNames'); if (!box) return;
+  const day = [...document.querySelectorAll('#week .kf-wd')].find(d => d.querySelector('.w .ar')) || document.querySelector('#week .kf-wd'); if (!day) return;
+  const y0 = box.getBoundingClientRect().top, mid = e => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2 - y0; };
+  box.style.setProperty('--blue', Math.round(day.querySelector('.r').getBoundingClientRect().top - y0) + 'px');
+  box.querySelectorAll('span').forEach(s => { const e = day.querySelector(s.dataset.of); s.hidden = !e; if (e) s.style.top = (s.dataset.of === '.b' ? e.getBoundingClientRect().bottom - y0 - 12 : mid(e)) + 'px'; });
+}
+$('ov').addEventListener('click', e => {
+  if (!e.target.closest('#weekNames')) return;
+  weekNames = !weekNames; try { localStorage.setItem('kf_weeknames', weekNames ? '1' : '0'); } catch (x) {}
+  const b = $('weekNames'); b.classList.toggle('on', weekNames); b.setAttribute('aria-expanded', weekNames); b.querySelector('i').textContent = weekNames ? '‹' : '›'; placeNames();
+});
+function fitNotes() { sizeNotes(); balanceTop(); placeNames(); }
 function sizeNotes() {   // the grey notes beside their labels, all the same size: first whole, then without the wind's strength (the knots already say it), and under the label only if there's no other way
   const L = [...document.querySelectorAll('#ov .one')].map(l => ({ l, n: l.querySelector('.n'), v: l.nextElementSibling })), R = document.createRange();
   const edge = (el, side) => { R.selectNodeContents(el); return R.getBoundingClientRect()[side]; };
