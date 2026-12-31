@@ -595,7 +595,7 @@ function meanDir(ds) {
 // ---------- small helpers
 const isMaja = n => /^maja(nicho)?$/i.test(String(n).trim());
 const showName = n => isMaja(n) ? 'Majanicho' : String(n).replace(/(^|\s)(\p{L})/gu, (m, a, b) => a + b.toUpperCase());   // every word with a capital
-const TAGS = [['☠️Only Locals☠️', ['bristol', 'caleta outside', 'bunker', 'la derecha', 'puerto lajas', 'punta del tigre', 'la santa', 'el frontón', 'punta hidalgo']], ['🤙Kook Friendly🤙', ['generoso', 'punta elena', 'punta blanca', 'cotillo playa', 'famara', 'las canteras']]];
+const TAGS = [['☠️Only Locals☠️', ['bristol', 'caleta outside', 'bunker', 'la derecha', 'puerto lajas', 'la turbia', 'morro jable', 'la santa', 'el frontón', 'punta hidalgo']], ['🤙Kook Friendly🤙', ['generoso', 'punta elena', 'punta blanca', 'cotillo playa', 'famara', 'las canteras']]];
 // Zones, in the order of the list. Older data has no zones: all of it was north Fuerteventura
 const ZONES = [['fuerte-n', 'Fuerteventura Norte', 'North Fuerteventura'], ['fuerte-s', 'Fuerteventura Sur', 'South Fuerteventura'], ['lanzarote', 'Lanzarote'], ['gran-canaria', 'Gran Canaria'],
   ['tenerife', 'Tenerife'], ['la-palma', 'La Palma'], ['la-gomera', 'La Gomera'], ['el-hierro', 'El Hierro']];
