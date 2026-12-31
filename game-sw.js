@@ -1,6 +1,6 @@
 // Keeps a copy of True Kook on the device, so it can be played without internet.
 // It only looks after game.html, its icons and its letters, never the other pages of the site.
-const BOX = 'true-kook-1';
+const BOX = 'true-kook-2';
 const FILES = ['/game.html', '/game.webmanifest', '/game-icon-192.png', '/game-icon-512.png'];
 const isFont = u => u.hostname === 'fonts.googleapis.com' || u.hostname === 'fonts.gstatic.com';
 const find = (box, req) => box.match(req, { ignoreSearch: !isFont(new URL(typeof req === 'string' ? req : req.url, location.href)), ignoreVary: true });
@@ -33,7 +33,7 @@ const fresh = async () => {
 
 self.addEventListener('install', e => e.waitUntil((async () => {
   const box = await caches.open(BOX);
-  await box.addAll(FILES);
+  await box.addAll(FILES.map(f => new Request(f, { cache: 'reload' }))); // straight from the internet, never an old copy
   await saveFonts(box, await (await box.match('/game.html')).text()).catch(() => {});
   await self.skipWaiting();
 })()));
