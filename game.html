@@ -282,7 +282,12 @@ const ES={
  "Middle of the board or further back. Go high before it throws.": "En el medio de la tabla o más atrás. Ponte alto antes de que rompa.",
  "Rubbish ahead. Get low and tap it!": "Basura delante. ¡Baja y tócala!",
  "That wave is his. Turn up and go out over the top.": "Esa ola es suya. Sube y sal por arriba.",
- "Dolphin! Bottom turn and go under it.": "¡Delfín! Bottom turn y pasa por debajo.",
+ "⚠️🦈 Shark on the trim line! Go low, go high or float over it.": "⚠️🦈 ¡Tiburón en la línea de trim! Pasa por abajo, por arriba o con un floater.",
+ "🦈 Mouth open! Go LOW!": "🦈 ¡Boca abierta! ¡ABAJO!",
+ "🦈 Mouth open! Go HIGH!": "🦈 ¡Boca abierta! ¡ARRIBA!",
+ "🐬 Dolphin from behind! Go low and stay low.": "🐬 ¡Delfín por detrás! Baja y quédate abajo.",
+ "🐬 It jumps! Stay LOW!": "🐬 ¡Salta! ¡Quédate ABAJO!",
+ "🐬 It jumps! Get DOWN!": "🐬 ¡Salta! ¡BAJA ya!",
  "Too deep! Let go of the brake.": "¡Muy dentro! Suelta el freno.",
  "Step back, the nose is sinking!": "¡Un paso atrás, se hunde la punta!",
  "You are sinking. Step forward!": "Te hundes. ¡Un paso adelante!",
@@ -327,8 +332,8 @@ const ES={
  "Pier shot": "Por el muelle",
  " in the barrel": " en el tubo",
  "Bottom turn": "Bottom turn",
- "The dolphin knocked you off. Bottom turn and go under it.": "El delfín te tiró al agua. Haz un bottom turn y pasa por debajo.",
- "The shark got you. Change your line when it opens its mouth.": "Te pilló el tiburón. Cambia de línea cuando abra la boca.",
+ "The dolphin knocked you off. Go low and stay low until it has passed.": "El delfín te tiró al agua. Baja y quédate abajo hasta que pase.",
+ "The shark got you. It swims on the trim line: go under it, over it or float.": "Te pilló el tiburón. Nada por la línea de trim: pasa por abajo, por arriba o con un floater.",
  "You ran into a kook. Go high or low around them.": "Chocaste con un kook. Pásalo por arriba o por abajo.",
  "You hit the pier. Go high or low between the pillars.": "Chocaste con el muelle. Pasa alto o bajo entre los pilares.",
  "You hit the reef.": "Chocaste con el arrecife.",
@@ -357,7 +362,8 @@ let LG='en';const say=t=>LG==='es'&&t?(ES[t]??(t.endsWith(' in the barrel')?t.re
 const CFG={
   // face height in metres | how fast everything moves compared with head high | open barrels or not | how much a barrel section jacks up
   praiseFloat:3,praiseReef:.6, // seconds up on a floater that earn the big red praise; how often a reef does
-  whaleEvery:[65,115], // seconds of riding between two jumps of the sperm whale, far out (about 90 on average)
+  whaleEvery:[130,170], // seconds of riding between two jumps of the sperm whale, far out (150 on average). Never together with the pier
+  ravenEvery:[75,105],  // seconds of riding between two visits of the ravens (90 on average)
   sizes:{waist:[1.1,.84,0,0],chest:[1.45,.92,1,.26],head:[1.85,1,1,.05],over:[2.45,1.13,1,.06]},
   peel:5.0,           // speed of the breaking curl along the wave, m/s
   drive:2.35,         // push from the wave face at its best spot
@@ -377,6 +383,11 @@ const CFG={
   hazLocal:[40,150],  // seconds of riding since the local's last visit: before the first he stays away, by the second he is sure to drop in
   boost:[1.9,.8],    // the shove the whitewater gives a straight board: push and seconds
   hazPair:[240,720],  // seconds of riding since the last couple: never before the first, sure by the second. The rarest kook: a joke wears out
+  sharkBand:{waist:.15,chest:.16,head:.17,over:.17}, // how far from the trim line (.5, halfway up) the shark still gets you
+  sharkSize:{waist:1,chest:1.15,head:1.35,over:1.45}, // small waves, small sharks
+  dolLow:{waist:.60,chest:.56,head:.50,over:.46}, // under this height on the face (0 low, 1 the lip) the dolphin flies over you
+  dolAir:{waist:1.35,chest:1.3,head:1.2,over:1.1}, // seconds from its jump until it is over you
+  sharkLock:{waist:1.5,chest:1.6,head:1.4,over:1.15}, // seconds before it reaches you that the shark opens its mouth
   hazDolphin:.8,      // the jumping dolphin, against 1 for the shark
   hazTrash:.7,        // plastic in the sea, against 1 for the shark
   ptRespect:2000,ptNoRespect:1500,ptTrash:2500,ptLeft:1500, // leaving him the wave, getting past him, saving the plastic, ignoring it
@@ -532,16 +543,16 @@ const PRAISE={reef:['Check it out! Full Mason Ho!','Pure Mason Ho!'],float:['Wow
 const dodge=(n,p)=>{G.px='';if(typeof mode!=='undefined'&&mode==='ride')goalEv(n);G.tr=n;G.trX='';G.trP=p;G.trT=1.7;G.score+=p};
 // ---- the shark comes swimming towards you ----
 function sea(h,dt,d,ii){const Xs=h.X-d;if(h.px!==undefined&&dt>0)h.vs+=((Xs-h.px)/dt-h.vs)*min(1,dt*6);h.px=Xs;
- const rad=.62*min(1,W.H/1.5),v=1.8;h.X-=v*dt;
- {const eta=d/max(3,h.vs+v);if(eta>1.05&&!h.lock)h.i+=cl(cl(ii,1.6,6)-h.i,-2.4*dt,2.4*dt);else if(!h.lock){h.lock=1;snd('shark')} // it follows your line, then commits: that is the moment to change it
+ const v=1.8;h.X-=v*dt;
+ {const eta=d/max(3,h.vs+v);h.i=faceI(.5);if(eta<CFG.sharkLock[size]&&!h.lock){h.lock=1;snd('shark')} // always on the trim line, halfway up (Bob, 31 December 2026): go under it, over it, or float
   h.to=h.i;h.open+=((h.lock&&d>-.6?1:0)-h.open)*min(1,dt*(d>-.6?5:12));
-  if(!h.bit&&d<1.1&&d>-.9){const p=add(kookAt(h.X,h.i),[-.9,.25,0]);if(!G.fl&&hypot(...sub(p,add(surf(G.x,ii),[0,.25,0])))<rad+.12+abs(p[0]-G.x)*.5){h.bit=1;return fall('The shark got you. Change your line when it opens its mouth.',2)}}
+  if(!h.bit&&d<1.1&&d>-.9){if(!G.fl&&abs(G.y-.5)<CFG.sharkBand[size]){h.bit=1;return fall('The shark got you. It swims on the trim line: go under it, over it or float.',2)}}
 }
  if(!h.done&&d<-1.6&&mode==='ride'){h.done=1;dodge('Shark dodged',300)}
 }
 // ---- the dolphin comes from behind, surfs inside the wave past you, climbs and jumps off the lip: go under it ----
 // everything is measured from the rider (h.rx along the wave) so it always passes him, whatever his speed
-const DOL={swim:2.5,ahead:2.9,cross:1,land:1.62}; // seconds in the water | metres ahead when it jumps | seconds until it is over you | and until it lands
+const DOL={swim:2.5,ahead:2.9,cross:1,land:1.62}; // seconds in the water | metres ahead when it jumps | seconds until it is over you (from CFG.dolAir) | and until it lands
 const dolRel=h=>h.ph?mix(DOL.ahead,-.1,h.ut/DOL.cross):mix(-8,DOL.ahead,ss(-.12,1.08,h.sw/DOL.swim)),
  dolSwimI=h=>{const q=h.sw/DOL.swim;return mix(mix(4.6,3.1,ss(0,.5,q)),6.7,ss(.55,1,q))},
  dolAir=(h,u)=>{const L=surf(h.rx+DOL.ahead,6.8),y0=L[1]-.1,y1=h.cy,y2=-.25,c=DOL.land/DOL.cross,A=((y2-y0)/c-(y1-y0))/(c-1),B=y1-y0-A;return[h.rx+mix(DOL.ahead,-.1,u),y0+B*u+A*u*u,mix(L[2],h.cz,u)]};
@@ -551,10 +562,10 @@ const dolAt=h=>{if(h.ph){const u=h.ut/DOL.cross,o=dolAir(h,u),v=sub(dolAir(h,u+.
  dolMove=(h,dt)=>{if(!h.ph){const w=h.sw;h.sw+=dt;if(w<.5&&h.sw>=.5)snd('dolphin',.8);if(h.sw>=DOL.swim){h.ph=1;h.ut=0;splash(surf(h.rx+DOL.ahead,6.6),30);snd('dolphin',.9);snd('splash',.25)}}
   else{const w=h.ut;h.ut+=dt;if(w<DOL.land&&h.ut>=DOL.land){splash(add(dolAir(h,DOL.land),[0,.3,0]),46);snd('splash',.5)}if(h.ut>DOL.land)h.dive+=dt*2}
   h.X=W.xc+h.rx+dolRel(h)};
-function jumper(h,dt){const p=surf(G.x,rideI()),w=h.ut||0;h.rx=G.x;
+function jumper(h,dt){DOL.cross=CFG.dolAir[size];DOL.land=DOL.cross+.62;const p=surf(G.x,rideI()),w=h.ut||0;h.rx=G.x;
  if(w<DOL.cross){const k=h.ph?min(1,dt*5):1,ty=max(2.1,p[1]+1.05);h.cy+=(ty-h.cy)*k;h.cz+=(p[2]+.1-h.cz)*k} // it aims at your chest, but it can't get lower than this
  dolMove(h,dt);
- if(h.ph&&!h.done&&h.ut>=DOL.cross-.08){h.done=1;if(G.y>.38&&!G.fl){h.bit=1;G.knock=1;return fall('The dolphin knocked you off. Bottom turn and go under it.',0)}dodge('Under the dolphin',300)}}
+ if(h.ph&&!h.done&&h.ut>=DOL.cross-.08){h.done=1;if(G.y>CFG.dolLow[size]&&!G.fl){h.bit=1;G.knock=1;return fall('The dolphin knocked you off. Go low and stay low until it has passed.',0)}dodge('Under the dolphin',300)}}
 // ---- the local legend: a bodyboarder. Drops in ahead of you at a barrel section, jumps up to drop knee, trims through it,
 // carves off the top when the barrel ends and comes back at you. Kick out and you show respect; get past him and you don't ----
 const keys_=(t,K)=>{if(t<=K[0][0])return K[0][1];for(let j=1;j<K.length;j++)if(t<K[j][0])return mix(K[j-1][1],K[j][1],ss(K[j-1][0],K[j][0],t));return K[K.length-1][1]},
@@ -593,7 +604,7 @@ function hazards(dt,Xs,SP){
  if(VS.on){for(;VS.plan.length&&VS.plan[0].X-Xs<(VS.plan[0].k==='pier'?40:VS.plan[0].k==='dolphin'?6:32);){const o=VS.plan.shift();rnd=seeded(o.n);const p_=pairT;pairT=o.n%260;putHz(o.k,o.X,Xs,SP);pairT=p_;rnd=random}}else G.hzT-=dt;
  if(!VS.on&&G.hzT<0){const kinds=['sit','sit','sit','paddle','paddle','paddle','drop','drop','drop','pier','pier','pier','shark',...(random()<CFG.hazDolphin?['dolphin']:[]),...(goal.w==='trash'&&!gq.won?['trash','trash','trash','trash','trash','trash','trash']:random()<CFG.hazTrash?['trash']:[])].filter(k=>k!==G.hzLast),k=G.hzP||any(kinds),X=Xs+(k==='pier'?40:k==='dolphin'?6:32),
    clear=(a,b)=>!W.secs.some(c=>(c.k==='close'||c.k==='barrel')&&c.a<b&&c.b>a)&&!W.hz.some(h=>h.k==='local'?!h.gone&&X>h.a-16&&X<h.b+30:abs(h.X-X)<(k==='dolphin'?17:26));
-  if(!clear(k==='dolphin'?Xs-1:X-5,X+(k==='pier'?21:k==='dolphin'?14:9))){G.hzT=.4;G.hzP=G.hzPn-->0?k:0;if(!G.hzP)G.hzPn=30} // whatever was drawn waits for a clear stretch, so the odds stay as set
+  if(k==='pier'&&W.wh||!clear(k==='dolphin'?Xs-1:X-5,X+(k==='pier'?21:k==='dolphin'?14:9))){G.hzT=.4;G.hzP=G.hzPn-->0?k:0;if(!G.hzP)G.hzPn=30} // whatever was drawn waits for a clear stretch, so the odds stay as set
   else{G.hzLast=k;G.hzP=0;G.hzPn=24;G.hzT=CFG.hazGap[0]+random()*(CFG.hazGap[1]-CFG.hazGap[0]);
    putHz(k,X,Xs,SP)}}
  const ii=rideI();
@@ -819,7 +830,7 @@ const cv=$('c'),gl=cv.getContext('webgl2',{antialias:true,alpha:false,powerPrefe
 if(gl){const u3=gl.uniform3f.bind(gl);gl.uniform3fv=(l,v)=>{if(l)u3(l,v[0],v[1],v[2])}}
 if(!gl){$('msg').textContent='This browser has no WebGL 2, so the game cannot draw here.'}
 else{
-const prog=(v,f)=>{const p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([t,s])=>{const h=gl.createShader(t);gl.shaderSource(h,'#version 300 es\nprecision highp float;precision highp int;\n'+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h),s);gl.attachShader(p,h)});
+const prog=(v,f)=>{const p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([t,s])=>{const h=gl.createShader(t);gl.shaderSource(h,'#version 300 es\nprecision highp float;precision highp int;\n'+s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(h),s);gl.attachShader(p,h)});gl.bindAttribLocation(p,0,'a');
  gl.linkProgram(p);const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const k=gl.getActiveUniform(p,i).name;u[k]=gl.getUniformLocation(p,k)}return{p,u}};
 const SKY=`const vec3 SUN=normalize(vec3(-.55,.17,-.82));
 vec3 sky(vec3 d){float e=max(d.y,0.);vec3 c=mix(vec3(1.,.70,.45),vec3(1.,.87,.62),smoothstep(0.,.16,e));c=mix(c,vec3(.56,.80,.78),smoothstep(.12,.62,e));
@@ -926,7 +937,7 @@ function water(t){let o=0;const L=QI.length;
 const lv=[],li=[];{const R=12,T=10;const ring=(ph,w)=>{for(let k=0;k<=T;k++){const a=k/T*2*PI;lv.push(cos(a)*sin(ph),cos(ph),sin(a)*sin(ph),w)}};
  for(let r=0;r<=R/2;r++)ring(r/R*PI,1);for(let r=R/2;r<=R;r++)ring(r/R*PI,0);
  for(let r=0;r<=R;r++)for(let k=0;k<T;k++){const a=r*(T+1)+k;li.push(a,a+1,a+T+1,a+1,a+T+2,a+T+1)}}
-const pL=prog(`in vec4 a;uniform mat4 m;uniform vec3 p,q;uniform vec2 r;uniform mat3 cr;uniform vec3 cc,co;out vec3 N,W,Q;out float V;void main(){V=a.w;vec3 y=q-p;float l=length(y);y=l>1e-4?y/l:vec3(0,1,0);vec3 x=normalize(abs(y.x)<.9?cross(vec3(1,0,0),y):cross(vec3(0,0,1),y)),z=cross(x,y);vec3 n=x*a.x+y*a.y+z*a.z;N=cr*n;W=mix(p,q,a.w)+n*mix(r.x,r.y,a.w);Q=cr*(W-cc)+cc+co;gl_Position=m*vec4(Q,1.);}`,
+const pL=prog(`in vec4 a;in vec3 b;uniform float md;uniform mat4 m;uniform vec3 p,q;uniform vec2 r;uniform mat3 cr;uniform vec3 cc,co;out vec3 N,W,Q;out float V;void main(){V=a.w;vec3 y=q-p;float l=length(y);y=l>1e-4?y/l:vec3(0,1,0);vec3 x=normalize(abs(y.x)<.9?cross(vec3(1,0,0),y):cross(vec3(0,0,1),y)),z=cross(x,y);vec3 n=x*a.x+y*a.y+z*a.z;N=cr*n;W=mix(p,q,a.w)+n*mix(r.x,r.y,a.w);if(md>.5){W=a.xyz;V=0.;N=cr*b;}Q=cr*(W-cc)+cc+co;gl_Position=m*vec4(Q,1.);}`,
 `in vec3 N,W,Q;in float V;uniform vec4 cp;uniform vec3 cc_;out vec4 o;uniform vec3 c,c2,sk,ey,to,ta,tu,tb;uniform float tw,nc;
 float hs(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5);}
 void main(){vec3 n=normalize(N),b=mix(c,c2,V);if(cp.w>.5&&dot(W-cc_,cp.xyz)<0.)discard;vec3 d=W-to;
@@ -1014,9 +1025,26 @@ const half=(o,a,k,c)=>{const m=[];for(const e of[[1,0,0],[0,1,0],[0,0,1]])m.push
  whole=()=>{gl.useProgram(pL.p);gl.uniformMatrix3fv(pL.u.cr,false,I3);gl.uniform3fv(pL.u.cc,Z3);gl.uniform3fv(pL.u.co,Z3);gl.uniform4f(pL.u.cp,0,0,0,0)};
 whole();
 let BODY={ch:[0,1,0],hip:[0,.6,0],on:0};
-function limb(p,q,r1,r2,c,c2){gl.uniform3fv(pL.u.c2,c2||c);gl.uniform3fv(pL.u.p,p);gl.uniform3fv(pL.u.q,q);gl.uniform2f(pL.u.r,r1*RK,r2*RK);gl.uniform3fv(pL.u.c,c);const C=CUT;
- if(C){for(const k of[1,-1]){if(C.part&&C.part!==k)continue;half(k>0?C.uo:C.lo,k>0?C.ua:C.la,0,C.c);gl.uniform3fv(pL.u.cc_,C.c);gl.uniform4f(pL.u.cp,C.n[0]*k,C.n[1]*k,C.n[2]*k,C.part?0:1);gl.drawElements(gl.TRIANGLES,li.length,gl.UNSIGNED_SHORT,0)}return}
- gl.drawElements(gl.TRIANGLES,li.length,gl.UNSIGNED_SHORT,0)}
+function limb(p,q,r1,r2,c,c2){gl.uniform3fv(pL.u.c2,c2||c);gl.uniform3fv(pL.u.p,p);gl.uniform3fv(pL.u.q,q);gl.uniform2f(pL.u.r,r1*RK,r2*RK);gl.uniform3fv(pL.u.c,c);cutUp(li.length)}
+function cutUp(N_){const C=CUT;
+ if(C){for(const k of[1,-1]){if(C.part&&C.part!==k)continue;half(k>0?C.uo:C.lo,k>0?C.ua:C.la,0,C.c);gl.uniform3fv(pL.u.cc_,C.c);gl.uniform4f(pL.u.cp,C.n[0]*k,C.n[1]*k,C.n[2]*k,C.part?0:1);gl.drawElements(gl.TRIANGLES,N_,gl.UNSIGNED_SHORT,0)}return}
+ gl.drawElements(gl.TRIANGLES,N_,gl.UNSIGNED_SHORT,0)}
+/* A real torso: one closed skin around a spine that bends from the hips to the neck, so nothing can stick out when he folds.
+   each ring: where on the spine (0 hips, 1 chest) | half width | depth to the front | depth to the back, metres */
+const RINGS=[[-.24,.060,.050,.050],[-.17,.105,.082,.094],[-.06,.121,.096,.116],[.10,.118,.096,.112],[.28,.110,.091,.098],[.45,.112,.090,.096],[.62,.128,.098,.106],[.76,.146,.110,.116],[.90,.160,.119,.122],[1.02,.166,.114,.122],[1.12,.158,.098,.115],[1.21,.120,.080,.098],[1.29,.082,.066,.078],[1.37,.058,.054,.058]],
+ TS=24,TR=27,tvD=new Float32Array((TR+1)*(TS+1)*7);let tvB;
+const vTk=vao(()=>{const ix=[];for(let i=0;i<TR;i++)for(let j=0;j<TS;j++){const a=i*(TS+1)+j,b=a+TS+1;ix.push(a,b,a+1,a+1,b,b+1)}tvB=buf(tvD,gl.DYNAMIC_DRAW);att(pL,'a',4,7,0);att(pL,'b',3,7,4);buf(new Uint16Array(ix),gl.STATIC_DRAW,gl.ELEMENT_ARRAY_BUFFER)});
+const ringAt_=t=>{let i=0;while(i<RINGS.length-2&&t>RINGS[i+1][0])i++;const g=k=>RINGS[cl(k,0,RINGS.length-1)],a=g(i-1),b=g(i),c=g(i+1),d=g(i+2),x=cl((t-b[0])/(c[0]-b[0]));return[1,2,3].map(n=>.5*(2*b[n]+(c[n]-a[n])*x+(2*a[n]-5*b[n]+4*c[n]-d[n])*x*x+(3*b[n]-a[n]-3*c[n]+d[n])*x*x*x))};
+// a point on the skin: t along the spine, a round the body (0 one side, a quarter turn the chest, minus a quarter turn the back)
+const skinOf=(hip,up,ax,ch,uT,aT)=>{const L=hypot(...sub(ch,hip)),A=mul(up,L*.9),B=mul(uT,L*.9);return(t,a,inn=0)=>{let c,T;
+  if(t<0){c=add(hip,up,t*L);T=up}else if(t>1){c=add(ch,uT,(t-1)*L);T=uT}
+  else{const s=t*t,q=s*t,h1=q-2*s+t,h2=-2*q+3*s,h3=q-s,d1=3*s-4*t+1,d2=6*t-6*s,d3=3*s-2*t;c=add(add(add(hip,A,h1),sub(ch,hip),h2),B,h3);T=nrm(add(add(mul(A,d1),sub(ch,hip),d2),B,d3))}
+  let X=mx(ax,aT,ss(0,1,t));X=nrm(sub(X,mul(T,dot(X,T))));const F=cross(T,X),[w,f,b]=ringAt_(t),C=cos(a),S=sin(a),e=v=>Math.sign(v)*abs(v)**.86;
+  const pec=.013*ss(.62,.84,t)*ss(1.10,.98,t)*(S>0?S:0)*(1-.75*exp(-((C/.16)**2)))*ss(.98,.72,abs(C)),spi=S<0?-.010*exp(-((C/.13)**2))*ss(.05,.3,t)*ss(1.15,.9,t):0,k=RK*(1-inn/.11);
+  return add(add(c,X,e(C)*w*k),F,(S>0?S**.86*f+pec:-((-S)**.86*b+spi))*k)}};
+function trunk(P,c){const n=TS+1;for(let i=0;i<=TR;i++){const t=mix(-.24,1.37,i/TR);for(let j=0;j<=TS;j++){const p=P(t,j/TS*2*PI),o=(i*n+j)*7;tvD[o]=p[0];tvD[o+1]=p[1];tvD[o+2]=p[2];tvD[o+3]=0}}
+ for(let i=0;i<=TR;i++)for(let j=0;j<=TS;j++){const at=(a,b)=>{const o=(cl(a,0,TR)*n+(b+TS)%TS)*7;return[tvD[o],tvD[o+1],tvD[o+2]]},u=sub(at(i+1,j),at(i-1,j)),v=sub(at(i,j+1),at(i,j-1)),m=nrm(cross(v,u)),o=(i*n+j)*7;tvD[o+4]=m[0];tvD[o+5]=m[1];tvD[o+6]=m[2]}
+ gl.bindVertexArray(vTk);gl.bindBuffer(gl.ARRAY_BUFFER,tvB);gl.bufferSubData(gl.ARRAY_BUFFER,0,tvD);gl.uniform1f(pL.u.md,1);gl.uniform3fv(pL.u.c,c);gl.uniform3fv(pL.u.c2,c);cutUp(TR*TS*6);gl.uniform1f(pL.u.md,0);gl.bindVertexArray(vL)}
 const surfer=(t,dt)=>{RK=RID[who].size;TIP=RID[who].tip||0;const P=body(t,dt);if(CUT){CUT=0;whole()}RK=.93;TIP=0;return P};
 const PLAS={clear:[.66,.87,.93],label:[.15,.42,.82],cap:[.88,.17,.14],bag:[.92,.95,.97],jug:[.97,.76,.13],lid:[.16,.36,.78],sole:[.98,.42,.55],strap:[.12,.62,.62]};
 function trashDraw(k,p,d,u,s,t){const w=nrm(cross(d,u)),H=(a,b=0,c=0)=>add(add(add(p,d,a*s),u,b*s),w,c*s),l=(a,b,r1,r2,c)=>limb(a,b,r1*s,r2*s,c);
@@ -1032,7 +1060,7 @@ function body(t,dt){
   hl=mix(1.5,1.05,abs(sin(vis))),nosP0=sB(G.x+hl*cos(vis),cl(ii+hl*sin(vis)/mpi,.6,G.lost?13.4:7.4)),talP0=sB(G.x-hl*cos(vis),cl(ii-hl*sin(vis)/mpi,.6,G.lost?13.4:7.4));
  const onT=(p,d)=>G.fz>.02?mx(p,surf(G.x+d,topI(G.x+d)),G.fz):p,nosP=onT(nosP0,1.35),talP=onT(talP0,-1.35);
  const U=nrm(cross(tx,ty)),dead0=mode!=='ride'&&!G.lost;
- const e=ss(0,1,G.st),n=G.n,roll=pose.roll+=((G.fl?.68*G.fb:cl(G.om*.3,-.55,.6)*ss(3,4.6,G.S))-pose.roll)*min(1,dt*8),flo_=pose.flo=(pose.flo||0)+((!SHOW&&mode==='ride'&&G.fl&&!G.flE?1:0)-(pose.flo||0))*min(1,dt*(G.fl?5:3.5));let f=nrm(sub(nosP,talP));
+ const e=ss(0,1,G.st),n=G.n,roll=pose.roll+=((G.fl?.68*G.fb:cl(G.om*.3,-.55,.6)*ss(3,4.6,G.S))-pose.roll)*min(1,dt*8),flo_=pose.flo=(pose.flo||0)+((pose.duck??=0,!SHOW&&mode==='ride'&&G.fl&&!G.flE?1:0)-(pose.flo||0))*min(1,dt*(G.fl?5:3.5));let f=nrm(sub(nosP,talP));
  const pit=-min(1,G.p)*.2+(n===0?mix(.11,.03,ss(3.4,4.8,G.S))*e:0)+sin(t*2.1)*.008+(SHOW?0:(n<4?.17:-.10)*ss(.12,1,G.sk)+.10*(G.nf||0));f=nrm(add(f,U,pit));if(flo_>.01){const q=nrm([f[0],0,f[2]]);f=nrm(mx(f,add(q,[0,1,0],(.24+.20*cl(G.fb,-1,1))),flo_*.85))}let u=nrm(sub(mx(U,[0,1,0],.6*flo_),mul(f,dot(mx(U,[0,1,0],.6*flo_),f))));
  u=nrm(add(u,[0,1,0],.6));u=nrm(sub(u,mul(f,dot(u,f))));pose.bite+=((dead0?0:max(G.inB?1:0,.75*G.arm)*(goofy?.62:.34))-pose.bite)*min(1,dt*5);u=nrm(add(u,cross(u,f),Math.tan(roll+pose.bite)));if(pose.pf&&!SHOW&&(G.flx>0||G.fl&&G.flT<.45)){const k=1-exp(-dt*(G.fl?11:mix(15,4.2,ss(0,.55,G.flx))));f=nrm(mx(pose.pf,f,k));u=nrm(mx(pose.pu,u,k));u=nrm(sub(u,mul(f,dot(u,f))))}pose.pf=f;pose.pu=u;if(SHOW){f=[1,0,0];u=[0,1,0]}const r=cross(u,f);
  let O=add(P,U,.08+.8*max(0,dot(sub(mx(talP,nosP,.5),P),U)));const dead=!G.lost&&(mode==='fall'||(mode==='menu'&&G.why!=='')),ft=G.fallT,sk_=SHOW?0:ss(.12,1,G.sk);if(G.lost&&G.x<-15&&!SHOW)return P;if(!dead&&!SHOW&&G.fz<.3&&!G.lost){let up_=0;for(const q of[-1.35,1.35,1.55]){const p=add(O,f,q),j=cl(ii+q*sin(vis)/mpi,.6,7.2);up_=max(up_,dot(sub(sB(p[0],j),p),U)+.03)}O=add(O,U,min(.35,up_))}O=add(O,U,-.20*sk_-(SHOW?0:.07*(G.nf||0)));
@@ -1065,11 +1093,12 @@ function body(t,dt){
  // angulation: the legs lean into the turn, the torso stays over the board, the shoulders lead
  const tk=!dead&&!SHOW&&G.tk||0,kt=tk?tk.t:0,kR=tk?ss(0,.36,kt)*(1-ss(.48,.85,kt)):0,kN=tk?ss(.5,.95,kt)*(1-ss(1.65,2.1,kt)):0;let tkH=0;
  const tu=pose.turn,bt=max(0,tu),tt=max(0,-tu),Yw=[0,1,0];
- let up=nrm(add(mx(u,Yw,.66),r,bt*.46-tt*.34+.20*tube)),fw=nrm(sub(f,mul(up,dot(f,up)))),toe=cross(up,fw),Y=pose.yaw,fc=nrm(add(mul(toe,(1-Y)*g-.10*tube),fw,Y+.1*tube)),ax=cross(fc,up),c=min(1.2,max(0,G.cmp+.12*bk_+.62*tube+.10*(1-pose.sk)+pose.leg-.14*pose.sh+.045*drift(t,1.5,1)+.22*pose.wb+.12*pose.wt*trimS.hard));
+ let up=nrm(add(mx(u,Yw,.66),r,bt*.46-tt*.34+.20*tube)),fw=nrm(sub(f,mul(up,dot(f,up)))),toe=cross(up,fw),Y=pose.yaw,fc=nrm(add(mul(toe,(1-Y)*g-.10*tube),fw,Y+.1*tube)),ax=cross(fc,up),c=min(1.2,max(0,G.cmp+.12*bk_+.62*tube+.10*(1-pose.sk)+pose.leg-.14*pose.sh+.045*drift(t,1.5,1)+.22*pose.wb+.12*pose.wt*trimS.hard+.55*pose.duck));
  c=mix(c,mix(.82,.42,bk_),kR);
  const pu=SHOW?SHOW.pump:0,re=SHOW?SHOW.rest:0,ha0=SHOW?SHOW.hair:-1,hr=ha0<0?0:ss(0,.75,ha0)*(1-ss(3.3,4.1,ha0)),tn_=SHOW?SHOW.turn:0,sf=SHOW?SHOW.self:0,lc=SHOW?SHOW.lick:0,lo_=SHOW?SHOW.look:0,ph=SHOW?SHOW.a*3.6*2*PI:0,ya=tn_*1.95,rot2=(v,a)=>[v[0]*cos(a)+v[2]*sin(a),v[1],-v[0]*sin(a)+v[2]*cos(a)];
  if(SHOW){up=[0,1,0];fc=rot2(nrm([-.22*sd_,0,1]),ya);fw=fc;toe=cross(up,fw);ax=cross(fc,up);c=0}
  if(FL){const T=fq.t;up=nrm(add([.16*sin(T*1.7+fq.s),1,.08*sin(T*1.3)],nrm(cross(sub(surf(fq.x+.5,1.8),surf(fq.x-.5,1.8)),sub(surf(fq.x,2.1),surf(fq.x,1.5)))),fq.k==='foam'?.5:0));fc=[.9*sin(fq.s*3+T*.35),0,1];fc=nrm(sub(fc,mul(up,dot(fc,up))));fw=fc;toe=cross(up,fw);ax=cross(fc,up);c=0}
+ {const d=W.hz&&W.hz.find(h=>h.k==='dolphin'&&h.ph);ez('duck',d&&!dead&&!SHOW&&d.ut>DOL.cross-.65&&d.ut<DOL.cross+.25&&G.y<CFG.dolLow[size]?1:0,7)}
  ez('leg',dead||n>5?0:.20*ss(.15,.6,-sin(G.th))-.20*ss(.12,.55,sin(G.th)),4);
  // Turns. How far each one has gone decides where the arms are, and they get there at their own slow pace.
  // wb: bottom turn, wt: cutback. They fade out slowly, so the arms float down after the turn instead of snapping back.
@@ -1128,9 +1157,11 @@ function body(t,dt){
    limb(add(add(ch,aT,.093*s),uT,-.08),add(add(hip,ax,.083*s),up,.10),.022,.022,rd.trim);tex(1,ch,aT,uT,fT,8)}
   limb(add(hip,up,.085),add(add(hip,up,.045),fc,.004),.110,.118,SU);limb(add(add(hip,up,.04),fc,.030),add(add(hip,up,-.060),fc,.040),.098,.050,SU);limb(add(add(hip,up,.060),fc,-.058),add(add(hip,up,-.045),fc,-.088),.084,.036,SU);if(tn_>.02){const z=.90+.10*ss(0,.4,tn_);for(const s of[-1,1]){limb(add(add(add(hip,ax,.052*s),fc,-.050),up,.030),add(add(add(hip,ax,.050*s),fc,-.060),up,-.030),.106*z,.102*z,SU);limb(add(add(hip,ax,.050*s),up,.045),add(add(hip,ax,.066*s),up,-.004),.108*z,.109*z,SU)}}tex(0);
  }else{ // full black suit
-  limb(hip,add(hip,up,.07),.120,.112,SU);tex(tr2,add(add(ch,aT,.062),uT,-.085),aT,uT,fT);limb(add(hip,up,.09),add(ch,uT,-.02),.116,.152,SU);limb(add(add(ch,aT,-.135),uT,.032),add(add(ch,aT,.135),uT,.032),.066,.066,SU);for(const s of[-1,1])limb(add(add(ch,aT,.088*s),uT,.0),add(add(ch,aT,.050*s),uT,-.22),.086,.074,SU);for(const s of[-1,1])limb(add(add(ch,aT,.03*s),uT,.10),add(add(ch,aT,.15*s),uT,.045),.050,.058,SU);
-  for(const s of[-1,1]){limb(add(add(add(ch,aT,.052*s),fT,.066),uT,-.03),add(add(add(ch,aT,.084*s),fT,.058),uT,-.012),.070,.066,SU);tex(0);limb(add(add(ch,aT,.112*s),uT,-.07),add(add(hip,ax,.092*s),up,.09),.032,.034,rd.trim);tex(tr2,add(add(ch,aT,.062),uT,-.085),aT,uT,fT)}tex(0);
-  limb(add(add(ch,uT,.055),fT,-.066),add(add(ch,uT,-.15),fT,-.104),.012,.012,rd.trim)}
+  const sk=skinOf(hip,up,ax,ch,uT,aT);tex(tr2,add(add(ch,aT,.062),uT,-.085),aT,uT,fT);trunk(sk,SU);tex(0);
+  limb(add(add(ch,aT,-.150),uT,.030),add(add(ch,aT,.150),uT,.030),.066,.066,SU); // from shoulder to shoulder
+  for(const s of[-1,1]){limb(add(add(ch,aT,.03*s),uT,.10),add(add(ch,aT,.16*s),uT,.042),.048,.056,SU); // neck to shoulder
+   const a=s>0?-.12:PI+.12;for(let k=0;k<5;k++)limb(sk(.16+.125*k,a,.011),sk(.285+.125*k,a,.011),.021,.021,rd.trim)} // grey panels down the sides
+  for(let k=0;k<5;k++)limb(sk(.52+.13*k,-PI/2,.006),sk(.65+.13*k,-PI/2,.006),.009,.009,rd.trim)} // zip
  if(CUT)CUT.part=1;
  limb(add(ch,uT,.055),add(ch,uT,.105),gal?.058:.066,gal?.053:.058,SU);
  limb(add(ch,uT,.08),hd,gal?.047:.060,gal?.046:.057,SK);
@@ -1306,11 +1337,20 @@ function pierDraw(h){
  if(h.sp===undefined)h.sp=nextSpon();
  {const w=min(10.6,h.cols[1]-1.6),z=pillarZ(h,0,-1)+.32;banner(h.sp,[x0+(h.cols[1]+w)/2,top-.55-w/4,z],[-w,0,pillarZ(h,0,-1)-pillarZ(h,1,-1)],[0,w/4,0])}gl.useProgram(pL.p);gl.bindVertexArray(vL)}
 /* ---- dolphin, shark, birds ---- */
-const pB=prog(`in vec3 a,n,c;in float w;uniform mat4 m;uniform vec3 o,f,u,r;uniform vec4 k;uniform float s,jaw;out vec3 N,C;
-void main(){vec3 q=a,nn=n;if(w>.5&&w<1.5){float g=-jaw*.62,x=q.x-.52,y=q.y+.02;q.x=.52+x*cos(g)-y*sin(g);q.y=-.02+x*sin(g)+y*cos(g);}
+const pB=prog(`in vec3 a,n,c;in float w;uniform mat4 m;uniform vec3 o,f,u,r;uniform vec4 k;uniform float s,jaw;out vec3 N,C,L;out float K;
+void main(){vec3 q=a,nn=n;L=a*s;K=w<-.5?1.:0.;if(w>.5&&w<1.5){float g=-jaw*.62,x=q.x-.52,y=q.y+.02;q.x=.52+x*cos(g)-y*sin(g);q.y=-.02+x*sin(g)+y*cos(g);}
 if(w>1.5)q=mix(vec3(.66,-.02,0.),q,smoothstep(.15,.7,jaw));
 float b=k.x*sin(k.y+q.x*2.6)*smoothstep(.45,-1.,q.x);if(k.w>.5)q.z+=b;else q.y+=b;q.y-=k.z*q.x*q.x;q*=s;N=f*nn.x+u*nn.y+r*nn.z;C=c;gl_Position=m*vec4(o+f*q.x+u*q.y+r*q.z,1.);}`,
-`in vec3 N,C;out vec4 o;void main(){vec3 n=normalize(N);float l=dot(n,normalize(vec3(-.35,.75,.35)))*.5+.5;o=vec4(C*mix(.55,1.12,smoothstep(.2,.85,l))+vec3(.10,.06,.03)*pow(l,6.),1.);}`);
+`in vec3 N,C,L;in float K;out vec4 o;
+float h3(vec3 p){p=fract(p*vec3(.1031,.1030,.0973));p+=dot(p,p.yxz+33.33);return fract((p.x+p.y)*p.z);}
+float vn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec2 e=vec2(0,1);return mix(mix(mix(h3(i),h3(i+e.yxx),f.x),mix(h3(i+e.xyx),h3(i+e.yyx),f.x),f.y),mix(mix(h3(i+e.xxy),h3(i+e.yxy),f.x),mix(h3(i+e.xyy),h3(i+e.yyy),f.x),f.y),f.z);}
+void main(){vec3 n=normalize(N);
+ if(K>.5){ // volcanic rock: black, rough and full of little holes, wet at the foot
+  vec3 q=L*3.4+20.;float a=vn(q),b=vn(q*2.6),e=vn(q*6.5+3.),g=vn(q*15.+5.),p=max(smoothstep(.30,.18,vn(q*4.2+7.))*.8,smoothstep(.36,.22,vn(q*9.+1.))),wet=smoothstep(.34,.08,L.y+.2*(a-.5));
+  n=normalize(n+1.0*(vec3(a,vn(q+4.),vn(q+9.))-.5)+1.0*(vec3(b,vn(q*2.6+5.),vn(q*2.6+8.))-.5)+.8*(vec3(e,g,vn(q*6.5+6.))-.5));float l=dot(n,normalize(vec3(-.35,.75,.35)))*.5+.5;
+  vec3 c=C*mix(.22,1.7,smoothstep(.28,.98,l))*(.55+.45*b+.45*g)*(1.-.6*p);c*=mix(1.,.62,wet);
+  c+=vec3(.50,.58,.62)*pow(l,14.)*mix(.05,.42,wet);o=vec4(c,1.);return;}
+ float l=dot(n,normalize(vec3(-.35,.75,.35)))*.5+.5;o=vec4(C*mix(.55,1.12,smoothstep(.2,.85,l))+vec3(.10,.06,.03)*pow(l,6.),1.);}`);
 const beast=(prof,top,mid,belly,line,fins,extra)=>{const v=[],ix=[],put=(p,n,c,w=0)=>(v.push(...p,...n,...c,w),v.length/10-1),R=14;
  const loft=(P,col,w)=>P.forEach(([x,ry,rz,y0],i)=>{const a=P[max(0,i-1)],b=P[min(P.length-1,i+1)],sl=-(b[1]-a[1])/((b[0]-a[0])||1);for(let j=0;j<=R;j++){const t=j/R*2*PI,c=cos(t),z=sin(t);put([x,y0+c*ry,z*rz],nrm([sl,c,z]),col(c,x),w);if(i&&j){const q=v.length/10-1;ix.push(q,q-1,q-R-1,q-1,q-R-2,q-R-1)}}});
  loft(prof,(c)=>c>line?top:c>line-.35?mid:belly,0);
@@ -1329,7 +1369,7 @@ const eyes=(o,f,u,s,x,y,z)=>{const r=nrm(cross(u,f));gl.useProgram(pL.p);gl.unif
 function seaDraw(h,t){const x=h.X-W.xc,q=cl(h.i,.6,6.4),tx=nrm(sub(surf(x+.6,q),surf(x-.6,q))),ty=nrm(sub(surf(x,q+.35),surf(x,q-.35))),U=nrm(cross(tx,ty)),fw=mul(tx,-1);
  {const o=add(add(kookAt(h.X,h.i),U,-.34+.62*h.open-.55*ss(.3,1.8,h.dive||0)),[0,.02*sin(h.t*3)-.9*ss(1.5,4,h.dive||0),0]),b=nrm(add(U,[0,1,0],.5)),a=.34*h.open;let f=nrm(add(mul(fw,cos(a)),b,sin(a)));
   if(random()<.35+h.open)emit(add(o,[-.5*h.open,.36,0]),[.8+random(),.4+random()*(.8+1.6*h.open),random()*.8],.35);
-  beastDraw(sharkM,o,f,b,1.45,[.06+.03*h.open,h.t*(6+6*h.open),0,1],h.open);eyes(o,f,nrm(sub(b,mul(f,dot(b,f)))),1.45,.74,.05,.128)}}
+  beastDraw(sharkM,o,f,b,CFG.sharkSize[size],[.06+.03*h.open,h.t*(6+6*h.open),0,1],h.open);eyes(o,f,nrm(sub(b,mul(f,dot(b,f)))),CFG.sharkSize[size],.74,.05,.128)}}
 // dolphins: only for the view, they never touch anyone
 let pods=[],podT=18;
 const leap=(o,fw,u0,k,h,flip,t,s_)=>{ // k 0..1 through the air
@@ -1358,12 +1398,12 @@ const wTop=[.22,.21,.22],wMid=[.29,.27,.26],wBel=[.37,.34,.31];
 const whaleM=beast([[1,.05,.035,.035],[.985,.105,.07,.03],[.94,.145,.105,.02],[.84,.165,.13,.008],[.66,.178,.15,0],[.44,.18,.165,-.005],[.2,.18,.17,-.006],[-.05,.165,.155,0],[-.3,.135,.12,.008],[-.52,.098,.08,.012],[-.72,.062,.046,.014],[-.88,.036,.026,.014],[-.97,.012,.012,.014]],wTop,wMid,wBel,.25,
  fin=>{fin([[-.26,.12,0],[-.36,.185,0],[-.45,.13,0],[-.5,.14,0],[-.56,.09,0]],wTop,2);for(const z of[1,-1]){fin([[-.84,.02,0],[-.95,.02,.14*z],[-1.12,.02,.31*z],[-1.10,.02,.12*z],[-1.03,.02,0]],wTop,1);fin([[.42,-.08,.13*z],[.30,-.17,.23*z],[.19,-.20,.25*z],[.24,-.12,.15*z]],wTop,1)}},
  loft=>loft([[.80,.010,.018,-.150],[.74,.022,.030,-.158],[.56,.034,.045,-.165],[.38,.03,.06,-.150]],()=>[.55,.52,.48],0)); // the narrow lower jaw, paler
-let whale=0,whaleT=CFG.whaleEvery[0]*.6+random()*40;const WS=4.6;
-function whaleDraw(t,dt){if(mode==='ride')whaleT-=dt;if(!whale&&whaleT<0&&mode==='ride'&&!G.inB){whaleT=CFG.whaleEvery[0]+random()*(CFG.whaleEvery[1]-CFG.whaleEvery[0]);whale={x:cam.p[0]+4+random()*15,z:-40-random()*9,D:random()<.5?1:-1,t:0,s:random()*9,m:0}}
+let whale=0,whaleT=60+random()*90;const WS=4.6;
+function whaleDraw(t,dt){if(mode==='ride')whaleT-=dt;W.wh=!!whale;if(!whale&&whaleT<0&&mode==='ride'&&!G.inB&&!W.hz.some(h=>h.k==='pier')&&!(VS.on&&VS.plan.some(o=>o.k==='pier'&&o.X-G.x-W.xc<90))){whaleT=CFG.whaleEvery[0]+random()*(CFG.whaleEvery[1]-CFG.whaleEvery[0]);whale={x:cam.p[0]+4+random()*15,z:-40-random()*9,D:random()<.5?1:-1,t:0,s:random()*9,m:0}}
  const w=whale;if(!w)return;w.t+=dt;const T=w.t,UP=1.05,FALL=2.35,D=w.D;
  // xb: which part of the body is at the surface. a: how steep he stands
  const xb=T<UP?mix(1.12,-.42,1-(1-T/UP)**2):mix(-.42,-.12,ss(UP,FALL,T)),a=T<UP?mix(1.12,.86,T/UP):T<FALL?mix(.86,.03,((T-UP)/(FALL-UP))**1.7):mix(.03,-.34,ss(FALL,FALL+1.1,T)),sink=T<FALL?0:.35*ss(0,.25,T-FALL)+1.15*ss(.5,2.6,T-FALL);
- if(T>FALL+3){whale=0;return}
+ if(T>FALL+3){whale=0;W.wh=false;return}
  const f=[D*cos(a),sin(a),.10],f_=nrm(f),u=nrm([-D*sin(a),cos(a),.42*ss(.3,1.6,T)]),b=[w.x+D*T*.9,-.1-sink*WS*.42,w.z],o=add(b,f_,-xb*WS);
  if(T<FALL+2.6){beastDraw(whaleM,o,f_,u,WS,[.035,t*3,.05*ss(.4,1.2,T),0]);if(T<FALL)eyes(o,f_,nrm(sub(u,mul(f_,dot(u,f_)))),WS,.50,-.055,.158)}
  const foam=(p,v,l,z)=>{if(parts.length<MP-60)parts.push({p,v,l,m:l,z})};
@@ -1378,11 +1418,11 @@ function whaleDraw(t,dt){if(mode==='ride')whaleT-=dt;if(!whale&&whaleT<0&&mode==
 const BIRD={gull:{k:1,W:[.95,.93,.88],T:[.55,.58,.60],K:[.16,.16,.18],bill:[.95,.62,.15],flap:9,g:1,sp:1},
  raven:{k:1.12,W:[.075,.075,.095],T:[.095,.095,.12],K:[.055,.055,.07],bill:[.05,.05,.06],flap:6.2,g:.9,sp:.92},
  whim:{k:.94,W:[.90,.87,.79],T:[.42,.32,.22],K:[.25,.19,.14],bill:[.20,.15,.13],flap:12.5,g:1.5,sp:1.18}};
-let birds=[],birdT=3;
-let birdBag=[];
-function birdsDraw(t,dt){birdT-=dt;if(birdT<0&&birds.length<1){birdT=7+random()*10;
-   if(!birdBag.length){birdBag=['gull','gull','raven','whim'];for(let i=3;i>0;i--){const j=floor(random()*(i+1));[birdBag[i],birdBag[j]]=[birdBag[j],birdBag[i]]}}
-   const k=birdBag.pop(),n=k==='raven'?2:k==='whim'?1:1+floor(random()*random()*5),low=k==='whim'?random()<.6:n===1&&random()<.5,dir=random()<.6?1:-1,z=low?-2.2:k==='gull'?-9-random()*16:-6-random()*6,y=low?W.H+(k==='whim'?1.5:1.0):4.2+random()*(k==='gull'?4:2),v=(low?8.6:7+random()*2.5)*BIRD[k].sp*(k==='gull'?1:.8);
+let birds=[],birdT=3,ravenT=20+random()*60;
+let birdBag=[],sent_=0; // sent_: asked for by a test
+function birdsDraw(t,dt){birdT-=dt;if(mode==='ride')ravenT-=dt;if((birdT<0||ravenT<0&&mode==='ride')&&birds.length<1){birdT=7+random()*10;
+   if(!birdBag.length){birdBag=['gull','gull','gull','whim'];for(let i=3;i>0;i--){const j=floor(random()*(i+1));[birdBag[i],birdBag[j]]=[birdBag[j],birdBag[i]]}}
+   let k=birdBag.pop();if(ravenT<0&&!sent_&&mode==='ride'){birdBag.push(k);k='raven';ravenT=CFG.ravenEvery[0]+random()*(CFG.ravenEvery[1]-CFG.ravenEvery[0])}sent_=0;const n=k==='raven'?2:k==='whim'?1:1+floor(random()*random()*5),low=k==='whim'?random()<.6:n===1&&random()<.5,dir=random()<.6?1:-1,z=low?-2.2:k==='gull'?-9-random()*16:-6-random()*6,y=low?W.H+(k==='whim'?1.5:1.0):4.2+random()*(k==='gull'?4:2),v=(low?8.6:7+random()*2.5)*BIRD[k].sp*(k==='gull'?1:.8);
    for(let j=0;j<n;j++)birds.push({k,x:-dir*(low?16:16-z*.9)-dir*j*(k==='raven'?2.3:1.3)+cam.p[0],y:y+(j%2?(k==='raven'?-.55:.25):0)-j*.1,z:z-(j%2?1:-1)*ceil_(j/2)*1.1,v:dir*(v-(dir>0?0:k==='gull'?3:1.6)),s:random()*9,g:low&&k==='gull'?.35:1,sing:k==='gull'?0:k==='raven'?(j?0:9):9});if(k==='gull')snd('gull')}
  gl.useProgram(pL.p);gl.uniformMatrix4fv(pL.u.m,false,M);gl.uniform3fv(pL.u.ey,eyeD);gl.uniform1f(pL.u.tw,0);gl.bindVertexArray(vL);
  for(const b of birds){b.x+=b.v*dt;const D=Math.sign(b.v),B=BIRD[b.k],S=B.k,raven=b.k==='raven',whim=b.k==='whim',fl=min(1,ss(-.35,.5,sin(t*.7+b.s))*b.g*B.g+(whim?.55:0)),a=sin(t*B.flap+b.s)*.75*fl+.12,o=[b.x,b.y+.10*sin(t*1.3+b.s)-.05*a,b.z],P=(x,y,z)=>add(o,[x*D*S,y*S,z*S]),W_=B.W,Gy=B.T,K_=B.K,l=(p,q,r1,r2,c,c2)=>limb(p,q,r1*S,r2*S,c,c2);
@@ -1399,17 +1439,45 @@ function birdsDraw(t,dt){birdT-=dt;if(birdT<0&&birds.length<1){birdT=7+random()*
   for(const g of[1,-1]){const e=P(.05,.03+.30*sin(a),w1*g*cos(a)),h=P(-.10,.03+.30*sin(a)+.34*sin(a*.5-.12),(w1*cos(a)+w2)*g);for(const k of raven?[.02,-.05,-.12,-.19]:[0,-.07,-.13]){l(P(.05+k,.04,.05*g),add(e,[k*D*S,0,0]),.046,.042,Gy);
    const tip=raven?add(h,[(k*1.05+.05)*D*S,(k*.25)*S,k*.55*g*S]):add(h,[k*.35*D*S,0,0]);l(add(e,[k*D*S,0,0]),tip,raven?.042:.040,raven?.016:.012,k&&!raven?Gy:K_)}}}
  birds=birds.filter(b=>abs(b.x-cam.p[0])<34+abs(b.z)*1.2)}
-const ceil_=Math.ceil;window.__pj=p=>{const v=[0,1,2,3].map(i=>M[i]*p[0]+M[4+i]*p[1]+M[8+i]*p[2]+M[12+i]);return[v[0]/v[3],v[1]/v[3]]};window.__sky=k=>{if(k==='whale'){whaleT=-1;whale=0}else if(k){birds=[];birdT=-1;birdBag=[k]}return{whale,birds,whaleT}};
+const ceil_=Math.ceil;window.__pj=p=>{const v=[0,1,2,3].map(i=>M[i]*p[0]+M[4+i]*p[1]+M[8+i]*p[2]+M[12+i]);return[v[0]/v[3],v[1]/v[3]]};window.__sky=k=>{if(k==='whale'){whaleT=-1;whale=0}else if(k){birds=[];birdT=-1;birdBag=[k];sent_=1}return{whale,birds,whaleT}};
 /* ---- the reef: black lava rock, wet at the foot, dry on top ---- */
-const rockMesh=sd=>{const v=[],U=15,V=8,rnd=(a,b)=>{const q=sin(a*127.1+b*311.7+sd*74.7)*43758.5;return q-floor(q)},
- pt=(i,j)=>{i=(i+U)%U;const a=(i+.35*rnd(i,j))/U*2*PI,e=j/V,k=j===V?0:cos(e*PI/2)**.62,n=.80+.42*rnd(i*1.7,j+3)+.16*sin(a*2+sd)+.10*sin(a*5+sd*2);return[cos(a)*k*n*1.12,(-.35+1.35*sin(e*PI/2)**.85*(j===V?1:.86+.26*rnd(i,j+9))),sin(a)*k*n]};
- const tri=(a,b,c)=>{let n=nrm(cross(sub(b,a),sub(c,a)));const m=mul(add(add(a,b),c),1/3);if(dot(n,[m[0],m[1]+.3,m[2]])<0)n=mul(n,-1);const h=m[1],g=.75+.5*rnd(m[0]*9,m[2]*9),wet=ss(.42,.16,h),al=ss(.05,.20,h)*ss(.42,.26,h);
-  let col=mx([.235*g,.205*g,.195*g],[.10*g,.105*g,.115*g],wet);col=mx(col,[.20*g,.30*g,.13*g],.55*al);if(n[1]>.6&&h>.5)col=mx(col,[.40,.35,.31],.45);for(const p of[a,b,c])v.push(...p,...n,...col,0)};
+const rockMesh=sd=>{const v=[],T=[],U=34,V=17,rnd=(a,b)=>{const q=sin(a*127.1+b*311.7+sd*74.7)*43758.5;return q-floor(q)},
+ pt=(i,j)=>{i=(i+U)%U;const a=(i+.6*rnd(i,j))/U*2*PI,e=j/V,k=j===V?0:cos(e*PI/2)**.55,bl=rnd(floor(i/4)*3.3,floor(j/4)*5.1),n=.76+.30*bl+.15*rnd(i*1.7,j+3)+.16*sin(a*2+sd)+.10*sin(a*5+sd*2);return[cos(a)*k*n*1.12,(-.35+1.35*sin(e*PI/2)**.85*(j===V?.98:.82+.18*bl+.13*rnd(i,j+9))),sin(a)*k*n]};
+ const tri=(a,b,c)=>{let n=nrm(cross(sub(b,a),sub(c,a)));const m=mul(add(add(a,b),c),1/3);if(dot(n,[m[0],m[1]+.3,m[2]])<0)n=mul(n,-1);const h=m[1],g=.75+.5*rnd(m[0]*9,m[2]*9),al=ss(.03,.14,h)*ss(.34,.20,h),sm=p=>nrm(add(mul(n,.55),nrm([p[0],p[1]*.8+.15,p[2]]),.6));
+  let col=mul([.088,.090,.102],g);col=mx(col,[.10*g,.16*g,.08*g],.35*al);if(n[1]>.5&&h>.4)col=mx(col,[.175,.170,.165],.15+.35*rnd(m[2]*5,m[0]*7));T.push([a,b,c]);for(const p of[a,b,c])v.push(...p,...sm(p),...col,-1)};
  for(let j=0;j<V;j++)for(let i=0;i<U;i++){const a=pt(i,j),b=pt(i+1,j),c=pt(i,j+1),d=pt(i+1,j+1);tri(a,b,d);if(j<V-1)tri(a,d,c)}
- const n=v.length/10,ix=[...Array(n).keys()];return{v:vao(()=>{buf(new Float32Array(v));att(pB,'a',3,10,0);att(pB,'n',3,10,3);att(pB,'c',3,10,6);att(pB,'w',1,10,9);buf(new Uint16Array(ix),gl.STATIC_DRAW,gl.ELEMENT_ARRAY_BUFFER)}),n}};
+ const n=v.length/10,ix=[...Array(n).keys()];return{T,v:vao(()=>{buf(new Float32Array(v));att(pB,'a',3,10,0);att(pB,'n',3,10,3);att(pB,'c',3,10,6);att(pB,'w',1,10,9);buf(new Uint16Array(ix),gl.STATIC_DRAW,gl.ELEMENT_ARRAY_BUFFER)}),n}};
+// where a line from the heart of the rock comes out: a place for a crab to stand
+const rockHit=(T,d)=>{let best=0;for(const[a,b,c]of T){const e=sub(b,a),g=sub(c,a),p=cross(d,g),D=dot(e,p);if(abs(D)<1e-7)continue;const s_=mul(a,-1),u=dot(s_,p)/D;if(u<0||u>1)continue;const q=cross(s_,e),w=dot(d,q)/D;if(w<0||u+w>1)continue;best=max(best,dot(g,q)/D)}return best||.9};
+/* ---- the red crab of the Canary rocks (Grapsus adscensionis): dark shell with fine yellow lines, red legs with yellow tips, big red claws ---- */
+const crabM=beast([[.40,.05,.24,.02],[.36,.10,.34,.02],[.24,.14,.44,.02],[.05,.16,.50,.02],[-.15,.15,.47,.02],[-.30,.11,.37,.01],[-.40,.05,.22,0]],[.055,.065,.10],[.28,.05,.08],[.62,.50,.62],.2,()=>{},
+ loft=>{const P=[];for(let k=0;k<=40;k++){const x=.385-.77*k/40,q=[[-.40,.05,.22],[-.30,.11,.37],[-.15,.15,.47],[.05,.16,.50],[.24,.14,.44],[.36,.10,.34],[.40,.05,.24]];let i=0;while(i<5&&x>q[i+1][0])i++;const t=(x-q[i][0])/(q[i+1][0]-q[i][0]);P.push([x,mix(q[i][1],q[i+1][1],t)+.012,mix(q[i][2],q[i+1][2],t)+.012,.024])}
+  loft(P,(c,x)=>{if(c<-.1)return[.60,.46,.60];if(c<.16)return[.78,.16,.10];const k=Math.round((.385-x)/.77*40);return x>.25?(k%2?[.74,.08,.12]:[.42,.05,.12]):k%5===1?[.62,.57,.36]:[.055,.07,.105]},0)});
+const CRABS=[[0,.30,.62,.36],[1,-.25,.80,.30]]; // which rock, sideways, towards the camera, size in metres
+function crabDraw(h,t,j,o,y,c,H,rk,x){const[,sx,sz,k]=CRABS[j],F=nrm([cos(y),-.30*sin(y),sin(y)]),Q=nrm([0,1,.30]),U=nrm(sub(Q,mul(F,dot(Q,F)))),Rr=cross(U,F),d=nrm([sx,1,sz]),S=c*H,
+  sd=h.s+j*3.7,near=ss(15,7,abs(x-G.x)),up=max(near,ss(.1,.8,sin(t*.8+sd))),a=.30*sin(sd),
+  N=nrm([sx*.25,1,.62]),fw=nrm(sub([sin(a),0,cos(a)],mul(N,dot([sin(a),0,cos(a)],N)))),R=cross(N,fw),leg=(g,i)=>[1.40*g*(1+.10*(i===1||i===2)),[.62,.20,-.22,-.62][i]];
+ // once for every reef: where each foot meets the rock, and how high the body has to be
+ h.cr??=[];const C=h.cr[j]??=(()=>{const hit=e=>{e=nrm(e);return mul(e,rockHit(rk.T,[dot(e,F),dot(e,U),dot(e,Rr)])*S)},B0=hit(d);let hi=-9;for(const[p,q]of[[0,0],[.5,.2],[-.5,.2],[0,.5],[0,-.4],[.9,0],[-.9,0]]){const w=hit(add(add(B0,R,p*k),fw,q*k));hi=max(hi,dot(sub(w,B0),N))}
+   const b=add(B0,N,hi+.20*k),ft=[];for(const g of[1,-1])for(let i=0;i<4;i++){const[p,q]=leg(g,i),w=sub(hit(add(add(add(b,R,p*k),fw,q*k),N,-.4*k)),b);ft.push([dot(w,R)/k,cl(dot(w,N)/k,-1.0,.1),dot(w,fw)/k])}return{b,ft}})();
+ const B=add(add(o,C.b),N,k*(.02*sin(t*2.1+sd))),
+  P=(x,y,z)=>add(add(add(B,R,x*k),N,y*k),fw,z*k),l=(p,q,r1,r2,c,c2)=>limb(p,q,r1*k/RK,r2*k/RK,c,c2);
+ beastDraw(crabM,B,fw,N,k*1.12,[0,0,0,0]);
+ gl.useProgram(pL.p);gl.uniformMatrix4fv(pL.u.m,false,M);gl.uniform3fv(pL.u.ey,eyeD);gl.uniform1f(pL.u.tw,0);gl.bindVertexArray(vL);
+ const red=[.66,.035,.085],dk=[.36,.025,.08],tip=[.90,.56,.12],lil=[.66,.52,.72];
+ for(const g of[1,-1]){
+  for(let i=0;i<4;i++){const z=.20-.17*i,w=.03*sin(t*1.7+i*2+g+sd),e=C.ft[(g>0?0:4)+i],zz=leg(g,i)[1],A=P(.44*g,-.02,z),K=P(.88*g,.17+w,z+(zz-z)*.55),Z=P(e[0],e[1],e[2]),E=add(mx(K,Z,.52),N,k*.05);E.splice(0,3,...add(E,R,.10*g*k));
+   l(A,K,.075,.095,dk,red);l(K,E,.080,.052,red);l(E,Z,.048,.018,red,tip)}
+  // the claws: up they go, and they open and shut a little
+  const q=up*(.86+.14*sin(t*2.6+g*1.4+sd)),op=.07+.10*(.5+.5*sin(t*4.2+g*1.9+sd))*up,A=P(.24*g,-.02,.38),K=P(mix(.44,.74,q)*g,mix(-.08,.30,q),mix(.60,.56,q)),W_=P(mix(.30,.72,q)*g,mix(-.14,.86,q),mix(.80,.58,q)),
+   dx=mix(-.10,-.10,q)*g,dy=mix(-.10,.40,q),dz=mix(.24,.04,q),D=(m,sx,up_)=>add(add(add(W_,R,(dx*m+sx)*k),N,(dy*m+up_)*k),fw,dz*m*k),o_=op*g;
+  l(A,K,.07,.085,lil,red);l(K,W_,.085,.095,red);l(W_,D(.55,0,0),.13,.155,red);l(D(.55,.05*g,0),D(1.25,.05*g+o_*.5,0),.085,.030,red,[.96,.55,.50]);l(D(.60,-.07*g,0),D(1.20,-.06*g-o_,0),.058,.022,red,[.96,.55,.50]);
+  // eyes on short stalks
+  const e=P(.20*g,.20,.40);l(P(.18*g,.06,.36),e,.038,.034,[.85,.30,.12]);l(e,P(.205*g,.235,.41),.055,.050,[.42,.22,.34]);l(P(.205*g,.225,.445),P(.205*g,.24,.448),.026,.024,[.03,.03,.04])}}
 const ROCKS=[1.3,4.1,7.7].map(rockMesh),REEF=[[0,0,.60,0],[1.02,.30,.36,1],[-1.05,.18,.42,2],[.52,.78,.27,2],[-.55,.80,.22,1],[1.75,.62,.17,0],[-1.80,.62,.20,1],[.05,1.20,.13,2]]; // along the wave, towards the beach, size (in wave heights), which rock
 function reefDraw(h,t){const x=h.X-W.xc,z=reefZ(x),H=max(1.35,W.H),q0=.5+.5*sin(t*1.3+h.s);
  REEF.forEach(([a,b,c,m],j)=>{const o=[x+a*H,-.02*H,z+b*H],y=h.s+j*2.1;beastDraw(ROCKS[m],o,[cos(y),-.30*sin(y),sin(y)],nrm([0,1,.30]),c*H,[0,0,0,0]);
+  if(x<30&&x>-14)CRABS.forEach((q,n)=>{if(q[0]===j)crabDraw(h,t,n,o,y,c,H,ROCKS[m],x)});
   if(x>34||x<-9)return;const R=c*H*1.15; // the sea works around the foot of every rock and runs off it
   if(random()<.55*c+.2){const g=random()*2*PI,e=[o[0]+cos(g)*R,.04,o[2]+abs(sin(g))*R];emit(e,[cos(g)*.5,.35+random()*(.5+q0),.3+random()*.4],.35+random()*.45)}
   if(j<3&&random()<.35)fling([o[0]+(random()-.5)*R,c*H*(.5+.4*random()),o[2]+R*.7],[(random()-.5)*.3,-.2,.35],.25+random()*.2)});
@@ -1738,13 +1806,15 @@ const NAME={normal:['','Open face',''],flat:['🐌','Flat','care'],steep:['','St
   trash:['♻️','Trash','good'],local:['👴','Local legend','care'],dolphin:['🐬','Dolphin','care'],reef:['☠️','Reef','bad'],pier:['⚠️','Pier','care'],shark:['🦈','Shark','bad'],kook:['🤪','Kook','care']},
  noteText=(k,d)=>NAME[k][0]+(NAME[k][0]&&' ')+say(NAME[k][1])+(d===null?'':d<1?' '+say('now'):' '+say('in')+' '+Math.round(d)+' m');
 /* ---- the coach, for beginners: only the big mistakes, one at a time, on screen long enough to read ---- */
-const HOW={trash:'Rubbish ahead. Get low and tap it!',local:'That wave is his. Turn up and go out over the top.',dolphin:'Dolphin! Bottom turn and go under it.'},told={};
+const HOW={trash:'Rubbish ahead. Get low and tap it!',local:'That wave is his. Turn up and go out over the top.',},told={},DLP=['','🐬 Dolphin from behind! Go low and stay low.','🐬 It jumps! Stay LOW!','🐬 It jumps! Get DOWN!'],SHK=['⚠️🦈 Shark on the trim line! Go low, go high or float over it.','🦈 Mouth open! Go LOW!','🦈 Mouth open! Go HIGH!'];
 let calm_t=0,tipNow='',cSec=0,cNow='',cAt=0,cOff=0,cCand='',cSince=0,cHard=0,cSaid={},cHaz=0,low_=0;
 const coachReset=()=>{tipRide=VS.on||done_>8&&random()<.5?0:1;calm_t=0;tipNow='';cNow=cCand='';cAt=cOff=cSince=clock;cSaid={};cHaz=0;low_=clock};
 const coach=(k,d)=>{const T=clock,n_=G.n;if(!(G.y<.16&&G.x<6))low_=T;const cs_=W.secs.find(c=>c.k==='close'&&c.b>G.x+W.xc&&c.a-G.x-W.xc<30),cd_=cs_?cs_.a-G.x-W.xc:99;if(cs_&&cs_!==cSec){cSec=cs_;for(const q in cSaid)if(q.startsWith('Close-out'))delete cSaid[q]}
  // [what he says, 1 when it can't wait]
- const hz=HOW[k]&&(k!=='trash'||d<16)?k:'',[c,hard]=G.lost||G.t<2&&!(cs_&&G.t>.6)?['',0]:
+ const sk_=W.hz.find(h=>h.k==='shark'&&!h.done&&!h.bit&&h.X-G.x-W.xc>-.6),dl_=W.hz.find(h=>h.k==='dolphin'&&!h.done&&!h.bit),cu_=cs_&&!Object.keys(cSaid).some(q=>q.startsWith('Close-out')),hz=HOW[k]&&(k!=='trash'||d<16)?k:'',[c,hard]=G.lost||G.t<2&&!(cs_&&G.t>.6)?['',0]:
   G.deep>.08?['Too deep! Let go of the brake.',1]:G.p>.25?['Step back, the nose is sinking!',1]:
+  dl_&&dl_.ph?[DLP[dl_.way=G.y<CFG.dolLow[size]-.06?2:dl_.way===2&&G.y<CFG.dolLow[size]?2:3],1]:dl_&&(dl_.said||0)<4&&!cu_?[DLP[1],1]:
+  sk_&&sk_.lock?[SHK[sk_.way??=G.y>=.5?2:1],1]:sk_&&!sk_.said&&!cu_?[SHK[0],1]:
   G.fl?(told.fl||0)<3?['Keep your balance! Small swipes up and down.',1]:['',0]:
   G.cross>.4&&(!cs_||Object.keys(cSaid).some(q=>q.startsWith('Close-out')))?['Feet crossed! One more swipe.',1]:
   cs_?cd_<8&&G.y<.72&&G.n<4?['Close-out! Go high.',1]:G.n>0?['Close-out coming. Move to the back of the board.',1]:cd_>8?['Close-out coming. Stay back and go high.',1]:['',0]:
@@ -1756,9 +1826,10 @@ const coach=(k,d)=>{const T=clock,n_=G.n;if(!(G.y<.16&&G.x<6))low_=T;const cs_=W
 if(tipRide&&!c&&!cNow&&!tipNow){ // nothing to correct, nothing close ahead: a word of advice
   const X=G.x+W.xc,free=!G.fl&&!G.inB&&!G.tk&&G.n<6&&!W.secs.some(q=>q.k!=='normal'&&q.k!=='steep'&&q.b>X&&q.a-X<17)&&!W.hz.some(h=>h.k!=='falls'&&h.X-X<24&&h.X-X>-3||h.k==='local'&&h.on&&!h.gone);if(!free||G.t<9)calm_t=T;else if(T-calm_t>1&&T-cOff>3){tipRide=0;tipNow=tipCalm();cNow=tipNow;cAt=T;cHard=0;cCand='';cSince=T;return cNow}}
  if(tipNow){const X=G.x+W.xc;if(T-cAt<4.4&&!(c&&hard))return tipNow;tipNow=cNow='';cOff=T-(hard?9:0)}
+ if((sk_&&sk_.way&&c===SHK[sk_.way]||dl_&&dl_.ph&&c===DLP[dl_.way])&&cNow!==c){if(sk_)sk_.said=1;cNow=cCand=c;cAt=cSince=T;cHard=1;return c} // no time to wait
  if(c!==cCand){cCand=c;cSince=T}
- if(cNow){const on=T-cAt,feet=c.startsWith('Feet')&&c!==cNow&&on>1.4;if(!feet&&(on<2.6||on<4.6&&(!c||c===cNow||hard<=cHard&&on<4.6)&&(c===cNow||on<3.6)))return cNow;cOff=feet?T-9:T;cNow=''}
- if(c&&T-cSince>(hard?.12:.45)&&T-cOff>(hard?.25:2.5)&&T-(cSaid[c]??-99)>(hard?7:14)){cNow=c;cAt=cSaid[c]=T;cHard=hard;if(hz&&c===HOW[hz])told[hz]=(told[hz]||0)+1;if(c.startsWith('Keep your b'))told.fl=(told.fl||0)+1}
+ if(cNow){const on=T-cAt,feet=(c.startsWith('Feet')||cu_&&c.startsWith('Close-out'))&&c!==cNow&&on>1.4;if(!feet&&(on<2.6||on<4.6&&(!c||c===cNow||hard<=cHard&&on<4.6)&&(c===cNow||on<3.6)))return cNow;cOff=feet?T-9:T;cNow=''}
+ if(c&&T-cSince>(hard?.12:.45)&&T-cOff>(hard?.25:2.5)&&(c===SHK[0]||c===DLP[1]||T-(cSaid[c]??-99)>(hard?7:14))){cNow=c;cAt=cSaid[c]=T;cHard=hard;if(hz&&c===HOW[hz])told[hz]=(told[hz]||0)+1;if(c===SHK[0])sk_.said=1;if(c===DLP[1])dl_.said=9;if(c.startsWith('Keep your b'))told.fl=(told.fl||0)+1}
  return cNow};
 /* ---- the first lesson: an easy wave that waits for you. Each step ends when you do it ---- */
 let tour=0;const touch_=!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches),
@@ -1799,7 +1870,7 @@ const hud=()=>{R_.classList.toggle('first',mode==='menu'&&!$('how').hidden);$('i
   const N=$('note'),C=$('coach'),on=mode==='ride'&&k;N.style.opacity=on?1:0;if(on){N.className=NAME[k][2];N.textContent=noteText(k,d)}
   {const F=$('ful'),h_=noFs()&&(mode!=='menu'||!$('kookTrash')),w=tr_(full?'Exit full screen':'Full screen');if(F.hidden!==h_)F.hidden=h_;if(F._t!==w){F._t=w;F.setAttribute('aria-label',w);F.classList.toggle('on',!!full)}}
   {const r_=mode!=='ride';if($('pau').hidden!==r_)$('pau').hidden=$('lea').hidden=r_;$('pau').classList.toggle('on',!!paused())}
-  if(tour)N.style.opacity=0;if(paused()){N.style.opacity=1;N.className='';N.textContent=tr_('Paused. Tap to go on.')}const q=tour&&mode==='ride'?tourHud():0,gm=q||mode!=='ride'?'':gq.won&&gq.t<4.2?(gq.up?'New rank':'Goal done! +500'):!gq.won&&clues&&gq.t>1&&gq.t<5.8&&!W.secs.some(c=>c.k==='close'&&c.b>sx&&c.a-sx<30)&&!VS.on?'Your goal':'',c=q?q.say:gm?gq.won?gq.up?RANKS[rankOf(done_)]:goal.g:goal.g:on&&clues?coach(k,d===null?0:d):'';C.className=(c?'on':'')+(q?' tour'+(tour.win?' yes':''):gq.won&&gm?' yes':'');{const L_=gm||'Coach',B_=$('cnm');if(B_._t!==L_){B_._t=L_;B_.textContent=tr_(L_)}}if(c&&C._t!==LG+c+(q&&q.key)){C._t=LG+c+(q&&q.key);$('ctx').textContent=say(c)+(q&&q.key?'  ['+q.key+']':'')}
+  if(tour)N.style.opacity=0;if(paused()){N.style.opacity=1;N.className='';N.textContent=tr_('Paused. Tap to go on.')}const q=tour&&mode==='ride'?tourHud():0,gm=q||mode!=='ride'||W.hz.some(h=>(h.k==='shark'||h.k==='dolphin')&&!h.done&&(h.lock||h.ph||!gq.won))?'':gq.won&&gq.t<4.2?(gq.up?'New rank':'Goal done! +500'):!gq.won&&clues&&gq.t>1&&gq.t<5.8&&!W.secs.some(c=>c.k==='close'&&c.b>sx&&c.a-sx<30)&&!VS.on?'Your goal':'',c=q?q.say:gm?gq.won?gq.up?RANKS[rankOf(done_)]:goal.g:goal.g:on&&clues?coach(k,d===null?0:d):'';C.className=(c?'on':'')+(q?' tour'+(tour.win?' yes':''):gq.won&&gm?' yes':'');{const L_=gm||'Coach',B_=$('cnm');if(B_._t!==L_){B_._t=L_;B_.textContent=tr_(L_)}}if(c&&C._t!==LG+c+(q&&q.key)){C._t=LG+c+(q&&q.key);$('ctx').textContent=say(c)+(q&&q.key?'  ['+q.key+']':'')}
   $('skip').hidden=!q||!!tour.end;const g=$('ghost');g.className=q&&q.g?'on '+q.g:'';if(q){if(q.g==='R sm'){const e=G.th>0?1:-1;g.style.setProperty('--a',-16*e+'px');g.style.setProperty('--b',16*e+'px')}const n=tour.i+(tour.win||tour.end?1:0);if($('cpr')._n!==n){$('cpr')._n=n;$('cpr').innerHTML=LESSON.map((_,i)=>'<s class="'+(i<n?'d':i===n?'n':'')+'"></s>').join('')}}}
  $('steer').style.opacity=mode==='ride'?1:0};
 start();G.t=3;pick(size);{let v=null;try{v=localStorage.getItem('sats4trash-lang')}catch(e){}if(v!=='es'&&v!=='en')v=(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en';setLang(v)}let last=0,clock=0;
