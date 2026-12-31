@@ -361,7 +361,7 @@ let LG='en';const say=t=>LG==='es'&&t?(ES[t]??(t.endsWith(' in the barrel')?t.re
 /* ============ TUNING: every "feel" number lives here ============ */
 const CFG={
   // face height in metres | how fast everything moves compared with head high | open barrels or not | how much a barrel section jacks up
-  praiseFloat:3,praiseReef:.6, // seconds up on a floater that earn the big red praise; how often a reef does
+  praiseFloat:2,praiseReef:.6, // seconds up on a floater that earn the big red praise; how often a reef does
   whaleEvery:[130,170], // seconds of riding between two jumps of the sperm whale, far out (150 on average). Never together with the pier
   ravenEvery:[75,105],  // seconds of riding between two visits of the ravens (90 on average)
   sizes:{waist:[1.1,.84,0,0],chest:[1.45,.92,1,.26],head:[1.85,1,1,.05],over:[2.45,1.13,1,.06]},
@@ -391,7 +391,8 @@ const CFG={
   hazDolphin:.8,      // the jumping dolphin, against 1 for the shark
   hazTrash:.7,        // plastic in the sea, against 1 for the shark
   ptRespect:2000,ptNoRespect:1500,ptTrash:2500,ptLeft:1500, // leaving him the wave, getting past him, saving the plastic, ignoring it
-  hazReef:.4,         // share of close-outs that break over a dry reef: float it or hit it
+  reefFrom:10,        // no reef in the first seconds of a wave
+  hazReef:.6,         // share of close-outs that break over a dry reef: float it or hit it
   hazGap:[9,15],      // seconds between them after that: rare on purpose
   hazBarrel:.25,      // share of barrel sections where a kook goes over the falls
   overClose:[.9,.45,.85,1.05], // the same over a close-out: how tippy (1 is a normal floater), from when to when the thumb starts to count (the swipe that got him up must not tip him), how far he may lean
@@ -644,7 +645,7 @@ const lay=(far=110)=>{const S=W.secs,put=(k,v,len)=>{const P=SEC[k].map((x,n)=>v
  while(S[S.length-1].b<W.xc+far){const l=S[S.length-1],n=NEXT[l.k],T_=far>110?l.b/5.4:G?G.t:0;let k=n[floor(rnd()*n.length)];if(goal.w&&!gq.won&&G&&T_>3){if(goal.w==='close'&&(l.k==='normal'||l.k==='flat')&&rnd()<.4)k='close';if((goal.w==='barrel'||goal.w==='local')&&l.k!=='barrel'&&l.k!=='close'&&rnd()<.45)k='barrel'}if(k==='barrel'&&!CFG.sizes[size][2])k=l.k==='steep'?'normal':'steep';
   let v=null;if(KIND[k]){const o=KIND[k].filter(q=>(q.n!==lastKind||goal.w==='local')&&!(goal.w==='local'&&k==='barrel'&&q.len[0]<=20)&&!(q.n==='long'&&T_<25));v=o[floor(rnd()*o.length)];lastKind=v.n} // never the same one twice running
   const [a,b]=v?v.len:SEC[k].slice(9),len=()=>a+rnd()*(b-a);put(k,v,len());let L_=0;if(k==='barrel'&&v.len[0]>20&&W.hz&&T_>(goal.w==='local'?5:9)&&rnd()<(goal.w==='local'&&!gq.won?.95:ss(...CFG.hazLocal,locT))&&!W.hz.some(h=>h.k==='local')){const c=S[S.length-1];L_=1;W.hz.push({k:'local',X:c.a+8,a:c.a,b:c.b,on:0,t:0,tc:0,rel:14,rx:3,y:1,th:0,om:0,done:0,say:'Off my wave, kook!',pitch:.4})}if(k==='barrel'&&!L_&&W.hz&&T_>12&&rnd()<CFG.hazBarrel&&!W.hz.some(h=>h.k==='falls')){const c=S[S.length-1];W.hz.push(mkKook('falls',c.a+(c.b-c.a)*(.45+rnd()*.25)))}
-  if(k==='close'&&W.hz&&T_>4&&rnd()<CFG.hazReef&&!W.hz.some(h=>h.k==='reef'&&h.X>S[S.length-1].a-60)){const c=S[S.length-1];W.hz.push({k:'reef',X:(c.a+c.b)/2,i:2.6,to:2.6,t:0,near:9,done:0,s:rnd()*9})}
+  if(k==='close'&&W.hz&&(G?G.t:0)+(S[S.length-1].a-W.xc)/5.2>CFG.reefFrom&&rnd()<CFG.hazReef&&!W.hz.some(h=>h.k==='reef'&&h.X>S[S.length-1].a-60)){const c=S[S.length-1];W.hz.push({k:'reef',X:(c.a+c.b)/2,i:2.6,to:2.6,t:0,near:9,done:0,s:rnd()*9})}
   if(v&&v.gap){put('steep',{wall:.6,hgt:v.hgt},v.gap[0]+rnd()*(v.gap[1]-v.gap[0]));put(k,v,len())}}
  while(S[0].b<W.xc-70&&S.length>2)S.shift()};
 const secP=c=>c.P||SEC[c.k];
