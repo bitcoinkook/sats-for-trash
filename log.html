@@ -825,13 +825,83 @@ async function fetchCsv(url, label) {
   return parseCSV(await res.text());
 }
 
+// ── Automatic zaps (GitHub Action → zaps-data branch) ──
+// zaps.json: every zap found on Nostr relays. zappers.json: their profiles.
+// Relays rule for zaps and zapper profiles; the sheet fills gaps. Zaps only in the
+// sheet are kept. Trust Me Bro payments stay manual.
+const URL_AUTO_ZAPS    = "https://raw.githubusercontent.com/bitcoinkook/sats-for-trash/zaps-data/zaps.json";
+const URL_AUTO_ZAPPERS = "https://raw.githubusercontent.com/bitcoinkook/sats-for-trash/zaps-data/zappers.json";
+async function fetchJson(url, label) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(label + ": HTTP " + res.status);
+  return res.json();
+}
+function isTmbNoteId(id) {
+  const t = String(id).trim();
+  return /^tmb\d+$/i.test(t) || (/^\d+$/.test(t) && parseInt(t,10) > 100000);
+}
+// One zap per account per note (sats added up, earliest date kept).
+function collapseZaps(list) {
+  const out = [], byNpub = {};
+  list.forEach(z => {
+    if (!z.npub) { out.push(z); return; }          // anonymous: keep as is
+    const m = byNpub[z.npub];
+    if (!m) { byNpub[z.npub] = Object.assign({}, z); out.push(byNpub[z.npub]); return; }
+    m.sats += z.sats;
+    if (z.zapDate && (!m.zapDate || z.zapDate < m.zapDate)) m.zapDate = z.zapDate;
+  });
+  return out;
+}
+function mergeAutoZaps(zapsById, auto) {
+  const byNote = {};
+  ((auto && auto.zaps) || []).forEach(z => {
+    if (!z.id_note || !z.npub || isTmbNoteId(z.id_note)) return;
+    (byNote[z.id_note] = byNote[z.id_note] || []).push(
+      { npub: z.npub, sats: z.sats || 0, zappedOuter: "", zapDate: z.zap_date || "" });
+  });
+  Object.keys(byNote).forEach(id => {
+    const fromRelays = collapseZaps(byNote[id]);
+    const seen = {};
+    fromRelays.forEach(z => { seen[z.npub] = true; });
+    const sheetOnly = (zapsById[id] || []).filter(z => !z.npub || !seen[z.npub]);
+    zapsById[id] = fromRelays.concat(sheetOnly);
+  });
+  Object.keys(zapsById).forEach(id => {
+    if (!isTmbNoteId(id)) zapsById[id] = collapseZaps(zapsById[id]);
+  });
+}
+function mergeAutoZappers(zappersJson) {
+  const list = (zappersJson && zappersJson.zappers) || {};
+  Object.keys(list).forEach(npub => {
+    const p = list[npub] || {};
+    const z = ZAPPERS[npub] || (ZAPPERS[npub] = { displayName: "", nip05: "", lnAddress: "", picture: "" });
+    // Nostr profile first (kept up to date by its owner); the sheet fills gaps.
+    if (p.display_name) z.displayName = p.display_name;
+    if (p.picture)      z.picture     = p.picture;
+    if (p.lud16)        z.lnAddress   = p.lud16;
+    if (p.nip05)        z.nip05       = p.nip05;
+    z.verified = !!p.nip05_ok;      // checked by the Action against the nip05 domain
+  });
+}
+// Purple hexagon tick for NIP-05 verified accounts.
+function verifiedSvg(size) {
+  return '<svg class="kook-verified" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-label="verified">'+
+    '<path d="M12 1.5l9.1 5.25v10.5L12 22.5l-9.1-5.25V6.75z" fill="#7F4FE0" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>'+
+    '<path d="M7.5 12.3l3 3L16.8 9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function verifiedBadge(npub) {
+  const z = ZAPPERS[npub];
+  return (z && z.verified) ? '\u00A0'+verifiedSvg(14) : "";
+}
+
 async function loadData() {
   const lang = getLang();
   document.getElementById("warningBox").style.display = "none";
-  const [notesR, zapsR, zappersR, spotsR, noNotesR, tmbR] = await Promise.allSettled([
+  const [notesR, zapsR, zappersR, spotsR, noNotesR, tmbR, autoZapsR, autoZappersR] = await Promise.allSettled([
     fetchCsv(URL_NOTES,"Notes"), fetchCsv(URL_ZAPS,"Zaps"),
     fetchCsv(URL_ZAPPERS,"Zappers"), fetchCsv(URL_SPOTS,"Spots"),
-    fetchCsv(URL_NONOTES,"no_notes"), fetchCsv(URL_TMB,"tmb_notes")
+    fetchCsv(URL_NONOTES,"no_notes"), fetchCsv(URL_TMB,"tmb_notes"),
+    fetchJson(URL_AUTO_ZAPS,"zaps.json"), fetchJson(URL_AUTO_ZAPPERS,"zappers.json")
   ]);
   if (notesR.status==="rejected") { showError(notesR.reason&&notesR.reason.message); return; }
   const rowsN = notesR.value;
@@ -857,6 +927,7 @@ async function loadData() {
       ZAPPERS[String(r[0]).trim()] = { displayName:String(r[1]||"").trim(), nip05:String(r[2]||"").trim(), lnAddress:String(r[3]||"").trim(), picture:String(r[4]||"").trim() };
     });
   } else showWarning(lang==="es" ? "⚠ No se pudo cargar Zappers." : "⚠ Could not load Zappers tab.");
+  if (autoZappersR.status==="fulfilled") mergeAutoZappers(autoZappersR.value);
 
   const zapsById = {};
   if (zapsR.status==="fulfilled") {
@@ -872,6 +943,8 @@ async function loadData() {
       zapsById[id].push({npub,sats,zappedOuter,zapDate});
     });
   } else showWarning(lang==="es" ? "⚠ No se pudo cargar Zaps." : "⚠ Could not load Zaps tab.");
+  // Zaps from Nostr relays; if they can't be loaded the sheet alone is used.
+  mergeAutoZaps(zapsById, autoZapsR.status==="fulfilled" ? autoZapsR.value : null);
 
   SPOTS = {};
   if (spotsR.status==="fulfilled") {

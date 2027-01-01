@@ -700,6 +700,12 @@ html, body {
 .kook-trash .kook-rank-num { font-family: var(--font-mono); color: #888; font-weight: 400; min-width: 1.5em; text-align: right; }
 .kook-trash .kook-rank-body { flex: 1; min-width: 0; }
 .kook-trash .kook-rank-name { color: #111; }
+.kook-trash .kook-verified { display: inline-block; vertical-align: -2px; }
+.kook-trash .kook-zapback { display: inline-block; position: relative; margin-left: 4px; }
+.kook-trash .kook-zapback summary { list-style: none; cursor: pointer; font-size: 0.75em; padding: 1px 2px; line-height: 1.2; border-radius: 6px; background: #f4efff; }
+.kook-trash .kook-zapback summary::-webkit-details-marker { display: none; }
+.kook-trash .kook-zapback-menu { position: absolute; z-index: 20; top: 1.6em; left: 50%; transform: translateX(-50%); background: #fff; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.15); padding: 4px; white-space: nowrap; text-align: left; font-weight: 400; }
+.kook-trash .kook-zapback-menu a { display: block; padding: 7px 10px; font-size: 13px; color: #5b2fc4; text-decoration: none; }
 .kook-trash .kook-rank-points { font-family: var(--font-mono); font-size: var(--text-meta); color: var(--brand-orange); font-weight: 700; }
 .kook-trash .kook-rank-detail { font-family: var(--font-mono); font-size: var(--text-meta); color: #888; }
 .kook-trash table.kook-data .kook-num-orange { color: var(--brand-orange); font-family: var(--font-mono); }
@@ -1637,8 +1643,23 @@ function zapperDisplay(npub) {
 }
 function zapperLink(npub) {
   if (!npub) return '<span class="kook-zap-anon">'+(currentLang==="es"?"anónimo":"anonymous")+'</span>';
-  return '<a href="'+profileUrl(npub)+'" target="_blank" rel="noopener">'+escHtml(zapperDisplay(npub))+'</a>';
+  return '<a href="'+profileUrl(npub)+'" target="_blank" rel="noopener">'+escHtml(zapperDisplay(npub))+'</a>'+verifiedBadge(npub);
 }
+// ⚡ zap-back menu (top ranks only): pay from a wallet, or zap on Nostr.
+function zapBackMenu(npub) {
+  const z = ZAPPERS[npub];
+  if (!npub || !z || !z.lnAddress) return "";
+  const es = currentLang === "es";
+  return '<details class="kook-zapback"><summary aria-label="zap back">\u26A1</summary><div class="kook-zapback-menu">'+
+    '<a href="lightning:'+escHtml(z.lnAddress)+'">'+(es?"Pagar desde wallet":"Pay from wallet")+'</a>'+
+    '<a href="'+profileUrl(npub)+'" target="_blank" rel="noopener">'+(es?"Zapear en Nostr":"Zap on Nostr")+'</a>'+
+  '</div></details>';
+}
+document.addEventListener("click", function(ev) {
+  document.querySelectorAll("details.kook-zapback[open]").forEach(function(d) {
+    if (!d.contains(ev.target)) d.removeAttribute("open");
+  });
+});
 
 // Hash npub to a stable HSL color for avatar fallback
 function npubColor(npub) {
@@ -1657,6 +1678,14 @@ function zapperInitial(npub) {
 }
 
 function zapperAvatar(npub, size) {
+  const html = zapperAvatarImg(npub, size);
+  const z = ZAPPERS[npub];
+  if (!z || !z.verified || size < 30) return html;
+  const b = Math.round(size * 0.42);
+  return '<span class="kook-avatar-wrap" style="position:relative;display:inline-block;vertical-align:middle;flex-shrink:0;width:'+size+'px;height:'+size+'px">'+
+    html+'<span style="position:absolute;right:-3px;bottom:-3px;line-height:0">'+verifiedSvg(b)+'</span></span>';
+}
+function zapperAvatarImg(npub, size) {
   const z = ZAPPERS[npub];
   const pic = z && z.picture;
   const dim = 'width:'+size+'px;height:'+size+'px;border-radius:50%;display:inline-block;vertical-align:middle;flex-shrink:0;';
@@ -1750,6 +1779,75 @@ async function fetchCsv(url, label) {
   return parseCSV(text);
 }
 
+// ── Automatic zaps (GitHub Action → zaps-data branch) ──
+// zaps.json: every zap found on Nostr relays. zappers.json: their profiles.
+// Relays rule for zaps and zapper profiles; the sheet fills gaps. Zaps only in the
+// sheet are kept. Trust Me Bro payments stay manual.
+const URL_AUTO_ZAPS    = "https://raw.githubusercontent.com/bitcoinkook/sats-for-trash/zaps-data/zaps.json";
+const URL_AUTO_ZAPPERS = "https://raw.githubusercontent.com/bitcoinkook/sats-for-trash/zaps-data/zappers.json";
+async function fetchJson(url, label) {
+  const res = await fetch(url, { cache: "no-store" });
+  if (!res.ok) throw new Error(label + ": HTTP " + res.status);
+  return res.json();
+}
+function isTmbNoteId(id) {
+  const t = String(id).trim();
+  return /^tmb\d+$/i.test(t) || (/^\d+$/.test(t) && parseInt(t,10) > 100000);
+}
+// One zap per account per note (sats added up, earliest date kept).
+function collapseZaps(list) {
+  const out = [], byNpub = {};
+  list.forEach(z => {
+    if (!z.npub) { out.push(z); return; }          // anonymous: keep as is
+    const m = byNpub[z.npub];
+    if (!m) { byNpub[z.npub] = Object.assign({}, z); out.push(byNpub[z.npub]); return; }
+    m.sats += z.sats;
+    if (z.zapDate && (!m.zapDate || z.zapDate < m.zapDate)) m.zapDate = z.zapDate;
+  });
+  return out;
+}
+function mergeAutoZaps(zapsById, auto) {
+  const byNote = {};
+  ((auto && auto.zaps) || []).forEach(z => {
+    if (!z.id_note || !z.npub || isTmbNoteId(z.id_note)) return;
+    (byNote[z.id_note] = byNote[z.id_note] || []).push(
+      { npub: z.npub, sats: z.sats || 0, zappedOuter: "", zapDate: z.zap_date || "" });
+  });
+  Object.keys(byNote).forEach(id => {
+    const fromRelays = collapseZaps(byNote[id]);
+    const seen = {};
+    fromRelays.forEach(z => { seen[z.npub] = true; });
+    const sheetOnly = (zapsById[id] || []).filter(z => !z.npub || !seen[z.npub]);
+    zapsById[id] = fromRelays.concat(sheetOnly);
+  });
+  Object.keys(zapsById).forEach(id => {
+    if (!isTmbNoteId(id)) zapsById[id] = collapseZaps(zapsById[id]);
+  });
+}
+function mergeAutoZappers(zappersJson) {
+  const list = (zappersJson && zappersJson.zappers) || {};
+  Object.keys(list).forEach(npub => {
+    const p = list[npub] || {};
+    const z = ZAPPERS[npub] || (ZAPPERS[npub] = { displayName: "", nip05: "", lnAddress: "", picture: "" });
+    // Nostr profile first (kept up to date by its owner); the sheet fills gaps.
+    if (p.display_name) z.displayName = p.display_name;
+    if (p.picture)      z.picture     = p.picture;
+    if (p.lud16)        z.lnAddress   = p.lud16;
+    if (p.nip05)        z.nip05       = p.nip05;
+    z.verified = !!p.nip05_ok;      // checked by the Action against the nip05 domain
+  });
+}
+// Purple hexagon tick for NIP-05 verified accounts.
+function verifiedSvg(size) {
+  return '<svg class="kook-verified" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-label="verified">'+
+    '<path d="M12 1.5l9.1 5.25v10.5L12 22.5l-9.1-5.25V6.75z" fill="#7F4FE0" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>'+
+    '<path d="M7.5 12.3l3 3L16.8 9" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+}
+function verifiedBadge(npub) {
+  const z = ZAPPERS[npub];
+  return (z && z.verified) ? '\u00A0'+verifiedSvg(14) : "";
+}
+
 // ── BTC/USD value of the sats collected ──
 // Fixed reference: BTC/USD at 00:00 UTC on 1 May 2026, the project start.
 const BTC_USD_START = 76346;
@@ -1810,14 +1908,16 @@ async function loadData() {
   document.getElementById("warningBox").style.display = "none";
 
   // Fetch all four independently — Notes is critical, others are optional
-  const [notesResult, zapsResult, zappersResult, outersResult, noNotesResult, tmbResult, spotsResult] = await Promise.allSettled([
+  const [notesResult, zapsResult, zappersResult, outersResult, noNotesResult, tmbResult, spotsResult, autoZapsResult, autoZappersResult] = await Promise.allSettled([
     fetchCsv(URL_NOTES, "Notes"),
     fetchCsv(URL_ZAPS, "Zaps"),
     fetchCsv(URL_ZAPPERS, "Zappers"),
     fetchCsv(URL_OUTERS, "outers"),
     fetchCsv(URL_NONOTES, "no_notes"),
     fetchCsv(URL_TMB, "tmb_notes"),
-    fetchCsv(URL_SPOTS, "Spots")
+    fetchCsv(URL_SPOTS, "Spots"),
+    fetchJson(URL_AUTO_ZAPS, "zaps.json"),
+    fetchJson(URL_AUTO_ZAPPERS, "zappers.json")
   ]);
   SPOT_NAMES = {};
   if (spotsResult.status === "fulfilled") {
@@ -1855,6 +1955,7 @@ async function loadData() {
       ? "⚠ No se pudo cargar la pestaña Zappers — se mostrarán npubs abreviados."
       : "⚠ Could not load Zappers tab — npubs will be shown shortened.");
   }
+  if (autoZappersResult.status === "fulfilled") mergeAutoZappers(autoZappersResult.value);
 
   // Zaps — non-critical, treat as empty if it fails
   const zapsById = {};
@@ -1878,6 +1979,9 @@ async function loadData() {
       ? "⚠ No se pudo cargar la pestaña Zaps — los totales aparecerán en cero."
       : "⚠ Could not load Zaps tab — totals will show as zero.");
   }
+  // Zaps from Nostr relays; if they can't be loaded the sheet alone is used.
+  if (autoZapsResult.status === "fulfilled") mergeAutoZaps(zapsById, autoZapsResult.value);
+  else mergeAutoZaps(zapsById, null);
 
 
   // Outers — non-critical, cards just won't render if missing
@@ -2372,7 +2476,7 @@ function renderMiniPodium(id, entries, mainFn, midFn, subFn) {
     return '<div class="kook-podium-card '+heightClass+'">'+
       '<div class="kook-podium-medal">'+entry.medal+'</div>'+
       '<div class="kook-podium-avatar">'+zapperAvatar(e.npub,44)+'</div>'+
-      '<div class="kook-podium-name">'+zapperLink(e.npub)+'</div>'+
+      '<div class="kook-podium-name">'+zapperLink(e.npub)+zapBackMenu(e.npub)+'</div>'+
       '<div class="kook-podium-sats">'+mainFn(e)+'</div>'+
       '<div class="kook-podium-zaps">'+midFn(e)+'</div>'+
       (subFn ? '<div class="kook-podium-line3">'+subFn(e)+'</div>' : '')+
@@ -2415,7 +2519,7 @@ function renderRankings(lang, fullRanking) {
           prefix+
           zapperAvatar(e.npub,32)+
           '<div class="kook-rank-body">'+
-            '<div><strong class="kook-rank-name">'+zapperLink(e.npub)+'</strong>'+
+            '<div><strong class="kook-rank-name">'+zapperLink(e.npub)+'</strong>'+zapBackMenu(e.npub)+
             ' <span class="kook-rank-points">· '+fmtNum(e.puntos)+' ⭐</span></div>'+
             '<div class="kook-rank-detail">'+detalle+'</div>'+
           '</div>'+
@@ -2566,7 +2670,7 @@ function render(lang) {
   // Everyone who zapped it, by display name (biggest total first, each once)
   const zapperSums = {};
   last.zaps.forEach(z => { const k = z.npub || ""; zapperSums[k] = (zapperSums[k] || 0) + z.sats; });
-  const zapperNames = Object.keys(zapperSums).sort((a,b) => zapperSums[b]-zapperSums[a]).map(npub => npub ? escHtml(zapperDisplay(npub)) : (lang==="es" ? "anónimo" : "anonymous"));
+  const zapperNames = Object.keys(zapperSums).sort((a,b) => zapperSums[b]-zapperSums[a]).map(npub => npub ? escHtml(zapperDisplay(npub))+verifiedBadge(npub) : (lang==="es" ? "anónimo" : "anonymous"));
   const joinNames = (list, and) => list.length < 2 ? list.join("") : list.slice(0,-1).join(", ")+" "+and+" "+list[list.length-1];
   let lastText;
   if (lang === "es") {
