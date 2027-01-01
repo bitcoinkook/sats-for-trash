@@ -1643,7 +1643,7 @@ function zapperDisplay(npub) {
 }
 function zapperLink(npub) {
   if (!npub) return '<span class="kook-zap-anon">'+(currentLang==="es"?"anónimo":"anonymous")+'</span>';
-  return '<a href="'+profileUrl(npub)+'" target="_blank" rel="noopener">'+escHtml(zapperDisplay(npub))+'</a>'+verifiedBadge(npub);
+  return '<a href="'+profileUrl(npub)+'" target="_blank" rel="noopener">'+escHtml(zapperDisplay(npub))+'</a>';
 }
 // ⚡ zap-back menu (top ranks only): pay from a wallet, or zap on Nostr.
 function zapBackMenu(npub) {
@@ -2670,7 +2670,7 @@ function render(lang) {
   // Everyone who zapped it, by display name (biggest total first, each once)
   const zapperSums = {};
   last.zaps.forEach(z => { const k = z.npub || ""; zapperSums[k] = (zapperSums[k] || 0) + z.sats; });
-  const zapperNames = Object.keys(zapperSums).sort((a,b) => zapperSums[b]-zapperSums[a]).map(npub => npub ? escHtml(zapperDisplay(npub))+verifiedBadge(npub) : (lang==="es" ? "anónimo" : "anonymous"));
+  const zapperNames = Object.keys(zapperSums).sort((a,b) => zapperSums[b]-zapperSums[a]).map(npub => npub ? escHtml(zapperDisplay(npub)) : (lang==="es" ? "anónimo" : "anonymous"));
   const joinNames = (list, and) => list.length < 2 ? list.join("") : list.slice(0,-1).join(", ")+" "+and+" "+list[list.length-1];
   let lastText;
   if (lang === "es") {
