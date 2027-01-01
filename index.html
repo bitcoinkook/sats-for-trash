@@ -701,12 +701,20 @@ html, body {
 .kook-trash .kook-rank-num { font-family: var(--font-mono); color: #888; font-weight: 400; min-width: 1.5em; text-align: right; }
 .kook-trash .kook-rank-body { flex: 1; min-width: 0; }
 .kook-trash .kook-rank-name { color: #111; }
+.kook-trash .kook-miner-list { margin: 16px 0 20px 0; }
+.kook-trash .kook-miner-ol { list-style: none; margin: 0; padding: 0; }
+.kook-trash .kook-miner-bar { display: flex; align-items: center; gap: 12px; background: #1a1a1a; color: #fff; border-radius: 10px; padding: 10px 14px; margin-bottom: 8px; }
+.kook-trash .kook-miner-bar .kook-rank-num { color: #999; }
+.kook-trash .kook-miner-name { font-family: var(--font-sans); font-weight: 600; }
+.kook-trash .kook-miner-name a { color: #fff; text-decoration: none; border-bottom: 1px dotted #666; }
+.kook-trash .kook-miner-detail { font-family: var(--font-mono); font-size: var(--text-meta); color: #bbb; margin-top: 2px; }
 .kook-trash .kook-verified { display: inline-block; vertical-align: -2px; }
 .kook-trash .kook-zapback { display: inline-block; position: relative; margin-left: 4px; }
 .kook-trash .kook-zapback summary { list-style: none; cursor: pointer; font-size: 0.75em; padding: 1px 2px; line-height: 1.2; border-radius: 6px; background: #f4efff; }
 .kook-trash .kook-zapback summary::-webkit-details-marker { display: none; }
 .kook-trash .kook-zapback-menu { position: absolute; z-index: 20; top: 1.6em; left: 50%; transform: translateX(-50%); background: #fff; border: 1px solid #ddd; border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.15); padding: 4px; white-space: nowrap; text-align: left; font-weight: 400; }
-.kook-trash .kook-zapback-menu a { display: block; padding: 7px 10px; font-size: 13px; color: #5b2fc4; text-decoration: none; }
+.kook-trash .kook-zapback-menu a { display: block; padding: 7px 10px; font-family: var(--font-sans); font-size: 13px; color: #5b2fc4; text-decoration: none; }
+.kook-trash .kook-miner-bar .kook-zapback-menu { left: auto; right: 0; transform: none; }
 .kook-trash .kook-rank-points { font-family: var(--font-mono); font-size: var(--text-meta); color: var(--brand-orange); font-weight: 700; }
 .kook-trash .kook-rank-detail { font-family: var(--font-mono); font-size: var(--text-meta); color: #888; }
 .kook-trash table.kook-data .kook-num-orange { color: var(--brand-orange); font-family: var(--font-mono); }
@@ -1110,7 +1118,7 @@ html, body {
         <select id="outerSortSelect" onchange="onOuterSortChange()"></select>
       </label>
     </div>
-    <div class="kook-ranking" id="outersList"></div>
+    <div class="kook-miner-list" id="outersList"></div>
     <div class="kook-become-outer">
       <button class="kook-manifesto-toggle" data-lang-es="" id="toggleBecomeEs" onclick="toggleBecome('es')">► Cómo convertirse en Minero de Basura</button>
       <button class="kook-manifesto-toggle" data-lang-en="" id="toggleBecomeEn" onclick="toggleBecome('en')">► How to become a Trash Miner</button>
@@ -1647,9 +1655,9 @@ function zapperLink(npub) {
   return '<a href="'+profileUrl(npub)+'" target="_blank" rel="noopener">'+escHtml(zapperDisplay(npub))+'</a>';
 }
 // ⚡ zap-back menu (top ranks only): pay from a wallet, or zap on Nostr.
-function zapBackMenu(npub) {
-  const z = ZAPPERS[npub];
-  if (!npub || !z || !z.lnAddress) return "";
+function zapBackMenu(npub, lnAddress) {
+  const z = { lnAddress: lnAddress || ((ZAPPERS[npub] || {}).lnAddress) };
+  if (!npub || !z.lnAddress) return "";
   const es = currentLang === "es";
   return '<details class="kook-zapback"><summary aria-label="zap back">\u26A1</summary><div class="kook-zapback-menu">'+
     '<a href="lightning:'+escHtml(z.lnAddress)+'">'+(es?"Pagar desde wallet":"Pay from wallet")+'</a>'+
@@ -1679,9 +1687,12 @@ function zapperInitial(npub) {
 }
 
 function zapperAvatar(npub, size) {
-  const html = zapperAvatarImg(npub, size);
   const z = ZAPPERS[npub];
-  if (!z || !z.verified || size < 30) return html;
+  return withTick(zapperAvatarImg(npub, size), size, z && z.verified && size >= 30);
+}
+// Purple tick on the bottom-right of a round avatar.
+function withTick(html, size, verified) {
+  if (!verified) return html;
   const b = Math.round(size * 0.42);
   return '<span class="kook-avatar-wrap" style="position:relative;display:inline-block;vertical-align:middle;flex-shrink:0;width:'+size+'px;height:'+size+'px">'+
     html+'<span style="position:absolute;right:-3px;bottom:-3px;line-height:0">'+verifiedSvg(b)+'</span></span>';
@@ -2208,16 +2219,17 @@ function renderOuters(lang) {
 
     // Avatar — always linked to profile if npub exists
     const profileLink = o.npub ? profileUrl(o.npub) : null;
-    const dim = 'width:32px;height:32px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;flex-shrink:0;';
+    const dim = 'width:40px;height:40px;border-radius:50%;object-fit:cover;display:inline-block;vertical-align:middle;flex-shrink:0;';
     let avatarInner;
     if (o.imageUrl) {
       avatarInner = '<img src="'+escHtml(o.imageUrl)+'" alt="" style="'+dim+'">';
     } else {
       avatarInner = '<span style="'+dim+'display:inline-flex;align-items:center;justify-content:center;background:'+npubColor(o.npub||id)+';color:#fff;font-family:var(--font-sans);font-weight:600;font-size:14px;">'+escHtml((o.displayName||'?').charAt(0).toUpperCase())+'</span>';
     }
-    const avatar = profileLink
-      ? '<a href="'+escHtml(profileLink)+'" target="_blank" rel="noopener">'+avatarInner+'</a>'
-      : avatarInner;
+    const verified = !!(o.npub && ZAPPERS[o.npub] && ZAPPERS[o.npub].verified);
+    const avatar = withTick(profileLink
+      ? '<a href="'+escHtml(profileLink)+'" target="_blank" rel="noopener" style="line-height:0">'+avatarInner+'</a>'
+      : avatarInner, 40, verified);
 
     const nameHtml = o.npub
       ? '<a href="'+escHtml(profileUrl(o.npub))+'" target="_blank" rel="noopener">'+escHtml(o.displayName || shortNpub(o.npub))+'</a>'
@@ -2233,17 +2245,18 @@ function renderOuters(lang) {
       fmtNum(nBags) + ' ' + (nBags === 1 ? bagsWord    : bagsWordP) +
       (activeOuterSort === "ratio" ? ' · ' + fmtNum(Math.round(ratio(id))) + ' sats/' + bagsWord : '');
 
-    return '<li class="kook-rank-entry">'+
+    const ln = o.lnAddress || ((ZAPPERS[o.npub] || {}).lnAddress) || "";
+    return '<li class="kook-miner-bar">'+
       prefix+
       avatar+
       '<div class="kook-rank-body">'+
-        '<div><strong class="kook-rank-name">'+nameHtml+'</strong></div>'+
-        '<div class="kook-rank-detail">'+detail+'</div>'+
+        '<div><strong class="kook-miner-name">'+nameHtml+'</strong>'+zapBackMenu(o.npub, ln)+'</div>'+
+        '<div class="kook-miner-detail">'+detail+'</div>'+
       '</div>'+
     '</li>';
   }).join("");
 
-  el.innerHTML = '<ol class="kook-ranking-ol" style="list-style:none;margin:8px 0 0 0;padding-left:4px;">'+items+'</ol>';
+  el.innerHTML = '<ol class="kook-miner-ol">'+items+'</ol>';
 }
 
 // ── Outings log filter + sort (same options as the log page) ──
