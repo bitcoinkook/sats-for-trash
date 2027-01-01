@@ -244,17 +244,62 @@ def note_ids():
     return out
 
 def sheet_zaps():
-    totals = {}
+    """{id_note: [(npub, sats), ...]} from the Zaps tab."""
+    out = {}
     for r in sheet("Zaps")[1:]:
         if len(r) > 2 and r[0].strip():
             try:
                 sats = int(float(r[2] or 0))
             except ValueError:
                 continue
-            t = totals.setdefault(r[0].strip(), [0, 0])
-            t[0] += 1
-            t[1] += sats
-    return totals
+            out.setdefault(r[0].strip(), []).append(((r[1] or "").strip(), sats))
+    return out
+
+def sheet_names():
+    """npub → display name from the Zappers tab (for the report)."""
+    names = {}
+    try:
+        for r in sheet("Zappers")[1:]:
+            if len(r) > 1 and r[0].strip():
+                names[r[0].strip()] = r[1].strip()
+    except Exception:
+        pass
+    return names
+
+def trusted_signers():
+    """Keys allowed to sign zap receipts: the nostrPubkey that each Trash
+    Miner's Lightning address publishes (LNURL, NIP-57). Apps like Primal and
+    Amethyst check the same thing. Returns (set, notes for the report)."""
+    keys, notes = set(), []
+    try:
+        rows = sheet("outers")
+    except Exception as e:
+        return keys, [f"could not read outers: {e}"]
+    head = [h.strip().lower() for h in rows[0]] if rows else []
+    col = next((i for i, h in enumerate(head) if "ln" in h and "address" in h), None)
+    if col is None:
+        return keys, ["outers tab has no ln_address column"]
+    for r in rows[1:]:
+        addr = (r[col] if len(r) > col else "").strip()
+        if "@" not in addr:
+            continue
+        user, domain = addr.split("@", 1)
+        url = f"https://{domain}/.well-known/lnurlp/{user}"
+        try:
+            with urllib.request.urlopen(url, timeout=20) as resp:
+                info = json.loads(resp.read().decode("utf-8"))
+            pk = (info.get("nostrPubkey") or "").lower()
+            if re.fullmatch(r"[0-9a-f]{64}", pk):
+                keys.add(pk)
+                notes.append(f"{addr} → {pk[:8]}…")
+            else:
+                notes.append(f"{addr}: no nostrPubkey (can't receive zaps)")
+        except Exception as e:
+            notes.append(f"{addr}: lookup failed ({type(e).__name__})")
+            # Don't filter on a partial list: a Trash Miner's real zaps
+            # would be thrown out (and forgotten) because of one bad lookup.
+            return set(), notes + ["a lookup failed: receipts are NOT filtered this run"]
+    return keys, notes
 
 # ── main ───────────────────────────────────────────────────────────────────
 async def main():
@@ -286,6 +331,15 @@ async def main():
             if z.get("bolt11"):
                 seen_invoices.add(z["bolt11"])
         print(f"{len(zaps)} zaps remembered from earlier runs")
+    signers, signer_notes = trusted_signers()
+    rejected = []
+    if signers:
+        kept = []
+        for z in zaps:
+            (kept if z.get("receipt_pubkey") in signers else rejected).append(z)
+        zaps = kept
+    else:
+        print("! no trusted signers found: receipts are not filtered this run", file=sys.stderr)
     remembered = len(zaps)
     today = datetime.now(TZ).strftime("%Y-%m-%d")
     for ev in receipts:
@@ -294,6 +348,10 @@ async def main():
             continue
         if z["receipt"] in seen_receipts or (z["bolt11"] and z["bolt11"] in seen_invoices):
             continue                    # already have it (or same payment published twice)
+        if signers and z["receipt_pubkey"] not in signers:
+            rejected.append(z)          # not signed by the Trash Miner's Lightning server
+            seen_receipts.add(z["receipt"])
+            continue
         seen_receipts.add(z["receipt"])
         if z["bolt11"]:
             seen_invoices.add(z["bolt11"])
@@ -336,31 +394,52 @@ async def main():
     with open(os.path.join(OUT_DIR, "zappers.json"), "w") as f:
         json.dump({"generated": now, "zappers": zappers}, f, indent=1, ensure_ascii=False)
 
-    # Comparison with the sheet
+    # Comparison with the sheet, zap by zap
     manual = sheet_zaps()
+    names = sheet_names()
+    for npub, info in zappers.items():
+        names.setdefault(npub, info.get("display_name") or "")
+    def who(npub):
+        return names.get(npub) or (npub[:12] + "…" if npub else "anonymous")
     auto = {}
     for z in zaps:
-        t = auto.setdefault(z["id_note"], [0, 0])
-        t[0] += 1
-        t[1] += z["sats"]
+        auto.setdefault(z["id_note"], []).append((z["npub"], z["sats"]))
+    in_sheet = [n for n in manual if n in ids.values()]
     lines = [f"# Zaps: sheet vs relays ({now})", "",
              f"- Notes checked: {len(ids)}",
-             f"- Sheet: {sum(v[0] for k, v in manual.items() if k in ids.values())} zaps, "
-             f"{sum(v[1] for k, v in manual.items() if k in ids.values()):,} sats",
-             f"- Relays: {len(zaps)} zaps, {sum(z['sats'] for z in zaps):,} sats", "",
-             "| note | sheet zaps | sheet sats | relay zaps | relay sats |", "|---|---|---|---|---|"]
-    diff = 0
+             f"- Sheet: {sum(len(manual[n]) for n in in_sheet)} zaps, "
+             f"{sum(s for n in in_sheet for _, s in manual[n]):,} sats",
+             f"- Relays: {len(zaps)} zaps, {sum(z['sats'] for z in zaps):,} sats",
+             "",
+             "Each differing note lists the zaps found on only one side. "
+             "Same sats but different count usually means one sheet row for several zaps.",
+             ""]
     def sort_key(n):
         return (0, int(n)) if n.isdigit() else (1, n)
+    diff = 0
     for n in sorted(set(ids.values()), key=sort_key):
-        m, a = manual.get(n, [0, 0]), auto.get(n, [0, 0])
-        if m != a:
-            diff += 1
-            lines.append(f"| {n} | {m[0]} | {m[1]:,} | {a[0]} | {a[1]:,} |")
+        m, a = sorted(manual.get(n, [])), sorted(auto.get(n, []))
+        if m == a:
+            continue
+        diff += 1
+        only_m, only_a = list(m), []
+        for x in a:
+            if x in only_m:
+                only_m.remove(x)
+            else:
+                only_a.append(x)
+        sm, sa = sum(s for _, s in m), sum(s for _, s in a)
+        tag = "same sats" if sm == sa else f"{sa - sm:+,} sats on relays"
+        lines.append(f"### {n} — sheet {len(m)} zaps / {sm:,} · relays {len(a)} zaps / {sa:,} ({tag})")
+        for npub, sats in only_m:
+            lines.append(f"- only in sheet: {who(npub)} {sats:,}")
+        for npub, sats in only_a:
+            lines.append(f"- only on relays: {who(npub)} {sats:,}")
+        lines.append("")
     lines.insert(5, f"- Notes that differ: {diff}")
+    lines.insert(6, f"- Receipts rejected (wrong signer): {len(rejected)}")
     # Which sources found the zaps we kept (a zap can come from several)
-    counted = {}
-    only = {}
+    counted, only = {}, {}
     for z in zaps:
         srcs = SOURCES.get(z["receipt"], set())
         for src in srcs:
@@ -368,9 +447,15 @@ async def main():
         if len(srcs) == 1:
             s1 = next(iter(srcs))
             only[s1] = only.get(s1, 0) + 1
-    lines += ["", "## Sources", "", "| source | zaps found | found only there |", "|---|---|---|"]
+    lines += ["## Sources (this run)", "", "| source | zaps found | found only there |", "|---|---|---|"]
     for src in sorted(counted, key=lambda k: -counted[k]):
         lines.append(f"| {src} | {counted[src]} | {only.get(src, 0)} |")
+    lines += ["", "## Trusted signers", ""] + [f"- {x}" for x in signer_notes]
+    if rejected:
+        lines += ["", "## Rejected receipts", "",
+                  "| note | from | sats | date | signer |", "|---|---|---|---|---|"]
+        for z in rejected:
+            lines.append(f"| {z.get('id_note')} | {who(z['npub'])} | {z['sats']:,} | {z['zap_date']} | {(z.get('receipt_pubkey') or '')[:8]}… |")
     with open(os.path.join(OUT_DIR, "report.md"), "w") as f:
         f.write("\n".join(lines) + "\n")
     print(f"done: {len(zaps)} zaps, {len(zappers)} profiles, {diff} notes differ")
