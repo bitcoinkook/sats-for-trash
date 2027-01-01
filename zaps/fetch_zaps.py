@@ -364,29 +364,40 @@ async def main():
     print(f"{len(zaps) - remembered} new zaps this run")
     zaps.sort(key=lambda z: (z["zap_date"], z["receipt"]))
 
-    # Sender profiles (kind 0), newest per pubkey
-    pubs = sorted({bech32_decode(z["npub"])[1].hex() for z in zaps})
-    prof_filters = [{"kinds": [0], "authors": pubs[i:i + CHUNK], "limit": LIMIT} for i in range(0, len(pubs), CHUNK)]
-    profiles = {}
-    for ev in await query_all(prof_filters):
-        if ev["pubkey"] not in profiles or ev["created_at"] > profiles[ev["pubkey"]]["created_at"]:
-            profiles[ev["pubkey"]] = ev
-    zappers = {}
+    # Zapper profiles (kind 0): name, picture, nip05, lud16. Refreshed for
+    # everyone once a day; a zapper seen for the first time is looked up at once.
+    zappers, refreshed = {}, ""
     prev_zp = os.path.join(OUT_DIR, "zappers.json")
     if os.path.exists(prev_zp):
         with open(prev_zp) as f:
-            zappers = json.load(f).get("zappers", {})      # keep known names; refresh below
-    for pk, ev in profiles.items():
-        try:
-            c = json.loads(ev["content"])
-        except Exception:
-            continue
-        zappers[to_npub(pk)] = {
-            "display_name": c.get("display_name") or c.get("name") or "",
-            "picture": c.get("picture") or "",
-            "nip05": c.get("nip05") or "",
-            "lud16": c.get("lud16") or "",
-        }
+            prev = json.load(f)
+        zappers, refreshed = prev.get("zappers", {}), prev.get("refreshed", "")
+    all_npubs = sorted({z["npub"] for z in zaps})
+    today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    daily = refreshed[:10] != today_utc
+    wanted = all_npubs if daily else [n for n in all_npubs if n not in zappers]
+    if wanted:
+        pubs = [bech32_decode(n)[1].hex() for n in wanted]
+        prof_filters = [{"kinds": [0], "authors": pubs[i:i + CHUNK], "limit": LIMIT} for i in range(0, len(pubs), CHUNK)]
+        profiles = {}
+        for ev in await query_all(prof_filters):
+            if ev["pubkey"] not in profiles or ev["created_at"] > profiles[ev["pubkey"]]["created_at"]:
+                profiles[ev["pubkey"]] = ev
+        for pk, ev in profiles.items():
+            try:
+                c = json.loads(ev["content"])
+            except Exception:
+                continue
+            zappers[to_npub(pk)] = {
+                "display_name": c.get("display_name") or c.get("name") or "",
+                "picture": c.get("picture") or "",
+                "nip05": c.get("nip05") or "",
+                "lud16": c.get("lud16") or "",
+                "updated": today_utc,
+            }
+        if daily:
+            refreshed = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+        print(f"profiles: asked {len(wanted)} ({'daily refresh' if daily else 'new zappers only'}), got {len(profiles)}")
 
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     with open(os.path.join(OUT_DIR, "zaps.json"), "w") as f:
@@ -395,7 +406,7 @@ async def main():
                                    "note_event", "bolt11", "first_seen")} for z in zaps
         ]}, f, indent=1)
     with open(os.path.join(OUT_DIR, "zappers.json"), "w") as f:
-        json.dump({"generated": now, "zappers": zappers}, f, indent=1, ensure_ascii=False)
+        json.dump({"generated": now, "refreshed": refreshed, "zappers": zappers}, f, indent=1, ensure_ascii=False)
 
     # Comparison with the sheet, zap by zap
     manual = sheet_zaps()
