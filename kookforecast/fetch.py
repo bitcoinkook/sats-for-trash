@@ -77,7 +77,7 @@ AEMET_EXTRA_IDS = ["C249I"]                 # Fuerteventura airport, always incl
 OBS_BOX = (27.50, -18.30, 29.50, -13.30)    # AEMET stations in this box: south, west, north, east (all the Canary Islands)
 OBS_MAX_ALT = 200                           # metres: higher ones say little about the coast. A spot's own stations (ZONES, SPOT_LIVE) always count
 CAL_BOX = (28.55, -14.20, 29.00, -13.40)    # only here the wind models are logged against the stations (north Fuerteventura; the log would grow too much)
-DROPPED_IDS = {"C258K", "GCFV", "GCRR"}     # not used (Bob, 23 Dec 2026): La Oliva is inland and sheltered; the airports' METARs repeat AEMET's own stations
+DROPPED_IDS = {"C258K", "C018J", "GCFV", "GCRR"}     # not used (Bob, 23 Dec 2026): La Oliva is inland and sheltered; the airports' METARs repeat AEMET's own stations
 LOG_RUN_HOURS_UTC = (8, 14, 20)             # when model forecasts at the stations are saved (models published ~5-7 h after 00/06/12 UTC)
 LOG_MAX_LEAD, LOG_STEP = 48, 3
 
@@ -643,16 +643,23 @@ def save_observations(obs):
     return old + [dict(zip(OBS_COLS, map(str, row))) for row in rows]
 
 
+SILENT_DAYS = 30   # a station or buoy that stops sending stays in the list this long, without readings: the page says it has no data
+
+
 def recent_obs(all_rows, hours=36):
     cut = dt.datetime.now(UTC).timestamp() - hours * 3600
+    old = cut - SILENT_DAYS * 86400
     groups = {}
     for o in all_rows:
         t = from_iso(o["time_utc"])
-        if t < cut or o["station_id"] in DROPPED_IDS:
+        if t < old or o["station_id"] in DROPPED_IDS:
             continue
         g = groups.setdefault((o["source"], o["station_id"]), {
             "src": o["source"], "id": o["station_id"], "name": o["station"],
-            "lat": num(o["lat"]), "lon": num(o["lon"]), "series": []})
+            "lat": num(o["lat"]), "lon": num(o["lon"]), "last": 0, "series": []})
+        g["last"] = max(g["last"], int(t))
+        if t < cut:
+            continue
         g["series"].append([int(t), num(o["wind_kn"]),
                             num(o["gust_kn"]) if o["gust_kn"] else None, num(o["dir"]) if o["dir"] else None])
     for g in groups.values():
@@ -1448,10 +1455,13 @@ def buoy_series():
     out = {}
     for o in read_csv(os.path.join(DATA, "log", "buoys.csv")):
         t = from_iso(o["time_utc"])
-        if t < cut:
+        if t < cut - SILENT_DAYS * 86400:
             continue
         b = out.setdefault(o["station_id"], {"id": o["station"], "sid": o["station_id"], "lat": num(o["lat"]), "lon": num(o["lon"]),
-                                             "src": "Puertos del Estado", "series": []})
+                                             "src": "Puertos del Estado", "last": 0, "series": []})
+        b["last"] = max(b["last"], int(t))
+        if t < cut:
+            continue
         def n(k):
             v = num(o[k]) if o.get(k) else float("nan")
             return v if np.isfinite(v) else None
