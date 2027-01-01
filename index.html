@@ -530,7 +530,8 @@ html, body {
 .kook-trash table.kook-data tfoot tr { background: var(--brand-orange); color: #fff; font-weight: 700; }
 /* Subtotal row (current page) above TOTAL, shown only when there's more than one page */
 .kook-trash table.kook-data tfoot tr.kook-subtotal { background: #fde7c8; color: #8a4b00; }
-.kook-trash table.kook-data tfoot .kook-foot-count { margin-left: 8px; opacity: 0.85; }
+.kook-trash table.kook-data tfoot .kook-foot-label { display: inline-block; min-width: 10ch; }
+.kook-trash table.kook-data tfoot .kook-foot-count { opacity: 0.85; }
 .kook-trash table.kook-data tfoot td { padding: 10px 12px; font-family: var(--font-mono); font-size: var(--text-meta); }
 /* Outing cell — date links to the Nostr note, outing number underneath */
 .kook-trash table.kook-data .kook-outing-cell { white-space: nowrap; }
@@ -1237,12 +1238,12 @@ html, body {
         </tr></thead>
         <tbody id="dataBody"></tbody>
         <tfoot><tr class="kook-subtotal" id="subRow" style="display:none;">
-          <td>SUBTOTAL<span class="kook-foot-count" id="subCount"></span></td>
+          <td><span class="kook-foot-label">SUBTOTAL</span><span class="kook-foot-count" id="subCount"></span></td>
           <td class="kook-num" id="subZappers">—</td>
           <td class="kook-num" id="subZapCount">—</td>
           <td class="kook-num" id="subSats">—</td>
         </tr><tr>
-          <td>TOTAL<span class="kook-foot-count" id="footCount"></span></td>
+          <td><span class="kook-foot-label">TOTAL</span><span class="kook-foot-count" id="footCount"></span></td>
           <td class="kook-num" id="footZappers">—</td>
           <td class="kook-num" id="footZapCount">—</td>
           <td class="kook-num" id="footSats">—</td>
@@ -1266,12 +1267,12 @@ html, body {
         </tr></thead>
         <tbody id="extraBody"></tbody>
         <tfoot><tr class="kook-subtotal" id="subExtraRow" style="display:none;">
-          <td>SUBTOTAL<span class="kook-foot-count" id="subExtraCount"></span></td>
+          <td><span class="kook-foot-label">SUBTOTAL</span><span class="kook-foot-count" id="subExtraCount"></span></td>
           <td class="kook-num" id="subExtraZappers">—</td>
           <td class="kook-num" id="subExtraZapCount">—</td>
           <td class="kook-num" id="subExtraSats">—</td>
         </tr><tr>
-          <td>TOTAL<span class="kook-foot-count" id="footExtraCount"></span></td>
+          <td><span class="kook-foot-label">TOTAL</span><span class="kook-foot-count" id="footExtraCount"></span></td>
           <td class="kook-num" id="footExtraZappers">—</td>
           <td class="kook-num" id="footExtraZapCount">—</td>
           <td class="kook-num" id="footExtraSats">—</td>
@@ -1296,12 +1297,12 @@ html, body {
         </tr></thead>
         <tbody id="tmbBody"></tbody>
         <tfoot><tr class="kook-subtotal" id="subTmbRow" style="display:none;">
-          <td>SUBTOTAL<span class="kook-foot-count" id="subTmbCount"></span></td>
+          <td><span class="kook-foot-label">SUBTOTAL</span><span class="kook-foot-count" id="subTmbCount"></span></td>
           <td class="kook-num" id="subTmbZappers">—</td>
           <td class="kook-num" id="subTmbZapCount">—</td>
           <td class="kook-num" id="subTmbSats">—</td>
         </tr><tr>
-          <td>TOTAL<span class="kook-foot-count" id="footTmbCount"></span></td>
+          <td><span class="kook-foot-label">TOTAL</span><span class="kook-foot-count" id="footTmbCount"></span></td>
           <td class="kook-num" id="footTmbZappers">—</td>
           <td class="kook-num" id="footTmbZapCount">—</td>
           <td class="kook-num" id="footTmbSats">—</td>
@@ -2562,12 +2563,17 @@ function render(lang) {
   const lastSats=totalSats(last), lastZappers=last.zaps.length;
   const lastMin = last.minutes;
   const lastOuter = OUTERS[last.outerId] && OUTERS[last.outerId].displayName;
+  // Everyone who zapped it, by display name (biggest total first, each once)
+  const zapperSums = {};
+  last.zaps.forEach(z => { const k = z.npub || ""; zapperSums[k] = (zapperSums[k] || 0) + z.sats; });
+  const zapperNames = Object.keys(zapperSums).sort((a,b) => zapperSums[b]-zapperSums[a]).map(npub => zapperLink(npub));
+  const joinNames = (list, and) => list.length < 2 ? list.join("") : list.slice(0,-1).join(", ")+" "+and+" "+list[list.length-1];
   let lastText;
   if (lang === "es") {
     const partes = ["La salida <strong>#"+last.id+"</strong> ("+fmtFecha(last.date,"es")+")"+(lastOuter?" de <strong>"+escHtml(lastOuter)+"</strong>":"")+" recogió <strong>"+fraseBolsas(last.bags,"es")+" 💰</strong>"];
     if (lastMin) partes.push("duró <strong>"+lastMin+" min ⏱️</strong>");
     partes.push(lastZappers > 0
-      ? "y recibió <strong>"+fmtNum(lastSats)+" sats ⚡</strong> de <strong>"+lastZappers+" "+(lastZappers===1?"cuenta":"cuentas")+" 👥</strong>"
+      ? "y recibió <strong>"+fmtNum(lastSats)+" sats ⚡</strong> de <strong>"+joinNames(zapperNames,"y")+"</strong> 👥"
       : "y aún no ha recibido zaps");
     lastText = partes.join(", ").replace(/, y /, " y ") + "." +
       '<div class="kook-last-actions"><a href="'+noteUrl(last.eventId)+'" target="_blank" rel="noopener" class="kook-last-zapbtn">⚡ Ver y zapear en Nostr</a></div>';
@@ -2575,7 +2581,7 @@ function render(lang) {
     const parts = ["Outing <strong>#"+last.id+"</strong> ("+fmtFecha(last.date,"en")+")"+(lastOuter?" by <strong>"+escHtml(lastOuter)+"</strong>":"")+" collected <strong>"+fraseBolsas(last.bags,"en")+" 💰</strong>"];
     if (lastMin) parts.push("took <strong>"+lastMin+" min ⏱️</strong>");
     parts.push(lastZappers > 0
-      ? "and received <strong>"+fmtNum(lastSats)+" sats ⚡</strong> from <strong>"+lastZappers+" "+(lastZappers===1?"account":"accounts")+" 👥</strong>"
+      ? "and received <strong>"+fmtNum(lastSats)+" sats ⚡</strong> from <strong>"+joinNames(zapperNames,"and")+"</strong> 👥"
       : "and hasn't been zapped yet");
     lastText = parts.join(", ").replace(/, and /, " and ") + "." +
       '<div class="kook-last-actions"><a href="'+noteUrl(last.eventId)+'" target="_blank" rel="noopener" class="kook-last-zapbtn">⚡ View &amp; zap on Nostr</a></div>';
