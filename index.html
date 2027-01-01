@@ -1837,6 +1837,29 @@ function mergeAutoZappers(zappersJson) {
     z.verified = !!p.nip05_ok;      // checked by the Action against the nip05 domain
   });
 }
+// Stage 2: Bob's outing notes read from Nostr (notes.json). The sheet wins:
+// a note only fills the sheet's empty cells, or adds an outing that isn't in
+// the sheet yet. Columns: id, date, event_id, bags, image_url, spot_id, id_outer, minutes.
+const URL_AUTO_NOTES = "https://raw.githubusercontent.com/bitcoinkook/sats-for-trash/zaps-data/notes.json";
+function mergeAutoNotes(rowsN, data) {
+  const notes = (data && data.notes) || [];
+  const byId = {};
+  for (let i = 1; i < rowsN.length; i++) {
+    const id = String(rowsN[i][0] || "").trim();
+    if (id) byId[id] = rowsN[i];
+  }
+  notes.forEach(n => {
+    const vals = [n.id, n.date, n.event_id, n.bags ? String(n.bags) : "", n.image_url || "",
+                  n.spot_id || "", n.id_outer || "", n.minutes ? String(n.minutes) : ""];
+    const row = byId[n.id];
+    if (!row) { rowsN.push(vals); byId[n.id] = vals; return; }
+    vals.forEach((v, k) => { if (v && !String(row[k] || "").trim()) row[k] = v; });
+  });
+  // Keep outings in number order, header first.
+  const head = rowsN.shift();
+  rowsN.sort((a, b) => (parseInt(a[0], 10) || 0) - (parseInt(b[0], 10) || 0));
+  rowsN.unshift(head);
+}
 // Purple hexagon tick for NIP-05 verified accounts.
 function verifiedSvg(size) {
   return '<svg class="kook-verified" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-label="verified">'+
@@ -1908,7 +1931,7 @@ async function loadData() {
   document.getElementById("warningBox").style.display = "none";
 
   // Fetch all four independently — Notes is critical, others are optional
-  const [notesResult, zapsResult, zappersResult, outersResult, noNotesResult, tmbResult, spotsResult, autoZapsResult, autoZappersResult] = await Promise.allSettled([
+  const [notesResult, zapsResult, zappersResult, outersResult, noNotesResult, tmbResult, spotsResult, autoZapsResult, autoZappersResult, autoNotesResult] = await Promise.allSettled([
     fetchCsv(URL_NOTES, "Notes"),
     fetchCsv(URL_ZAPS, "Zaps"),
     fetchCsv(URL_ZAPPERS, "Zappers"),
@@ -1917,7 +1940,8 @@ async function loadData() {
     fetchCsv(URL_TMB, "tmb_notes"),
     fetchCsv(URL_SPOTS, "Spots"),
     fetchJson(URL_AUTO_ZAPS, "zaps.json"),
-    fetchJson(URL_AUTO_ZAPPERS, "zappers.json")
+    fetchJson(URL_AUTO_ZAPPERS, "zappers.json"),
+    fetchJson(URL_AUTO_NOTES, "notes.json")
   ]);
   SPOT_NAMES = {};
   if (spotsResult.status === "fulfilled") {
@@ -1930,6 +1954,7 @@ async function loadData() {
     return;
   }
   const rowsN = notesResult.value;
+  if (autoNotesResult.status === "fulfilled") mergeAutoNotes(rowsN, autoNotesResult.value);
   if (rowsN.length < 2) {
     showError(lang === "es" ? "La pestaña Notes está vacía" : "Notes tab is empty");
     return;
