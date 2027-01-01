@@ -6,12 +6,14 @@ and writes:
 
   zaps.json     every zap found: id_note, npub, sats, zap_date, receipt id
   zappers.json  name / picture / nip05 / lud16 of every sender (kind 0)
+  notes.json    stage 2: Bob's own outing notes read straight from Nostr
+                (#Sats4Trash + "Outing #N"): date, bags, minutes, spot, photo
   report.md     sheet vs relays, note by note, so the two can be compared
-                before the site switches over
 
-The site is NOT changed by this script. Trust Me Bro payments stay manual.
+The sheet always wins: the site only uses notes.json to fill empty cells and
+to add outings that aren't in the sheet yet. Trust Me Bro payments stay manual.
 """
-import asyncio, csv, io, json, os, re, sys, time
+import asyncio, csv, io, json, os, re, sys, time, unicodedata
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 import urllib.request
@@ -225,6 +227,124 @@ async def primal_cache_zaps(hexes):
         SOURCES.setdefault(rid, set()).add("primal-cache")
     return list(found.values())
 
+# ── stage 2: Bob's outing notes ────────────────────────────────────────────
+# Notes by this Trash Miner (found in the outers tab by Lightning address)
+# are read automatically. Other Trash Miners stay 100% manual in the sheet.
+AUTO_MINER_LN = "bitcoinkook@primal.net"
+
+def auto_miner():
+    """(id_outer, pubkey hex) of the Trash Miner whose notes are automatic."""
+    rows = sheet("outers")
+    head = [h.strip().lower() for h in rows[0]] if rows else []
+    ln = next((i for i, h in enumerate(head) if "ln" in h and "address" in h), None)
+    npc = next((i for i, h in enumerate(head) if "npub" in h), None)
+    for r in rows[1:]:
+        if ln is not None and npc is not None and len(r) > max(ln, npc) \
+                and r[ln].strip().lower() == AUTO_MINER_LN:
+            hrp, data = bech32_decode(r[npc].strip())
+            if hrp == "npub":
+                return r[0].strip(), data.hex()
+    return None, None
+
+def plain(text):
+    """Lowercase, no accents, letters and digits only (for spot matching)."""
+    t = unicodedata.normalize("NFKD", text or "")
+    return re.sub(r"[^a-z0-9]", "", "".join(c for c in t if not unicodedata.combining(c)).lower())
+
+def line_with(content, marker):
+    for ln in content.splitlines():
+        if marker in ln:
+            return ln
+    return ""
+
+def parse_outing(ev, spots, outer_id):
+    """Reads an outing note. Returns dict, or None if it isn't one."""
+    c = ev.get("content", "")
+    tagged = any(len(t) > 1 and t[0] == "t" and t[1].lower() == "sats4trash" for t in ev.get("tags", []))
+    if "#sats4trash" not in c.lower() and not tagged:
+        return None
+    m = re.search(r"outing\s*#\s*(\d+)", c, re.I)
+    if not m:
+        return None
+    problems = []
+    # ⏱️ ~15 minutes · ~1h 20 min · 45'
+    t = line_with(c, "⏱")
+    h = re.search(r"(\d+(?:[.,]\d+)?)\s*h", t, re.I)
+    mm = re.search(r"(\d+)\s*(?:min|m\b|')", t, re.I)
+    minutes = (round(float(h.group(1).replace(",", ".")) * 60) if h else 0) + (int(mm.group(1)) if mm else 0)
+    if not minutes:
+        n = re.search(r"(\d+)", t)
+        minutes = int(n.group(1)) if n else 0
+    if not minutes:
+        problems.append("no minutes (⏱️ line)")
+    # 💰 1 bag of trash · 1,5 bags · ½ bag
+    b = line_with(c, "💰")
+    bm = re.search(r"(\d+(?:[.,]\d+)?|½)\s*bags?", b, re.I)
+    bags = (0.5 if bm.group(1) == "½" else float(bm.group(1).replace(",", "."))) if bm else 0
+    if not bags:
+        problems.append("no bags (💰 line)")
+    # 📍 Corralejo, Centro de Salud. → longest spot name found in the line
+    place = line_with(c, "📍")
+    pp = plain(place)
+    hits = [(len(plain(name)), sid) for sid, name in spots if plain(name) and plain(name) in pp]
+    spot = max(hits)[1] if hits else ""
+    if not spot:
+        problems.append(f"no spot match: {place.strip() or '(no 📍 line)'}")
+    # Photo: the second image, or the first if there's only one
+    imgs = re.findall(r"https?://\S+?\.(?:jpe?g|png|webp|gif|heic)(?:\?\S*)?(?=\s|$)", c, re.I)
+    image = imgs[1] if len(imgs) > 1 else (imgs[0] if imgs else "")
+    if not image:
+        problems.append("no photo")
+    when = datetime.fromtimestamp(ev["created_at"], tz=timezone.utc).astimezone(TZ)
+    return {
+        "id": m.group(1),
+        "date": when.strftime("%Y-%m-%d"),
+        "event_id": bech32_encode("note", bytes.fromhex(ev["id"])),
+        "event_hex": ev["id"],
+        "created_at": ev["created_at"],
+        "bags": bags,
+        "image_url": image,
+        "spot_id": spot,
+        "id_outer": outer_id,
+        "minutes": minutes,
+        "problems": problems,
+    }
+
+async def auto_notes(prev_notes):
+    """Bob's outing notes from relays, merged with the ones found before.
+    Returns ({id: note}, info lines for the report)."""
+    info = []
+    try:
+        outer_id, pk = auto_miner()
+    except Exception as e:
+        return prev_notes, [f"could not read outers: {e}"]
+    if not pk:
+        return prev_notes, [f"no npub found in outers for {AUTO_MINER_LN}"]
+    try:
+        spots = [(r[0].strip(), r[1].strip()) for r in sheet("Spots")[1:] if len(r) > 1 and r[0].strip()]
+    except Exception as e:
+        spots = []
+        info.append(f"could not read Spots: {e}")
+    flts = [{"kinds": [1], "authors": [pk], "#t": ["sats4trash", "Sats4Trash", "SATS4TRASH"], "limit": 1000},
+            {"kinds": [1], "authors": [pk], "limit": 300}]          # in case a note has no t tag
+    notes = dict(prev_notes)
+    dupes = []
+    for ev in await query_all(flts):
+        if ev.get("pubkey") != pk:
+            continue
+        n = parse_outing(ev, spots, outer_id)
+        if not n:
+            continue
+        old = notes.get(n["id"])
+        if old and old["event_hex"] != n["event_hex"]:
+            dupes.append(n["id"])
+            if old["created_at"] <= n["created_at"]:
+                continue                     # keep the first note posted with that number
+        notes[n["id"]] = n
+    if dupes:
+        info.append("outing numbers posted more than once (first note kept): " + ", ".join(sorted(set(dupes), key=int)))
+    return notes, info
+
 # ── NIP-05 check ─────────────────────────────────────────────────────────
 def nip05_ok(nip05, pubkey_hex):
     """True if name@domain/.well-known/nostr.json maps that name to this pubkey."""
@@ -337,6 +457,20 @@ async def main():
     os.makedirs(OUT_DIR, exist_ok=True)
     ids = note_ids()
     print(f"{len(ids)} notes in the sheet")
+
+    # Stage 2: Bob's own outing notes. Outings not in the sheet yet are added
+    # to the zap search too.
+    prev_notes = {}
+    notes_path = os.path.join(OUT_DIR, "notes.json")
+    if os.path.exists(notes_path):
+        with open(notes_path) as f:
+            prev_notes = {n["id"]: n for n in json.load(f).get("notes", [])}
+    outings, notes_info = await auto_notes(prev_notes)
+    sheet_ids = set(ids.values())
+    new_outings = sorted((n for n in outings.values() if n["id"] not in sheet_ids), key=lambda n: int(n["id"]))
+    for n in new_outings:
+        ids[n["event_hex"]] = n["id"]
+    print(f"{len(outings)} outing notes found, {len(new_outings)} not in the sheet yet")
     hexes = list(ids)
     filters = [{"kinds": [9735], "#e": hexes[i:i + CHUNK], "limit": LIMIT} for i in range(0, len(hexes), CHUNK)]
     relay_receipts = await query_all(filters, track=True)
@@ -486,6 +620,9 @@ async def main():
             {k: z.get(k) for k in ("id_note", "npub", "sats", "zap_date", "receipt", "receipt_pubkey",
                                    "note_event", "bolt11", "first_seen", "reason")} for z in rejected
         ], "note_authors": note_authors}, f, indent=1)
+    with open(notes_path, "w") as f:
+        json.dump({"generated": now, "notes": sorted(outings.values(), key=lambda n: int(n["id"]))},
+                  f, indent=1, ensure_ascii=False)
     with open(os.path.join(OUT_DIR, "zappers.json"), "w") as f:
         json.dump({"generated": now, "refreshed": refreshed, "zappers": zappers}, f, indent=1, ensure_ascii=False)
 
@@ -563,6 +700,16 @@ async def main():
                   "| note | from | sats | date | reason | signer |", "|---|---|---|---|---|---|"]
         for z in rejected:
             lines.append(f"| {z.get('id_note')} | {who(z['npub'])} | {z['sats']:,} | {z['zap_date']} | {z.get('reason', '')} | {(z.get('receipt_pubkey') or '')[:8]}… |")
+    # Stage 2 section: outings read from your notes
+    lines += ["", "## Your outing notes (automatic)", "",
+              f"- Found on relays (with memory): {len(outings)}",
+              f"- Not in the sheet yet (shown on the site from the note): {len(new_outings)}"]
+    lines += [f"- {x}" for x in notes_info]
+    if new_outings:
+        lines += ["", "| outing | date | bags | min | spot | photo | check |", "|---|---|---|---|---|---|---|"]
+        for n in new_outings:
+            lines.append(f"| {n['id']} | {n['date']} | {n['bags']:g} | {n['minutes']} | {n['spot_id'] or '—'} | "
+                         f"{'yes' if n['image_url'] else 'no'} | {'; '.join(n['problems']) or 'ok'} |")
     with open(os.path.join(OUT_DIR, "report.md"), "w") as f:
         f.write("\n".join(lines) + "\n")
     print(f"done: {len(zaps)} zaps, {len(zappers)} profiles, {diff} notes differ")
