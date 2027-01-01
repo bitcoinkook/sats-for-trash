@@ -2566,7 +2566,7 @@ function render(lang) {
   // Everyone who zapped it, by display name (biggest total first, each once)
   const zapperSums = {};
   last.zaps.forEach(z => { const k = z.npub || ""; zapperSums[k] = (zapperSums[k] || 0) + z.sats; });
-  const zapperNames = Object.keys(zapperSums).sort((a,b) => zapperSums[b]-zapperSums[a]).map(npub => zapperLink(npub));
+  const zapperNames = Object.keys(zapperSums).sort((a,b) => zapperSums[b]-zapperSums[a]).map(npub => npub ? escHtml(zapperDisplay(npub)) : (lang==="es" ? "anónimo" : "anonymous"));
   const joinNames = (list, and) => list.length < 2 ? list.join("") : list.slice(0,-1).join(", ")+" "+and+" "+list[list.length-1];
   let lastText;
   if (lang === "es") {
