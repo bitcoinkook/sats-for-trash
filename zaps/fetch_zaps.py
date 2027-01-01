@@ -338,6 +338,12 @@ async def main():
         # Rejected receipts are kept too and checked again each run, so a
         # wrong signer list can never make us forget a real zap.
         prev = prev_file.get("zaps", []) + prev_file.get("rejected", [])
+        # Zaps recovered by hand (e.g. lost while a signer was wrongly rejected).
+        rec_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "recovered.json")
+        if os.path.exists(rec_path):
+            with open(rec_path) as f:
+                known = {z["receipt"] for z in prev}
+                prev += [z for z in json.load(f).get("zaps", []) if z["receipt"] not in known]
         for z in prev:
             if z.get("note_event") and z["note_event"] in ids:
                 z["id_note"] = ids[z["note_event"]]      # follow sheet id changes
