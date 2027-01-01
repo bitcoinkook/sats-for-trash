@@ -1,0 +1,44 @@
+name: Zaps from Nostr
+
+on:
+  workflow_dispatch:          # "Run workflow" button
+  schedule:
+    - cron: "23 * * * *"      # every hour
+
+permissions:
+  contents: write
+
+concurrency:
+  group: s4t-zaps
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install
+        run: pip install --quiet websockets
+
+      - name: Fetch zaps from relays
+        env:
+          S4T_DATA_DIR: ${{ github.workspace }}/data
+        run: python zaps/fetch_zaps.py
+
+      # Own branch (zaps-data), like kook-data: the site's main branch is never touched.
+      - name: Publish to zaps-data branch
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd data
+          git init --quiet -b zaps-data
+          git add -A
+          git -c user.name="s4t-zaps-bot" -c user.email="actions@users.noreply.github.com" \
+            commit --quiet -m "Zaps data $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --quiet --force "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" zaps-data
