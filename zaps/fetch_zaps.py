@@ -19,16 +19,27 @@ import urllib.request
 import websockets  # pip install websockets
 
 SHEET_ID = "1DRyYO2rM-hkRgXzJebkKYk5bj_BZaemFYZOU_7VnNJE"
+# Relays where zap receipts usually land: the big general ones, the ones
+# wallets publish to, and two that keep long history (nostr.band, primal).
 RELAYS = [
     "wss://relay.damus.io",
     "wss://nos.lol",
     "wss://relay.primal.net",
     "wss://relay.nostr.band",
+    "wss://relay.snort.social",
+    "wss://nostr.mom",
+    "wss://offchain.pub",
+    "wss://relay.nostr.net",
     "wss://nostr.wine",
 ]
+# Primal's caching service: what the Primal app itself reads. It indexes zaps
+# from many relays and keeps old ones, which is why Primal shows zaps that
+# other apps miss. It isn't a plain relay; it takes "cache" requests.
+PRIMAL_CACHE = "wss://cache2.primal.net/v1"
 OUT_DIR = os.environ.get("S4T_DATA_DIR", "data")
 TZ = ZoneInfo("Atlantic/Canary")
-CHUNK = 100          # note ids per REQ
+CHUNK = 50           # note ids per REQ (small, so relays don't cut the answer)
+LIMIT = 5000         # ask for everything, not the relay's default page
 RELAY_TIMEOUT = 25   # seconds per request
 
 # ── bech32 (npub / note / nevent) ──────────────────────────────────────────
@@ -164,14 +175,46 @@ async def query(relay, flt):
         print(f"  ! {relay}: {type(e).__name__} {e}", file=sys.stderr)
     return events
 
-async def query_all(flt_list):
+SOURCES = {}   # receipt id -> set of sources that returned it (for the report)
+
+async def query_all(flt_list, track=False):
     """Runs every filter on every relay; returns unique events by id."""
     seen = {}
-    tasks = [query(r, f) for r in RELAYS for f in flt_list]
-    for evs in await asyncio.gather(*tasks):
+    jobs = [(r, f) for r in RELAYS for f in flt_list]
+    results = await asyncio.gather(*[query(r, f) for r, f in jobs])
+    for (relay, _), evs in zip(jobs, results):
         for ev in evs:
             seen[ev["id"]] = ev
+            if track:
+                SOURCES.setdefault(ev["id"], set()).add(relay.replace("wss://", ""))
     return list(seen.values())
+
+async def primal_cache_zaps(hexes):
+    """Zap receipts per note from Primal's cache (one request per note)."""
+    found = {}
+    try:
+        async with websockets.connect(PRIMAL_CACHE, open_timeout=15, max_size=2**24) as ws:
+            for n, h in enumerate(hexes):
+                for req in (["event_zaps_by_satszapped", {"event_id": h, "limit": 500}],
+                            ["event_actions", {"event_id": h, "kind": 9735, "limit": 500}]):
+                    sub = f"pc{n}{req[0][:6]}"
+                    await ws.send(json.dumps(["REQ", sub, {"cache": req}]))
+                    async def read():
+                        while True:
+                            msg = json.loads(await ws.recv())
+                            if msg[0] == "EVENT" and msg[1] == sub and msg[2].get("kind") == 9735:
+                                found[msg[2]["id"]] = msg[2]
+                            elif msg[0] in ("EOSE", "CLOSED", "NOTICE") and (len(msg) < 2 or msg[1] == sub or msg[0] == "NOTICE"):
+                                return
+                    try:
+                        await asyncio.wait_for(read(), 15)
+                    except asyncio.TimeoutError:
+                        print(f"  ! primal cache timeout on {h[:8]} {req[0]}", file=sys.stderr)
+    except Exception as e:
+        print(f"  ! primal cache: {type(e).__name__} {e}", file=sys.stderr)
+    for rid in found:
+        SOURCES.setdefault(rid, set()).add("primal-cache")
+    return list(found.values())
 
 # ── sheet ──────────────────────────────────────────────────────────────────
 def sheet(name):
@@ -219,9 +262,12 @@ async def main():
     ids = note_ids()
     print(f"{len(ids)} notes in the sheet")
     hexes = list(ids)
-    filters = [{"kinds": [9735], "#e": hexes[i:i + CHUNK]} for i in range(0, len(hexes), CHUNK)]
-    receipts = await query_all(filters)
-    print(f"{len(receipts)} zap receipts from relays")
+    filters = [{"kinds": [9735], "#e": hexes[i:i + CHUNK], "limit": LIMIT} for i in range(0, len(hexes), CHUNK)]
+    relay_receipts = await query_all(filters, track=True)
+    cache_receipts = await primal_cache_zaps(hexes)
+    merged = {ev["id"]: ev for ev in relay_receipts + cache_receipts}
+    receipts = list(merged.values())
+    print(f"{len(relay_receipts)} receipts from relays, {len(cache_receipts)} from Primal cache, {len(receipts)} unique")
 
     zaps, seen_invoices = [], set()
     for ev in receipts:
@@ -238,7 +284,7 @@ async def main():
 
     # Sender profiles (kind 0), newest per pubkey
     pubs = sorted({bech32_decode(z["npub"])[1].hex() for z in zaps})
-    prof_filters = [{"kinds": [0], "authors": pubs[i:i + CHUNK]} for i in range(0, len(pubs), CHUNK)]
+    prof_filters = [{"kinds": [0], "authors": pubs[i:i + CHUNK], "limit": LIMIT} for i in range(0, len(pubs), CHUNK)]
     profiles = {}
     for ev in await query_all(prof_filters):
         if ev["pubkey"] not in profiles or ev["created_at"] > profiles[ev["pubkey"]]["created_at"]:
@@ -286,6 +332,19 @@ async def main():
             diff += 1
             lines.append(f"| {n} | {m[0]} | {m[1]:,} | {a[0]} | {a[1]:,} |")
     lines.insert(5, f"- Notes that differ: {diff}")
+    # Which sources found the zaps we kept (a zap can come from several)
+    counted = {}
+    only = {}
+    for z in zaps:
+        srcs = SOURCES.get(z["receipt"], set())
+        for src in srcs:
+            counted[src] = counted.get(src, 0) + 1
+        if len(srcs) == 1:
+            s1 = next(iter(srcs))
+            only[s1] = only.get(s1, 0) + 1
+    lines += ["", "## Sources", "", "| source | zaps found | found only there |", "|---|---|---|"]
+    for src in sorted(counted, key=lambda k: -counted[k]):
+        lines.append(f"| {src} | {counted[src]} | {only.get(src, 0)} |")
     with open(os.path.join(OUT_DIR, "report.md"), "w") as f:
         f.write("\n".join(lines) + "\n")
     print(f"done: {len(zaps)} zaps, {len(zappers)} profiles, {diff} notes differ")
