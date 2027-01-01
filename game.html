@@ -1418,7 +1418,7 @@ function kookDraw(h,t){
  else if(falls&&F.ph){const a=F.q*3.4+.4;const f2=nrm(add(mul(f,cos(a)),u,sin(a))),u2=nrm(add(mul(u,cos(a)),f,-sin(a)));f=f2;u=u2} // thrown with the lip
  const r=cross(u,f),bob=.02*sin(t*2+h.s),O=add(P,u,.05+bob),sit=h.k==='sit'&&!fly,up=fly?u:[0,1,0];
  const dgo=h.k==='drop'&&h.go&&!fly,k=.84,bf=tum?spin(f,[.6,.2,.77],1.1+h.tm*1.6):sit?nrm(add(f,u,.16)):f,B=tum?add(O,[-.5+.5*sin(h.tm*1.7),.10+.25*sin(h.tm*2.9+1),.25]):falls&&F.ph===2?add(add(O,r,.7),u,-.45):O;
- gl.useProgram(pD.p);gl.uniformMatrix4fv(pD.u.m,false,M);gl.uniform4f(pD.u.tint,...h.foam,1);gl.uniform3fv(pD.u.o,B);gl.uniform3fv(pD.u.f,mul(bf,k));gl.uniform3fv(pD.u.u,cross(bf,r));gl.uniform3fv(pD.u.r,r);gl.bindVertexArray(vD);gl.drawElements(gl.TRIANGLES,bi.length,gl.UNSIGNED_SHORT,0);
+ gl.useProgram(pD.p);gl.uniformMatrix4fv(pD.u.m,false,M);gl.uniform4f(pD.u.tint,...h.foam,1);gl.uniform3fv(pD.u.o,B);gl.uniform3fv(pD.u.f,mul(bf,k));gl.uniform3fv(pD.u.u,cross(bf,r));gl.uniform3fv(pD.u.r,r);gl.bindVertexArray(mLong.v);gl.drawElements(gl.TRIANGLES,mLong.n,gl.UNSIGNED_SHORT,0);
  gl.useProgram(pL.p);gl.uniformMatrix4fv(pL.u.m,false,M);gl.uniform3fv(pL.u.ey,eyeD);gl.uniform1f(pL.u.tw,0);gl.bindVertexArray(vL);
  const S=h.skin,R=h.rash,pt=(a,b,c)=>add(add(add(O,f,a),u,b),r,c);let hip,ch,hd,lk,feet,hands,kp,ep,cu;
  if(sit){hip=pt(-.35,.16,0);ch=add(add(hip,up,.44),f,.05);hd=add(ch,up,.26);lk=nrm(add(add(f,r,.9*sin(t*.5+h.s)),[0,0,1],.5));feet=[pt(.02,-.42,.34),pt(.02,-.42,-.34)];kp=add(f,u,.7);hands=[pt(-.02,.20,.22),pt(-.02,.20,-.22)];ep=mul(up,-1);cu=up}
@@ -2024,7 +2024,7 @@ window.game={VS,wave,get board(){return short?'short':'long'},set board(v){ride_
 let slow=0;window.SHARP=FFX?1.5:2;
 let rot_=rot;const loop=t=>{const b_=mode==='menu'&&!full?1:0;if(b_!==bars||innerWidth!==fw_||innerHeight!==fh_){bars=b_;fit()}if(rot!==rot_){rot_=rot;L=R=null;inp.arm=inp.wt=0} // some phones report the new size late: follow it on every picture
  const raw=(t-last)/1000;if(last&&raw<.25){slow=max(0,slow+(raw>.0225?1:-.6));if(slow>(FFX?24:50)&&window.SHARP>(FFX?.75:1)){window.SHARP-=.25;slow=0}}
- const dt=min(.05,(t-last)/1000||.016);last=t;if(!window.STOP){if(paused())hud();else tick(dt);window.__frame&&window.__frame(clock,dt)}requestAnimationFrame(loop)};requestAnimationFrame(loop);
+ const dt=min(.05,(t-last)/1000||.016);last=t;if(!window.STOP){if(paused())hud();else tick(dt);try{window.__frame&&window.__frame(clock,dt)}catch(e){console.error(e);if(gl){gl.depthMask(true);gl.depthRange(0,1)}}}requestAnimationFrame(loop)};requestAnimationFrame(loop);
 }
 // a copy on the phone, to play without internet. Only for this page
 if('serviceWorker'in navigator&&location.protocol!=='file:')addEventListener('load',()=>{navigator.serviceWorker.register('game-sw.js',{scope:'/game.html'}).catch(()=>{});if(!matchMedia('(display-mode: browser)').matches&&navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})});
