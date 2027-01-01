@@ -332,9 +332,11 @@ async def main():
     # relay later forgets stays in our file. New receipts are only added.
     zaps, seen_invoices, seen_receipts = [], set(), set()
     prev_path = os.path.join(OUT_DIR, "zaps.json")
+    note_authors = {}
     if os.path.exists(prev_path):
         with open(prev_path) as f:
             prev_file = json.load(f)
+        note_authors = prev_file.get("note_authors", {})
         # Rejected receipts are kept too and checked again each run, so a
         # wrong signer list can never make us forget a real zap.
         prev = prev_file.get("zaps", []) + prev_file.get("rejected", [])
@@ -359,7 +361,11 @@ async def main():
     if signers:
         kept = []
         for z in zaps:
-            (kept if z.get("receipt_pubkey") in signers else rejected).append(z)
+            if z.get("receipt_pubkey") in signers:
+                kept.append(z)
+            else:
+                z["reason"] = "wrong signer"
+                rejected.append(z)
         zaps = kept
     else:
         print("! no trusted signers found: receipts are not filtered this run", file=sys.stderr)
@@ -372,6 +378,7 @@ async def main():
         if z["receipt"] in seen_receipts or (z["bolt11"] and z["bolt11"] in seen_invoices):
             continue                    # already have it (or same payment published twice)
         if signers and z["receipt_pubkey"] not in signers:
+            z["reason"] = "wrong signer"
             rejected.append(z)          # not signed by the Trash Miner's Lightning server
             seen_receipts.add(z["receipt"])
             continue
@@ -382,6 +389,28 @@ async def main():
         z["first_seen"] = today
         zaps.append(z)
     print(f"{len(zaps) - remembered} new zaps this run")
+
+    # Self-zaps: a Trash Miner zapping their own note doesn't count.
+    # Note authors are looked up once and remembered.
+    missing = [h for h in ids if h not in note_authors]
+    if missing:
+        flts = [{"ids": missing[i:i + CHUNK]} for i in range(0, len(missing), CHUNK)]
+        for ev in await query_all(flts):
+            if ev.get("id") in ids and re.fullmatch(r"[0-9a-f]{64}", ev.get("pubkey", "")):
+                note_authors[ev["id"]] = ev["pubkey"]
+        print(f"note authors: asked {len(missing)}, know {len(note_authors)}")
+    event_by_id = {v: k for k, v in ids.items()}
+    kept = []
+    for z in zaps:
+        if not z.get("note_event"):
+            z["note_event"] = event_by_id.get(z.get("id_note"))   # fill in for old entries
+        author = note_authors.get(z.get("note_event"))
+        if author and z["npub"] == to_npub(author):
+            z["reason"] = "self-zap"
+            rejected.append(z)
+        else:
+            kept.append(z)
+    zaps = kept
     zaps.sort(key=lambda z: (z["zap_date"], z["receipt"]))
 
     # Zapper profiles (kind 0): name, picture, nip05, lud16. Refreshed for
@@ -426,8 +455,8 @@ async def main():
                                    "note_event", "bolt11", "first_seen")} for z in zaps
         ], "rejected": [
             {k: z.get(k) for k in ("id_note", "npub", "sats", "zap_date", "receipt", "receipt_pubkey",
-                                   "note_event", "bolt11", "first_seen")} for z in rejected
-        ]}, f, indent=1)
+                                   "note_event", "bolt11", "first_seen", "reason")} for z in rejected
+        ], "note_authors": note_authors}, f, indent=1)
     with open(os.path.join(OUT_DIR, "zappers.json"), "w") as f:
         json.dump({"generated": now, "refreshed": refreshed, "zappers": zappers}, f, indent=1, ensure_ascii=False)
 
@@ -485,7 +514,8 @@ async def main():
             lines.append(f"- only on relays: {who(npub)} {sats:,}")
         lines.append("")
     lines.insert(5, f"- Notes that differ: {diff}")
-    lines.insert(6, f"- Receipts rejected (wrong signer): {len(rejected)}")
+    n_self = sum(1 for z in rejected if z.get("reason") == "self-zap")
+    lines.insert(6, f"- Receipts rejected: {len(rejected)} (wrong signer {len(rejected) - n_self}, self-zap {n_self})")
     # Which sources found the zaps we kept (a zap can come from several)
     counted, only = {}, {}
     for z in zaps:
@@ -501,9 +531,9 @@ async def main():
     lines += ["", "## Trusted signers", ""] + [f"- {x}" for x in signer_notes]
     if rejected:
         lines += ["", "## Rejected receipts", "",
-                  "| note | from | sats | date | signer |", "|---|---|---|---|---|"]
+                  "| note | from | sats | date | reason | signer |", "|---|---|---|---|---|---|"]
         for z in rejected:
-            lines.append(f"| {z.get('id_note')} | {who(z['npub'])} | {z['sats']:,} | {z['zap_date']} | {(z.get('receipt_pubkey') or '')[:8]}… |")
+            lines.append(f"| {z.get('id_note')} | {who(z['npub'])} | {z['sats']:,} | {z['zap_date']} | {z.get('reason', '')} | {(z.get('receipt_pubkey') or '')[:8]}… |")
     with open(os.path.join(OUT_DIR, "report.md"), "w") as f:
         f.write("\n".join(lines) + "\n")
     print(f"done: {len(zaps)} zaps, {len(zappers)} profiles, {diff} notes differ")
