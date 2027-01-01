@@ -286,7 +286,10 @@ def trusted_signers():
         user, domain = addr.split("@", 1)
         url = f"https://{domain}/.well-known/lnurlp/{user}"
         try:
-            with urllib.request.urlopen(url, timeout=20) as resp:
+            # Some servers (Primal) refuse requests without a browser-like User-Agent
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (sats-for-trash zap fetcher)",
+                                                        "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=20) as resp:
                 info = json.loads(resp.read().decode("utf-8"))
             pk = (info.get("nostrPubkey") or "").lower()
             if re.fullmatch(r"[0-9a-f]{64}", pk):
@@ -295,7 +298,7 @@ def trusted_signers():
             else:
                 notes.append(f"{addr}: no nostrPubkey (can't receive zaps)")
         except Exception as e:
-            notes.append(f"{addr}: lookup failed ({type(e).__name__})")
+            notes.append(f"{addr}: lookup failed ({type(e).__name__} {getattr(e, 'code', '')})")
             # Don't filter on a partial list: a Trash Miner's real zaps
             # would be thrown out (and forgotten) because of one bad lookup.
             return set(), notes + ["a lookup failed: receipts are NOT filtered this run"]
@@ -401,18 +404,29 @@ async def main():
         names.setdefault(npub, info.get("display_name") or "")
     def who(npub):
         return names.get(npub) or (npub[:12] + "…" if npub else "anonymous")
+    # Rule: several zaps from the same account on the same note count as ONE
+    # zap (sats added up). zaps.json keeps every receipt; the merge happens
+    # wherever zaps are counted.
+    def merge(pairs):
+        tot = {}
+        for npub, sats in pairs:
+            tot[npub] = tot.get(npub, 0) + sats
+        return list(tot.items())
+    manual = {n: merge(v) for n, v in manual.items()}
     auto = {}
     for z in zaps:
         auto.setdefault(z["id_note"], []).append((z["npub"], z["sats"]))
+    auto = {n: merge(v) for n, v in auto.items()}
     in_sheet = [n for n in manual if n in ids.values()]
     lines = [f"# Zaps: sheet vs relays ({now})", "",
              f"- Notes checked: {len(ids)}",
              f"- Sheet: {sum(len(manual[n]) for n in in_sheet)} zaps, "
              f"{sum(s for n in in_sheet for _, s in manual[n]):,} sats",
-             f"- Relays: {len(zaps)} zaps, {sum(z['sats'] for z in zaps):,} sats",
+             f"- Relays: {sum(len(v) for v in auto.values())} zaps, {sum(z['sats'] for z in zaps):,} sats "
+             f"({len(zaps)} receipts)",
              "",
-             "Each differing note lists the zaps found on only one side. "
-             "Same sats but different count usually means one sheet row for several zaps.",
+             "Zaps are counted one per account per note (sats added up). "
+             "Each differing note lists what is found on only one side.",
              ""]
     def sort_key(n):
         return (0, int(n)) if n.isdigit() else (1, n)
