@@ -15,6 +15,8 @@ import asyncio, csv, io, json, os, re, sys, time
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 import urllib.request
+import urllib.parse
+import concurrent.futures
 
 import websockets  # pip install websockets
 
@@ -222,6 +224,21 @@ async def primal_cache_zaps(hexes):
     for rid in found:
         SOURCES.setdefault(rid, set()).add("primal-cache")
     return list(found.values())
+
+# ── NIP-05 check ─────────────────────────────────────────────────────────
+def nip05_ok(nip05, pubkey_hex):
+    """True if name@domain/.well-known/nostr.json maps that name to this pubkey."""
+    try:
+        name, domain = nip05.strip().lower().split("@", 1)
+        if not name or not re.fullmatch(r"[a-z0-9.-]+", domain):
+            return False
+        url = f"https://{domain}/.well-known/nostr.json?name={urllib.parse.quote(name)}"
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (sats4trash zap checker)"})
+        with urllib.request.urlopen(req, timeout=10) as r:
+            names = json.loads(r.read().decode("utf-8")).get("names", {})
+        return str(names.get(name, "")).lower() == pubkey_hex.lower()
+    except Exception:
+        return False
 
 # ── sheet ──────────────────────────────────────────────────────────────────
 def sheet(name):
@@ -443,7 +460,18 @@ async def main():
                 "nip05": c.get("nip05") or "",
                 "lud16": c.get("lud16") or "",
                 "updated": today_utc,
+                "_pk": pk,
             }
+        # Verify NIP-05 for the profiles just fetched (purple tick on the site).
+        checks = {n: z for n, z in zappers.items() if "_pk" in z}
+        with concurrent.futures.ThreadPoolExecutor(max_workers=10) as ex:
+            futs = {ex.submit(nip05_ok, z["nip05"], z["_pk"]): n for n, z in checks.items() if z["nip05"]}
+            for fut, n in futs.items():
+                checks[n]["nip05_ok"] = fut.result()
+        for z in checks.values():
+            z.setdefault("nip05_ok", False)
+            del z["_pk"]
+        print(f"nip05: {sum(1 for z in checks.values() if z['nip05_ok'])} of {len(checks)} verified")
         if daily:
             refreshed = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
         print(f"profiles: asked {len(wanted)} ({'daily refresh' if daily else 'new zappers only'}), got {len(profiles)}")
