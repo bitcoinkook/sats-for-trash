@@ -43,7 +43,7 @@ h1,.pts,#trick b{font-family:Shrikhand,Georgia,serif;font-weight:400}
 @keyframes gtp{0%{transform:scale(1.35);opacity:0}14%{transform:scale(.85);opacity:1}26%{transform:scale(1.25);opacity:.35}38%{transform:scale(.85);opacity:1}52%{transform:scale(1.35);opacity:0}100%{opacity:0}}
 #note{padding:5px 16px;border-radius:20px;font-weight:700;white-space:nowrap;opacity:0;transition:opacity .3s;background:#0b3d44b0;color:var(--cream);font-variant-numeric:tabular-nums}
 #warn{position:absolute;left:8px;top:0;width:38px;margin-top:-19px;opacity:0;transition:opacity .25s}
-.snd{position:absolute;right:12px;top:74px;width:44px;height:44px;min-height:44px;padding:10px;border-radius:50%;background:#0b3d4480;color:var(--cream);z-index:3}#amb{right:64px}#pau{right:116px}#lea{right:168px}#pau[hidden],#lea[hidden]{display:none}#pau .go,#pau.on .ii{display:none}#pau.on .go{display:inline}#pau.on{background:var(--cream);color:var(--ink)}#inf{left:20px;right:auto;top:40px}#inf[hidden]{display:none}.snd[aria-pressed=true] .off{display:none}.snd[aria-pressed=false]{background:#0b3d4440;color:#fff4dcb0}
+.snd{position:absolute;right:12px;top:74px;width:44px;height:44px;min-height:44px;padding:10px;border-radius:50%;background:#0b3d4480;color:var(--cream);z-index:3}#amb{right:64px}#pau{right:116px}#lea{right:168px}#pau[hidden],#lea[hidden]{display:none}#pau .go,#pau.on .ii{display:none}#pau.on .go{display:inline}#pau.on{background:var(--cream);color:var(--ink)}#inf{left:232px;right:auto;top:8px}#inf[hidden]{display:none}.snd[aria-pressed=true] .off{display:none}.snd[aria-pressed=false]{background:#0b3d4440;color:#fff4dcb0}
 #spd{position:absolute;left:16px;bottom:20px;width:112px;fill:var(--cream);filter:drop-shadow(0 1px 3px #063a4099)}#kmh{font:400 36px Shrikhand,Georgia,serif}#spd .u{font:700 13px Outfit,system-ui,sans-serif}
 #steer{position:absolute;right:24px;bottom:22px;width:84px}
 #panel{position:fixed;inset:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.9fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto auto;gap:12px 14px;padding:16px 22px 18px;background:radial-gradient(ellipse 42% 98% at 0 100%,#0b3d44d8 45%,#0b3d4400 100%),radial-gradient(ellipse 42% 98% at 100% 100%,#0b3d44d8 45%,#0b3d4400 100%),linear-gradient(#0b3d4400 76%,#0b3d44d0)}
@@ -68,7 +68,7 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 .first #msg,.first #gtp{display:none}.low #goal{padding:5px 10px 6px;margin-bottom:7px}.low #goal #gtx{font-size:14px}.low #goal small{font-size:12.5px}.low #grk{font-size:16px}.tiny.first #ttl{display:none}.tiny #goal.up small{display:none}#rgt #goal{text-align:left;align-self:flex-end;max-width:300px;margin-bottom:10px}#rgt #tip:not([hidden])~#goal small,#goal:has(+#tip:not([hidden])) small{display:none}#goal.up>div{flex-wrap:wrap}
 #coach.yes>div{background:#8ff0c4}
 #ctip{background:var(--cream);color:var(--ink);border-radius:4px 14px 14px 14px;padding:7px 12px 8px;margin:2px 0 0;font-size:15px;line-height:1.28;font-weight:700;text-shadow:none}#ctip b{display:block;color:var(--red);font-size:12px}#ctip[hidden],.first #ctip{display:none}.low #ctip{font-size:14px;padding:5px 10px 6px}.mini #ctip{font-size:12.5px;padding:4px 8px 5px}
-#vsb{align-self:flex-end;width:auto;min-height:40px;padding:4px 16px;font-size:15px;line-height:1.15;margin-top:8px;background:#ffd27a;color:var(--ink);text-shadow:none}#rgt #vsb{order:2}.mini #rgt #goal small,.tiny #rgt #tip:not([hidden])~#goal,.tiny #goal:has(+#tip:not([hidden])){display:none}#root.mini #rgt #tip{font-size:10.5px;line-height:1.18;padding:4px 9px}#root.mini #rgt #goal{padding:3px 9px 4px;margin-bottom:5px}#root.mini #grk{font-size:14px}#root.mini #rgt #goal~#vsb,#root.mini #rgt #vsb{margin-top:3px}#root.mini #ttl{font-size:23px;margin-bottom:2px}#root.tiny.mini:has(#panel:not([hidden])) #inf{left:126px;top:5px}.low #vsb{min-height:36px;font-size:14px;margin-top:6px}.mini #vsb{min-height:28px;font-size:12.5px;padding:3px 12px;margin-top:4px}
+#vsb{align-self:flex-end;width:auto;min-height:40px;padding:4px 16px;font-size:15px;line-height:1.15;margin-top:8px;background:#ffd27a;color:var(--ink);text-shadow:none}#rgt #vsb{order:2}.mini #rgt #goal small,.tiny #rgt #tip:not([hidden])~#goal,.tiny #goal:has(+#tip:not([hidden])){display:none}#root.mini #rgt #tip{font-size:10.5px;line-height:1.18;padding:4px 9px}#root.mini #rgt #goal{padding:3px 9px 4px;margin-bottom:5px}#root.mini #grk{font-size:14px}#root.mini #rgt #goal~#vsb,#root.mini #rgt #vsb{margin-top:3px}#root.mini #ttl{font-size:23px;margin-bottom:2px}.low #vsb{min-height:36px;font-size:14px;margin-top:6px}.mini #vsb{min-height:28px;font-size:12.5px;padding:3px 12px;margin-top:4px}
 #dl,#dr,#dq{display:none}.duel #dl,.duel #dr{display:block}.duel #lft>:not(#dl),.duel #rgt>:not(#dr),.duel #inf,.duel #best{display:none!important}.duel #who button{pointer-events:none}.duel #btns #dq{display:block;flex:0 0 auto;width:auto;padding:0 18px;background:none;box-shadow:inset 0 0 0 2px var(--cream);font-size:16px}.duel:not(.dset) #sizes{display:none}
 #dl h2{font:400 clamp(23px,3.6vw,34px)/1.08 Shrikhand,Georgia,serif;margin:0 0 8px;color:#ffd27a}#dl p{font-size:16px;line-height:1.3;margin:0 0 8px}#dl p.k{font-weight:700;font-size:13px;margin:0 0 3px;opacity:.9}#dl .seg{margin-top:4px;max-width:290px}#dl .seg button{min-height:44px;font-size:14px;padding:0 3px;letter-spacing:-.01em}.low #dl h2{font-size:24px}.low #dl p{font-size:14px;margin-bottom:6px}.mini #dl h2{font-size:20px}.mini #dl p{font-size:12.5px}.mini #dl .seg button{min-height:38px;font-size:12.5px}.mini.dset #dl h2{display:none}.mini.first .snd{width:34px;height:34px;min-height:34px;padding:7px;top:3px!important}.mini.first #amb{right:52px}.mini.first dl{font-size:11px!important;line-height:1.12!important}
 #dr table{margin-left:auto;border-collapse:collapse;background:#0b3d4499;border-radius:14px;overflow:hidden;text-shadow:none;font-size:15px;font-weight:700}#dr td,#dr th{padding:5px 11px;text-align:right;font-variant-numeric:tabular-nums}#dr th{font-size:13px;color:#ffd27a}#dr tr.t td{background:#0b3d44b0;font-size:18px;color:var(--cream)}#dr td.w{color:#8ff0c4!important}.mini #dr table{font-size:12.5px}.mini #dr td,.mini #dr th{padding:3px 7px}
@@ -79,6 +79,8 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 #hud{left:var(--sl,0px);right:var(--sr,0px);bottom:var(--sb,0px)}#panel{border:0 solid transparent;border-width:0 var(--sr,0px) var(--sb,0px) var(--sl,0px);background-origin:border-box;background-repeat:no-repeat}.snd{margin-right:var(--sr,0px)}#inf{margin-left:var(--sl,0px)}
 #ring{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid #fff4dc;opacity:0;transition:opacity .2s,border-color .1s}#ring.on{opacity:.75}#ring.can{opacity:1;border:5px solid #8ff0c4;box-shadow:0 0 0 6px #8ff0c455}
 .ff #spd{filter:none}
+/* longboard or shortboard, top left on the menus */
+#brd{position:absolute;left:20px;top:10px;z-index:3;background:#0b3d4466}#brd button{min-height:38px;font-size:14px;padding:0 13px}.tiny #brd{top:6px}.tiny #brd button{min-height:34px;font-size:13px;padding:0 10px}.duel:not(.dset) #brd{display:none}#panel{position:fixed}
 /* full screen button in the corner, the others next to it */
 #mus{right:64px}#amb{right:116px}#pau{right:168px}#lea{right:220px}#inv{right:168px}#pau:not([hidden])~#inv{right:272px}#inv[hidden]{display:none}#inv.snd[aria-pressed=true]{background:var(--red);color:var(--cream)}#ful .ex,#ful.on .in{display:none}#ful.on .ex{display:inline}#ful[hidden]{display:none}#ful[hidden]~.snd:not(#inf){margin-right:calc(var(--sr,0px) - 52px)}.tiny #ful[hidden]~.snd:not(#inf){margin-right:calc(var(--sr,0px) - 44px)}
 /* buttons in the corner, points under them */
@@ -90,7 +92,7 @@ button:focus-visible{outline:3px solid #ffd27a;outline-offset:3px}
 .tiny .snd,.mini.first .snd{width:38px;height:38px;min-height:38px;padding:8px}.tiny #mus{right:56px}.tiny #amb,.mini.first #amb{right:100px}.tiny #pau{right:144px}.tiny #lea{right:188px}.tiny #inv,.mini.first #inv{right:144px}.tiny #pau:not([hidden])~#inv{right:232px}.tiny .snd:not(#inf){top:6px}
 .tiny #les,.tiny #vsb{min-height:32px;padding:3px 14px;font-size:13px;margin-top:6px}
 /* very low screens: the lesson teaches the thumbs, so the two texts make room */
-.mini #how,.mini #how2{display:none}.tiny #btns{gap:8px}.tiny #btns #go{font-size:16px;padding:0 10px}.tiny #who b{font-size:15px;padding-left:8px;padding-right:8px}#root.tiny:has(#panel:not([hidden])) #inf{top:34px}
+.mini #how,.mini #how2{display:none}.tiny #btns{gap:8px}.tiny #btns #go{font-size:16px;padding:0 10px}.tiny #who b{font-size:15px;padding-left:8px;padding-right:8px}#root.tiny:has(#panel:not([hidden])) #inf{left:206px;top:4px}
 /* the podium after a duel: the two names become blocks, the riders stand on them */
 .dend #who{gap:0}.dend #who button b,.dend #who button[aria-pressed=true] b{flex:1;height:66px;padding:0 4px;border-radius:8px 8px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#e9eeec,#aebbb9);color:var(--ink);text-shadow:none;box-shadow:inset 0 4px 0 #ffffffa0}.dend #who button b::before{content:'2';font-size:26px;line-height:1}
 .dend #who button.w1 b,.dend #who button.w1[aria-pressed=true] b{height:96px;background:linear-gradient(#ffdf96,#eda93a)}.dend #who button.w1 b::before{content:'1';font-size:38px}
@@ -132,15 +134,16 @@ html[lang=es] #btns #sizes button{white-space:normal;width:min-content;line-heig
 <svg id="spd" viewBox="0 0 132 82" aria-hidden="true"><path d="M12 72A54 54 0 0 1 120 72" fill="none" stroke="#fff4dc" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/><path id="arc" d="M12 72A54 54 0 0 1 120 72" fill="none" stroke="#ffd27a" stroke-width="8" stroke-linecap="round" pathLength="100" stroke-dasharray="0 200"/>
 <path id="tick" d="M2 72H22" stroke="#fff4dc" stroke-width="3.5" stroke-linecap="round"/><text id="kmh" x="66" y="64" text-anchor="middle">0</text><text x="66" y="79" text-anchor="middle" class="u">km/h</text></svg>
 <svg id="steer" viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="38" fill="#0b3d4455" stroke="#fff4dc" stroke-width="2"/>
-<path d="M34 16l8-8 8 8M34 68l8 8 8-8M68 34l8 8-8 8M16 34l-8 8 8 8" fill="none" stroke="#fff4dc" stroke-width="3"/><circle id="knob" cx="42" cy="42" r="13" fill="#fff4dc"/></svg>
+<path d="M34 16l8-8 8 8M34 68l8 8 8-8M68 34l8 8-8 8" fill="none" stroke="#fff4dc" stroke-width="3"/><circle id="knob" cx="42" cy="42" r="13" fill="#fff4dc"/></svg>
 </div>
 <button id="ful" class="snd" aria-label="Full screen"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="in" d="M5 9.500V5h4.500M14.500 5H19v4.500M19 14.500V19h-4.500M9.500 19H5v-4.500"/><path class="ex" d="M9.500 5v4.500H5M19 9.500h-4.500V5M14.500 19v-4.500H19M5 14.500h4.500V19"/></svg></button><button id="inf" class="snd" aria-label="Instructions" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 11v7.5M12 5.6v.1"/></svg></button><button id="lea" class="snd" aria-label="Leave the wave" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button id="pau" class="snd" aria-label="Pause" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path class="ii" d="M8.5 6v12M15.5 6v12"/><path class="go" fill="currentColor" stroke-linejoin="round" d="M8.500 6l9 6-9 6z"/></svg></button><button id="inv" class="snd" aria-label="Invert up and down"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.500 19V5.500M3.800 9.200l3.700-3.700 3.700 3.700M16.500 5v13.500M12.800 14.800l3.700 3.700 3.700-3.700"/></svg></button><button id="amb" class="snd" aria-label="Ambient sound"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0M3 15.5c2-2.4 4-2.4 6 0s4 2.4 6 0 4-2.4 6 0"/><path class="off" d="M4 3.5l16 17"/></svg></button><button id="mus" class="snd" aria-label="Music"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 17.5V5.5l9.5-2v12"/><ellipse cx="7" cy="17.5" rx="2.6" ry="2.2" fill="currentColor"/><ellipse cx="16.500" cy="15.500" rx="2.6" ry="2.2" fill="currentColor"/><path class="off" d="M4 3.5l16 17"/></svg></button>
 <div id="conf" aria-hidden="true"></div><div id="panel">
+<div id="brd" class="seg" role="group" aria-label="Board"><button data-b="long">Longboard</button><button data-b="short">Shortboard</button></div>
 <div id="lft"><div id="dl"></div><h1 id="ttl">True Kook</h1><p id="msg">Stay near the pocket, walk the board, hang ten.</p><p id="ctip" hidden><b>Coach</b> <span></span></p><div id="goal"><div><b id="grk"></b><i id="gdt"></i></div><p id="gtx"></p><small id="gtp"></small></div>
-<dl id="how"><dt>Left thumb</dt><dd>Swipe left to walk to the nose, right to walk back. Double tap to switch stance.</dd></dl></div>
+<dl id="how"><dt>Left thumb</dt><dd></dd></dl></div>
 <div id="who" role="group" aria-label="Rider"><button data-w="dolphin"><b>Dolphin Kid</b></button><button data-w="gull"><b>Seagull Woman</b></button></div>
-<div id="rgt"><p id="tip" hidden><b>Tip</b> <span>Stand in the middle or further back and go high before the close-out throws. The board climbs onto the foam and you float over it.</span></p><dl id="how2"><dt>Right thumb</dt><dd>Swipe up or down to turn, again to turn harder. Hold right: back foot, tighter and slower. Hold left: front foot, faster.</dd>
-<dt class="kb">Keyboard</dt><dd class="kb">A steps to the nose, D steps back, G switches stance. Up and down arrows turn, right arrow is the back foot, left arrow the front foot.</dd></dl><button id="les">Play the lesson</button><button id="vsb">Dolphin Kid vs Seagull Woman</button><div id="dr"></div></div>
+<div id="rgt"><p id="tip" hidden><b>Tip</b> <span>Stand in the middle or further back and go high before the close-out throws. The board climbs onto the foam and you float over it.</span></p><dl id="how2"><dt>Right thumb</dt><dd>Swipe up or down to turn, again to turn harder. Hold right to brake with your arm.</dd>
+<dt class="kb">Keyboard</dt><dd class="kb"></dd></dl><button id="les">Play the lesson</button><button id="vsb">Dolphin Kid vs Seagull Woman</button><div id="dr"></div></div>
 <div id="btns"><button id="dq">Exit</button><div id="sizes" class="seg" role="group" aria-label="Wave size"><button data-s="waist">Waist</button><button data-s="chest">Chest</button><button data-s="head">Head high</button><button data-s="over">Overhead</button></div><button id="go">Paddle in</button></div><div id="spon"><span>Sponsors</span></div></div></div>
 <script>
 {
@@ -160,14 +163,17 @@ const ES={
  "Tip": "Consejo",
  "Stand in the middle or further back and go high before the close-out throws. The board climbs onto the foam and you float over it.": "Ponte en el medio de la tabla o más atrás y sube antes de que rompa el cerrón. La tabla sube a la espuma y pasas flotando por encima.",
  "Close-out": "Cerrón",
- "Swipe up or down to turn, again to turn harder. Hold right: back foot, tighter and slower. Hold left: front foot, faster.": "Arriba o abajo para girar, repite para girar más. Mantén a la derecha: pie de atrás, giro cerrado y más lento. A la izquierda: pie delantero, más rápido.",
- "A steps to the nose, D steps back, G switches stance. Up and down arrows turn, right arrow is the back foot, left arrow the front foot.": "A va a la punta, D vuelve, G cambia de pie. Flechas arriba y abajo giran, derecha es el pie de atrás, izquierda el delantero.",
+ "Swipe up or down to turn, again to turn harder. Hold right to brake with your arm.": "Arriba o abajo para girar, repite para girar más. Mantén a la derecha para frenar con el brazo.",
+ "A walks to the nose, D walks back, Q front foot, W back foot, G switches stance. Arrows turn, right arrow brakes.": "A va a la punta, D vuelve, Q pie delantero, W pie de atrás, G cambia de pie. Las flechas giran, la derecha frena.",
+ "Hold A for the front foot, D for the back foot, G switches stance. Arrows turn, right arrow brakes.": "Mantén A para el pie delantero, D para el de atrás, G cambia de pie. Las flechas giran, la derecha frena.",
  "Waist": "Cintura",
  "Chest": "Pecho",
  "Head high": "Cabeza",
  "Overhead": "Más de una cabeza",
  "Stay near the pocket, walk the board, hang ten.": "Quédate cerca del pocket, camina la tabla, haz un hang ten.",
- "Swipe left to walk to the nose, right to walk back. Double tap to switch stance.": "Desliza a la izquierda para caminar hacia la punta y a la derecha para volver. Doble toque para cambiar de pie.",
+ "Quick swipe to walk: left to the nose, right to the tail. Hold for your weight: left the front foot, right the back foot. Double tap to switch stance.": "Gesto rápido para caminar: izquierda a la punta, derecha a la cola. Mantén para el peso: izquierda pie delantero, derecha pie de atrás. Doble toque para cambiar de pie.",
+ "Hold left for the front foot: speed down the face. Hold right for the back foot: to turn. Double tap to switch stance.": "Mantén a la izquierda, pie delantero: velocidad al bajar. A la derecha, pie de atrás: para girar. Doble toque para cambiar de pie.",
+ "Front foot down the face, back foot to turn.": "Pie delantero al bajar, pie de atrás para girar.",
  "Paddle in": "A remar",
  "Paddle back out": "Otra ola",
  "Instructions": "Instrucciones",
@@ -248,7 +254,23 @@ const ES={
  "Ride for 20 seconds.": "Surfea 20 segundos.",
  "Stay close to the breaking part, halfway up the face.": "Quédate cerca de donde rompe, a media pared.",
  "Do a bottom turn.": "Haz un bottom turn.",
- "Drop low, then one long turn up. Hold right for a tighter one.": "Baja mucho y luego un giro largo hacia arriba. Mantén a la derecha para cerrarlo más.",
+ "Drop low, then one long turn up. Back foot for a tighter one.": "Baja mucho y luego un giro largo hacia arriba. Pie de atrás para cerrarlo más.",
+ "Front foot down the face. At the bottom, back foot and turn up.": "Pie delantero al bajar. Abajo, pie de atrás y gira hacia arriba.",
+ "Do a snap under the lip.": "Haz un snap bajo el labio.",
+ "Come up fast. Near the top, back foot and turn down hard.": "Sube rápido. Cerca del labio, pie de atrás y gira fuerte hacia abajo.",
+ "Reach 24 km/h.": "Llega a 24 km/h.",
+ "Drop from high, straight down, on the front foot.": "Baja recto desde arriba, con el pie delantero.",
+ "On the shoulder, back foot, then turn down and hold until the board comes round.": "En el hombro, pie de atrás, gira hacia abajo y mantén hasta que la tabla dé la vuelta.",
+ "Do 4 big turns in one ride.": "Haz 4 giros grandes en una ola.",
+ "Bottom turn, snap, and again. Each one gives speed for the next.": "Bottom turn, snap, y otra vez. Cada uno da velocidad para el siguiente.",
+ "Do a roundhouse cutback.": "Haz un roundhouse cutback.",
+ "Cut back all the way to the foam, hit it, and turn up to come round.": "Cutback hasta la espuma, golpéala y gira hacia arriba para volver.",
+ "Do 2 roundhouses in one ride.": "Haz 2 roundhouses en una ola.",
+ "You need speed and open shoulder. Start from far out.": "Hace falta velocidad y hombro abierto. Empieza desde lejos.",
+ "Do 10 big turns in one ride.": "Haz 10 giros grandes en una ola.",
+ "Keep the rhythm: front foot down, back foot to turn.": "Mantén el ritmo: pie delantero al bajar, pie de atrás para girar.",
+ "Roundhouse cutback": "Roundhouse cutback",
+ "Snap": "Snap",
  "Walk to the nose and back.": "Camina hacia la punta y vuelve.",
  "Swipe left until you are past the middle, then swipe right all the way back.": "Desliza a la izquierda hasta pasar la mitad, y a la derecha para volver atrás.",
  "Hang five for 1 second.": "Hang five durante 1 segundo.",
@@ -291,8 +313,13 @@ const ES={
  "🐬 Dolphin from behind! Go low and stay low.": "🐬 ¡Delfín por detrás! Baja y quédate abajo.",
  "🐬 It jumps! Stay LOW!": "🐬 ¡Salta! ¡Quédate ABAJO!",
  "🐬 It jumps! Get DOWN!": "🐬 ¡Salta! ¡BAJA ya!",
- "Too deep! Weight forward: let go, hold left.": "¡Muy dentro! Peso adelante: suelta y mantén a la izquierda.",
- "The nose is sinking! Hold right or step back.": "¡Se hunde la punta! Mantén a la derecha o da un paso atrás.",
+ "Too deep! Let go of the brake, front foot!": "¡Muy dentro! Suelta el freno, ¡pie delantero!",
+ "Back foot to turn!": "¡Pie de atrás para girar!",
+ "Close-out coming. Go high and float over it.": "Viene un cerrón. Sube y pásalo con un floater.",
+ "You are sinking. Front foot, go down!": "Te hundes. ¡Pie delantero, baja!",
+ "Going down: front foot for speed!": "Bajando: ¡pie delantero para correr!",
+ "The foam carries you. Pump to get out.": "La espuma te lleva. Bombea para salir.",
+ "The nose is sinking! Back foot, or step back.": "¡Se hunde la punta! Pie de atrás, o da un paso atrás.",
  "The nose is digging! Turn up, weight back.": "¡Se clava la punta! Gira arriba, peso atrás.",
  "You are sinking. Step forward!": "Te hundes. ¡Un paso adelante!",
  "You are sinking. Cut back now!": "Te hundes. ¡Cutback ya!",
@@ -312,10 +339,14 @@ const ES={
  "Right thumb: swipe up to turn up the wave.": "Pulgar derecho: desliza arriba para subir por la ola.",
  "Now swipe down to go back down.": "Ahora desliza abajo para bajar.",
  "The board keeps its line. A small swipe the other way levels it.": "La tabla mantiene su línea. Un gesto pequeño al otro lado la endereza.",
- "Left thumb: swipe left, twice, to walk towards the nose.": "Pulgar izquierdo: desliza a la izquierda, dos veces, para ir hacia la punta.",
+ "Left thumb: quick swipe left, twice, to walk towards the nose.": "Pulgar izquierdo: gesto rápido a la izquierda, dos veces, para ir hacia la punta.",
  "Swipe right to walk all the way back. The tail turns best.": "Desliza a la derecha para volver hasta la cola. Ahí es donde más gira.",
- "Right thumb: hold right. Weight on the back foot: slower, tighter turns.": "Pulgar derecho: mantén a la derecha. Peso en el pie de atrás: más lento, giros más cerrados.",
- "Now hold left. Weight on the front foot: faster.": "Ahora mantén a la izquierda. Peso en el pie delantero: más rápido.",
+ "Right thumb: hold right. Your arm brakes.": "Pulgar derecho: mantén a la derecha. Frenas con el brazo.",
+ "Left thumb: swipe right and hold. Weight on the back foot: tighter turns.": "Pulgar izquierdo: a la derecha y mantén. Peso en el pie de atrás: giros más cerrados.",
+ "Left thumb: hold left. Front foot, for speed down the face.": "Pulgar izquierdo: mantén a la izquierda. Pie delantero, para correr al bajar.",
+ "Left thumb: hold right. Back foot, to turn.": "Pulgar izquierdo: mantén a la derecha. Pie de atrás, para girar.",
+ "Both thumbs: back foot, and turn up hard.": "Los dos pulgares: pie de atrás y gira fuerte hacia arriba.",
+ "Swipe left and hold. Weight on the front foot: faster.": "A la izquierda y mantén. Peso en el pie delantero: más rápido.",
  "Right thumb: swipe down to turn up the wave.": "Pulgar derecho: desliza abajo para subir por la ola.",
  "Now swipe up to go back down.": "Ahora desliza arriba para bajar.",
  "Invert up and down": "Invertir arriba y abajo",
@@ -340,6 +371,8 @@ const ES={
  "Pier shot": "Por el muelle",
  " in the barrel": " en el tubo",
  "Bottom turn": "Bottom turn",
+ "You turned hard on the front foot and the rail caught. Back foot to turn.": "Giraste fuerte con el pie delantero y se clavó el canto. Para girar, pie de atrás.",
+ "The nose dug in. Off the front foot before the flat bottom.": "Se clavó la punta. Quita peso del pie delantero antes de llegar abajo.",
  "The nose dug in. That face is too hollow to go straight down: angle it, or step back.": "Se clavó la punta. Esa pared es demasiado hueca para bajar recto: baja en ángulo o da un paso atrás.",
  "You leaned too hard on the beach-side rail and it caught.": "Cargaste demasiado el canto de la playa y se clavó.",
  "The dolphin knocked you off. Go low and stay low until it has passed.": "El delfín te tiró al agua. Baja y quédate abajo hasta que pase.",
@@ -416,7 +449,7 @@ const CFG={
   tubeEdge:1.5,       // metres behind the lip where the foam ball starts to pull at you
   tubeMax:2.7,        // and where it takes you
   release:5.2,        // kick of speed when you let go of the wall in the barrel (full after about 0.6 s of braking)
-  armDrag:1.3,        // brake from the arm in the face, on top of the back foot
+  armDrag:2.2,        // brake from the arm in the face. The weight is something else: the left thumb
   //            tail  x    trim  x    fwd   x    5    10
   footDrive:  [.50, .72, .95, 1.05,1.2, 1.15,.76, .73],
   footTurn:   [3.3, 1.4, 1.9, .6,  .9,  .17, .14, .08], // rad/s; crossed feet turn less, and from a full step behind hang ten the board hardly turns
@@ -440,7 +473,22 @@ const CFG={
   stepTime:.34
 };
 let RK=.93; // rider size, set for each rider while drawing
-const HB=1.6, /* half the board length: 3.2 m */  A_=[-.66,-.66,.1,.1,.84,.84,1.54,1.54], B_=[-1.32,-.35,-.35,.39,.39,1.27,1.27,1.54]; // foot spots on the board, metres
+// the longboard (3.2 m, he walks) and the shortboard (1.83 m, the feet stay where they are: front foot just ahead of the middle, back foot over the fins)
+const LONG={hb:1.6,bl:1,fin:-1.3,A:[-.66,-.66,.1,.1,.84,.84,1.54,1.54],B:[-1.32,-.35,-.35,.39,.39,1.27,1.27,1.54]},SHORT={hb:.915,bl:.58,fin:-.74,A:Array(8).fill(.15),B:Array(8).fill(-.57)};
+let short=0;try{short=localStorage.getItem('lb-board')==='short'?1:0}catch(e){}
+let BD=short?SHORT:LONG,A_=BD.A,B_=BD.B; // foot spots on the board, metres
+// how the shortboard differs. Everything else is the same wave and the same water
+const SB={footDrive:.93,footTurn:4.5,noseLoad:0, // push, turn in rad/s
+  turn:[1.18,.58,.34], // of that: back foot, both feet, front foot
+  carve:[1,.28],       // how far it swings off the line: back foot, both feet
+  drop:[.72,1.25],     // of the speed from a drop: back foot bogs, front foot runs
+  lift:[1.3,.95],      // from the rising water: back foot, otherwise
+  plane:3.9,           // it stops planing sooner than a longboard
+  dig:.40,             // front foot down at the flat bottom: the nose goes in
+  catchRail:1.15,      // a hard turn on the front foot: the rail catches
+  lip:.5,              // seconds he may hang at the lip before it throws him: time to turn down
+  points:.5,           // he turns much more often, so each turn pays less
+  foam:.7};            // small whitewater carries it less
 const $=i=>document.getElementById(i),{sin,cos,abs,min,max,exp,PI,hypot,floor,random}=Math;
 const cl=(v,a=0,b=1)=>min(b,max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ss=(a,b,v)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)};
 const add=(a,b,s=1)=>[a[0]+b[0]*s,a[1]+b[1]*s,a[2]+b[2]*s],sub=(a,b)=>add(a,b,-1),mul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s],
@@ -515,7 +563,7 @@ const nextSpon=()=>{let b=[],l=-1;try{[b,l]=JSON.parse(localStorage.getItem('lb-
 const RANKS=['Kook','Grom','Regular','Stylist','Charger','Local legend'],held=(n,s)=>G.n>=n&&G.st===1&&G.clean>=s,
  GOALS=[
   {g:'Ride for 20 seconds.',tip:'Stay close to the breaking part, halfway up the face.',ok:()=>G.t>=20},
-  {g:'Do a bottom turn.',tip:'Drop low, then one long turn up. Hold right for a tighter one.',ok:q=>q.ev==='Bottom turn'},
+  {g:'Do a bottom turn.',tip:'Drop low, then one long turn up. Back foot for a tighter one.',ok:q=>q.ev==='Bottom turn'},
   {g:'Walk to the nose and back.',tip:'Swipe left until you are past the middle, then swipe right all the way back.',ok:q=>{if(G.n>=5&&G.st===1)q.nose=1;return q.nose&&G.n<=2&&G.st===1}},
   {g:'Hang five for 1 second.',tip:'Get close to the breaking part first. That is what holds the tail down.',ok:()=>held(6,1)},
   {g:'Dodge 2 obstacles in one ride.',tip:'Pick your line early: high or low.',ok:q=>q.d>=2},
@@ -535,13 +583,28 @@ const RANKS=['Kook','Grom','Regular','Stylist','Charger','Local legend'],held=(n
   {g:'Dodge 5 obstacles in one ride.',tip:'Pick your line early: high or low.',ok:q=>q.d>=5},
   {g:'Float over a barrel.',tip:'Back foot on the tail, high on the face. Turn up as the barrel starts.',w:'barrel',big:1,ok:q=>{if(G.fl&&G.flB&&G.flB.k==='barrel')q.fl=1;return q.fl&&!G.fl}},
   {g:'Ride for 90 seconds.',tip:'Look ahead. Get speed before every flat section.',ok:()=>G.t>=90}];
-let done_=0;try{done_=max(0,floor(+localStorage.getItem('lb-goal')||0))}catch(e){}
-const rankOf=n=>min(5,floor(n/3)),goalAt=n=>n<15?GOALS[n]:MORE[(n-15)%5];
+// the shortboard has its own ladder: speed, turns, roundhouses
+const SGOALS=[
+  GOALS[0],
+  {g:'Do a bottom turn.',tip:'Front foot down the face. At the bottom, back foot and turn up.',ok:q=>q.ev==='Bottom turn'},
+  {g:'Do a snap under the lip.',tip:'Come up fast. Near the top, back foot and turn down hard.',ok:q=>q.ev==='Snap'},
+  {g:'Reach 24 km/h.',tip:'Drop from high, straight down, on the front foot.',ok:()=>G.S*CFG.sizes[size][1]*3.6>=24},
+  GOALS[4],
+  {g:'Do a cutback.',tip:'On the shoulder, back foot, then turn down and hold until the board comes round.',ok:q=>q.ev==='Cutback'||q.ev==='Roundhouse cutback'},
+  {g:'Do 4 big turns in one ride.',tip:'Bottom turn, snap, and again. Each one gives speed for the next.',ok:q=>q.n>=4},
+  GOALS[7],GOALS[8],
+  {g:'Do a roundhouse cutback.',tip:'Cut back all the way to the foam, hit it, and turn up to come round.',ok:q=>q.ev==='Roundhouse cutback'},
+  GOALS[10],GOALS[11],GOALS[12],
+  {g:'Do 2 roundhouses in one ride.',tip:'You need speed and open shoulder. Start from far out.',ok:q=>q.rh>=2},
+  GOALS[14]],
+ SMORE=[{g:'Do 10 big turns in one ride.',tip:'Keep the rhythm: front foot down, back foot to turn.',ok:q=>q.n>=10},MORE[1],MORE[2],MORE[3],MORE[4]];
+let done_=0;const gk=()=>'lb-goal'+(short?'-s':''),doneGet=()=>{done_=0;try{done_=max(0,floor(+localStorage.getItem(gk())||0))}catch(e){}};doneGet();
+const rankOf=n=>min(5,floor(n/3)),goalAt=n=>n<15?(short?SGOALS:GOALS)[n]:(short?SMORE:MORE)[(n-15)%5];
 let gq={},goal=goalAt(done_);
-const goalStart=()=>{goal=VS.on?{g:'',tip:'',ok:()=>0}:goalAt(done_);gq={d:0,b:0,v:0,out:0,ev:'',won:0,t:0}},
- goalWin=()=>{const a=rankOf(done_);done_++;gq.won=1;gq.t=0;gq.up=rankOf(done_)>a;G.score+=500;try{localStorage.setItem('lb-goal',done_)}catch(e){}snd(gq.up?'yew':'splash',.3)},
+const goalStart=()=>{goal=VS.on?{g:'',tip:'',ok:()=>0}:goalAt(done_);gq={d:0,n:0,rh:0,b:0,v:0,out:0,ev:'',won:0,t:0}},
+ goalWin=()=>{const a=rankOf(done_);done_++;gq.won=1;gq.t=0;gq.up=rankOf(done_)>a;G.score+=500;try{localStorage.setItem(gk(),done_)}catch(e){}snd(gq.up?'yew':'splash',.3)},
  goalTick=dt=>{if(VS.on)return;gq.t+=dt;if(!gq.won&&goal.ok(gq,dt))goalWin();gq.ev=''},
- goalEv=n=>{if(VS.on)return;gq.ev=n;if(/dodged|Pier shot|Under the|Over the reef/.test(n))gq.d++;if(n==='Respect'&&!gq.won&&goal.ok(gq,0))goalWin()}, // the respect ends the ride, so it counts at once
+ goalEv=n=>{if(VS.on)return;gq.ev=n;if(/turn$|Snap|cutback$|Carve/i.test(n))gq.n++;if(n==='Roundhouse cutback')gq.rh++;if(/dodged|Pier shot|Under the|Over the reef/.test(n))gq.d++;if(n==='Respect'&&!gq.won&&goal.ok(gq,0))goalWin()}, // the respect ends the ride, so it counts at once
  tr_=t=>say(t);
 const goalCard=()=>{if(window.__vs)window.__vs();if($('ctip')._t){$('ctip').children[0].textContent=tr_('Coach');$('ctip').children[1].textContent=tr_($('ctip')._t)}const c=$('goal'),n=done_,k=rankOf(n),g=goalAt(n),won=gq.won&&mode==='menu'&&G.why!=='';c.className=won&&gq.up?'up':won?'won':'';
  $('grk').textContent=(won&&gq.up?tr_('New rank')+': ':'')+tr_(RANKS[k]);$('gdt').innerHTML=n<15?[0,1,2].map(i=>'<s'+(i<n%3?' class="d"':'')+'></s>').join(''):'★ '+(n-15);
@@ -551,8 +614,8 @@ const TIPS={look:'Look where you want to go. The board follows.',pump:'Compress 
  FITS=[[/local|left him/,['respect']],[/crossed/,['step','line']],[/nose/,['nose','line','step']],[/barrel|took your head|landed on you/i,['exit']],[/shark|kook|pier|dolphin|reef/,['look','front','order']],[/lost the wave|left the wave behind|outran/,['cut','look']],[/whitewater|speed/,['pump','front']],[/lip/,['turn','order']],[/closed out|close-out/,['fall','look']],[/balance|foam/,['knees','cup']]],
  CALM=['look','pump','front','cup','knees','order','turn','step','line'];
 let tipBag=[],tipLast='',tipRide=0;
-const tipAfter=()=>{const f=FITS.find(f=>f[0].test(G.why)),L=(f?f[1]:Object.keys(TIPS)).filter(k=>k!==tipLast),k=(L.length?L:f?f[1]:['look'])[floor(random()*max(1,L.length))];return TIPS[tipLast=k]},
- tipCalm=()=>{if(!tipBag.length){tipBag=CALM.filter(k=>k!==tipLast);for(let i=tipBag.length-1;i>0;i--){const j=floor(random()*(i+1));[tipBag[i],tipBag[j]]=[tipBag[j],tipBag[i]]}}return TIPS[tipLast=tipBag.pop()]};
+const tipAfter=()=>{const f=FITS.find(f=>f[0].test(G.why)),L=(f?f[1]:Object.keys(TIPS)).filter(k=>k!==tipLast&&!(short&&/step|line|nose/.test(k))),k=(L.length?L:['look'])[floor(random()*max(1,L.length))];return TIPS[tipLast=k]},
+ tipCalm=()=>{if(!tipBag.length){tipBag=CALM.filter(k=>k!==tipLast&&!(short&&/step|line/.test(k)));for(let i=tipBag.length-1;i>0;i--){const j=floor(random()*(i+1));[tipBag[i],tipBag[j]]=[tipBag[j],tipBag[i]]}}return TIPS[tipLast=tipBag.pop()]};
 // praise in the name of a great one: it takes the place of the big red words. A reef is always Mason Ho, a floater without a reef always Andy Irons
 const PRAISE={reef:['Check it out! Full Mason Ho!','Pure Mason Ho!'],float:['Wow! Full Andy Irons!','Pure Andy Irons!']},prN={},praise=k=>{prN[k]=prN[k]===undefined?floor(random()*2):1-prN[k];G.px=PRAISE[k][prN[k]]};
 const dodge=(n,p)=>{G.px='';if(typeof mode!=='undefined'&&mode==='ride')goalEv(n);G.tr=n;G.trX='';G.trP=p;G.trT=1.7;G.score+=p};
@@ -691,8 +754,8 @@ const faceI=y=>1.9+y*3.5; // face position 0 (trough) to 1 (lip) -> curve index
 
 /* ============ RIDE PHYSICS ============ */
 let G,mode='menu',best=0;
-const bk=()=>size==='head'?'lb-best':'lb-best-'+size,getBest=()=>{best=0;try{best=+localStorage.getItem(bk())||0}catch(e){}};getBest();
-const inp={steer:0,arm:0,wt:0,sd:1,free:0,since:0,pow:0}; // wt: weight, 1 back foot, -1 front foot, 0 both the same | arm: the same as wt to the back | pow: how hard repeated quick swipes are driving the turn
+const bk=()=>(size==='head'?'lb-best':'lb-best-'+size)+(short?'-s':''),getBest=()=>{best=0;try{best=+localStorage.getItem(bk())||0}catch(e){}};getBest();
+const inp={steer:0,arm:0,wt:0,sd:1,free:0,since:0,pow:0}; // wt: weight (left thumb), 1 back foot, -1 front foot, 0 both the same | arm: the brake (right thumb) | pow: how hard repeated quick swipes are driving the turn
 // the stage: always horizontal. On an upright screen the whole game is turned a quarter turn
 let VW=1,VH=1,rot=0,bars=1,full=0,top_=0,fw_=0,fh_=0; // bars: 1 while the site menu shows (on the menu, out of full screen) | full: full screen, only the button #ful changes it | top_: height of the site menu, the game box starts right under it
 let SL=0;
@@ -701,20 +764,20 @@ const R_=$('root'),fit=()=>{const w=fw_=innerWidth,K=$('kookTrash'),R=$('root');
 const at=e=>rot?[e.clientY-top_,innerWidth-e.clientX]:[e.clientX,e.clientY-top_];
 addEventListener('resize',fit);fit();
 const snd=(k,v)=>window.__snd&&window.__snd(k,v);
-const start=()=>{G={t:0,hh:0,wf:0,wt:0,bt:0,bw:0,bq:0,nf:0,fb:0,fv:0,sd:random()*6,sk:0,lost:0,lt:0,x:2.8,y:.74,S:4.8,th:-.35,om:0,n:2,from:2,st:1,q:0,cross:0,p:0,w:0,arm:0,lock:0,score:0,tr:'',trX:'',trT:0,trP:0,clean:0,barT:0,inB:0,fl:0,fz:0,flT:0,rail:0,noseT:0,load:0,dg:-9,lift:0,pb:0,rl:0,pv:-.36,ct:0,cg:-9,dig:0,claim:0,made:0,bd:0,blood:0,sw:0,qf:0,oa:0,ob:0,oaF:0,obF:0,hzT:CFG.hazFirst+random()*6,hzLast:'',hzP:0,hzPn:24,deep:0,tk:0,gw:0,pop:0,flx:0,dz:0,flB:0,flE:0,fi:6.7,knock:0,cut:0,spl:0,arc:0,arcS:0,arcM:0,fallT:0,why:'',cmp:0};
+const start=()=>{G={t:0,hh:0,wf:0,wt:0,bt:0,bw:0,bq:0,nf:0,fb:0,fv:0,sd:random()*6,sk:0,lost:0,lt:0,x:2.8,y:.74,S:4.8,th:-.35,om:0,n:short?0:2,from:short?0:2,rq:0,na:0,arcY:0,arcT:0,arcX:0,arcB:0,lipT:0,st:1,q:0,cross:0,p:0,w:0,arm:0,lock:0,score:0,tr:'',trX:'',trT:0,trP:0,clean:0,barT:0,inB:0,fl:0,fz:0,flT:0,rail:0,noseT:0,load:0,dg:-9,cf:-9,lift:0,pb:0,rl:0,pv:-.36,ct:0,cg:-9,dig:0,claim:0,made:0,bd:0,blood:0,sw:0,qf:0,oa:0,ob:0,oaF:0,obF:0,hzT:CFG.hazFirst+random()*6,hzLast:'',hzP:0,hzPn:24,deep:0,tk:0,gw:0,pop:0,flx:0,dz:0,flB:0,flE:0,fi:6.7,knock:0,cut:0,spl:0,arc:0,arcS:0,arcM:0,fallT:0,why:'',cmp:0};
  W={H:CFG.sizes[size][0],xc:W.xc,vp:CFG.peel,D:1,h:0,jump:0,hz:[],secs:[{k:'normal',a:W.xc-300,b:W.xc+38,q:1}]};lay()};
 let goofy=0;try{goofy=+localStorage.getItem('lb-goofy')||0}catch(e){}
 // Changing stance is footwork, three little steps:
 // 1 the front foot lifts and twists until the toes point to the nose, 2 the back foot steps past it and lands as
 // the new front foot, 3 the foot left behind lifts and turns across the stringer on its own spot.
 // With no board left ahead he does the same thing backwards.
-const flip=()=>{if(mode!=='ride'||G.sw)return;if(G.st<1){G.qf=1;return}const n=G.n;if(n%2&&n<7){step(n<5?1:-1);G.qf=1;return}
+const flip=()=>{if(mode!=='ride'||G.sw)return;if(short){G.sw={t:0,g:goofy?-1:1,fwd:true,x:A_[0]+G.oa+.22,k:0};return}if(G.st<1){G.qf=1;return}const n=G.n;if(n%2&&n<7){step(n<5?1:-1);G.qf=1;return}
  const xa=A_[n]+G.oa,xb=B_[n]+G.ob,gap=n===7?.27:xa-xb,fwd=n<6&&xa+gap<1.15;G.sw={t:0,g:goofy?-1:1,fwd,x:fwd?xa+gap:xb-gap,k:0}};
 const swp=k=>G.sw?ss(0,.86,G.sw.t-k):0;
 const feetX=()=>{const e=ss(0,1,G.st),w=G.sw;let a=mix(A_[G.from]+G.oaF,A_[G.n]+G.oa,e),b=mix(B_[G.from]+G.obF,B_[G.n]+G.ob,e);if(w){if(w.fwd)b=mix(b,w.x,swp(1));else a=mix(a,w.x,swp(1))}return[a,b]};
 const swDone=()=>{const w=G.sw,[a,b]=feetX(),fr=w.fwd?b:a>b?a:b,ba=w.fwd?a:min(a,b);let n=G.n;n=n===7?6:n===6?4:fr-A_[n]>.5&&n<4?n+2:fr-A_[n]<-.4&&n>0?n-2:n;
- G.n=G.from=n;G.oa=G.oaF=fr-A_[n];G.ob=G.obF=ba-B_[n];G.sw=0;goofy=goofy?0:1;try{localStorage.setItem('lb-goofy',goofy)}catch(e){}if(G.q){const q=G.q;G.q=0;step(q)}};
-const step=d=>{if(mode!=='ride')return;if(G.st<1||G.sw){G.q=d;return}const n=G.n+d;if(n<0||n>7)return;G.from=G.n;G.n=n;G.st=0;G.w+=.09;const kp=n>=6||n===0?0:.5;G.oaF=G.oa;G.obF=G.ob;if(A_[G.from]!==A_[n])G.oa*=kp;if(B_[G.from]!==B_[n])G.ob*=kp;hints.l=1};
+ if(short)n=0;G.n=G.from=n;G.oa=G.oaF=fr-A_[n];G.ob=G.obF=ba-B_[n];G.sw=0;goofy=goofy?0:1;try{localStorage.setItem('lb-goofy',goofy)}catch(e){}if(G.q){const q=G.q;G.q=0;step(q)}};
+const step=d=>{if(mode!=='ride'||short)return;if(G.st<1||G.sw){G.q=d;return}const n=G.n+d;if(n<0||n>7)return;G.from=G.n;G.n=n;G.st=0;G.w+=.09;const kp=n>=6||n===0?0:.5;G.oaF=G.oa;G.obF=G.ob;if(A_[G.from]!==A_[n])G.oa*=kp;if(B_[G.from]!==B_[n])G.ob*=kp;hints.l=1};
 // under water, then up again: in the whitewater, over the back of the wave, or out of sight. Shares of each; the rest never shows
 const comeUp=(foam,back)=>{G.who=who;const q=random(),k=q<foam?'foam':q<foam+back?'back':'';G.up=k&&{k,at:1.65+random()*.55,t:0,s:random()*6,x:k==='foam'?min(G.x,1.2)-1.1-random()*1.1:min(G.x,2.4)-.4-random()*.8,wave:random()<.5}};
 // how hard a knock is: closing speed, and how square he hits it. Soft ones leave no blood (-1)
@@ -735,16 +798,17 @@ function sim(dt){
  // feet
  if(G.st<1){G.st=min(1,G.st+dt/CFG.stepTime);if(G.st===1&&G.q){const q=G.q;G.q=0;step(q)}if(G.st===1&&G.qf){G.qf=0;flip()}}
  if(G.sw){G.sw.t+=dt/CFG.switchStep;if(G.sw.t>=G.sw.k+1){G.sw.k++;G.w+=.04}if(G.sw.t>=3)swDone()}
- const e=ss(0,1,G.st),F=k=>mix(CFG[k][G.from],CFG[k][G.n],e),n=G.n,crossed=n%2&&n<7;
+ else if(short&&(G.oa||G.ob)){const k=max(0,1-dt*5);G.oa*=k;G.ob*=k;G.oaF=G.oa;G.obF=G.ob} // the feet shuffle back to their places
+ const e=ss(0,1,G.st),F=k=>short?SB[k]:mix(CFG[k][G.from],CFG[k][G.n],e),n=G.n,crossed=n%2&&n<7;
  G.cross=crossed&&G.st===1?G.cross+dt:0;
  // his weight: G.pb 1 on the back foot, -1 on the front one, 0 on both
- G.pb+=(cl(inp.wt||inp.arm||0,-1,1)-G.pb)*min(1,dt*8);const pB=max(0,G.pb),pF=max(0,-G.pb);
+ G.pb+=(cl(inp.wt,-1,1)-G.pb)*min(1,dt*(short?11:8));const pB=max(0,G.pb),pF=max(0,-G.pb);
  // the pivot: where the rail holds, under his weight and pulled a little towards the fins. Metres from the middle of the board
- {const wB=.5+.35*G.pb,at_=k=>mix(A_[k],B_[k],wB);G.pv+=(mix(mix(at_(G.from),at_(n),e),-1.3,.22)-G.pv)*min(1,dt*9)}
+ {const wB=.5+.35*G.pb,at_=k=>mix(A_[k],B_[k],wB);G.pv+=(mix(mix(at_(G.from),at_(n),e),BD.fin,.22)-G.pv)*min(1,dt*9)}
  // the thumb sinks the rail. The turn comes from the rail, the speed, where he stands and which foot he loads
- const fast=ss(3.4,4.8,G.S),cv_=min(1,(F('footCarve')+(n<3?.5*inp.pow+.35*pB:0))*(1-.4*pF))*fast,sd=abs(inp.steer),nose_=n>4,
-  rate=F('footTurn')*(1+.6*inp.pow)*(nose_||G.fl?1:cl(G.S/5,.4,1.25)*mix(.55,1,ss(2.6,4.2,G.S)))*(pB?mix(1,CFG.back[0],pB):mix(1,CFG.front[0],pF)),
-  want=G.fl?.32*G.fb:inp.steer>0?sd*mix(.62,1.15,cv_)*(1+.15*pB):-(sd*mix(.80,1,cv_)+cv_*1.65*ss(.55,1,sd)),o=G.th,back=nose_&&o*(want-o)<0,rt=back?max(rate,CFG.noseLevel):rate*(nose_||G.fl?1:.35+.65*sd),
+ const fast=ss(3.4,4.8,G.S),cv_=short?min(1,(mix(SB.carve[1],SB.carve[0],pB)+.15*inp.pow)*(1-.7*pF))*fast:min(1,(F('footCarve')+(n<3?.5*inp.pow+.35*pB:0))*(1-.4*pF))*fast,sd=abs(inp.steer),nose_=n>4,
+  rate=F('footTurn')*(1+.6*inp.pow)*(nose_||G.fl?1:cl(G.S/5,.4,1.25)*mix(.55,1,ss(2.6,4.2,G.S)))*(short?mix(SB.turn[1],pB?SB.turn[0]:SB.turn[2],pB||pF)*(G.rq&&G.rq.hit?1.3:1):pB?mix(1,CFG.back[0],pB):mix(1,CFG.front[0],pF)),
+  want=G.fl?.32*G.fb:inp.steer>0?sd*mix(.62,1.15,cv_)*(1+.15*pB):-(sd*mix(.80,1,cv_)+cv_*(short?2.0:1.65)*ss(.55,1,sd)),o=G.th,back=nose_&&o*(want-o)<0,rt=back?max(rate,CFG.noseLevel):rate*(nose_||G.fl?1:.35+.65*sd),
   // the thumb turns the board, it never straightens it: to level out you turn the other way, a little
   press=nose_||G.fl||sd>.02&&(inp.steer>0?want>o:want<o);
  if(press){const v=cl((want-o)*4,-rt,rt)*dt;G.th=back&&abs(v)>abs(o)?0:o+v}
@@ -756,30 +820,30 @@ function sim(dt){
  // the wave under him: slope and height from the drawing
  const wv=wave(G.x,G.y),top_s=wave(G.x,.8).s,pk=pocket(G.x,pr),sn=sin(G.th);
  const tk=.55+.45*W.h;G.deep=W.h>.45&&!G.fl?ss(-CFG.tubeEdge*tk,-CFG.tubeMax*tk,G.x):0; // 0 safe, 1 lost
- const tail=G.n===0||G.from===0?mix(1,mix(1,CFG.tailGlide/CFG.footDrive[0],fast),G.n===0?e:1-e):1,setup=n===0&&W.secs.some(c=>c.k==='close'&&c.a-Xs<22&&c.b>Xs),fd=max(F('footDrive')*tail,setup?.98*e:0),
+ const tail=short?1:G.n===0||G.from===0?mix(1,mix(1,CFG.tailGlide/CFG.footDrive[0],fast),G.n===0?e:1-e):1,setup=n===0&&W.secs.some(c=>c.k==='close'&&c.a-Xs<22&&c.b>Xs),fd=max(F('footDrive')*tail,setup?.98*e:0),
   // 1. push: more where it is steep, gone on the shoulder
   fy=(CFG.push[0]+CFG.push[1]*cl(wv.s))/(CFG.push[0]+CFG.push[1]*.63);
  let a=1.60*pk*Math.sqrt(pr[4])*fy*fd*(G.inB?mix(1.32,.92,G.deep):1+CFG.deepPush*ss(1.4,-.6,G.x));
  // 2. gravity: the real height he drops or climbs, whatever the line. At the bottom there is nothing left to drop
  const up_=.21*SP*(1.85/W.H)**.6*(1-.35*ss(.6,1.5,abs(G.th)));
- a-=9.8*up_*wv.h*sn/(SP*SP)*(sn<0?CFG.gravity[0]*(CFG.straight[0]+CFG.straight[1]*-sn)*ss(.04,.16,G.y):CFG.gravity[1]*(1-cv_*ss(.72,.97,G.y)));
+ a-=9.8*up_*wv.h*sn/(SP*SP)*(sn<0?CFG.gravity[0]*(short?1+(SB.drop[1]-1)*pF-(1-SB.drop[0])*pB:1)*(CFG.straight[0]+CFG.straight[1]*-sn)*ss(.04,.16,G.y):CFG.gravity[1]*(1-cv_*ss(.72,.97,G.y)));
  // 3. lift: rail in, where the water is pushed up. The more speed and rail he brings, the more he gets
- const lf=G.fl?0:liftAt(wv,top_s,G.y,W.h,pk);G.lift=lf;a+=CFG.lift*lf*(rin*bite*cl(G.S/5.5,.4,1.35)+(abs(G.th)<.3&&!nose_?.04*(1-pF):0));
+ const lf=G.fl?0:liftAt(wv,top_s,G.y,W.h,pk);G.lift=lf;a+=(short?mix(SB.lift[1],SB.lift[0],pB)*(G.rq?.3:1):1)*CFG.lift*lf*(rin*bite*cl(G.S/5.5,.4,1.35)+(abs(G.th)<.3&&!nose_?.04*(1-pF):0));
  // 4. drag: the water, the rail, and the back foot
  a-=CFG.drag*G.S*G.S;a-=CFG.railDrag*(rin+rout)*(1.3-bite)*cl(G.S/5,.5,1.4);
  if(!G.fl)a-=pB*mix(CFG.back[1],CFG.back[2],cl(rin+rout));if(!nose_&&!G.fl)a+=pF*CFG.front[1]*pk;
  // a straight board on a hollow face: heading down, the nose meets water that is much flatter than under him, and digs in
- {const yn=cl(G.y-1.5*max(0,-sn)/wv.m,.02,1),df=wv.a-wave(G.x,yn).a+.24*W.h+.35*max(0,W.H/1.85-1);G.dig=G.fl||sn>-.2?0:ss(.60,1.05,df)*max(0,[.18,.32,.48,.6,.8,1,1.2,1.3][n]-.34*pB+.26*pF-.12)*cl(G.S/5,.6,1.5)}
+ {const yn=cl(G.y-1.5*max(0,-sn)/wv.m,.02,1),df=wv.a-wave(G.x,yn).a+.24*W.h+.35*max(0,W.H/1.85-1);G.dig=short?(G.fl?0:SB.dig*pF*ss(.27,.10,G.y)*ss(.12,-.15,G.th)*cl(G.S/5,.6,1.5)+(sn>-.2?0:ss(.85,1.25,df)*max(0,.1+.4*pF-.3*pB))):G.fl||sn>-.2?0:ss(.60,1.05,df)*max(0,[.18,.32,.48,.6,.8,1,1.2,1.3][n]-.34*pB+.26*pF-.12)*cl(G.S/5,.6,1.5)}
  // the whitewater of a small wave: it holds the board at the speed of the wave. A barrel section or a close-out is too strong for that
- const fm_=(CFG.foam[size]||0)*(1-ss(.08,.3,max(W.h,G.hh)))*(co||G.fl||G.lost?0:1);G.wf+=(fm_*ss(-.25,-.95,G.x)-G.wf)*min(1,dt*6);
+ const fm_=(short?SB.foam:1)*(CFG.foam[size]||0)*(1-ss(.08,.3,max(W.h,G.hh)))*(co||G.fl||G.lost?0:1);G.wf+=(fm_*ss(-.25,-.95,G.x)-G.wf)*min(1,dt*6);
  if(G.wf>.01){a-=.8*G.wf*max(0,a)*(1-.7*cl(rin*bite))*(n===4||n===3?.4:1);a+=G.wf*max(0,W.vp+.1-G.S*cos(G.th))*4;G.y+=(.36-G.y)*G.wf*dt*.9;if(G.x<-.95)G.x+=(-.95-G.x)*G.wf*dt*9}
  {const deep_=!G.fl&&!co&&(G.inB?G.deep>.12:G.x<(fm_>.3?-.6:-.55));G.bw=max(0,G.bw-dt);
   if(deep_&&!G.bw&&!G.bt&&n<4&&abs(G.th)<.55&&inp.arm<.3&&!(G.cross>.3)&&(fm_<.3||G.wt>2.5)&&(G.bq+=dt)>.12){G.bt=CFG.boost[1];G.bw=5;G.bq=0;burst(26);snd('splash',.35)}
   if(!deep_)G.bq=0;if(G.bt>0){G.bt=max(0,G.bt-dt);a+=CFG.boost[0]*(1-.5*max(0,-cos(G.th)));G.w=max(0,G.w-dt*.9)}}
  // hang five or ten in the whitewater: the foam buries the tail and holds the nose up, as long as he keeps a low line
  G.nf+=((n>5&&!G.fl&&!co&&W.h<.45?ss(-.15,-.65,G.x)*(1-ss(.52,.72,G.y)):0)-G.nf)*min(1,dt*8);if(G.nf>.01)a+=G.nf*max(0,W.vp+.05-G.S*cos(G.th))*3.4;
- const psh=max(pk*pr[4]*(.2+.8*ss(0,.58,G.y)),G.wf,G.nf),wet=G.fl||G.inB?0:1-ss(.30,.55,psh),slow_=max(0,CFG.planeAt-G.S);
- G.sk=cl(G.sk+(slow_>0&&wet>0?wet*(CFG.sinkRate+.5*slow_)*(n<2?1.35:n>3?.7:1):0)*dt-(1-wet+ss(CFG.planeAt,CFG.planeAt+.6,G.S))*1.1*dt,0,1);
+ const psh=max(pk*pr[4]*(.2+.8*ss(0,.58,G.y)),G.wf,G.nf),wet=G.fl||G.inB?0:1-ss(.30,.55,psh),pl_=short?SB.plane:CFG.planeAt,slow_=max(0,pl_-G.S);
+ G.sk=cl(G.sk+(slow_>0&&wet>0?wet*(CFG.sinkRate+.5*slow_)*(n<2?1.35:n>3?.7:1):0)*dt-(1-wet+ss(pl_,pl_+.6,G.S))*1.1*dt,0,1);
  a-=slow_>0?wet*(.35+1.3*G.sk):0;
  a-=CFG.armDrag*G.arm*ss(.12,.3,G.y);a-=G.p*1.6;
  // braking in the barrel loads the board against the wall; letting go releases it
@@ -790,10 +854,20 @@ function sim(dt){
  G.S=min(9.5,max(.4,G.S+a*dt));
  if(n>5)G.x+=CFG.noseSurge*(sin(G.t*.8)+.6*sin(G.t*1.9+2))*SP*dt;
  const off=ss(.6,1.5,abs(G.th));G.x+=(G.S*cos(G.th)-W.vp)*SP*(1-.45*off)*dt;
+ if(short&&!G.fl&&!co&&W.h<.3){const q=G.rq,bk=cos(G.th)<-.1;
+  if(!q&&bk&&G.x>.6)G.rq={x:G.x,m:G.th,t:0,hit:0,S:G.S};
+  else if(q){q.t+=dt;q.m=min(q.m,G.th);if(bk&&G.x<2.2)G.y+=(.60-G.y)*dt*2.4; // he banks up to meet the foam
+   if(!q.hit&&G.x<.35&&q.m<-2){q.hit=G.t;burst(46);snd('splash',.45)}
+   if(q.hit){const T=G.t-q.hit;if(G.x<-.3)G.x+=(-.3-G.x)*min(1,dt*9);if(T<1.2)G.w=min(G.w,.45);G.S=max(G.S,4.3);
+    if(G.th>-.6){if(q.x>2&&q.m<-2.1){const pts=Math.round(620*cl(q.x/3.4,.7,1.5)*cl(q.S/5.4,.7,1.3));G.tr='Roundhouse cutback';G.trX='';G.px='';G.trP=pts;G.trT=2;G.score+=pts;goalEv(G.tr);G.S=min(G.S,q.S+.5);G.arc=G.arcM=0;G.na=G.t+.8}G.rq=0}
+    else if(T>1.5)G.rq=0}
+   else if(G.th>-1.1||q.t>3.5)G.rq=0}}
+ else if(short)G.rq=0;
  // height on the face: heading, water drawing up in the pocket, sliding down when slow
- const top=sn>0?1-cv_*ss(.72,.97,G.y):1;G.y+=(G.S*sn*.21*SP*(1.85/W.H)**.6*(1-.35*off)*top+(n>5?.075*cl((.70-G.y)*6,-1,1):.26*(min(.94,pr[2])-.94)+(G.fl?0:CFG.suck*W.h*(W.H/1.85)**1.4*(1-.5*pB)))*pk*ss(.35,.8,G.y)-.3*max(0,1-G.S/4)-(G.inB||near?0:CFG.lipPush*ss(.1,-1,G.x)*ss(.35,.65,G.y))+.012*sin(G.t*1.3))*dt;
+ const top=sn>0?1-cv_*ss(.72,.97,G.y):1;G.y+=(G.S*sn*.21*SP*(1.85/W.H)**.6*(1-.35*off)*top+(n>5?.075*cl((.70-G.y)*6,-1,1):.26*(min(.94,pr[2])-.94)+(G.fl?0:CFG.suck*W.h*(W.H/1.85)**1.4*(1-.5*max(pB,G.arm))))*pk*ss(.35,.8,G.y)-.3*max(0,1-G.S/4)-(G.inB||near?0:CFG.lipPush*ss(.1,-1,G.x)*ss(.35,.65,G.y))+.012*sin(G.t*1.3))*dt;
  if(G.y<.04){G.y=.04;if(G.th<0)G.th*=1-dt*.6}
  if(near||cv_>.3&&(G.th>.25||abs(G.om)>.5))G.y=min(G.y,1);
+ if(short&&!G.fl){if(G.y>=1&&G.x<4.5&&!G.inB&&G.lipT<SB.lip){G.y=1;G.lipT+=dt}else if(G.y<.93)G.lipT=max(0,G.lipT-dt*1.5)}
  // floater: go high before the section shuts, ride over the foam, drop back in
  // two ways onto the foam: a high line, standing in the middle or further back, or a turn up with the back foot on the tail. Anything else and it shuts on you
  G.pop=n===0&&G.st>.6&&(inp.steer>.3||G.th>.2)||n<4&&G.st>.6&&G.y>.70&&G.th>-.2?CFG.popUp:n<4?max(0,G.pop-dt):0;
@@ -828,10 +902,12 @@ function sim(dt){
  G.inB=!G.fl&&W.h>.45&&G.x<-.25&&G.x>-W.D-.2;
  // the beach-side rail: a gentle lean is fine. Leaning hard on it when slow, or with the board flat across the bottom, it catches
  G.ct=G.fl||nose_||tour?0:ss(.72,.95,inp.steer<0?sd*(n<3?1:.9):0)*max(ss(3.5,2.7,G.S),.6*ss(.13,.05,G.y)*ss(-.45,-.15,G.th));if(G.ct>.2)G.cg=G.t;
+ // on a shortboard a hard turn wants the back foot: on the front one the rail catches
+ if(short&&!G.fl&&!tour){const q=SB.catchRail*pF*ss(.6,.95,sd)*ss(.15,.5,abs(G.om));if(q>.3)G.cf=G.t;G.ct+=q}
  let dw=-.42+1.1*G.deep+CFG.catchRail*G.ct;if(G.cross>.5)dw+=.95;dw+=abs(G.om)*n*(n>2?.12:.04);if(!G.inB&&!G.fl&&G.x<-.3)dw+=mix(.85,.68,ss(.1,.5,G.hh))*(1-fm_)*(1-.75*G.nf)+G.wf*(n>4?1.1*(1-G.nf):n>3?.5:abs(G.th)>.75?.5:0)+G.wf*.13*max(0,G.wt-6);G.wt=G.wf>.4?G.wt+dt:max(0,G.wt-dt*2);G.w=cl(G.w+dw*dt,0,1.2);
  if(G.t<1.5){G.w=G.p=0;G.y=min(G.y,.9)}
  // compress in turns, in the barrel and when low; extend when climbing
- const c=G.inB?cl(1+(1.14-pr[6])*2.6,.85,1.35)-.35*(G.go||0):G.fl?.6:cl((G.om>0?G.om*.42:-G.om*.05)+(G.y<.25?.18:0)+.28*(1-cl(-G.om*1.2))+G.arm*.75-max(0,sn)*.3+G.w*.5)*(n>5?.35:1);G.cmp+=(c-G.cmp)*dt*(c<G.cmp?16:7);
+ const c=G.inB?cl(1+(1.14-pr[6])*2.6,.85,1.35)-.35*(G.go||0):G.fl?.6:cl((G.om>0?G.om*.42:-G.om*.05)+(G.y<.25?.18:0)+.28*(1-cl(-G.om*1.2))+G.arm*.75-max(0,sn)*.3+G.w*.5+(short?.10:0))*(n>5?.35:1);G.cmp+=(c-G.cmp)*dt*(c<G.cmp?16:7);
  // tricks and points
  const ok=G.p<.3&&G.w<.5,close=1+(1-ss(1,4.5,abs(G.x-.8)));let tr='',r=0;
  if(G.st===1&&n===6&&!G.sw){tr='Hang five';r=140}if(G.st===1&&n===7&&!G.sw){tr='Hang ten';r=300}
@@ -841,15 +917,15 @@ function sim(dt){
  if(tr){r*=close*(G.clean>3.2?1.6:G.clean>1.3?1.3:1)*(ok?1:.4);if(G.tr!==tr){G.tr=tr;G.trP=0;if(!G.rf)G.px=''}if(G.fl){if(G.rf){if(G.t>G.rf)G.px=''}else if(G.flT<CFG.praiseFloat)G.px='';else if(!G.px&&!W.hz.some(h=>h.k==='reef'&&abs(h.X-G.x-W.xc)<12))praise('float')}else G.px='';G.trX=(G.inB?G.barT:G.fl?G.flT:G.noseT).toFixed(1)+' s';G.trP+=r*dt;G.score+=r*dt;G.trT=1.3}
  else{G.trT-=dt;if(G.trT<0)G.tr=G.px='';if(G.x>-.2&&G.x<4&&G.y>.35)G.score+=8*dt}
  // carves: one long arc with the speed kept
- const sg=Math.sign(G.om),tn=abs(G.om)>.45&&G.n<3&&!G.fl&&!G.inB;
- if(tn&&(G.arc===0||sg===Math.sign(G.arc))){if(!G.arc)G.arcS=G.S;G.arc+=G.om*dt;G.arcM=min(G.arcM,G.th)}
- else if(G.arc){const k=abs(G.arc);if(k>1.35&&G.S>4){const cut=G.arc<0&&G.arcM<-1.75,pts=Math.round(k*(cut?80:55)*cl(G.S/G.arcS,.5,1.3)*close);G.trX=Math.round(k*57.3)+'°';G.tr=cut?'Cutback':G.arc>0?'Bottom turn':'Carve';goalEv(G.tr);G.trP=pts;G.trT=1.5;G.px='';G.score+=pts}G.arc=0;G.arcM=0}
+ const sg=Math.sign(G.om),tn=abs(G.om)>.45&&G.n<3&&!G.fl&&!G.inB&&G.t>G.na;
+ if(tn&&(G.arc===0||sg===Math.sign(G.arc))){if(!G.arc){G.arcS=G.S;G.arcY=G.y;G.arcT=G.t;G.arcX=G.x;G.arcB=0}G.arcB=max(G.arcB,G.pb);G.arc+=G.om*dt;G.arcM=min(G.arcM,G.th)}
+ else if(G.arc){const k=abs(G.arc);if(k>1.35&&G.S>4){const snap=short&&G.arc<0&&G.arcY>.70&&G.arcX<3.2&&G.arcB>.4&&G.t-G.arcT<1.1&&!(G.rq&&G.rq.hit),cut=!snap&&G.arc<0&&G.arcM<-1.75,pts=Math.round((short?SB.points:1)*k*(snap?95:cut?80:55)*cl(G.S/G.arcS,.5,1.3)*close);G.trX=Math.round(k*57.3)+'°';G.tr=snap?'Snap':cut?'Cutback':G.arc>0?'Bottom turn':'Carve';goalEv(G.tr);G.trP=pts;G.trT=1.5;G.px='';G.score+=pts}G.arc=0;G.arcM=0}
  hazards(dt,G.x+W.xc,SP);if(mode!=='ride')return;
  if(!tour)goalTick(dt);
  // endings
  G.hh=max(W.h,G.hh-dt*.55); // coming out of a barrel there is a moment to get away
- if(G.p>1)fall(n<5&&G.t-G.dg<.4?'The nose dug in. That face is too hollow to go straight down: angle it, or step back.':n>5&&G.x<-.25&&G.y>.6&&W.h<.45?'The nose dug in. In the foam the nose only holds on a low line.':G.noseT>6&&G.lock>.4?'You stayed on the nose too long. Step back before it sinks.':G.lock<.5?'The nose dug in. The tail was out of the pocket, so nothing held it down.':'The nose dug in. Too much weight forward while dropping.');
- else if(G.w>=1.15)fall(G.t-G.cg<.3?'You leaned too hard on the beach-side rail and it caught.':G.deep>.2?'Too deep in the barrel. The foam ball took you.':crossed?'You lost balance with your feet crossed.':'You lost balance on the foam.');
+ if(G.p>1)fall(short&&G.t-G.dg<.4&&G.y<.35?'The nose dug in. Off the front foot before the flat bottom.':n<5&&G.t-G.dg<.4?'The nose dug in. That face is too hollow to go straight down: angle it, or step back.':n>5&&G.x<-.25&&G.y>.6&&W.h<.45?'The nose dug in. In the foam the nose only holds on a low line.':G.noseT>6&&G.lock>.4?'You stayed on the nose too long. Step back before it sinks.':G.lock<.5?'The nose dug in. The tail was out of the pocket, so nothing held it down.':'The nose dug in. Too much weight forward while dropping.');
+ else if(G.w>=1.15)fall(G.t-G.cf<.3?'You turned hard on the front foot and the rail caught. Back foot to turn.':G.t-G.cg<.3?'You leaned too hard on the beach-side rail and it caught.':G.deep>.2?'Too deep in the barrel. The foam ball took you.':crossed?'You lost balance with your feet crossed.':'You lost balance on the foam.');
  else if(G.fl){}
  else if(G.x<-.6&&G.wf>.12&&W.h>.3)fall('The barrel section was too strong to ride the foam.');
  else if(G.x<-(G.bt>0?.7:0)-mix(mix(1.75,3,G.wf),CFG.tubeMax*(.55+.45*G.hh),ss(.1,.5,G.hh)))fall(W.h>.1?'Too deep in the barrel. The foam ball took you.':'The whitewater caught you. Pump for speed before it gets there.');
@@ -879,7 +955,7 @@ float m=.030*smoothstep(.62,.0,abs(a+.05))*(1.+.35*sin(a*9.))+.045*smoothstep(.2
 float m2=.05*smoothstep(.5,.04,abs(a+.95))+.02*smoothstep(1.,.2,abs(a+.9));
 c=mix(c,vec3(.86,.55,.44),smoothstep(m2+.002,m2,d.y));c=mix(c,vec3(.55,.33,.34),smoothstep(m+.002,m,d.y));o=vec4(c,1.);}`);
 const pW=prog(`in vec3 a;in vec3 n;in vec4 b;in float k;uniform mat4 m;out vec3 P,N;out vec4 B;out float K;void main(){K=k;P=a;N=n;B=b;gl_Position=m*vec4(a,1.);}`,
-`in vec3 P,N;in vec4 B;in float K;out vec4 o;uniform sampler2D wt;uniform vec3 eye,bo,bf;uniform vec4 bl;uniform float t,xc,see;${SKY}
+`in vec3 P,N;in vec4 B;in float K;out vec4 o;uniform sampler2D wt;uniform vec3 eye,bo,bf;uniform float bn;uniform vec4 bl;uniform float t,xc,see;${SKY}
 // wt holds tiling noise: r soft clouds, g foam lace, b and a ripple slopes
 void main(){vec3 V=normalize(eye-P),n=normalize(N);if(dot(n,V)<0.)n=-n;
 float X=P.x+xc,A=B.x-t*3.4,foam=B.y,st=B.z,i=B.w,dist=length(eye-P),near=smoothstep(90.,6.,dist);
@@ -901,7 +977,7 @@ float nv=max(dot(m,V),0.),fr=.02+.98*pow(1.-nv,5.);vec3 R=reflect(-V,m);R.y=abs(
 c=mix(c,sky(R)*.95,fr*.8);
 float sp=max(dot(R,SUN),0.);c+=vec3(1.,.82,.52)*(pow(sp,420.)*2.2+pow(sp,60.)*.22)*near*mix(.42,1.,smoothstep(.6,2.4,i));
 // shadow under the board
-vec3 q=P-bo;float l=dot(q,bf),pr=length(q-bf*l);c*=1.-.42*smoothstep(.62,.12,pr)*smoothstep(1.95,1.2,abs(l));
+vec3 q=P-bo;float l=dot(q,bf),pr=length(q-bf*l);c*=1.-.42*smoothstep(.62,.12,pr)*smoothstep(1.95,1.2,abs(l)*bn);
 // foam: solid where it breaks, a torn lace where it is old and being drawn back up the face
 float lace=texture(wt,w*vec2(.23,.15)+rip*.012).g*.62+texture(wt,w*vec2(.61,.40)+.37).g*.38;
 float old=face*st*(.20+.38*smoothstep(9.,-.5,P.x))*(1.-.55*smoothstep(5.,7.5,i))+smoothstep(2.6,1.2,i)*.12*smoothstep(14.,0.,abs(P.x));
@@ -924,14 +1000,14 @@ const waterT=(()=>{const N=256,H=new Float32Array(N*N),F=new Float32Array(N*N),r
  const D=new Uint8Array(N*N*4),at=(x,y)=>H[md(y,N)*N+md(x,N)];for(let y=0;y<N;y++)for(let x=0;x<N;x++){const k=(y*N+x)*4;D[k]=cl((at(x,y)-.5)*1.7+.5)*255;D[k+1]=F[y*N+x]*255;D[k+2]=cl(.5+(at(x-1,y)-at(x+1,y))*4)*255;D[k+3]=cl(.5+(at(x,y-1)-at(x,y+1))*4)*255}
  const T=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,T);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,N,N,0,gl.RGBA,gl.UNSIGNED_BYTE,D);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
  const x=gl.getExtension('EXT_texture_filter_anisotropic');if(x)gl.texParameterf(gl.TEXTURE_2D,x.TEXTURE_MAX_ANISOTROPY_EXT,2);return T})();
-const pD=prog(`in vec3 a;in vec3 n;uniform mat4 m;uniform vec3 o,f,u,r;out vec3 N,L;void main(){L=a;N=f*n.x+u*n.y+r*n.z;gl_Position=m*vec4(o+f*a.x+u*a.y+r*a.z,1.);}`,
-`in vec3 N,L;out vec4 o;uniform sampler2D art;uniform vec4 tint;void main(){vec3 n=normalize(N);vec3 c=texture(art,vec2(.5-L.x/3.2,.5-L.z/.58)).rgb;if(tint.a>.5)c=abs(L.z)<.02?vec3(1.):tint.rgb;if(L.y<-.012+.10*pow(max(L.x/1.6,0.),3.)+.05*pow(max(-L.x/1.6,0.),3.)){c=vec3(.30,.60,.82);float z=abs(L.z);c=mix(c,vec3(.97,.96,.92),max(smoothstep(.006,.002,abs(z-.085)),smoothstep(1.17,1.20,L.x)));c=mix(c,vec3(.10,.30,.60),smoothstep(.030,.026,z)*step(L.x,1.17));if(L.x<-.95&&L.y<-.03)c=vec3(.07,.21,.42);}if(tint.a>1.5)c=tint.rgb;
+const pD=prog(`in vec3 a;in vec3 n;uniform mat4 m;uniform vec3 o,f,u,r,sc;out vec3 N,L;out float sh;void main(){L=a*(1.+sc);sh=sc.x;N=f*n.x+u*n.y+r*n.z;gl_Position=m*vec4(o+f*a.x+u*a.y+r*a.z,1.);}`,
+`in vec3 N,L;in float sh;out vec4 o;uniform sampler2D art;uniform vec4 tint;void main(){vec3 n=normalize(N);vec3 c=texture(art,vec2(.5-L.x/3.2,.5-L.z/.58)).rgb;if(tint.a>.5)c=abs(L.z)<.02?vec3(1.):tint.rgb;if(L.y<-.012+.10*pow(max(L.x/1.6,0.),3.)+.05*pow(max(-L.x/1.6,0.),3.)){c=vec3(.30,.60,.82);float z=abs(L.z);c=mix(c,vec3(.97,.96,.92),max(smoothstep(.006,.002,abs(z-.085)),smoothstep(1.17,1.20,L.x)));c=mix(c,vec3(.10,.30,.60),smoothstep(.030,.026,z)*step(L.x,1.17));if(L.x<-.80&&L.y<-.03)c=sh>0.?vec3(.05,.05,.06):L.x<-.95?vec3(.07,.21,.42):c;}if(tint.a>1.5)c=tint.rgb;
 float l=dot(n,normalize(vec3(-.35,.75,.35)))*.5+.5;o=vec4(c*mix(.68,1.05,smoothstep(.35,.7,l)),1.);}`);
-const artT=gl.createTexture(),paint=()=>{const k=document.createElement('canvas'),g=k.getContext('2d');k.width=1024;k.height=256;
- g.fillStyle='#fbfaf4';g.fillRect(0,0,1024,256);
- [[46,44,'#1c63b7'],[98,12,'#58b4e6']].forEach(([y,h,c])=>{g.fillStyle=c;g.fillRect(0,y,1024,h)}); // racing stripes, nose to tail, off centre
- g.fillStyle='#12366b';g.font='400 104px Shrikhand,Georgia,serif';g.textBaseline='middle';g.fillText('Kookstorm',210,168,520);
- gl.bindTexture(gl.TEXTURE_2D,artT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)};
+const artT=gl.createTexture(),artS=gl.createTexture(),paint=()=>{for(const sh of[0,1]){const k=document.createElement('canvas'),g=k.getContext('2d'),h_=sh?314:256,q=h_/256;k.width=1024;k.height=h_;
+ g.fillStyle='#fbfaf4';g.fillRect(0,0,1024,h_);
+ [[46,44,'#1c63b7'],[98,12,'#58b4e6']].forEach(([y,h,c])=>{g.fillStyle=c;g.fillRect(0,y*q,1024,h*q)}); // racing stripes, nose to tail, off centre
+ g.fillStyle='#12366b';g.font='400 '+(sh?112:104)+'px Shrikhand,Georgia,serif';g.textBaseline='middle';g.fillText('Kookstorm',sh?255:210,sh?200:168,560);
+ gl.bindTexture(gl.TEXTURE_2D,sh?artS:artT);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE)}};
 paint();document.fonts&&document.fonts.load('400 118px Shrikhand','Kookstorm').then(paint,()=>{});
 const pP=prog(`in vec4 a;in float z;uniform mat4 m;uniform float s;out float A,Z;void main(){A=a.w;Z=z;gl_Position=m*vec4(a.xyz,1.);gl_PointSize=max(1.5,s*(z>20.?z-20.:abs(z))*(.45+.9*(1.-a.w))/gl_Position.w);}`,
 `in float A,Z;out vec4 o;void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;float k=smoothstep(.5,0.,d);if(Z<0.){o=vec4(mix(vec3(.78,.05,.06),vec3(.52,.01,.03),d*2.),-Z>1.2?k*A*.5:smoothstep(.5,.3,d)*min(1.,A*2.));return;}if(Z>20.){o=vec4(1.,.97,.92,smoothstep(.5,.12,d)*min(1.,A*1.6)*.85);return;}o=vec4(1.,.97,.91,Z>1.2?k*k*A*.30:smoothstep(.5,.2,d)*min(1.,A*1.8)*.8);}`);
@@ -988,13 +1064,16 @@ else if(tw>.5){ // flowers printed round the body: nc columns, every other row s
  float lf=max(length((e-vec2(R*.95,-R*.75))*vec2(1.,1.9)),0.);b=mix(b,vec3(.30,.66,.50),smoothstep(.0165,.0145,lf));
  bool gr=tw>1.1;if(gr)b=mix(c,c*.72,smoothstep(.0165,.0145,lf));vec3 fc=gr?vec3(.175,.45,.275):h1<.45?vec3(1.,.93,.90):h1<.75?vec3(1.,.62,.74):vec3(1.,.80,.42);b=mix(b,fc,smoothstep(pe+.0012,pe-.0012,l));b=mix(b,gr?c*.8:h1<.75?vec3(.98,.72,.20):vec3(.86,.34,.30),smoothstep(R*.32,R*.24,l));}float l=dot(n,normalize(vec3(-.35,.75,.35)))*.5+.5;vec3 k=b*mix(.6,1.08,smoothstep(.36,.64,l));k+=vec3(1.,.72,.4)*.28*smoothstep(.5,.9,1.-max(dot(n,ey),0.))*step(0.,-n.x);o=vec4(k,1.);if(cp.w>.5&&dot(normalize(N),ey)<-.22)o=vec4(.93,.76,.60,1.);}`);
 const vL=vao(()=>{buf(new Float32Array(lv));att(pL,'a',4,4,0);buf(new Uint16Array(li),gl.STATIC_DRAW,gl.ELEMENT_ARRAY_BUFFER)});
-// board: 2.9 m log with a wide nose, square tail and a little rocker
-const bv=[],bi=[];{const U=30,V=14;for(let a=0;a<=U;a++){const s=sin((a/U-.5)*PI),x=s*HB,wd_=.275*(s>0?Math.sqrt(max(0,1-s**5)):1-.36*s*s*abs(s)),th=.036*(1-.5*s*s)*(a===U||a===0?.2:1),rk=.10*max(0,s)**3+.05*max(0,-s)**3;
+// the longboard: a log with a wide nose, square tail and a little rocker
+const mkBoard=(hb,hw,out,fins)=>{const bv=[],bi=[],U=30,V=14;for(let a=0;a<=U;a++){const s=sin((a/U-.5)*PI),x=s*hb,wd_=hw*out(s),th=.036*(1-.5*s*s)*(a===U||a===0?.2:1),rk=.10*max(0,s)**3+.05*max(0,-s)**3;
  for(let b=0;b<=V;b++){const g=b/V*2*PI,c=cos(g),q=sin(g);bv.push(x,rk+q*th,Math.sign(c)*abs(c)**.75*wd_,s>.9?.3:0,q,c*.35)}}
  for(let a=0;a<U;a++)for(let b=0;b<V;b++){const k=a*(V+1)+b;bi.push(k,k+V+1,k+1,k+1,k+V+1,k+V+2)}
- const c=bv.length/6;bv.push(-HB,.05,0,-1,0,0);for(let b=0;b<V;b++)bi.push(c,b,b+1);
- for(const[x,z,l,h]of[[-1.44,0,.24,.23],[-1.14,.17,.13,.11],[-1.14,-.17,.13,.11]])for(const e of[-1,1]){const o=bv.length/6,y=.012;[[x+l,y],[x+l*.55,y-h*.62],[x-l*.02,y-h],[x+l*.12,y-h*.45],[x,y]].forEach(([a,b])=>bv.push(a,b,z+e*.006,0,.3,e));bi.push(o,o+1,o+3,o+1,o+2,o+3,o,o+3,o+4)}}
-const vD=vao(()=>{buf(new Float32Array(bv));att(pD,'a',3,6,0);att(pD,'n',3,6,3);buf(new Uint16Array(bi),gl.STATIC_DRAW,gl.ELEMENT_ARRAY_BUFFER)});
+ const c=bv.length/6;bv.push(-hb,.05,0,-1,0,0);for(let b=0;b<V;b++)bi.push(c,b,b+1);
+ for(const[x,z,l,h]of fins)for(const e of[-1,1]){const o=bv.length/6,y=.012;[[x+l,y],[x+l*.55,y-h*.62],[x-l*.02,y-h],[x+l*.12,y-h*.45],[x,y]].forEach(([a,b])=>bv.push(a,b,z+e*.006,0,.3,e));bi.push(o,o+1,o+3,o+1,o+2,o+3,o,o+3,o+4)}
+ return{v:vao(()=>{buf(new Float32Array(bv));att(pD,'a',3,6,0);att(pD,'n',3,6,3);buf(new Uint16Array(bi),gl.STATIC_DRAW,gl.ELEMENT_ARRAY_BUFFER)}),n:bi.length}};
+const mLong=mkBoard(1.6,.275,s=>s>0?Math.sqrt(max(0,1-s**5)):1-.36*s*s*abs(s),[[-1.44,0,.24,.23],[-1.14,.17,.13,.11],[-1.14,-.17,.13,.11]]),
+ // the shortboard, a soft top too: 1.83 m, pointed nose, squash tail, three fins
+ mShort=mkBoard(.915,.262,s=>s>0?max(0,1-s**2.1)**.80:1-.58*s*s,[[-.84,0,.12,.125],[-.60,.165,.12,.12],[-.60,-.165,.12,.12]]);
 // bodyboard: 1.1 m, square nose, widest a bit forward of the middle, crescent tail
 const kv=[],ki=[];{const U=16,V=12;for(let a=0;a<=U;a++){const q=a/U,x=mix(-.55,.55,q),w=q<.62?mix(.215,.285,sin(q/.62*PI/2)):mix(.285,.155,((q-.62)/.38)**1.7),th=.028*(a===0||a===U?.75:1),rk=.055*max(0,(q-.6)/.4)**2;
  for(let b=0;b<=V;b++){const g=b/V*2*PI,c=cos(g),y=sin(g),z=Math.sign(c)*abs(c)**.6*w;kv.push(x+(a===0?.055*(1-(z/w)**2):0),rk+Math.sign(y)*abs(y)**.6*th,z,0,y,c*.6)}}
@@ -1094,24 +1173,24 @@ function body(t,dt){
  const legs_=[];
  const rd=RID[who],gal=who==='gull',SK=rd.skin,HR=rd.brow,LIP=rd.lip,NAIL=rd.nail,SU=rd.suit;
  const ii0=rideI(),fk=G.lost?1:max(G.fz,mode==='ride'?0:ss(0,.5,G.fallT)),sB=(x,i)=>surfB(x,i,fk),Pc=sB(G.x,ii0),pvt=SHOW?0:-G.pv*(1-G.fz)*(G.lost?1-ss(0,.8,G.lt):1),mp0=max(.2,hypot(...sub(sB(G.x,ii0+.35),sB(G.x,ii0-.35)))/.7),gx=G.x+.6*pvt*(cos(G.th)-1),ii=pvt?cl(ii0+pvt*sin(G.th)/mp0,min(ii0,1.0),max(ii0,6.5)):ii0,P=sB(gx,ii),i0=sB(gx,ii-.35),i1=sB(gx,ii+.35),mpi=max(.2,hypot(...sub(i1,i0))/.7),tx=nrm(sub(sB(gx+1,ii),sB(gx-1,ii))),ty=nrm(sub(i1,i0)),vis=G.th-(.1+.24*pose.pelv)*cos(G.th)*(1-G.fz),
-  hl=mix(1.5,1.05,abs(sin(vis))),nosP0=sB(gx+hl*cos(vis),cl(ii+hl*sin(vis)/mpi,.6,G.lost?13.4:7.4)),talP0=sB(gx-hl*cos(vis),cl(ii-hl*sin(vis)/mpi,.6,G.lost?13.4:7.4));
- const onT=(p,d)=>G.fz>.02?mx(p,surf(G.x+d,topI(G.x+d)),G.fz):p,nosP=onT(nosP0,1.35),talP=onT(talP0,-1.35);
+  hl=BD.bl*mix(1.5,1.05,abs(sin(vis))),nosP0=sB(gx+hl*cos(vis),cl(ii+hl*sin(vis)/mpi,.6,G.lost?13.4:7.4)),talP0=sB(gx-hl*cos(vis),cl(ii-hl*sin(vis)/mpi,.6,G.lost?13.4:7.4));
+ const onT=(p,d)=>G.fz>.02?mx(p,surf(G.x+d,topI(G.x+d)),G.fz):p,nosP=onT(nosP0,1.35*BD.bl),talP=onT(talP0,-1.35*BD.bl);
  const U=nrm(cross(tx,ty)),dead0=mode!=='ride'&&!G.lost;
  const e=ss(0,1,G.st),n=G.n,roll=pose.roll+=((G.fl?.68*G.fb:cl(G.om*.3,-.55,.6)*ss(3,4.6,G.S))-pose.roll)*min(1,dt*8),flo_=pose.flo=(pose.flo||0)+((pose.duck??=0,!SHOW&&mode==='ride'&&G.fl&&!G.flE?1:0)-(pose.flo||0))*min(1,dt*(G.fl?5:3.5));let f=nrm(sub(nosP,talP));
  const pit=-min(1,G.p)*.2+(n===0?mix(.11,.03,ss(3.4,4.8,G.S))*e:0)+sin(t*2.1)*.008+(SHOW||dead0?0:.045*G.pb*(1-G.fz))+(SHOW?0:(n<4?.17:-.10)*ss(.12,1,G.sk)+.10*(G.nf||0));f=nrm(add(f,U,pit));if(flo_>.01){const q=nrm([f[0],0,f[2]]);f=nrm(mx(f,add(q,[0,1,0],(.24+.20*cl(G.fb,-1,1))),flo_*.85))}let u=nrm(sub(mx(U,[0,1,0],.6*flo_),mul(f,dot(mx(U,[0,1,0],.6*flo_),f))));
  u=nrm(add(u,[0,1,0],.6));u=nrm(sub(u,mul(f,dot(u,f))));pose.bite+=((dead0?0:max(G.inB?1:0,.75*G.arm)*(goofy?.62:.34))-pose.bite)*min(1,dt*5);u=nrm(add(u,cross(u,f),Math.tan(roll+pose.bite)));if(pose.pf&&!SHOW&&(G.flx>0||G.fl&&G.flT<.45)){const k=1-exp(-dt*(G.fl?11:mix(15,4.2,ss(0,.55,G.flx))));f=nrm(mx(pose.pf,f,k));u=nrm(mx(pose.pu,u,k));u=nrm(sub(u,mul(f,dot(u,f))))}pose.pf=f;pose.pu=u;if(SHOW){f=[1,0,0];u=[0,1,0]}const r=cross(u,f);
- let O=add(P,U,.08+.8*max(0,dot(sub(mx(talP,nosP,.5),P),U)));const dead=!G.lost&&(mode==='fall'||(mode==='menu'&&G.why!=='')),ft=G.fallT,sk_=SHOW?0:ss(.12,1,G.sk);if(G.lost&&G.x<-15&&!SHOW)return Pc;if(!dead&&!SHOW&&G.fz<.3&&!G.lost){let up_=0;for(const q of[-1.35,1.35,1.55]){const p=add(O,f,q),j=cl(ii+q*sin(vis)/mpi,.6,7.2);up_=max(up_,dot(sub(sB(p[0],j),p),U)+.03)}O=add(O,U,min(.35,up_))}O=add(O,U,-.20*sk_-(SHOW?0:.07*(G.nf||0)));
+ let O=add(P,U,.08+.8*max(0,dot(sub(mx(talP,nosP,.5),P),U)));const dead=!G.lost&&(mode==='fall'||(mode==='menu'&&G.why!=='')),ft=G.fallT,sk_=SHOW?0:ss(.12,1,G.sk);if(G.lost&&G.x<-15&&!SHOW)return Pc;if(!dead&&!SHOW&&G.fz<.3&&!G.lost){let up_=0;for(const q of(short?[-.8,.8,.9]:[-1.35,1.35,1.55])){const p=add(O,f,q),j=cl(ii+q*sin(vis)/mpi,.6,7.2);up_=max(up_,dot(sub(sB(p[0],j),p),U)+.03)}O=add(O,U,min(.35,up_))}O=add(O,U,-.20*sk_-(SHOW?0:.07*(G.nf||0)));
  if(dead){O=add(O,U,.35*ss(0,.4,ft)*(1-ss(.7,1.4,ft)));if(G.kick)O=add(O,[0,-.2,-ft])}
  if(SHOW)O=[0,0,0];const sd_=gal?1:-1; // portrait: which side the board stands on
- gl.useProgram(pD.p);gl.bindTexture(gl.TEXTURE_2D,artT);gl.uniform4f(pD.u.tint,0,0,0,0);gl.uniformMatrix4fv(pD.u.m,false,M);let Bo=O,Bf=f,Bu=u,Br=r;
+ gl.useProgram(pD.p);gl.bindTexture(gl.TEXTURE_2D,short?artS:artT);gl.uniform4f(pD.u.tint,0,0,0,0);gl.uniformMatrix4fv(pD.u.m,false,M);let Bo=O,Bf=f,Bu=u,Br=r;
  if(dead){if(!G.bd)G.bd={x:G.x,o:O,t:0,s:random()*6};const b=G.bd;b.t+=dt;b.x-=(4.3*ss(0,.9,b.t)+.5*sin(b.t*2.1))*dt;
   const hit=ss(1.4,-.8,b.x),W1=washAt(b.x,b.t*1.15,b.s),fl=surf(b.x,mix(rideI(),3,ss(0,1,b.t))),q=mx(add(fl,[0,.10,.06]),W1,hit);
   Bo=mx(O,[q[0],q[1]+.55*hit*max(0,sin(b.t*4.1+b.s)),q[2]+.25*hit],ss(0,.45,b.t));if(G.kick)Bo=add(Bo,[0,.1,-1.6*ss(0,1,b.t)]);
   const yaw=1.1*sin(b.t*1.5)*ss(.1,.8,b.t)+hit*(1.6*sin(b.t*2.2+b.s)),rl=hit*(2.6*sin(b.t*1.9+1)+.8*sin(b.t*5.3))+.35*sin(b.t*4)*ss(0,.5,b.t),pt_=hit*.85*sin(b.t*3.1+b.s)+.25*sin(b.t*3)*ss(0,.4,b.t);
   Bf=spin(f,[0,1,0],yaw);Bu=spin(u,[0,1,0],yaw);let R_=nrm(cross(Bu,Bf));Bf=spin(Bf,R_,pt_);Bu=spin(Bu,R_,pt_);Bu=nrm(spin(Bu,nrm(Bf),rl));Br=nrm(cross(Bu,Bf));
   if(b.x>-9&&random()<.35+.6*hit)emit(add(Bo,Bf,random()*2.4-1.2),[(random()-.5)*2,.8+random()*2.2,random()*1.4],.4+random()*.5)}else G.bd=0;
- if(SHOW){Bo=[.30*sd_,1.58,-.26];Bf=nrm([.05*sd_,1,-.05]);Bu=nrm([-.12*sd_,.05,1]);Br=nrm(cross(Bu,Bf));Bu=cross(Bf,Br)}else{board.o=Bo;board.f=Bf}gl.uniform3fv(pD.u.o,Bo);gl.uniform3fv(pD.u.f,Bf);gl.uniform3fv(pD.u.u,Bu);gl.uniform3fv(pD.u.r,Br);
- if(!G.bd||G.bd.x>-15){gl.bindVertexArray(vD);gl.drawElements(gl.TRIANGLES,bi.length,gl.UNSIGNED_SHORT,0)}
+ if(SHOW){Bo=[.30*sd_,BD.hb-.02,-.26];Bf=nrm([.05*sd_,1,-.05]);Bu=nrm([-.12*sd_,.05,1]);Br=nrm(cross(Bu,Bf));Bu=cross(Bf,Br)}else{board.o=Bo;board.f=Bf}gl.uniform3fv(pD.u.o,Bo);gl.uniform3fv(pD.u.f,Bf);gl.uniform3fv(pD.u.u,Bu);gl.uniform3fv(pD.u.r,Br);
+ if(!G.bd||G.bd.x>-15){const mb=short?mShort:mLong;if(short)gl.uniform3fv(pD.u.sc,[.7486,0,.036]);gl.bindVertexArray(mb.v);gl.drawElements(gl.TRIANGLES,mb.n,gl.UNSIGNED_SHORT,0);if(short)gl.uniform3fv(pD.u.sc,[0,0,0])}
  // afloat again: FL is the water around him
  let FL=0;const fq=G.up;const bit=dead&&G.cut&&ft>.10?G.cut:0;if(dead&&fq&&(bit||ft>fq.at)){fq.t+=dt;const T=fq.t;fq.x-=(bit?.22+.22*T:fq.k==='foam'?.35+.55*T:.5+.75*T)*dt;const W1=fq.k==='foam'?add(surf(fq.x,1.7+.45*sin(T*1.6+fq.s)),[0,.03+.05*sin(T*2.7),0]):add(surf(fq.x,mix(10.2,13.4,min(1,T/4.4)**1.6)),[0,.04,-.42]);
   if(fq.x>-14&&(fq.k==='foam'||T<4.4)){FL=add(W1,[0,mix(-1.25,.10,ss(0,.42,T))-.13*ss(.5,1.1,T)+.05*sin(T*3.3)-(fq.k==='foam'?.22*max(0,sin(T*1.5+fq.s))**4*ss(1.2,2,T):0),0]);
@@ -1149,8 +1228,8 @@ function body(t,dt){
  let uT=nrm(mx(up,Yw,.22*max(bt,tt))),Yt=cl(Y+.14-.16*bt+.1*tt,.1,1),ck=(1-Yt)*g+bk_*(.62*bt-.12*tt-.16*tube)-pose.sh*(g>0?.95:.10)+g*.42*sw_-bk_*.26*(1-max(pose.wb,pose.wt))*(1-pose.pelv),f0=nrm(add(mul(toe,ck),fw,max(.25,1-abs(ck)*.75))),fT=nrm(sub(f0,mul(uT,dot(f0,uT)))),aT=cross(fT,uT),lk=nrm(add(add(fw,fT,.35-.2*bk_),r,tu*(.5+.35*bk_)));
  if(FL){uT=up;fT=fc;aT=ax;lk=nrm(add(add(fc,[0,-.05,0]),aT,.45*sin(fq.t*1.4+fq.s)))}
  if(SHOW){uT=nrm([-.05*sd_-.035*re*(1-pu)-.05*hr+.012*sin(t*.9)-.10*sf+.05*pu*sin(ph),1,-.03+.10*pu+.05*sf]);fT=rot2(nrm([-.16*sd_+.22*pu,0,1]),ya*.72);fT=nrm(sub(fT,mul(uT,dot(fT,uT))));aT=cross(fT,uT);lk=nrm([.10*sin(t*.6+sd_)*(1-sf)-.05*sd_-.16*sf-.05*lo_+.14*pu+.30*re*(1-pu)-.22*hr,-.03+.05*hr+.05*pu*cos(ph)+.12*sf-.34*lo_,1])}
- const rk=x=>.036+.10*max(0,x/HB)**3+.05*max(0,-x/HB)**3,[xa_,xb_]=feetX(),la=A_[G.from]!==A_[n]?sin(e*PI)*.13:0,lb=B_[G.from]!==B_[n]?sin(e*PI)*.13:0;
- const wd=(n>0&&n<4?1:0)*max(bt,tt)*pose.sk,xa=xa_-.05*wd,xb=xb_-.34*wd,side=k=>(n===7?e*k:G.from===7?(1-e)*k:0)*g;
+ const rk=x=>.036+.10*max(0,x/BD.hb)**3+.05*max(0,-x/BD.hb)**3,[xa_,xb_]=feetX(),la=A_[G.from]!==A_[n]?sin(e*PI)*.13:0,lb=B_[G.from]!==B_[n]?sin(e*PI)*.13:0;
+ const wd=(n>0&&n<4||short?1:0)*max(bt,tt)*pose.sk,xa=xa_-.05*wd,xb=xb_-(short?.07:.34)*wd,side=k=>(n===7?e*k:G.from===7?(1-e)*k:0)*g;
  const pt=(x,l,s)=>add(add(add(O,f,x),u,rk(x)+.05+l),r,s);let fa=pt(xa-.02,la,side(-.09)-.02),fb=pt(xb-.02,lb,side(.09)+(lb?.10*sin(e*PI)*g:0));
  const nat=(back,gs)=>n>=6?[.2*gs,.8]:back?[.62*gs,.38]:[.38*gs,.62],m2=(a,b,k)=>[mix(a[0],b[0],k),mix(a[1],b[1],k)];
  let da=nat(0,g),db=nat(1,g),ha_=g,hb_=-g,ka=0,kb=1,wt_=0; // toe directions, hip sides, how much each is the back leg
@@ -1161,8 +1240,8 @@ function body(t,dt){
  const wob=G.w*sin(t*15)*.09,pv=pose.pelv,mid=mx(fa,fb,mix(.5,n===7?.5:.22,pv)+wt_);
  const arch=(pose.back*.6+pose.up*.62+pose.dp*.5)*(1-c);
  let hip=add(add(mid,up,RK*mix(.83,.6,c)+.02*sin((1-abs(g))*PI*.5)),fw,(n===7?.21:.15)*pv+wob*.5);hip=add(add(hip,toe,wob+.12*G.arm+(.022*drift(t,1.1,4)-.05*sw_*g)*loose),fc,-.09*c);hip=add(hip,fw,.02*drift(t,.9,7)*loose+(lb?.03*sin(e*PI):0));hip=add(add(add(hip,r,.10*tube),up,-.13*tube),fw,-.10*tube);hip=add(add(hip,fw,-.035*(1-pv)-.10*dk),up,-.07*dk);
- let ch=add(add(hip,uT,RK*mix(.46,.41,c)),fT,.30*c-.07*arch-.03*(1-c));ch=add(ch,fw,.05*c+.05*bt-.04*pose.flair*(1-pv)-(n===7?.36:.33)*pv+(n===0?-.06:0)-G.p*.12);ch=add(ch,toe,-wob+cl(G.th)*.06+.14*G.arm+(-.02*drift(t,1.1,3.4)+.03*sw_*g)*loose);ch=add(ch,fw,-.035*sw_+.055*(1-pv)-.04*dk);ch=add(add(add(ch,r,-.10*tube),fw,.10*tube),up,-.20*tube);ch=add(add(ch,r,.20*kR),up,-.04*kR);if(tk)lk=nrm(add(lk,nrm(sub(kt<.5?tk.p:add(ch,fT,.25),ch)),.8*max(kR,.7*kN)));
- if(!SHOW&&!dead&&!FL){const q=G.pb*(1-G.fz)*(1-tube);hip=add(add(hip,f,-.13*q),up,-.03*abs(q));ch=add(ch,f,-.15*q)}
+ let ch=add(add(hip,uT,RK*mix(.46,.41,c)),fT,.30*c-.07*arch-.03*(1-c));ch=add(ch,fw,.05*c+.05*bt-.04*pose.flair*(1-pv)-(n===7?.36:.33)*pv+(n===0&&!short?-.06:0)-G.p*.12);ch=add(ch,toe,-wob+cl(G.th)*.06+.14*G.arm+(-.02*drift(t,1.1,3.4)+.03*sw_*g)*loose);ch=add(ch,fw,-.035*sw_+.055*(1-pv)-.04*dk);ch=add(add(add(ch,r,-.10*tube),fw,.10*tube),up,-.20*tube);ch=add(add(ch,r,.20*kR),up,-.04*kR);if(tk)lk=nrm(add(lk,nrm(sub(kt<.5?tk.p:add(ch,fT,.25),ch)),.8*max(kR,.7*kN)));
+ if(!SHOW&&!dead&&!FL){const q=G.pb*(1-G.fz)*(1-tube);const k_=short?1.25:1;hip=add(add(hip,f,-.13*k_*q),up,-.03*abs(q));ch=add(ch,f,-.15*k_*q)}
  let hd=add(add(ch,uT,.25*RK),lk,.05-.01*pv);
  if(dead&&!FL){const k=ss(0,1,ft),dn=G.knock?[-1.5*k,-1.7*k*k+.75*sin(k*PI),.7*k]:[ .5*k,-1.7*k*k+.3*sin(k*PI),.9*k]; // hit in the chest, he flies backwards
   hip=add(hip,dn);fa=add(fa,dn,.9);fb=add(fb,add(dn,[-.3*k,.5*k,0]),.9);ch=add(ch,add(dn,[.35*k,-.25*k,.2*k]));hd=add(hd,add(dn,[.6*k,-.5*k,.3*k]));
@@ -1614,13 +1693,13 @@ function frame(t,dt){
  for(const c of W.secs)if(c.k==='close'&&c.q>.3&&c.q<1)for(let j=0;j<5;j++){const X=c.a+random()*(c.b-c.a),q=shutQ(c,X);if(q>.5&&q<.85&&X-W.xc<14){const p=[X-W.xc,.12,1.15*W.H];splash(p,2);emit(p,[(random()-.5),1.5+random()*1.8,.6+random()],.5+random()*.5)}}
  const intro=mode==='menu'&&!$('panel').hidden;if(!intro||G.why!==''){const w=who;if(mode!=='ride'&&G.who)who=G.who;if(G.dz>.02&&mode==='ride')gl.depthRange(0,1-.0035*G.dz);surfer(t,dt);gl.depthRange(0,1);who=w}for(const h of W.hz)if(h.k==='local'&&h.on)localDraw(h,t,dt);kooksDraw(t);dropsDraw(dt);party(dt);birdsDraw(t,dt);dolphinsDraw(t,dt);whaleDraw(t,dt);
  gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
- gl.useProgram(pW.p);gl.bindTexture(gl.TEXTURE_2D,waterT);gl.uniform3fv(pW.u.bo,board.o);gl.uniform3fv(pW.u.bf,board.f);gl.uniformMatrix4fv(pW.u.m,false,M);gl.uniform3fv(pW.u.eye,e);gl.uniform1f(pW.u.t,t%1000);gl.uniform1f(pW.u.xc,W.xc%4000);gl.uniform1f(pW.u.see,bar);{const b=G.blood;let q=[0,0,0];if(b){const B=BODY,c=add(mx(B.ch,B.hip,.4),[0,0,.08]);if(b.n&&(!G.cut||B.L)){window.__bleed(c,b.n);b.n=0}b.t+=dt;
+ gl.useProgram(pW.p);gl.bindTexture(gl.TEXTURE_2D,waterT);gl.uniform3fv(pW.u.bo,board.o);gl.uniform3fv(pW.u.bf,board.f);gl.uniform1f(pW.u.bn,1/BD.bl);gl.uniformMatrix4fv(pW.u.m,false,M);gl.uniform3fv(pW.u.eye,e);gl.uniform1f(pW.u.t,t%1000);gl.uniform1f(pW.u.xc,W.xc%4000);gl.uniform1f(pW.u.see,bar);{const b=G.blood;let q=[0,0,0];if(b){const B=BODY,c=add(mx(B.ch,B.hip,.4),[0,0,.08]);if(b.n&&(!G.cut||B.L)){window.__bleed(c,b.n);b.n=0}b.t+=dt;
   if(B.L){if(b.t<2.4)for(const p of[c,add(B.L,[0,.1,.05])])if(random()<.55)window.__bleed(p,1)}else if(B.on&&b.t<1.8&&random()<.6)window.__bleed(c,1); // it follows him, never the board
   if(B.on||!b.q){let e=9,i_=2;for(let j=0;j<6.8;j+=.2){const p=surf(c[0],j),k=hypot(p[1]-c[1],p[2]-c[2]);if(k<e){e=k;i_=j}}b.x=c[0];b.i=i_;b.near=e;b.q=1}else b.x-=.5*dt;
   if(!b.w&&(b.near<.75||b.t>1))b.w=b.t||.001;q=surf(b.x,b.i)}const a=b&&b.w?ss(0,.9,b.t-b.w)*(1-ss(6,11,b.t))*.9:0;gl.uniform4f(pW.u.bl,...q,a)}
  gl.bindVertexArray(vW);gl.drawElements(gl.TRIANGLES,ix.length,gl.UNSIGNED_SHORT,0);dolGhost(t);
  // wake: left on the water, so it drifts back and is drawn up the face
- if(mode!=='menu'){trail.unshift([G.x-.6*G.pv*(cos(G.th)-1)-1.3*cos(G.th)+W.xc,cl(G.y-(.46+.33*G.pv)*sin(G.th),0,1),.6+.9*min(1,abs(G.om))]);if(trail.length>60)trail.length=60}
+ if(mode!=='menu'){trail.unshift([G.x-.6*G.pv*(cos(G.th)-1)-1.3*BD.bl*cos(G.th)+W.xc,cl(G.y-(.46*BD.bl+.33*G.pv)*sin(G.th),0,1),.6+.9*min(1,abs(G.om))]);if(trail.length>60)trail.length=60}
  for(const q of trail)q[1]+=dt*.30;let o=0;trail.forEach((q,j)=>{const x=q[0]-W.xc,y=min(1.02,q[1]),n0=trail[max(0,j-1)],n1=trail[min(trail.length-1,j+1)];
   let dx=n1[0]-n0[0],dy=(n1[1]-n0[1])*2.4;const L=hypot(dx,dy)||1;dx/=L;dy/=L;const wd2=(.10+.0095*j)*(.6+q[2]*.5),a=min(1,.95*q[2])*(1-j/60)*(1-ss(.86,1,q[1]));
   for(const s2 of[-1,1]){const p=surf(x-dy*wd2*s2,faceI(cl(y+dx*wd2*s2/2.4,-.2,1.02))),z=nrm(sub(e,p));td.set([p[0]+z[0]*.05,p[1]+z[1]*.05+.015,p[2]+z[2]*.05,a,q[0],s2],o);o+=6}});
@@ -1765,28 +1844,38 @@ setInterval(()=>{if(!ac||ac.state!=='running')return;const t=ac.currentTime,
 let ringAt=null; // where the trash is on the screen
 const hints={l:0,r:0},burst=k=>window.__burst&&window.__burst(k);
 let L=null,R=null,inv=0;try{inv=+localStorage.getItem('lb-inv')||0}catch(e){}
-addEventListener('pointerdown',e=>{if(mode==='fall'&&G.fallT>1.2&&!e.target.closest('button,a'))over();/* a tap skips the rest of the wipeout */if(mode!=='ride'||bars||e.target.closest('button,a'))return;const[x,y]=at(e);const o={id:e.pointerId,x,y,done:0};if(ringAt&&hypot(x-ringAt[0],y-ringAt[1])<62&&grab()){o.done=1;o.got=1}if(x<VW/2){if(!L)L=o}else if(!R){R=o;o.base=inp.free?inp.steer:0;o.t=e.timeStamp;o.kick=0;o.brake=0}});
-addEventListener('pointermove',e=>{const[x,y]=at(e);if(L&&e.pointerId===L.id&&!L.done){const dx=L.x-x,dy=L.y-y,d=abs(dx)>=abs(dy)?dx:dy;if(abs(d)>22){step(d>0?1:-1);L.done=1}}
+addEventListener('pointerdown',e=>{if(mode==='fall'&&G.fallT>1.2&&!e.target.closest('button,a'))over();/* a tap skips the rest of the wipeout */if(mode!=='ride'||bars||e.target.closest('button,a'))return;const[x,y]=at(e);const o={id:e.pointerId,x,y,done:0,dx:0,h:0,t:e.timeStamp,mt:e.timeStamp,mx:x};if(ringAt&&hypot(x-ringAt[0],y-ringAt[1])<62&&grab()){o.done=1;o.got=1}if(x<VW/2){if(!L)L=o}else if(!R){R=o;o.base=inp.free?inp.steer:0;o.t=e.timeStamp;o.kick=0;o.brake=0}});
+addEventListener('pointermove',e=>{const[x,y]=at(e);if(L&&e.pointerId===L.id&&!L.done){L.dx=x-L.x;if(abs(x-L.mx)>5){L.mx=x;L.mt=e.timeStamp}}
  if(R&&e.pointerId===R.id){const h_=x-R.x,dx=abs(h_),iv=inv?-1:1,v_=(R.y-y)*iv,dy=Math.sign(v_)*max(0,abs(v_)-(R.brake?.22*dx:0))/85;
   // a new swipe the same way adds to the turn already running; the other way starts a new turn at once
   inp.steer=cl(dy*R.base<0?dy:R.base+dy,-1,1);inp.free=0;
   if(!R.kick&&abs(R.y-y)>24&&abs(R.y-y)>dx){R.kick=1;if(e.timeStamp-R.t<260){const d=Math.sign(v_);inp.pow=inp.dir===d?min(1,inp.pow+CFG.swipePower):.2;inp.dir=d}}
-  // sideways is the weight: right the back foot, left the front foot. At once when he swipes sideways, and with a held turn when the thumb goes on sideways
-  if(dx>abs(R.y-y)*1.1||dx>46&&e.timeStamp-R.t>220)R.brake=1;
-  inp.wt=R.brake?Math.sign(h_)*cl((dx-20)/50):0;inp.arm=max(0,inp.wt);if(abs(inp.steer)>.4)hints.r=1}});
-let tap=null;const up=e=>{if(L&&e.pointerId===L.id){const[x,y]=at(e);if(!L.done&&e.type==='pointerup'&&hypot(x-L.x,y-L.y)<16){if(tap&&e.timeStamp-tap.t<340&&hypot(x-tap.x,y-tap.y)<60){flip();tap=null}else tap={t:e.timeStamp,x,y}}else tap=null;L=null}if(R&&e.pointerId===R.id){const[x,y]=at(e);if(e.type==='pointerup'&&!R.got&&!R.kick&&!R.brake&&e.timeStamp-R.t<300&&hypot(x-R.x,y-R.y)<16)grab();R=null;inp.arm=inp.wt=0;inp.free=1;inp.since=0}};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+  // right and hold: the arm in the wave, the brake. At once when he swipes sideways, and with a held turn when the thumb goes on to the right
+  if(h_>abs(R.y-y)*1.1||h_>46&&e.timeStamp-R.t>220)R.brake=1;
+  inp.arm=R.brake?cl((h_-20)/50):0;if(abs(inp.steer)>.4)hints.r=1}});
+// the left thumb is his weight: hold right for the back foot, left for the front foot, let go for both. On the longboard a quick swipe walks instead
+const weigh=now=>{let k=short?(keys.d||keys.w?1:0)-(keys.a||keys.q?1:0):(keys.w?1:0)-(keys.q?1:0);if(L&&!L.done){const a=abs(L.dx);if(a>(short?14:20)&&(short||now-L.mt>140||now-L.t>360))L.h=1;if(L.h)k=Math.sign(L.dx)*cl((a-10)/32)}inp.wt=k};
+let tap=null;const up=e=>{if(L&&e.pointerId===L.id){const[x,y]=at(e);if(!L.done&&!L.h&&!short&&e.type==='pointerup'){const dx=L.x-x,dy=L.y-y,d=abs(dx)>=abs(dy)?dx:dy;if(abs(d)>22)step(d>0?1:-1)}if(!L.done&&e.type==='pointerup'&&hypot(x-L.x,y-L.y)<16){if(tap&&e.timeStamp-tap.t<340&&hypot(x-tap.x,y-tap.y)<60){flip();tap=null}else tap={t:e.timeStamp,x,y}}else tap=null;L=null;inp.wt=0}if(R&&e.pointerId===R.id){const[x,y]=at(e);if(e.type==='pointerup'&&!R.got&&!R.kick&&!R.brake&&e.timeStamp-R.t<300&&hypot(x-R.x,y-R.y)<16)grab();R=null;inp.arm=0;inp.free=1;inp.since=0}};addEventListener('pointerup',up);addEventListener('pointercancel',up);
 document.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});document.addEventListener('contextmenu',e=>e.preventDefault());
 // language buttons, shared with the rest of the site
 document.querySelectorAll('#les,#vsb,#skip,#panel dt,#panel dd,#msg,#tip b,#tip span,#who b,#sizes button,#go').forEach(e=>e._en=e.textContent);
 const setLang=l=>{LG=l;$('kookTrash').classList.toggle('lang-en',l==='en');document.documentElement.lang=l;$('btnEs').classList.toggle('active',l==='es');$('btnEn').classList.toggle('active',l==='en');
  document.querySelectorAll('#les,#vsb,#skip,#panel dt,#panel dd,#msg,#tip b,#tip span,#who b,#sizes button,#go').forEach(e=>{if(e._en)e.textContent=say(e._en)});$('amb').setAttribute('aria-label',say('Ambient sound'));$('mus').setAttribute('aria-label',say('Music'));$('inf').setAttribute('aria-label',say('Instructions'));$('pau').setAttribute('aria-label',say('Pause'));$('lea').setAttribute('aria-label',say('Leave the wave'));$('inv').setAttribute('aria-label',say('Invert up and down'));if(last_&&mode==='menu')result();goalCard();$('cnm')._t=''};
 const chose=l=>{setLang(l);try{localStorage.setItem('sats4trash-lang',l)}catch(e){}};$('btnEn').onclick=()=>chose('en');$('btnEs').onclick=()=>chose('es');
-const keys={},ks=()=>{inp.free=0;inp.steer=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0);inp.wt=(keys.ArrowRight?1:0)-(keys.ArrowLeft?1:0);inp.arm=max(0,inp.wt);if(inp.steer)hints.r=1};
-addEventListener('keydown',e=>{if(paused()){if(!e.repeat&&(e.key.startsWith('Arrow')||/^[adge ]$/i.test(e.key))){e.preventDefault();hold=0}return}if(e.key.startsWith('Arrow')){e.preventDefault();keys[e.key]=1;ks()}if(!e.repeat){const k=e.key.toLowerCase();if(k==='a')step(1);if(k==='d')step(-1);if(k==='g')flip();if(k===' '||k==='e'){if(grab())e.preventDefault()}}});
-addEventListener('keyup',e=>{if(e.key.startsWith('Arrow')){keys[e.key]=0;ks()}});
+const keys={},ks=()=>{inp.free=0;inp.steer=(keys.ArrowUp?1:0)-(keys.ArrowDown?1:0);inp.arm=keys.ArrowRight?1:0;if(inp.steer)hints.r=1};
+addEventListener('keydown',e=>{if(paused()){if(!e.repeat&&(e.key.startsWith('Arrow')||/^[adgeqw ]$/i.test(e.key))){e.preventDefault();hold=0}return}if(e.key.startsWith('Arrow')){e.preventDefault();keys[e.key]=1;ks()}{const k=e.key.toLowerCase();if(/^[adqw]$/.test(k))keys[k]=1}if(!e.repeat){const k=e.key.toLowerCase();if(k==='a')step(1);if(k==='d')step(-1);if(k==='g')flip();if(k===' '||k==='e'){if(grab())e.preventDefault()}}});
+addEventListener('keyup',e=>{if(e.key.startsWith('Arrow')){keys[e.key]=0;ks()}else keys[e.key.toLowerCase()]=0});
 
 /* ============ SCREENS AND LOOP ============ */
 const pick=v=>{size=v;W.H=CFG.sizes[v][0];try{localStorage.setItem('lb-size',v)}catch(e){}getBest();$('goal')&&goalCard();document.querySelectorAll('#sizes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===v))};
+// longboard or shortboard: only on the menu
+const WORDS={long:['Quick swipe to walk: left to the nose, right to the tail. Hold for your weight: left the front foot, right the back foot. Double tap to switch stance.','A walks to the nose, D walks back, Q front foot, W back foot, G switches stance. Arrows turn, right arrow brakes.','Stay near the pocket, walk the board, hang ten.'],
+  short:['Hold left for the front foot: speed down the face. Hold right for the back foot: to turn. Double tap to switch stance.','Hold A for the front foot, D for the back foot, G switches stance. Arrows turn, right arrow brakes.','Front foot down the face, back foot to turn.']},
+ wr=(e,t)=>{e._en=t;e.textContent=tr_(t)},
+ ride_=v=>{if(mode!=='menu')return;short=v==='short'?1:0;BD=short?SHORT:LONG;A_=BD.A;B_=BD.B;LESSON=short?LESS_S:LESS_L;try{localStorage.setItem('lb-board',v)}catch(e){}
+  document.querySelectorAll('#brd button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.b===v));const q=WORDS[v];wr($('how').querySelector('dd'),q[0]);wr($('how2').querySelector('dd.kb'),q[1]);if(!$('how').hidden)wr($('msg'),q[2]);
+  Object.assign(G,{n:short?0:G.n,from:short?0:G.from,oa:0,ob:0,oaF:0,obF:0,st:1});getBest();doneGet();gq.won=0;goalCard()};
+$('brd').onclick=e=>{const v=e.target.dataset.b;if(v)ride_(v)};
 const cast=v=>{who=v;try{localStorage.setItem('lb-who',v)}catch(e){}document.querySelectorAll('#who button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===v))};cast(who);
 $('who').onclick=e=>{const b=e.target.closest('button');if(!b)return;cast(b.dataset.w)};
 $('sizes').onclick=e=>{const v=e.target.dataset.s;if(v)pick(v)};
@@ -1805,8 +1894,8 @@ $('pau').onclick=()=>{if(mode!=='ride')return;L=R=null;inp.steer=inp.arm=inp.wt=
 // out of the wave at once: the points stay, no wipeout
 $('lea').onclick=()=>{$('lea').blur();if(mode!=='ride')return;if(tour)tourOff();hold=0;G.why='You left the wave.';G.up='';G.kick=1;G.fallT=9;G.blood=0;over()};
 const begin=()=>{bars=0;hold=0;fit();tour=0;coachReset();goalStart();start();mode='ride';L=R=null;inp.steer=inp.arm=inp.wt=inp.free=inp.pow=0;$('panel').hidden=true;$('go').blur()};
-$('go').onclick=()=>{window.__wake&&window.__wake();if(vsS){vsGo();return}begin();if(!toured){toured=1;tourOn()}};
-$('skip').onclick=()=>{if(tour)tourOff();$('skip').blur()};$('les').onclick=()=>{window.__wake&&window.__wake();toured=1;begin();tourOn()};
+$('go').onclick=()=>{window.__wake&&window.__wake();if(vsS){vsGo();return}begin();if(!touredGet()){try{localStorage.setItem(tk_(),'1')}catch(e){}tourOn()}};
+$('skip').onclick=()=>{if(tour)tourOff();$('skip').blur()};$('les').onclick=()=>{window.__wake&&window.__wake();begin();tourOn()};
 let shuts=0;
 const NM={dolphin:'Dolphin Kid',gull:'Seagull Woman'},other=k=>k==='gull'?'dolphin':'gull',sum=a=>a.reduce((p,v)=>p+v,0),num=n=>n.toLocaleString(document.documentElement.lang==='es'?'es':'en'),
  LIMIT=60,vsWho=()=>VS.turn?other(VS.first):VS.first;
@@ -1840,7 +1929,7 @@ let last_=null;const result=()=>{const[s,w,nb]=last_;$('ttl').textContent=s.toLo
 const over=()=>{if(VS.on){vsOver();return}mode='menu';if(/closed out|reef/.test(G.why))shuts++;$('tip').hidden=!(shuts>=3&&/closed out|reef/.test(G.why));if(!$('tip').hidden)shuts=0;const s=Math.round(G.score),nb=s>best;if(nb){best=s;try{localStorage.setItem(bk(),s)}catch(e){}}
  last_=[s,G.why,nb];result();$('how').hidden=$('how2').hidden=true;goalCard();$('ctip').hidden=false;$('ctip').children[1].textContent=tr_($('ctip')._t=tipAfter());put($('go'),'Paddle back out');$('panel').hidden=false};
 // back to the first screen, as if the page had just loaded
-$('inf').onclick=()=>{if(mode!=='menu')return;start();G.t=3;$('ttl').textContent='True Kook';last_=null;put($('msg'),'Stay near the pocket, walk the board, hang ten.');put($('go'),'Paddle in');$('how').hidden=$('how2').hidden=false;$('tip').hidden=true;gq.won=0;goalCard();$('inf').blur()};
+$('inf').onclick=()=>{if(mode!=='menu')return;start();G.t=3;$('ttl').textContent='True Kook';last_=null;wr($('msg'),WORDS[short?'short':'long'][2]);put($('go'),'Paddle in');$('how').hidden=$('how2').hidden=false;$('tip').hidden=true;gq.won=0;goalCard();$('inf').blur()};
 // what is coming, at a glance: green is good, yellow needs care, red is dangerous
 const NAME={normal:['','Open face',''],flat:['🐌','Flat','care'],steep:['','Steep wall',''],barrel:['🤙','Barrel','good'],close:['⚠️','Close-out','care'],
   trash:['♻️','Trash','good'],local:['👴','Local legend','care'],dolphin:['🐬','Dolphin','care'],reef:['☠️','Reef','bad'],pier:['⚠️','Pier','care'],shark:['🦈','Shark','bad'],kook:['🤪','Kook','care']},
@@ -1852,17 +1941,18 @@ const coachReset=()=>{tipRide=VS.on||done_>8&&random()<.5?0:1;calm_t=0;tipNow=''
 const coach=(k,d)=>{const T=clock,n_=G.n;if(!(G.y<.16&&G.x<6))low_=T;const cs_=W.secs.find(c=>c.k==='close'&&c.b>G.x+W.xc&&c.a-G.x-W.xc<30),cd_=cs_?cs_.a-G.x-W.xc:99;if(cs_&&cs_!==cSec){cSec=cs_;for(const q in cSaid)if(q.startsWith('Close-out'))delete cSaid[q]}
  // [what he says, 1 when it can't wait]
  const sk_=W.hz.find(h=>h.k==='shark'&&!h.done&&!h.bit&&h.X-G.x-W.xc>-.6),dl_=W.hz.find(h=>h.k==='dolphin'&&!h.done&&!h.bit),cu_=cs_&&!Object.keys(cSaid).some(q=>q.startsWith('Close-out')),hz=HOW[k]&&(k!=='trash'||d<16)?k:'',[c,hard]=G.lost||G.t<2&&!(cs_&&G.t>.6)?['',0]:
-  G.deep>.08?['Too deep! Weight forward: let go, hold left.',1]:G.p>.25?[G.dig>.05&&n_<5?'The nose is digging! Turn up, weight back.':'The nose is sinking! Hold right or step back.',1]:
+  G.deep>.08?['Too deep! Let go of the brake, front foot!',1]:G.ct>.45&&short&&G.pb<-.3?['Back foot to turn!',1]:G.p>.25?[(G.dig>.05||short)&&n_<5?'The nose is digging! Turn up, weight back.':'The nose is sinking! Back foot, or step back.',1]:
   dl_&&dl_.ph?[DLP[dl_.way=G.y<CFG.dolLow[size]-.06?2:dl_.way===2&&G.y<CFG.dolLow[size]?2:3],1]:dl_&&(dl_.said||0)<4&&!cu_?[DLP[1],1]:
   sk_&&sk_.lock?[SHK[sk_.way??=G.y>=.5?2:1],1]:sk_&&!sk_.said&&!cu_?[SHK[0],1]:
   G.fl?(told.fl||0)<3?['Keep your balance! Small swipes up and down.',1]:['',0]:
   G.cross>.4&&(!cs_||Object.keys(cSaid).some(q=>q.startsWith('Close-out')))?['Feet crossed! One more swipe.',1]:
-  cs_?cd_<8&&G.y<.72&&G.n<4?['Close-out! Go high.',1]:G.n>0?['Close-out coming. Move to the back of the board.',1]:cd_>8?['Close-out coming. Stay back and go high.',1]:['',0]:
-  G.sk>.10?[G.n<4&&G.x<7?'You are sinking. Step forward!':'You are sinking. Cut back now!',1]:
+  cs_?cd_<8&&G.y<.72&&G.n<4?['Close-out! Go high.',1]:G.n>0?['Close-out coming. Move to the back of the board.',1]:cd_>8?[short?'Close-out coming. Go high and float over it.':'Close-out coming. Stay back and go high.',1]:['',0]:
+  G.sk>.10?[short&&G.x<7?'You are sinking. Front foot, go down!':G.n<4&&G.x<7?'You are sinking. Step forward!':'You are sinking. Cut back now!',1]:
   hz&&(told[hz]||0)<2?[HOW[hz],1]:
+  short&&G.pb>.6&&G.th<-.25&&abs(G.om)<.3&&G.y>.3&&G.y<.85&&!G.rq?['Going down: front foot for speed!',0]:
   G.inB?['',0]:G.x<4.5&&G.y>.85&&G.th>.05?['Too high! Turn down.',1]:
   G.x>5.5?['Too far out. Cut back to the pocket.',0]:
-  G.wf>.5&&G.n<6?['The foam carries you. Feet back, then pump to get out.',0]:G.x<.8&&G.S<W.vp-.2?[n_>(G.x<-.3?3:4)?'Too slow. Step back and pump!':'Too slow. Pump! Up from low, down from high.',0]:T-low_>1.1?['Too low, no push there. Turn up.',0]:['',0];
+  G.wf>.5&&G.n<6?[short?'The foam carries you. Pump to get out.':'The foam carries you. Feet back, then pump to get out.',0]:G.x<.8&&G.S<W.vp-.2?[n_>(G.x<-.3?3:4)?'Too slow. Step back and pump!':'Too slow. Pump! Up from low, down from high.',0]:T-low_>1.1?['Too low, no push there. Turn up.',0]:['',0];
 if(tipRide&&!c&&!cNow&&!tipNow){ // nothing to correct, nothing close ahead: a word of advice
   const X=G.x+W.xc,free=!G.fl&&!G.inB&&!G.tk&&G.n<6&&!W.secs.some(q=>q.k!=='normal'&&q.k!=='steep'&&q.b>X&&q.a-X<17)&&!W.hz.some(h=>h.k!=='falls'&&h.X-X<24&&h.X-X>-3||h.k==='local'&&h.on&&!h.gone);if(!free||G.t<9)calm_t=T;else if(T-calm_t>1&&T-cOff>3){tipRide=0;tipNow=tipCalm();cNow=tipNow;cAt=T;cHard=0;cCand='';cSince=T;return cNow}}
  if(tipNow){const X=G.x+W.xc;if(T-cAt<4.4&&!(c&&hard))return tipNow;tipNow=cNow='';cOff=T-(hard?9:0)}
@@ -1873,29 +1963,39 @@ if(tipRide&&!c&&!cNow&&!tipNow){ // nothing to correct, nothing close ahead: a w
  return cNow};
 /* ---- the first lesson: an easy wave that waits for you. Each step ends when you do it ---- */
 let tour=0;const touch_=!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches),
- LESSON=[ // what the coach says | which thumb | gesture | done when | key for a keyboard
+ LESS_L=[ // what the coach says | which thumb | gesture | done when | key for a keyboard
   {say:'Right thumb: swipe up to turn up the wave.',iv:'Right thumb: swipe down to turn up the wave.',g:'R up',k:'↑',ok:()=>G.th>.28},
   {say:'Now swipe down to go back down.',iv:'Now swipe up to go back down.',g:'R dn',k:'↓',ok:()=>G.th<-.22},
   {say:'The board keeps its line. A small swipe the other way levels it.',g:'R sm',k:'↑',ok:(q,dt)=>(q.v=abs(G.th)<.14&&abs(inp.steer)<.12?q.v+dt:0)>.45},
-  {say:'Left thumb: swipe left, twice, to walk towards the nose.',g:'L lf',k:'A',ok:()=>G.n>=4&&G.st===1},
+  {say:'Left thumb: quick swipe left, twice, to walk towards the nose.',g:'L lf',k:'A',ok:()=>G.n>=4&&G.st===1},
   {say:'Swipe right to walk all the way back. The tail turns best.',g:'L rt',k:'D',ok:()=>G.n===0&&G.st===1},
-  {say:'Right thumb: hold right. Weight on the back foot: slower, tighter turns.',g:'R hd',k:'→',ok:(q,dt)=>(q.v=inp.wt>.5?q.v+dt:0)>.6},
-  {say:'Now hold left. Weight on the front foot: faster.',g:'R hl',k:'←',ok:(q,dt)=>(q.v=inp.wt<-.5?q.v+dt:0)>.6},
+  {say:'Right thumb: hold right. Your arm brakes.',g:'R hd',k:'→',ok:(q,dt)=>(q.v=inp.arm>.5?q.v+dt:0)>.6},
+  {say:'Left thumb: swipe right and hold. Weight on the back foot: tighter turns.',g:'L hd',k:'W',ok:(q,dt)=>(q.v=inp.wt>.5?q.v+dt:0)>.6},
+  {say:'Swipe left and hold. Weight on the front foot: faster.',g:'L hl',k:'Q',ok:(q,dt)=>(q.v=inp.wt<-.5?q.v+dt:0)>.6},
+  {say:'Left thumb: double tap to switch stance.',g:'L tp',k:'G',ok:q=>goofy!==q.f&&!G.sw}],
+ LESS_S=[
+  {say:'Right thumb: swipe up to turn up the wave.',iv:'Right thumb: swipe down to turn up the wave.',g:'R up',k:'↑',ok:()=>G.th>.28},
+  {say:'Now swipe down to go back down.',iv:'Now swipe up to go back down.',g:'R dn',k:'↓',ok:()=>G.th<-.22},
+  {say:'The board keeps its line. A small swipe the other way levels it.',g:'R sm',k:'↑',ok:(q,dt)=>(q.v=abs(G.th)<.14&&abs(inp.steer)<.12?q.v+dt:0)>.45},
+  {say:'Right thumb: hold right. Your arm brakes.',g:'R hd',k:'→',ok:(q,dt)=>(q.v=inp.arm>.5?q.v+dt:0)>.6},
+  {say:'Left thumb: hold left. Front foot, for speed down the face.',g:'L hl',k:'A',ok:(q,dt)=>(q.v=inp.wt<-.5?q.v+dt:0)>.6},
+  {say:'Left thumb: hold right. Back foot, to turn.',g:'L hd',k:'D',ok:(q,dt)=>(q.v=inp.wt>.5?q.v+dt:0)>.6},
+  {say:'Both thumbs: back foot, and turn up hard.',g:'L hd',k:'D ↑',ok:()=>G.pb>.5&&G.om>1.2},
   {say:'Left thumb: double tap to switch stance.',g:'L tp',k:'G',ok:q=>goofy!==q.f&&!G.sw}],
  YES=['Nice!','That is it!','Smooth!','Look at you!','Stylish!','Perfect!','Radical!'],
  tourOn=()=>{coachReset();tour={i:0,t:0,v:0,f:goofy,win:0,end:0};W.secs=[{k:'normal',a:W.xc-300,b:W.xc+9000,q:1}];W.hz=[];Object.assign(G,{x:2.2,y:.45,th:0,S:4.9,t:2})},
- tourOff=()=>{tour=0;try{localStorage.setItem('lb-tour','1')}catch(e){}const X=G.x+W.xc;W.secs=[{k:'normal',a:X-300,b:X+36,q:1}];W.hz=[];lay();Object.assign(G,{t:1.6,score:0,tr:'',trT:0,p:0,w:0,sk:0,noseT:0,clean:0,y:cl(G.y,.3,.8),hzT:CFG.hazFirst+random()*10});coachReset();goalStart()},
+ tourOff=()=>{tour=0;try{localStorage.setItem(tk_(),'1')}catch(e){}const X=G.x+W.xc;W.secs=[{k:'normal',a:X-300,b:X+36,q:1}];W.hz=[];lay();Object.assign(G,{t:1.6,score:0,tr:'',trT:0,p:0,w:0,sk:0,noseT:0,clean:0,y:cl(G.y,.3,.8),hzT:CFG.hazFirst+random()*10});coachReset();goalStart()},
  tourTick=dt=>{const q=tour;q.t+=dt;G.hzT=99;G.w=0;G.sk=0;G.p=min(G.p,.12);G.noseT=min(G.noseT,1);G.tr='';G.score=0;G.S=max(G.S,4.6);G.x+=(2.1-G.x)*min(1,dt*1.6);G.y=cl(G.y,.17,.83); // nothing can go wrong here
   if(q.end){const e=min(1,dt*.9);G.y+=(.5-G.y)*e;G.th+=(0-G.th)*e;if(q.t>5)tourOff();return}
   if(q.win){if(q.t>1.15){q.win=0;q.i++;q.t=q.v=0;q.f=goofy;if(q.i>=LESSON.length)q.end=1}}
   else if(q.t>.7&&LESSON[q.i].ok(q,dt)){q.win=1;q.t=0;snd('splash',.05)}},
  tourHud=()=>{const q=tour,L=LESSON[min(q.i,LESSON.length-1)];return{say:q.end?'You are ready. Stay close to the breaking part: the push is there.':q.win?YES[q.i%YES.length]:inv&&touch_&&L.iv||L.say,key:q.end||q.win||touch_?'':L.k==='↑'&&L.g==='R sm'?(G.th>0?'↓':'↑'):L.k,g:q.end||q.win?'':inv&&L.g==='R up'?'R dn':inv&&L.g==='R dn'?'R up':L.g}};
-let toured=0;try{toured=+localStorage.getItem('lb-tour')||0}catch(e){}
-const hud=()=>{R_.classList.toggle('first',mode==='menu'&&!$('how').hidden);$('inf').hidden=mode!=='menu'||!$('how').hidden;$('best').style.opacity=mode==='menu'&&!$('how').hidden&&VH<370?0:1;$('best').classList.toggle('menu',mode==='menu');$('score').textContent=Math.round(G.score).toLocaleString(LG);$('score').style.opacity=mode==='menu'?0:1;$('best').style.top=mode==='menu'?'14px':'';$('best').textContent=best?say('Best')+' '+best.toLocaleString(LG):'';if(VS.on&&mode!=='menu')$('best').textContent=max(0,Math.ceil(LIMIT-G.t))+' s'+(VS.turn?' · '+tr_('To beat')+' '+num(VS.pts[other(vsWho())][VS.i]):'');
+let LESSON=short?LESS_S:LESS_L;const tk_=()=>'lb-tour'+(short?'-s':''),touredGet=()=>{try{return+localStorage.getItem(tk_())||0}catch(e){return 0}};
+const hud=()=>{R_.classList.toggle('first',mode==='menu'&&!$('how').hidden);$('inf').hidden=mode!=='menu'||!$('how').hidden;$('best').style.opacity=mode==='menu'&&VH<370?0:1;$('best').classList.toggle('menu',mode==='menu');$('score').textContent=Math.round(G.score).toLocaleString(LG);$('score').style.opacity=mode==='menu'?0:1;$('best').style.top=mode==='menu'?'54px':'';$('best').textContent=best?say('Best')+' '+best.toLocaleString(LG):'';if(VS.on&&mode!=='menu')$('best').textContent=max(0,Math.ceil(LIMIT-G.t))+' s'+(VS.turn?' · '+tr_('To beat')+' '+num(VS.pts[other(vsWho())][VS.i]):'');
  const T=$('trick');T.style.opacity=G.tr&&mode!=='menu'?1:0;if(G.tr){T.children[0].textContent=say(G.px||G.tr);T.children[0].style.fontSize=G.px?'29px':'';T.children[1].textContent=(G.trP<0?'':'+')+Math.round(G.trP).toLocaleString(LG)+(G.trX?'  ·  '+(LG==='es'?G.trX.replace('.',','):G.trX):'')}
  const kv=G.S*CFG.sizes[size][1]*3.6,wv=W.vp*CFG.sizes[size][1]*3.6,pc=v=>cl(v/36),gain=G.S-W.vp;G.kv=G.kv===undefined?kv:G.kv+(kv-G.kv)*.25;
  $('spd').style.opacity=mode==='ride'?1:0;$('kmh').textContent=Math.round(G.kv);$('arc').setAttribute('stroke-dasharray',pc(G.kv)*100+' 200');$('arc').setAttribute('stroke',gain<-.35?'#ff6a4d':gain>.9?'#8ff0c4':'#ffd27a');$('tick').setAttribute('transform',`rotate(${pc(wv)*180} 66 72)`)
- $('knob').setAttribute('cx',42+inp.wt*22);$('knob').setAttribute('cy',42-inp.steer*22*(inv?-1:1));
+ $('knob').setAttribute('cx',42+inp.arm*22);$('knob').setAttribute('cy',42-inp.steer*22*(inv?-1:1));
  const sx=G.x+W.xc,nx=W.secs.find(q=>q.a>sx);
  {const h=mode==='ride'&&!G.tk&&W.hz.find(h=>h.k==='trash'&&!h.done),g=$('ring');let on=0;if(h&&window.__M){const M=window.__M,q=trashAt(h),w=M[3]*q[0]+M[7]*q[1]+M[11]*q[2]+M[15],x=(M[0]*q[0]+M[4]*q[1]+M[8]*q[2]+M[12])/w,y=(M[1]*q[0]+M[5]*q[1]+M[9]*q[2]+M[13])/w;if(w>0&&abs(x)<1){on=1;ringAt=[(.5+.5*x)*VW,(.5-.5*y)*VH];g.style.left=ringAt[0]-SL+'px';g.style.top=ringAt[1]+'px'}}if(!on)ringAt=null;g.className=on?h.can?'on can':'on':''}
  {const l=W.hz.find(h=>h.sayT>0&&h.head&&!h.tm),B=$('say');let on=0;if(l&&B._t!==l.say+LG){B._t=l.say+LG;B.textContent=say(l.say)}if(l&&mode!=='menu'&&window.__M){const M=window.__M,q=l.head,w=M[3]*q[0]+M[7]*(q[1]+.28)+M[11]*q[2]+M[15],x=(M[0]*q[0]+M[4]*(q[1]+.28)+M[8]*q[2]+M[12])/w,y=(M[1]*q[0]+M[5]*(q[1]+.28)+M[9]*q[2]+M[13])/w;if(w>0&&x<1.1){on=1;const z=B.offsetWidth/2+10;B.style.left=max(z,min(VW-z-106,(.5+.5*x)*VW))-SL+'px';B.style.top=max(82,(.5-.5*y)*VH)+'px'}}B.style.opacity=on}
@@ -1914,12 +2014,12 @@ const hud=()=>{R_.classList.toggle('first',mode==='menu'&&!$('how').hidden);$('i
   if(tour)N.style.opacity=0;if(paused()){N.style.opacity=1;N.className='';N.textContent=tr_('Paused. Tap to go on.')}const q=tour&&mode==='ride'?tourHud():0,gm=q||mode!=='ride'||W.hz.some(h=>(h.k==='shark'||h.k==='dolphin')&&!h.done&&(h.lock||h.ph||!gq.won))?'':gq.won&&gq.t<4.2?(gq.up?'New rank':'Goal done! +500'):!gq.won&&clues&&gq.t>1&&gq.t<5.8&&!W.secs.some(c=>c.k==='close'&&c.b>sx&&c.a-sx<30)&&!VS.on?'Your goal':'',c=q?q.say:gm?gq.won?gq.up?RANKS[rankOf(done_)]:goal.g:goal.g:on&&clues?coach(k,d===null?0:d):'';C.className=(c?'on':'')+(q?' tour'+(tour.win?' yes':''):gq.won&&gm?' yes':'');{const L_=gm||'Coach',B_=$('cnm');if(B_._t!==L_){B_._t=L_;B_.textContent=tr_(L_)}}if(c&&C._t!==LG+c+(q&&q.key)){C._t=LG+c+(q&&q.key);$('ctx').textContent=say(c)+(q&&q.key?'  ['+q.key+']':'')}
   $('skip').hidden=!q||!!tour.end;const g=$('ghost');g.className=q&&q.g?'on '+q.g:'';if(q){if(q.g==='R sm'){const e=(G.th>0?1:-1)*(inv?-1:1);g.style.setProperty('--a',-16*e+'px');g.style.setProperty('--b',16*e+'px')}const n=tour.i+(tour.win||tour.end?1:0);if($('cpr')._n!==n){$('cpr')._n=n;$('cpr').innerHTML=LESSON.map((_,i)=>'<s class="'+(i<n?'d':i===n?'n':'')+'"></s>').join('')}}}
  $('steer').style.opacity=mode==='ride'?1:0};
-start();G.t=3;pick(size);{let v=null;try{v=localStorage.getItem('sats4trash-lang')}catch(e){}if(v!=='es'&&v!=='en')v=(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en';setLang(v)}let last=0,clock=0;
-const tick=dt=>{clock+=dt;if(inp.free){inp.since+=dt;if(inp.since>CFG.swipeHold){inp.steer*=max(0,1-dt*5);if(abs(inp.steer)<.03)inp.steer=0}}inp.pow=max(0,inp.pow-dt*(inp.free&&inp.since>CFG.swipeHold?2.2:.5));if(mode==='ride'&&VS.on&&G.t>=LIMIT&&(!G.fl||G.t>LIMIT+3)){G.why='Time is up.';G.up='';G.kick=1;G.fallT=9;over()}if(mode==='ride'){if(tour)tourTick(dt);for(let k=0;k<2;k++)if(mode==='ride')sim(dt/2)}else if(G.lost){G.lt+=dt;if(G.lt>.7)G.sk*=max(0,1-dt*1.6);W.xc+=W.vp*dt;G.S+=(.3-G.S)*min(1,dt*1.5);G.x-=(W.vp-G.S)*CFG.sizes[size][1]*.6*dt;G.th*=max(0,1-dt*1.2);G.om=0;G.arm*=max(0,1-dt*4);G.w*=.97;G.cmp+=(.35-G.cmp)*dt*3;hzDrift(dt);if(mode==='fall'&&(G.fallT+=dt)>3)over()}
+start();G.t=3;pick(size);{let v=null;try{v=localStorage.getItem('sats4trash-lang')}catch(e){}if(v!=='es'&&v!=='en')v=(navigator.language||'en').toLowerCase().startsWith('es')?'es':'en';setLang(v)}ride_(short?'short':'long');let last=0,clock=0;
+const tick=dt=>{clock+=dt;if(mode==='ride'){const k=L||keys.a||keys.d||keys.q||keys.w;if(k||inp.kw){inp.kw=k?1:0;weigh(performance.now())}}if(inp.free){inp.since+=dt;if(inp.since>CFG.swipeHold){inp.steer*=max(0,1-dt*5);if(abs(inp.steer)<.03)inp.steer=0}}inp.pow=max(0,inp.pow-dt*(inp.free&&inp.since>CFG.swipeHold?2.2:.5));if(mode==='ride'&&VS.on&&G.t>=LIMIT&&(!G.fl||G.t>LIMIT+3)){G.why='Time is up.';G.up='';G.kick=1;G.fallT=9;over()}if(mode==='ride'){if(tour)tourTick(dt);for(let k=0;k<2;k++)if(mode==='ride')sim(dt/2)}else if(G.lost){G.lt+=dt;if(G.lt>.7)G.sk*=max(0,1-dt*1.6);W.xc+=W.vp*dt;G.S+=(.3-G.S)*min(1,dt*1.5);G.x-=(W.vp-G.S)*CFG.sizes[size][1]*.6*dt;G.th*=max(0,1-dt*1.2);G.om=0;G.arm*=max(0,1-dt*4);G.w*=.97;G.cmp+=(.35-G.cmp)*dt*3;hzDrift(dt);if(mode==='fall'&&(G.fallT+=dt)>3)over()}
  else{W.xc+=W.vp*dt;hzDrift(dt);if(mode==='menu'&&G.why!=='')G.fallT+=dt;if(G.why!==''){G.y+=(-.12-G.y)*min(1,dt*1.6);G.th+=(.25*sin(clock*.9)-G.th)*min(1,dt*1.5);G.om=0;G.fz*=.95}if(mode==='fall'){G.fallT+=dt;if(G.fallT<1.5)G.x-=dt*1.2;if(G.fallT>(G.up?G.up.at+2.1:1.5))over()}}
- if(mode==='menu'&&!$('panel').hidden&&G.why===''){G.y=.6;G.th=0;G.x=1.9;G.n=G.from=7;G.st=1;G.clean=5}
+ if(mode==='menu'&&!$('panel').hidden&&G.why===''){G.y=.6;G.th=0;G.x=1.9;G.n=G.from=short?0:7;G.st=1;G.clean=5}
  hud()};
-window.game={VS,wave,get inv(){return inv},get duel(){return vsS},sky:k=>window.__sky(k),showAct:(k,a)=>window.__act(k,a),cast,tick,begin,step,flip,mkKook,hazards,fall,get goofy(){return goofy},set goofy(v){goofy=v},inp,get G(){return G},get W(){return W},get mode(){return mode},get bars(){return bars},tourOn,get tour(){return tour},get goal(){return{done:done_,q:gq,g:goal}},set goals(v){done_=v;goalStart()},goalCard,get clues(){return clues},set clues(v){clues=v},frame:(t,d)=>window.__frame(t,d),get clock(){return clock}};
+window.game={VS,wave,get board(){return short?'short':'long'},set board(v){ride_(v)},get inv(){return inv},get duel(){return vsS},sky:k=>window.__sky(k),showAct:(k,a)=>window.__act(k,a),cast,tick,begin,step,flip,mkKook,hazards,fall,get goofy(){return goofy},set goofy(v){goofy=v},inp,get G(){return G},get W(){return W},get mode(){return mode},get bars(){return bars},tourOn,get tour(){return tour},get goal(){return{done:done_,q:gq,g:goal}},set goals(v){done_=v;goalStart()},goalCard,get clues(){return clues},set clues(v){clues=v},frame:(t,d)=>window.__frame(t,d),get clock(){return clock}};
 // if the phone can't hold a smooth frame rate, draw at a slightly lower sharpness instead of stuttering
 let slow=0;window.SHARP=FFX?1.5:2;
 let rot_=rot;const loop=t=>{const b_=mode==='menu'&&!full?1:0;if(b_!==bars||innerWidth!==fw_||innerHeight!==fh_){bars=b_;fit()}if(rot!==rot_){rot_=rot;L=R=null;inp.arm=inp.wt=0} // some phones report the new size late: follow it on every picture
