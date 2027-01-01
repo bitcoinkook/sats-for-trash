@@ -26,6 +26,20 @@ jobs:
       - name: Install
         run: pip install --quiet websockets
 
+      # Memory: bring back what earlier runs found, so zaps are only ever added.
+      - name: Get previous data
+        run: |
+          mkdir -p data
+          rc=0; git ls-remote --exit-code --heads origin zaps-data >/dev/null || rc=$?
+          if [ "$rc" = 0 ]; then
+            git fetch --quiet --depth 1 origin zaps-data
+            git --work-tree=data checkout origin/zaps-data -- .
+            git reset --quiet
+            test -f data/zaps.json   # stop rather than overwrite the memory with nothing
+          elif [ "$rc" != 2 ]; then
+            echo "Could not reach the zaps-data branch"; exit 1
+          fi
+
       - name: Fetch zaps from relays
         env:
           S4T_DATA_DIR: ${{ github.workspace }}/data
