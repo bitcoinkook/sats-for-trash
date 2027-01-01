@@ -1,0 +1,35 @@
+{
+ "id": "/forecast.html",
+ "name": "Kook Forecast",
+ "short_name": "Kook Forecast",
+ "description": "Wind, waves and live station readings for surf and kite spots in the Canary Islands.",
+ "start_url": "/forecast.html",
+ "scope": "/forecast.html",
+ "display": "standalone",
+ "background_color": "#0b5c9e",
+ "theme_color": "#0b5c9e",
+ "categories": [
+  "weather",
+  "sports"
+ ],
+ "icons": [
+  {
+   "src": "/kook-icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/kook-icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/kook-icon-full.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
