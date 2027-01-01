@@ -283,6 +283,23 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash td.w { height: 62px; }
 .kook-trash .c small.en { display: block; font-size: 10px; }
 .kook-trash tr.sep td { text-align: left; padding-left: 6px; }
+/* Every box of the forecast tables stands on its own, with a thin white gap around, like in Latest Readings (Bob, 1 Jan 2027) */
+.kook-trash .kf-wrap table { border-collapse: separate; border-spacing: 0; }
+.kook-trash .kf-wrap tr:not(.sep) > td:not(.lab):not(.tcell) { border: 1px solid transparent; border-radius: 4px; background-clip: padding-box !important; }   /* !important: the colours are written on each box */
+.kook-trash .kf-wrap th, .kook-trash .kf-wrap td { min-width: 32px; }
+.kook-trash .kf-wrap tr.cp td.v { height: 46px; } .kook-trash .kf-wrap td.w { height: 64px; }
+/* the line between days, in the middle of its own gap */
+.kook-trash .kf-wrap tr > .d0:not(.tcell) { position: relative; border-left: 4px solid transparent !important; }
+.kook-trash .kf-wrap tr > .d0:not(.tcell)::before { content: ''; position: absolute; left: -4px; top: -1px; bottom: -1px; width: 2px; background: #e6e6e6; }
+.kook-trash .kf-wrap tr.comb > td:not(.lab) { position: relative; border-top: 4px solid transparent !important; }
+.kook-trash .kf-wrap tr.comb > td:not(.lab)::after { content: ''; position: absolute; left: -4px; right: -1px; top: -4px; height: 2px; background: var(--brand-blue); }
+.kook-trash .kf-wrap .ang { letter-spacing: -0.04em; }
+.kook-trash .kf-wrap tr > .d0 { min-width: 35px; }
+.kook-trash .kf-wrap tr:not(.sep) > td.d0:not(.lab):not(.tcell) { border-radius: 7px 4px 4px 7px / 4px; }
+.kook-trash .kf-wrap tr.comb:not(.sep) > td:not(.lab):not(.tcell) { border-radius: 4px / 7px 7px 4px 4px; }
+.kook-trash .kf-wrap tr.comb:not(.sep) > td.d0:not(.lab):not(.tcell) { border-radius: 7px 4px 4px 7px / 7px 7px 4px 4px; }
+.kook-trash .kf-wrap tr.hmr .c { white-space: nowrap; } .kook-trash .kf-wrap tr.hmr .c b, .kook-trash .kf-wrap tr.hmr .c small { font-size: 9px; letter-spacing: -0.06em; }
+.kook-trash .kf-wrap .lab { z-index: 2; }   /* above the tide's heights when the table slides under it */
 .kook-trash .kf-map { margin: 0 -16px; }
 .kook-trash .kf-map iframe { display: block; width: 100%; height: 420px; border: 0; }
 @media (min-width: 853px) { .kook-trash .kf-map { margin: 0; } .kook-trash .kf-map iframe { border-radius: 4px; } }
@@ -1459,7 +1476,7 @@ function drawOverview(S, i, k0, nowS, day) {
     if (!days.length) return '';
     const top = Math.max(2, ...days.flatMap(x => x.q.filter(Boolean).map(q => q.h)));
     const three = (cls, q, f) => '<div class="kf-w3 ' + cls + '">' + q.map(f).join('') + '</div>';
-    const names = [['.h', 'Hora', 'Hour'], ['.w .ar', 'Dir. viento', 'Wind dir.'], ['.w b', 'Viento (kn)', 'Wind (kn)'], ['.w small', 'Rachas (kn)', 'Gusts (kn)'], ['.b', 'Olas (m)', 'Waves (m)'],
+    const names = [['.w .ar', 'Dir. viento', 'Wind dir.'], ['.w b', 'Viento (kn)', 'Wind (kn)'], ['.w small', 'Rachas (kn)', 'Gusts (kn)'], ['.b', 'Olas (m)', 'Waves (m)'],
       ['.r .v', 'Dir. olas', 'Wave dir.'], ['.r .p', 'Periodo (s)', 'Period (s)'], ['.r .e', 'Energía (kJ)', 'Energy (kJ)']];
     return '<div class="kf-ovcard kf-ovweek"><div class="kf-wrow"><button type="button" class="kf-wn' + (weekNames ? ' on' : '') + '" id="weekNames" aria-expanded="' + weekNames + '" aria-label="' + (es ? 'Qué es cada fila' : 'What each row is') + '"><i>' + (weekNames ? '‹' : '›') + '</i>' +
       names.map(n => '<span data-of="' + n[0] + '"' + (n[0].startsWith('.r') ? ' class="lt"' : '') + '>' + n[es ? 1 : 2] + '</span>').join('') + '</button><div class="kf-week" id="week" tabindex="0" role="group" aria-label="' + (es ? 'Los próximos días' : 'The days ahead') + '">' + days.map(x => {
