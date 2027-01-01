@@ -37,6 +37,13 @@ RELAYS = [
 # other apps miss. It isn't a plain relay; it takes "cache" requests.
 PRIMAL_CACHE = "wss://cache2.primal.net/v1"
 OUT_DIR = os.environ.get("S4T_DATA_DIR", "data")
+# Signers a Lightning server has used besides the key its address reports
+# today. Primal signed with f8161136… until Dec 2026 and f819a638… after
+# (checked: every zap on the outings from 12/12 matches the sheet).
+EXTRA_SIGNERS = {
+    "f819a63879ab06d51eafe069a0417f49ef58b374254011ad7b5cadc1159fa63d": "Primal (from Dec 2026)",
+    "f81611363554b64306467234d7396ec88455707633f54738f6c4683535098cd3": "Primal (until Dec 2026)",
+}
 TZ = ZoneInfo("Atlantic/Canary")
 CHUNK = 50           # note ids per REQ (small, so relays don't cut the answer)
 LIMIT = 5000         # ask for everything, not the relay's default page
@@ -302,6 +309,10 @@ def trusted_signers():
             # Don't filter on a partial list: a Trash Miner's real zaps
             # would be thrown out (and forgotten) because of one bad lookup.
             return set(), notes + ["a lookup failed: receipts are NOT filtered this run"]
+    for k, label in EXTRA_SIGNERS.items():
+        if k not in keys:
+            keys.add(k)
+            notes.append(f"extra: {label} → {k[:8]}…")
     return keys, notes
 
 # ── main ───────────────────────────────────────────────────────────────────
@@ -323,7 +334,10 @@ async def main():
     prev_path = os.path.join(OUT_DIR, "zaps.json")
     if os.path.exists(prev_path):
         with open(prev_path) as f:
-            prev = json.load(f).get("zaps", [])
+            prev_file = json.load(f)
+        # Rejected receipts are kept too and checked again each run, so a
+        # wrong signer list can never make us forget a real zap.
+        prev = prev_file.get("zaps", []) + prev_file.get("rejected", [])
         for z in prev:
             if z.get("note_event") and z["note_event"] in ids:
                 z["id_note"] = ids[z["note_event"]]      # follow sheet id changes
@@ -404,6 +418,9 @@ async def main():
         json.dump({"generated": now, "zaps": [
             {k: z.get(k) for k in ("id_note", "npub", "sats", "zap_date", "receipt", "receipt_pubkey",
                                    "note_event", "bolt11", "first_seen")} for z in zaps
+        ], "rejected": [
+            {k: z.get(k) for k in ("id_note", "npub", "sats", "zap_date", "receipt", "receipt_pubkey",
+                                   "note_event", "bolt11", "first_seen")} for z in rejected
         ]}, f, indent=1)
     with open(os.path.join(OUT_DIR, "zappers.json"), "w") as f:
         json.dump({"generated": now, "refreshed": refreshed, "zappers": zappers}, f, indent=1, ensure_ascii=False)
