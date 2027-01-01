@@ -269,17 +269,38 @@ async def main():
     receipts = list(merged.values())
     print(f"{len(relay_receipts)} receipts from relays, {len(cache_receipts)} from Primal cache, {len(receipts)} unique")
 
-    zaps, seen_invoices = [], set()
+    # Memory: start from every zap found in earlier runs, so a zap that a
+    # relay later forgets stays in our file. New receipts are only added.
+    zaps, seen_invoices, seen_receipts = [], set(), set()
+    prev_path = os.path.join(OUT_DIR, "zaps.json")
+    if os.path.exists(prev_path):
+        with open(prev_path) as f:
+            prev = json.load(f).get("zaps", [])
+        for z in prev:
+            if z.get("note_event") and z["note_event"] in ids:
+                z["id_note"] = ids[z["note_event"]]      # follow sheet id changes
+            elif z.get("id_note") not in ids.values():
+                continue                                  # note no longer in the sheet
+            zaps.append(z)
+            seen_receipts.add(z["receipt"])
+            if z.get("bolt11"):
+                seen_invoices.add(z["bolt11"])
+        print(f"{len(zaps)} zaps remembered from earlier runs")
+    remembered = len(zaps)
+    today = datetime.now(TZ).strftime("%Y-%m-%d")
     for ev in receipts:
         z = parse_receipt(ev)
         if not z or z["note_event"] not in ids:
             continue
-        key = z["bolt11"] or z["receipt"]
-        if key in seen_invoices:        # same payment published twice
-            continue
-        seen_invoices.add(key)
+        if z["receipt"] in seen_receipts or (z["bolt11"] and z["bolt11"] in seen_invoices):
+            continue                    # already have it (or same payment published twice)
+        seen_receipts.add(z["receipt"])
+        if z["bolt11"]:
+            seen_invoices.add(z["bolt11"])
         z["id_note"] = ids[z["note_event"]]
+        z["first_seen"] = today
         zaps.append(z)
+    print(f"{len(zaps) - remembered} new zaps this run")
     zaps.sort(key=lambda z: (z["zap_date"], z["receipt"]))
 
     # Sender profiles (kind 0), newest per pubkey
@@ -290,6 +311,10 @@ async def main():
         if ev["pubkey"] not in profiles or ev["created_at"] > profiles[ev["pubkey"]]["created_at"]:
             profiles[ev["pubkey"]] = ev
     zappers = {}
+    prev_zp = os.path.join(OUT_DIR, "zappers.json")
+    if os.path.exists(prev_zp):
+        with open(prev_zp) as f:
+            zappers = json.load(f).get("zappers", {})      # keep known names; refresh below
     for pk, ev in profiles.items():
         try:
             c = json.loads(ev["content"])
@@ -305,7 +330,8 @@ async def main():
     now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     with open(os.path.join(OUT_DIR, "zaps.json"), "w") as f:
         json.dump({"generated": now, "zaps": [
-            {k: z[k] for k in ("id_note", "npub", "sats", "zap_date", "receipt", "receipt_pubkey")} for z in zaps
+            {k: z.get(k) for k in ("id_note", "npub", "sats", "zap_date", "receipt", "receipt_pubkey",
+                                   "note_event", "bolt11", "first_seen")} for z in zaps
         ]}, f, indent=1)
     with open(os.path.join(OUT_DIR, "zappers.json"), "w") as f:
         json.dump({"generated": now, "zappers": zappers}, f, indent=1, ensure_ascii=False)
