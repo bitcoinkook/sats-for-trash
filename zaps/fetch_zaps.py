@@ -440,7 +440,8 @@ async def main():
         zappers, refreshed = prev.get("zappers", {}), prev.get("refreshed", "")
     all_npubs = sorted({z["npub"] for z in zaps})
     today_utc = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    daily = refreshed[:10] != today_utc
+    # Daily refresh; also run it now if some profile was never NIP-05 checked.
+    daily = refreshed[:10] != today_utc or any("nip05_ok" not in z for z in zappers.values())
     wanted = all_npubs if daily else [n for n in all_npubs if n not in zappers]
     if wanted:
         pubs = [bech32_decode(n)[1].hex() for n in wanted]
