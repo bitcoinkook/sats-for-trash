@@ -279,6 +279,13 @@ def parse_outing(ev, spots, outer_id):
     m = re.search(r"outing\s*#\s*(\d+)", c, re.I)
     if not m:
         return None
+    n = read_fields(ev, spots, outer_id)
+    n["id"] = m.group(1)
+    return n
+
+def read_fields(ev, spots, outer_id):
+    """Date, minutes, bags, spot and photo of an outing note (no id)."""
+    c = ev.get("content", "")
     problems = []
     # ⏱️ ~15 minutes · ~1h 20 min · 45'
     t = line_with(c, "⏱")
@@ -310,7 +317,6 @@ def parse_outing(ev, spots, outer_id):
         problems.append("no photo")
     when = datetime.fromtimestamp(ev["created_at"], tz=timezone.utc).astimezone(TZ)
     return {
-        "id": m.group(1),
         "date": when.strftime("%Y-%m-%d"),
         "event_id": bech32_encode("note", bytes.fromhex(ev["id"])),
         "event_hex": ev["id"],
@@ -381,6 +387,70 @@ def parse_other(ev, outer_id):
     when = datetime.fromtimestamp(ev["created_at"], tz=timezone.utc).astimezone(TZ)
     return {"event_hex": ev["id"], "event_id": bech32_encode("note", bytes.fromhex(ev["id"])),
             "date": when.strftime("%Y-%m-%d"), "created_at": ev["created_at"], "id_outer": outer_id}
+
+# ── stage 3: other Trash Miners (ready, switched off) ──────────────────────
+# Notes by other Trash Miners are logged automatically only if:
+#   1. their outer id is listed in AUTO_OTHER_MINERS (Bob turns them on one by one),
+#   2. the note has #Sats4Trash and mentions Bob (@bitcoinkook),
+#   3. Bob has reacted to the note with a shaka 🤙 from his own account.
+# With a 💰 line it's an outing (gets the project's next outing number, in
+# posting order); without, it's an other-stuff note (shown once zapped).
+# Notes waiting for Bob's 🤙 are listed in the report only.
+AUTO_OTHER_MINERS = []          # outer ids from the outers tab, e.g. ["2", "3"]
+APPROVAL_EMOJI = "🤙"
+
+def other_miners():
+    """{pubkey hex: outer id} for every Trash Miner in the outers tab."""
+    rows = sheet("outers")
+    head = [h.strip().lower() for h in rows[0]] if rows else []
+    npc = next((i for i, h in enumerate(head) if "npub" in h), None)
+    res = {}
+    for r in rows[1:]:
+        if npc is not None and len(r) > npc and r[0].strip():
+            hrp, data = bech32_decode(r[npc].strip())
+            if hrp == "npub":
+                res[data.hex()] = r[0].strip()
+    return res
+
+def mentions(ev, pk):
+    if any(len(t) > 1 and t[0] == "p" and t[1] == pk for t in ev.get("tags", [])):
+        return True
+    return to_npub(pk) in ev.get("content", "")
+
+async def miners_notes(prev, bob_pk, spots):
+    """Other Trash Miners' candidate notes, with Bob's approval state.
+    Returns ({event_hex: note}, info lines)."""
+    info = []
+    if not AUTO_OTHER_MINERS:
+        return prev, ["switched off (no Trash Miner listed in AUTO_OTHER_MINERS)"]
+    miners = {pk: oid for pk, oid in other_miners().items() if oid in AUTO_OTHER_MINERS and pk != bob_pk}
+    if not miners:
+        return prev, ["no npub in outers for the listed Trash Miners"]
+    found = dict(prev)
+    authors = list(miners)
+    flts = [{"kinds": [1], "authors": authors, "#t": ["sats4trash", "Sats4Trash", "SATS4TRASH"], "limit": 1000},
+            {"kinds": [1], "authors": authors, "#p": [bob_pk], "limit": 1000}]
+    for ev in await query_all(flts):
+        oid = miners.get(ev.get("pubkey"))
+        if not oid or ev["id"] in found:
+            continue
+        c = ev.get("content", "")
+        tagged = any(len(t) > 1 and t[0] == "t" and t[1].lower() == "sats4trash" for t in ev.get("tags", []))
+        if not (tagged or "#sats4trash" in c.lower()) or not mentions(ev, bob_pk):
+            continue
+        n = read_fields(ev, spots, oid)
+        n["kind"] = "outing" if line_with(c, "💰") else "other"
+        n["approved"] = False
+        found[ev["id"]] = n
+    # Bob's approvals: a 🤙 reaction signed by Bob on the note.
+    waiting = [h for h, n in found.items() if not n.get("approved")]
+    for i in range(0, len(waiting), CHUNK):
+        for r in await query_all([{"kinds": [7], "authors": [bob_pk], "#e": waiting[i:i + CHUNK]}]):
+            if r.get("pubkey") == bob_pk and r.get("content", "").startswith(APPROVAL_EMOJI):
+                for t in r.get("tags", []):
+                    if len(t) > 1 and t[0] == "e" and t[1] in found:
+                        found[t[1]]["approved"] = True
+    return found, info
 
 # ── data.json: the site's data in one file ────────────────────────────────
 def norm_date(v):
@@ -630,15 +700,43 @@ async def main():
 
     # Stage 2: Bob's own outing notes. Outings not in the sheet yet are added
     # to the zap search too.
-    prev_notes, prev_others = {}, {}
+    prev_notes, prev_others, prev_file = {}, {}, {}
     notes_path = os.path.join(OUT_DIR, "notes.json")
     if os.path.exists(notes_path):
         with open(notes_path) as f:
             prev_file = json.load(f)
-        prev_notes = {n["id"]: n for n in prev_file.get("notes", [])}
+        miner_hexes = {m["event_hex"] for m in prev_file.get("miners", [])}
+        prev_notes = {n["id"]: n for n in prev_file.get("notes", []) if n["event_hex"] not in miner_hexes}
         prev_others = {o["event_hex"]: o for o in prev_file.get("others", [])}
     outings, notes_info, found_others = await auto_notes(prev_notes, {v: k for k, v in ids.items()})
     sheet_ids = set(ids.values())
+
+    # Stage 3: other Trash Miners' notes (need Bob's 🤙). Approved outings get
+    # the next free outing number; a number later taken by the sheet or by one
+    # of Bob's own "Outing #N" notes makes theirs move up to the next free one.
+    prev_miners = {m["event_hex"]: m for m in prev_file.get("miners", [])}
+    try:
+        bob_oid, bob_pk = auto_miner()
+        spots_now = [(r[0].strip(), r[1].strip()) for r in sheet("Spots")[1:] if len(r) > 1 and r[0].strip()]
+        miners, miners_info = await miners_notes(prev_miners, bob_pk, spots_now) if bob_pk else (prev_miners, [])
+    except Exception as e:
+        miners, miners_info = prev_miners, [f"could not check other Trash Miners: {e}"]
+    miners = {h: m for h, m in miners.items() if h not in ids}          # the sheet already has it
+    bob_ids = {n["id"] for n in outings.values() if n["event_hex"] not in miners}
+    used = {i for i in sheet_ids if str(i).isdigit() and int(i) < 9000} | {n["id"] for n in outings.values()}
+    for m in miners.values():
+        if m["kind"] == "outing" and m.get("id") and (m["id"] in sheet_ids or m["id"] in bob_ids):
+            del m["id"]
+    used |= {m["id"] for m in miners.values() if m.get("id")}
+    nxt = max([int(i) for i in used if str(i).isdigit()] + [0]) + 1
+    for m in sorted(miners.values(), key=lambda m: m["created_at"]):
+        if m["kind"] == "outing" and m["approved"]:
+            if not m.get("id"):
+                m["id"] = str(nxt)
+                nxt += 1
+            outings[m["id"]] = dict(m)
+        elif m["kind"] == "other" and m["approved"]:
+            found_others.setdefault(m["event_hex"], {k: m[k] for k in ("event_hex", "event_id", "date", "created_at", "id_outer")})
 
     # Other-stuff notes: remembered, dropped if the sheet already has them, and
     # numbered (after the last no_notes id) only once they get a zap. Until
@@ -826,7 +924,8 @@ async def main():
         ], "note_authors": note_authors}, f, indent=1)
     with open(notes_path, "w") as f:
         json.dump({"generated": now, "notes": sorted(outings.values(), key=lambda n: int(n["id"])),
-                   "others": sorted(others.values(), key=lambda o: o["created_at"])},
+                   "others": sorted(others.values(), key=lambda o: o["created_at"]),
+                   "miners": sorted(miners.values(), key=lambda m: m["created_at"])},
                   f, indent=1, ensure_ascii=False)
     with open(os.path.join(OUT_DIR, "zappers.json"), "w") as f:
         json.dump({"generated": now, "refreshed": refreshed, "zappers": zappers}, f, indent=1, ensure_ascii=False)
@@ -919,6 +1018,16 @@ async def main():
         for n in new_outings:
             lines.append(f"| {n['id']} | {n['date']} | {n['bags']:g} | {n['minutes']} | {n['spot_id'] or '—'} | "
                          f"{'yes' if n['image_url'] else 'no'} | {'; '.join(n['problems']) or 'ok'} |")
+    lines += ["", "## Other Trash Miners (stage 3)", ""]
+    lines += [f"- {x}" for x in miners_info]
+    pend = sorted((m for m in miners.values() if not m["approved"]), key=lambda m: m["created_at"])
+    done = [m for m in miners.values() if m["approved"]]
+    lines.append(f"- Waiting for your {APPROVAL_EMOJI}: {len(pend)} · approved: {len(done)}")
+    if pend:
+        lines += ["", "| trash miner | date | type | note | check |", "|---|---|---|---|---|"]
+        for m in pend:
+            lines.append(f"| {m['id_outer']} | {m['date']} | {m['kind']} | https://njump.me/{m['event_id']} | "
+                         f"{'; '.join(m['problems']) if m['kind'] == 'outing' and m['problems'] else 'ok'} |")
     shown = sorted((o for o in others.values() if o.get("id")), key=lambda o: int(o["id"]))
     lines += ["", "## Your other-stuff notes (automatic)", "",
               f"- #Sats4Trash notes without an outing number: {len(others)} not in the sheet",
