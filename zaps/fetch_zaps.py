@@ -8,6 +8,9 @@ and writes:
   zappers.json  name / picture / nip05 / lud16 of every sender (kind 0)
   notes.json    stage 2: Bob's own outing notes read straight from Nostr
                 (#Sats4Trash + "Outing #N"): date, bags, minutes, spot, photo
+  data.json     everything the site shows, in one file (sheet + relays merged
+                the same way the site does): outings, other notes, Trust Me
+                Bro, zaps, Trash Miners, spots, totals. For bots, AIs and forks.
   report.md     sheet vs relays, note by note, so the two can be compared
 
 The sheet always wins: the site only uses notes.json to fill empty cells and
@@ -372,6 +375,139 @@ def parse_other(ev, outer_id):
     return {"event_hex": ev["id"], "event_id": bech32_encode("note", bytes.fromhex(ev["id"])),
             "date": when.strftime("%Y-%m-%d"), "created_at": ev["created_at"], "id_outer": outer_id}
 
+# ── data.json: the site's data in one file ────────────────────────────────
+def norm_date(v):
+    t = str(v or "").strip()
+    m = re.fullmatch(r"(\d{4})-(\d{1,2})-(\d{1,2})", t)
+    if m:
+        return f"{m[1]}-{int(m[2]):02d}-{int(m[3]):02d}"
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})/(\d{4})", t)
+    if m:
+        return f"{m[3]}-{int(m[2]):02d}-{int(m[1]):02d}"
+    return t
+
+def num(v, kind=float):
+    try:
+        return kind(float(str(v or "").replace(",", ".").strip() or 0))
+    except ValueError:
+        return kind(0)
+
+def is_tmb(i):
+    return bool(re.fullmatch(r"tmb\d+", i, re.I)) or (i.isdigit() and int(i) > 100000)
+
+def note_link(ev):
+    ev = (ev or "").strip()
+    return f"https://njump.me/{ev}" if ev else ""
+
+def build_data(now, zaps, zappers, outings, others):
+    """Same merge as the site: relays rule for zaps (sheet-only zaps kept, one
+    per account per note), the sheet rules for notes (notes from Nostr fill gaps)."""
+    rows = {t: sheet(t) for t in ("Notes", "no_notes", "tmb_notes", "Zaps", "Spots", "outers")}
+    spots = {r[0].strip(): r[1].strip() for r in rows["Spots"][1:] if len(r) > 1 and r[0].strip()}
+    miners = {}
+    for r in rows["outers"][1:]:
+        if r and r[0].strip():
+            miners[r[0].strip()] = {"id": r[0].strip(), "name": (r[1] if len(r) > 1 else "").strip(),
+                                    "npub": (r[2] if len(r) > 2 else "").strip()}
+    def zapper_name(npub):
+        return (zappers.get(npub) or {}).get("display_name", "")
+    # zaps per note
+    sheet_z = {}
+    for r in rows["Zaps"][1:]:
+        if len(r) > 2 and r[0].strip():
+            sheet_z.setdefault(r[0].strip(), []).append(
+                {"npub": r[1].strip(), "sats": num(r[2], int), "date": norm_date(r[3] if len(r) > 3 else "")})
+    relay_z = {}
+    for z in zaps:
+        if z.get("id_note") and not str(z["id_note"]).startswith("c:"):
+            relay_z.setdefault(z["id_note"], []).append({"npub": z["npub"], "sats": z["sats"], "date": z["zap_date"]})
+    def collapse(lst):
+        out, by = [], {}
+        for z in lst:
+            if not z["npub"]:
+                out.append(dict(z)); continue
+            m = by.get(z["npub"])
+            if m:
+                m["sats"] += z["sats"]
+                if z["date"] and (not m["date"] or z["date"] < m["date"]):
+                    m["date"] = z["date"]
+            else:
+                by[z["npub"]] = dict(z); out.append(by[z["npub"]])
+        return out
+    def zaps_for(i):
+        if is_tmb(i):
+            lst = [dict(z) for z in sheet_z.get(i, [])]
+        else:
+            rel = collapse(relay_z.get(i, []))
+            seen = {z["npub"] for z in rel}
+            lst = collapse(rel + [z for z in sheet_z.get(i, []) if not z["npub"] or z["npub"] not in seen])
+        for z in lst:
+            z["name"] = zapper_name(z["npub"])
+        return sorted(lst, key=lambda z: -z["sats"])
+    # outings: sheet first, notes from Nostr fill empty cells or add rows
+    out = {}
+    for r in rows["Notes"][1:]:
+        r = (r + [""] * 8)[:8]
+        if r[0].strip():
+            out[r[0].strip()] = [c.strip() for c in r]
+    for n in outings.values():
+        vals = [n["id"], n["date"], n["event_id"], f"{n['bags']:g}" if n["bags"] else "", n["image_url"],
+                n["spot_id"], n["id_outer"], str(n["minutes"]) if n["minutes"] else ""]
+        row = out.setdefault(n["id"], vals)
+        for k, v in enumerate(vals):
+            if v and not row[k]:
+                row[k] = v
+    outing_list = []
+    for i, r in sorted(out.items(), key=lambda kv: num(kv[0], int)):
+        if not (r[1] and r[2]):
+            continue
+        zz = zaps_for(i)
+        outing_list.append({
+            "id": i, "date": norm_date(r[1]), "note": note_link(r[2]),
+            "trash_miner": r[6], "trash_miner_name": (miners.get(r[6]) or {}).get("name", ""),
+            "spot": r[5], "spot_name": spots.get(r[5], ""),
+            "bags": num(r[3]), "minutes": num(r[7], int), "photo": r[4],
+            "sats": sum(z["sats"] for z in zz), "zaps": zz})
+    def simple(rowset, extra=()):
+        res = []
+        head = [h.strip().lower() for h in (rowset[0] if rowset else [])]
+        oi = next((k for k, h in enumerate(head) if "outer" in h), None)
+        for r in rowset[1:]:
+            if not r or not r[0].strip():
+                continue
+            i = r[0].strip()
+            zz = zaps_for(i)
+            res.append({"id": i, "date": norm_date(r[1] if len(r) > 1 else ""),
+                        "note": note_link(r[2] if len(r) > 2 else ""),
+                        "trash_miner": (r[oi].strip() if oi is not None and len(r) > oi else ""),
+                        "sats": sum(z["sats"] for z in zz), "zaps": zz})
+        have = {x["id"] for x in res}
+        for o in extra:
+            if o.get("id") and o["id"] not in have:
+                zz = zaps_for(o["id"])
+                res.append({"id": o["id"], "date": o["date"], "note": note_link(o["event_id"]),
+                            "trash_miner": o.get("id_outer", ""), "sats": sum(z["sats"] for z in zz), "zaps": zz})
+        return sorted(res, key=lambda x: num(re.sub(r"\D", "", x["id"]), int))
+    other_list = simple(rows["no_notes"], others.values())
+    tmb_list = simple(rows["tmb_notes"])
+    everything = outing_list + other_list + tmb_list
+    data = {
+        "generated": now,
+        "about": "Sats for Trash (satsfortrash.com): beach and street cleanups posted on Nostr and "
+                 "rewarded with zaps. Zaps are counted one per account per note; self-zaps don't count. "
+                 "Other-stuff and Trust Me Bro ids are shown on the site minus 9000 and 100000.",
+        "totals": {"outings": len(outing_list), "bags": round(sum(o["bags"] for o in outing_list), 2),
+                   "minutes": sum(o["minutes"] for o in outing_list),
+                   "sats": sum(x["sats"] for x in everything),
+                   "zaps": sum(len(x["zaps"]) for x in everything)},
+        "trash_miners": list(miners.values()),
+        "spots": [{"id": k, "name": v} for k, v in spots.items()],
+        "outings": outing_list, "other_notes": other_list, "trust_me_bro": tmb_list,
+    }
+    with open(os.path.join(OUT_DIR, "data.json"), "w") as f:
+        json.dump(data, f, indent=1, ensure_ascii=False)
+    return data["totals"]
+
 # ── NIP-05 check ─────────────────────────────────────────────────────────
 def nip05_ok(nip05, pubkey_hex):
     """True if name@domain/.well-known/nostr.json maps that name to this pubkey."""
@@ -683,6 +819,10 @@ async def main():
                   f, indent=1, ensure_ascii=False)
     with open(os.path.join(OUT_DIR, "zappers.json"), "w") as f:
         json.dump({"generated": now, "refreshed": refreshed, "zappers": zappers}, f, indent=1, ensure_ascii=False)
+    try:
+        print("data.json totals:", build_data(now, zaps, zappers, outings, others))
+    except Exception as e:
+        print(f"! data.json not written: {e}", file=sys.stderr)   # never stops the zap data
 
     # Comparison with the sheet, zap by zap
     manual = sheet_zaps()
