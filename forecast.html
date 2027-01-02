@@ -547,7 +547,7 @@ const TZ = 'Atlantic/Canary';
 const TXT = {
   en: { loading: 'Loading…', nodata: 'No data yet: run the Kook Forecast workflow in the Actions tab.',
         fail: 'Could not load data: ', updated: 'Updated', updShort: 'Updated', ago: 'ago', wm: 'wind models', vm: 'wave models', skipped: 'Skipped: ',
-        gusts: 'gusts', noLive: 'No readings yet.', silent: 'No data in the last 12 hours.',
+        gusts: 'gusts', noLive: 'No readings yet.', silent: 'No data since',
         hour: 'Hour', combined: 'Combined', wind: 'Wind · kn', angle: 'Angle', swell: 'Waves · m · s', tide: 'Tide · m', tideGauge: 'Tide gauge', vsMid: 'vs mid-tide', rising: 'rising', falling: 'falling', measured: 'Measured', expected: 'Forecast', windGust: 'Wind/Gust', coef: 'Coef.', springs: 'spring tides', neaps: 'neap tides', midTides: 'medium tides', growing: 'growing until', shrinking: 'shrinking until', biggestToday: 'at their biggest today', smallestToday: 'at their smallest today', buoy: 'Buoy', waves: 'waves', windWord: 'wind', locale: 'en-GB',
         showAll: 'Show all ({n})', showLess: 'Show less', ovFor: '{s} · now', northShore: 'North Shore', nowWord: 'Now', waveWord: 'Total sea · significant height', swellWord: 'Primary swell', swell2Word: 'Secondary swell', windSeaWord: 'Wind sea', energy: 'Energy', feels: 'feels like', maxW: 'Max', minW: 'Min', pressure: 'Pressure', clouds: 'clouds', presTrend: ['falling fast', 'falling', 'steady', 'rising'], perDay: '/day',
         air: 'Air', sea: 'Sea', firstLight: 'First light', sunrise: 'Sunrise', sunset: 'Sunset', lastLight: 'Last light', high: 'High', low: 'Low', nextTides: 'Next tides',
@@ -557,7 +557,7 @@ const TXT = {
         rel: { on: 'onshore', 'x-on': 'cross-onshore', cross: 'cross-shore', 'x-off': 'cross-offshore', off: 'offshore' } },
   es: { loading: 'Cargando…', nodata: 'Aún no hay datos: ejecuta el workflow Kook Forecast en la pestaña Actions.',
         fail: 'No se pudieron cargar los datos: ', updated: 'Actualizado hace', updShort: 'Actualizado', ago: '', wm: 'modelos de viento', vm: 'de olas', skipped: 'Omitidos: ',
-        gusts: 'rachas', noLive: 'Aún no hay lecturas.', silent: 'Sin datos en las últimas 12 horas.',
+        gusts: 'rachas', noLive: 'Aún no hay lecturas.', silent: 'Sin datos desde el',
         hour: 'Hora', combined: 'Combinado', wind: 'Viento · kn', angle: 'Ángulo', swell: 'Olas · m · s', tide: 'Marea · m', tideGauge: 'Mareógrafo', vsMid: 'sobre marea media', rising: 'subiendo', falling: 'bajando', measured: 'Medido', expected: 'Previsto', windGust: 'Viento/Racha', coef: 'Coef.', springs: 'mareas vivas', neaps: 'mareas muertas', midTides: 'mareas medias', growing: 'crecen hasta el', shrinking: 'se acortan hasta el', biggestToday: 'hoy en su máximo', smallestToday: 'hoy en su mínimo', buoy: 'Boya', waves: 'olas', windWord: 'viento', locale: 'es-ES',
         showAll: 'Ver todo ({n})', showLess: 'Ver menos', ovFor: '{s} · ahora', northShore: 'Costa Norte', nowWord: 'Ahora', waveWord: 'Mar total · altura significativa', swellWord: 'Swell principal', swell2Word: 'Swell secundario', windSeaWord: 'Mar de viento', energy: 'Energía', feels: 'sensación', maxW: 'Máx', minW: 'Mín', pressure: 'Presión', clouds: 'nubes', presTrend: ['bajando rápido', 'bajando', 'estable', 'subiendo'], perDay: '/día',
         air: 'Aire', sea: 'Agua', firstLight: 'Primera luz', sunrise: 'Amanecer', sunset: 'Atardecer', lastLight: 'Última luz', high: 'Pleamar', low: 'Bajamar', nextTides: 'Próximas mareas',
@@ -1161,7 +1161,8 @@ function render() {
 
   // ---- model tables (Windguru style): GFS, Météo-France, ECMWF — same rows; swell split only where the model has it
   const upd = ms => ms ? t('updShort') + ' ' + hm(ms) : '';
-  $('allUpd').textContent = upd(S.asof ? Math.max(...Object.values(S.asof).filter(Number.isFinite)) : null);
+  const es_ = currentLang === 'es', shows = main => ' · ' + (es_ ? 'Olas: ' : 'Waves: ') + (main ? (es_ ? 'swell principal' : 'main swell') : (es_ ? 'mar total' : 'total sea'));   // next to each title (Bob, 2 Jan 2027)
+  $('allUpd').textContent = upd(S.asof ? Math.max(...Object.values(S.asof).filter(Number.isFinite)) : null) + shows(false);
   [['labBtn', labelsOpen], ['labBtnHM', labelsOpen], ['labBtnEC9', labelsOpen], ['labBtnGFS', labelsOpen], ['labBtnMF', labelsOpen], ['labBtnEC', labelsOpen], ['labBtn2', labelsOpen2]].forEach(([id, open]) => { $(id).textContent = open ? '‹' : '›'; $(id).setAttribute('aria-expanded', open); });
   const compRow = (label, hA, pA, dA) => !hA || !cols.some(k => hA[k] != null && hA[k] > 0) ? '' :
     '<tr class="cp">' + lab(label) + cols.map(k => {
@@ -1252,7 +1253,8 @@ function render() {
    ['tblMF', 'mfWrap', 'mfTitle', 'mfUpd', 'meteofrance_seamless', 'meteofrance_wave', true, 'tgf'],
    ['tblEC', 'ecWrap', 'ecTitle', 'ecUpd', 'ecmwf_ifs025', 'ecmwf_wam025', false, 'tge']].forEach(([tb, wr, ti, up, wm, vm, comps, id]) => {
     $(ti).textContent = ti === 'mainTitle' && pairName(S) ? t(ti).split('·')[0] + '· ' + pairName(S) : ti === 'ec9Title' && wam9 !== 'ecmwf_wam' ? t('ec9Title').replace('WAM 9 km', 'WAM 25 km') : t(ti);
-    $(up).textContent = upd(S.asof && (S.asof[wm] || S.asof[vm]));
+    const wv0 = S.wave[vm] ? S.wave[vm][spot] : null;
+    $(up).textContent = upd(S.asof && (S.asof[wm] || S.asof[vm])) + (wv0 ? shows(wv0.main && wv0.main.some(Boolean)) : '');
     $(tb).innerHTML = modelTable(wm, vm, comps, id);
     $(wr).classList.toggle('kf-collapsed', !labelsOpen);
   });
@@ -1262,7 +1264,7 @@ function render() {
   if (hmCols.length) try {
     setCols(hmCols);
     $('hmTitle').textContent = t('hmTitle');
-    $('hmUpd').textContent = 'AEMET · ' + upd(HM.fetched * 1000);
+    $('hmUpd').textContent = 'AEMET · ' + upd(HM.fetched * 1000) + (es_ ? ' · Sin olas' : ' · No waves');
     $('tblHM').innerHTML = harmonieTable();
     $('hmWrap').classList.toggle('kf-collapsed', !labelsOpen);
   } catch (e) { $('hmBox').hidden = true; } finally { setCols(allCols); }   // one source must never stop the page
@@ -1501,7 +1503,7 @@ function drawOverview(S, i, k0, nowS, day) {
     if (!days.length) return '';
     const top = Math.max(2, ...days.flatMap(x => x.q.filter(Boolean).map(q => q.h)));
     const three = (cls, q, f) => '<div class="kf-w3 ' + cls + '">' + q.map(f).join('') + '</div>';
-    const names = [['.wi b', 'Viento (kn)', 'Wind (kn)'], ['.gu .g', 'Rachas (kn)', 'Gusts (kn)'], ['.di .ar', 'Dir. viento', 'Wind dir.'], ['.b', 'Olas (m)', 'Waves (m)'],
+    const names = [['.wi b', 'Viento (kn)', 'Wind (kn)'], ['.gu .g', 'Rachas (kn)', 'Gusts (kn)'], ['.di .ar', 'Dir. viento', 'Wind dir.'], gV.main && gV.main.some(Boolean) ? ['.b', 'Swell<br>principal (m)', 'Main<br>swell (m)'] : ['.b', 'Mar<br>total (m)', 'Total<br>sea (m)'],
       ['.r .p', 'Periodo (s)', 'Period (s)'], ['.r .e', 'Energía (kJ)', 'Energy (kJ)'], ['.r .v', 'Dir. olas', 'Wave dir.']];
     return '<div class="kf-ovcard kf-ovweek"><div class="kf-wrow"><button type="button" class="kf-wn' + (weekNames ? ' on' : '') + '" id="weekNames" aria-expanded="' + weekNames + '" aria-label="' + (es ? 'Qué es cada fila' : 'What each row is') + '"><i>' + (weekNames ? '‹' : '›') + '</i>' +
       names.map(n => '<span data-of="' + n[0] + '"' + (n[0].startsWith('.r') ? ' class="lt"' : '') + '>' + n[es ? 1 : 2] + '</span>').join('') + '</button><div class="kf-week" id="week" tabindex="0" role="group" aria-label="' + (es ? 'Los próximos días' : 'The days ahead') + '">' + days.map(x => {
@@ -1689,7 +1691,7 @@ function placeNames() {
   const day = [...document.querySelectorAll('#week .kf-wd')].find(d => d.querySelector('.di .ar')) || document.querySelector('#week .kf-wd'); if (!day) return;
   const y0 = box.getBoundingClientRect().top, mid = e => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2 - y0; };
   box.style.setProperty('--blue', Math.round(day.querySelector('.r').getBoundingClientRect().top - y0) + 'px');
-  box.querySelectorAll('span').forEach(s => { const e = day.querySelector(s.dataset.of); s.hidden = !e; if (e) s.style.top = (s.dataset.of === '.b' ? e.getBoundingClientRect().bottom - y0 - 12 : mid(e)) + 'px'; });
+  box.querySelectorAll('span').forEach(s => { const e = day.querySelector(s.dataset.of); s.hidden = !e; if (e) s.style.top = (s.dataset.of === '.b' ? e.getBoundingClientRect().bottom - y0 - 18 : mid(e)) + 'px'; });
 }
 $('ov').addEventListener('click', e => {
   if (!e.target.closest('#weekNames')) return;
@@ -1725,13 +1727,14 @@ function renderLive(S, i, k0, nowS, L) {
   let endS = nowS;   // the newest reading of the cards on screen: set below, before drawing them
   const lastT = o => o.series.length ? o.series[o.series.length - 1][0] : o.last || 0, alive = o => lastT(o) >= firstSlot(nowS);
   // Nothing in the last 12 hours: it keeps its place in the list, with a message instead of the boxes (Bob, 1 Jan 2027)
-  const silentCard = (title, o) => '<div class="kf-st"><div class="top"><span>' + title + '</span><span>' + dist(sp, o).toFixed(0) + ' km' + (lastT(o) ? ' · ' + ago(lastT(o) * 1000) : '') + '</span></div><div class="silent">' + esc(t('silent')) + '</div></div>';
+  const away = o => (currentLang === 'es' ? 'a ' : '') + dist(sp, o).toFixed(0) + ' km' + (currentLang === 'es' ? '' : ' away'), past = ts => currentLang === 'es' ? 'hace ' + ago(ts * 1000) : ago(ts * 1000) + ' ago';
+  const silentCard = (title, o) => '<div class="kf-st"><div class="top"><span>' + title + '</span><span>' + away(o) + '</span></div><div class="silent">' + esc(t('silent') + ' ' + fDay(lastT(o)) + ', ' + hm(lastT(o) * 1000)) + '</div></div>';
   const windCard = o => {
     const title = '💨 ' + esc(nice(o.name)) + ' · ' + esc(o.src);
     if (!alive(o)) return silentCard(title, o);
     const last = o.series[o.series.length - 1];
     return '<div class="kf-st"><div class="top"><span>' + title + '</span><span>' +
-      o.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
+      away(o) + ' · ' + past(last[0]) + '</span></div>' +
       '<div class="now">' + bigArrow(last[3]) + '<b>' + Math.round(last[1]) + '</b><span>kn' +
       (last[2] != null ? ' · ' + t('gusts') + ' ' + Math.round(last[2]) : '') + '</span></div>' +
       hourStrip(o.series, [1, 2].map(j => ({ pick: p => p[j] == null ? null : Math.round(p[j]), scale: WS, inkMax: 28, fmt: v => v })), endS, 3) + '</div>';
@@ -1741,7 +1744,7 @@ function renderLive(S, i, k0, nowS, L) {
     if (!alive(b)) return silentCard(title, b);
     const last = b.series[b.series.length - 1];
     return '<div class="kf-st"><div class="top"><span>' + title + '</span><span>' +
-      b.km.toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
+      away(b) + ' · ' + past(last[0]) + '</span></div>' +
       '<div class="now">' + bigArrow(last[3]) + '<b>' + last[1].toFixed(1) + '</b><span>m' + (last[2] != null ? ' · ' + Math.round(last[2]) + 's' : '') +
       (last[2] != null && last[1] != null ? ' · ' + fEn(energy(last[1], last[2])) + ' kJ' : '') + '</span></div>' + hourStrip(b.series, [{ pick: p => p[1], scale: SW, inkMax: 2.5, fmt: v => v.toFixed(1) },
         { pick: p => p[2], scale: PS, inkMax: 18, fmt: v => Math.round(v) + 's' }], endS, 3) + '</div>';
@@ -1761,7 +1764,7 @@ function renderLive(S, i, k0, nowS, L) {
     }
     const box = j => ({ pick: p => p[j], scale: TIDE_S, inkMax: 9, fmt: v => tideM(v, 1) });
     return '<div class="kf-st"><div class="top"><span>↕️ ' + esc(t('tideGauge')) + ' · ' + esc(tg.name) + '</span><span>' +
-      dist(sp, tg).toFixed(0) + ' km · ' + ago(last[0] * 1000) + '</span></div>' +
+      away(tg) + ' · ' + past(last[0]) + '</span></div>' +
       '<div class="now">' + trend + '<b>' + tideM(last[1] - zero, 2) + '</b><span>m ' + t('measured').toLowerCase() + (lastFc != null ? ' · ' + t('expected').toLowerCase() + ' ' + tideM(lastFc, 2) : '') + '</span></div>' +
       hourStrip(rows, [box(1), box(2)], endS) + '</div>';
   };
