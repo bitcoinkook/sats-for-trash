@@ -178,8 +178,9 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-wd .d { font-weight: 700; color: #111; text-transform: uppercase; line-height: 1.2; padding-top: 6px; } .kook-trash .kf-wd .d small { display: block; font-weight: 400; font-size: 0.75rem; color: #777; }
 .kook-trash .kf-w3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; padding: 0 5px; font-family: var(--font-mono); font-size: 11px; line-height: 1.3; color: #10212b; }
 .kook-trash .kf-w3.h { color: #8a959c; font-size: 10px; margin-top: 5px; }
-.kook-trash .kf-w3 .w { border-radius: 3px; padding: 2px 0; } .kook-trash .kf-w3 .w b { display: block; font-size: 13px; line-height: 1.15; } .kook-trash .kf-w3 .w small { font-size: 10px; }
-.kook-trash .kf-w3 .w .ar { font-size: 14px; font-weight: 800; }
+.kook-trash .kf-w3.wi { margin-top: 3px; } .kook-trash .kf-w3.wi b { font-size: 14px; line-height: 1.25; }
+.kook-trash .kf-w3.gu { margin-top: 3px; } .kook-trash .kf-w3.gu .g { border-radius: 3px; padding: 2px 0; font-size: 12px; line-height: 1.3; }
+.kook-trash .kf-w3.di { margin-top: 3px; height: 20px; align-items: center; } .kook-trash .kf-w3.di .ar { font-size: 15px; font-weight: 800; }
 .kook-trash .kf-w3.b { height: 92px; align-items: end; margin-top: 4px; font-weight: 700; } .kook-trash .kf-w3.b i { display: block; background: #3a8fd0; border-radius: 2px 2px 0 0; }
 .kook-trash .kf-wd .r { background: var(--brand-blue); color: #fff; padding: 3px 0 6px; } .kook-trash .kf-wd.we .r { background: #094a80; }
 .kook-trash .kf-wd .r .kf-w3 { color: #dcebf8; } .kook-trash .kf-wd .r .kf-w3.v { color: #fff; height: 19px; align-items: center; } .kook-trash .kf-wd .r .ar { font-size: 15px; font-weight: 800; } .kook-trash .kf-wd .r .kf-w3.e { color: #fff; font-weight: 700; margin-top: 2px; } .kook-trash .kf-w3.e .lg { font-size: 9px; line-height: 14px; }
@@ -196,6 +197,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-sub { font-family: var(--font-sans); font-size: 0.8rem; font-weight: 600; color: #555; margin: 14px 0 6px; letter-spacing: 0.02em; }
 .kook-trash tr.g td { height: 30px; font-family: var(--font-mono); font-weight: 600; font-size: 12px; }
 .kook-trash tr.g td.lab { font-family: var(--font-sans); font-weight: 600; font-size: 11.5px; }
+.kook-trash tr.g.tot td { font-weight: 400; color: #777; } .kook-trash tr.g.tot td.lab { font-weight: 500; color: #777; }
 .kook-trash tr.gd td { font-size: 15px; }
 .kook-trash tr.gd .ar { font-size: 19px; font-weight: 800; -webkit-text-stroke: 0.6px #10212b; }
 .kook-trash .kf-labtog { font: 700 16px/1 var(--font-sans); border: 1px solid #ddd; background: #fff; color: var(--brand-blue); border-radius: 4px; width: 24px; height: 24px; cursor: pointer; padding: 0; }
@@ -233,6 +235,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
 .kook-trash .kf-st .silent { font-family: var(--font-sans); font-size: 14px; color: #5d6b75; margin-top: 6px; }
 .kook-trash .kf-latest { margin: 0 0 6px; font-family: var(--font-sans); font-size: 0.9rem; line-height: 1.45; color: #333; } .kook-trash .kf-latest[hidden] { display: none; }
 .kook-trash .kf-latest b { color: #111; white-space: nowrap; }
+.kook-trash .kf-from { margin: -4px 0 6px; font-family: var(--font-sans); font-size: 0.78rem; line-height: 1.4; color: #888; } .kook-trash .kf-from[hidden] { display: none; }
 .kook-trash .kf-rlink { font: inherit; color: var(--brand-blue); background: none; border: 0; padding: 0; cursor: pointer; white-space: nowrap; }
 .kook-trash tr.rng td { font-size: 8.5px; letter-spacing: -0.05em; white-space: nowrap; }
 .kook-trash tr.rng td.lab { font-size: inherit; letter-spacing: 0; }
@@ -368,6 +371,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
         <p><strong>Últimas Lecturas</strong>: el viento que miden las estaciones de AEMET y del Gobierno de Canarias y las olas y la marea que miden las boyas y el mareógrafo de Puertos del Estado. Llega con unas horas de retraso, pero es lo que hay de verdad en el agua. Que yo sepa, ninguna otra web lo junta todo con la previsión de esta zona.</p>
         <p class="kf-newh"><strong>Y los números:</strong></p>
         <p><strong>Viento</strong>: en nudos. 16/24 es 16 de media con rachas de 24. Diez nudos son unos 18 km/h.</p>
+        <p><strong>Swell principal</strong>: la ola con más energía. Va primero porque suele ser la que surfeas.</p>
         <p><strong>Mar total</strong>: todas las olas juntas, medidas en mar abierto. Lo que llega a la orilla depende del spot.</p>
         <p><strong>Swell y mar de viento</strong>: el swell viene de lejos y llega ordenado. El mar de viento se forma aquí al lado y es corto y revuelto.</p>
         <p><strong>Periodo</strong>: los segundos entre ola y ola. Con más periodo, la misma altura pega más fuerte.</p>
@@ -391,6 +395,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
         <p><strong>Latest Readings</strong>: the wind measured by the stations of AEMET and the Canary Islands Government, and the waves and tide measured by the buoys and the tide gauge of Puertos del Estado, the Spanish ports authority. It comes in a few hours late, but it's what's really happening out there. As far as I know, no other site puts all of it next to the forecast for this area.</p>
         <p class="kf-newh"><strong>And the numbers:</strong></p>
         <p><strong>Wind</strong>: in knots. 16/24 means 16 on average with gusts of 24. Ten knots is about 18 km/h.</p>
+        <p><strong>Main swell</strong>: the wave with the most energy. It comes first because it's usually the one you surf.</p>
         <p><strong>Total sea</strong>: all the waves together, out in open water. What reaches the shore depends on the spot.</p>
         <p><strong>Swell and wind sea</strong>: swell comes from far away and arrives tidy. Wind sea is made close by, and it's short and messy.</p>
         <p><strong>Period</strong>: the seconds between one wave and the next. With more period, the same height hits harder.</p>
@@ -405,6 +410,7 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <h2><span>🧭 <span data-lang-es="">Vista General</span><span data-lang-en="">Overview</span></span></h2>
   <div class="kf-pick kf-ovpick"><span class="kf-box"><span id="ovSelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="ovSel" aria-label="Spot"></select></span><span class="kf-box"><span id="daySelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="daySel" aria-label="Day"></select></span><span class="kf-box"><span id="timeSelName"></span><svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5" stroke="#fff" stroke-width="2" fill="none"/></svg><select id="timeSel" aria-label="Time"></select></span></div>
   <p class="kf-latest" id="latest" hidden></p>
+  <p class="kf-from" id="latestFrom" hidden></p>
   <p class="kook-meta kf-upd" id="meta">Loading…</p>
   <div class="kf-ov" id="ov"></div>
 
@@ -454,10 +460,12 @@ html, body { background: #ffffff; color: #222; margin: 0; }
   <p class="kf-note" data-lang-en=""><b>Total sea</b>: all the waves together (primary swell, secondary swell and wind sea). They don't simply add up: they combine... <button type="button" class="kf-rlink" data-notes="1">Continue reading ›</button></p>
   </div>
   <div id="notesFull" hidden>
+  <p class="kf-note" data-lang-es=""><b>Swell principal</b>: la ola con más energía, con su propia altura, periodo, energía y dirección. Es lo primero que mira un surfista. Si en algún momento manda el mar de viento, las filas muestran ese, y el swell más grande pasa a la fila de swell secundario. ECMWF solo da el mar total.</p>
   <p class="kf-note" data-lang-es=""><b>Mar total</b>: todo el oleaje junto (swell principal, swell secundario y mar de viento). No se suman tal cual: se combinan (raíz de la suma de los cuadrados), por eso 2,9 m de swell y 2,5 m de mar de viento dan unos 3,8 m, no 5,4. Todas las alturas son <b>altura significativa (Hs)</b>: la media del tercio de olas más grandes, más o menos lo que aprecia el ojo. La mayoría de las olas miden la mitad de Hs, 1 de cada 7 la supera, y cada pocas horas entra alguna de casi el doble. Son datos de mar abierto: en la orilla cambian con la orientación y el fondo.</p>
   <p class="kf-note" data-lang-es=""><b>Combinado</b>: la media de los modelos. En las olas es la media del mar total, para comparar lo mismo con lo mismo. GFS-Wave también cuenta: a veces confunde el swell con el mar de viento, pero eso no cambia su mar total. Puertos cuenta en la altura pero no en el periodo, porque lo mide de otra forma y sale más corto. Si un modelo separa el swell principal, el secundario y el mar de viento, los tienes justo debajo de su fila.</p>
   <p class="kf-note" data-lang-es=""><b>Energía</b>: la de una ola con esa altura y ese periodo, por metro de frente (ρg²H²T²/16π), en una escala parecida a la de Surf-Forecast y Windguru. En la vista general y en las tablas es la del swell principal; en Todos los modelos, la de todo el mar junto. <b>Swell principal</b>: va primero el de periodo más largo, salvo que el otro lleve bastante más energía (1,7 veces). Si manda el mar de viento, lo decimos. <b>Periodo</b>: mostramos el de pico, el de las olas que mandan, como Surf-Forecast y Windguru. Météo-France solo da el medio, que sale más corto, así que ahí usamos el pico del ECMWF (o el de GFS si falta). Ángulo: on = de mar a tierra, cross = cruzado, off = de tierra a mar (limpio para surf, peligroso para kite).</p>
   <p class="kf-note" data-lang-es="">Viento en nudos (grande) con rachas (pequeño). Olas en metros con periodo y energía (kJ). Las flechas indican hacia dónde van el viento y el swell. Modelos: Open-Meteo, Puertos del Estado y AEMET (HARMONIE-AROME y previsión de La Oliva). Fuente de los datos de AEMET: © AEMET. Mareas: tablas oficiales © Instituto Hidrográfico de la Marina. Lecturas: estaciones de AEMET y del Gobierno de Canarias (GRAFCAN), mareógrafo y boyas de Puertos del Estado.</p>
+  <p class="kf-note" data-lang-en=""><b>Main swell</b>: the wave with the most energy, with its own height, period, energy and direction. It's the first thing a surfer looks at. If the wind sea leads at some point, the rows show that one, and the biggest swell moves to the secondary swell row. ECMWF only gives the total sea.</p>
   <p class="kf-note" data-lang-en=""><b>Total sea</b>: all the waves together (primary swell, secondary swell and wind sea). They don't simply add up: they combine (square root of the sum of squares), so 2.9 m of swell and 2.5 m of wind sea make about 3.8 m, not 5.4. All heights are <b>significant height (Hs)</b>: the average of the highest third of the waves, roughly what the eye sees. Most waves are about half of Hs, 1 in 7 is bigger, and every few hours one of almost double comes through. These are open-water figures: at the shore they change with the coastline and the seabed.</p>
   <p class="kf-note" data-lang-en=""><b>Combined</b>: the average of the models. For waves it's the average of the total sea, so we compare like with like. GFS-Wave counts too: it sometimes mixes up swell and wind sea, but that doesn't change its total sea. Puertos counts for height but not for period, because it measures it differently and it comes out shorter. If a model splits out the primary swell, the secondary swell and the wind sea, you'll find them right below its row.</p>
   <p class="kf-note" data-lang-en=""><b>Energy</b>: what one wave of that height and period carries, per metre of crest (ρg²H²T²/16π), on a scale similar to Surf-Forecast's and Windguru's. In the overview and the tables it's the main swell's; in All models, the whole sea's. <b>Main swell</b>: the one with the longer period goes first, unless the other carries clearly more energy (1.7 times). If the wind sea is in charge, we say so. <b>Period</b>: we show the peak one, from the waves that dominate, like Surf-Forecast and Windguru. Météo-France only gives the average, which comes out shorter, so there we use ECMWF's peak (or GFS's if it's missing). Angle: on = onshore, cross = cross-shore, off = offshore (clean for surf, unsafe for kiting).</p>
@@ -1192,16 +1200,20 @@ function render() {
       m += dirRow(t('rWdir'), W_[2]);
     }
     if (wv_) {
-      m += numRow(t('rWave') + age(vm), wv_[0], SW, v => v.toFixed(1), 2.5);
-      const mn = V_.main && V_.main.some(Boolean) ? V_.main : null, M_ = f => mn.map(q => q ? f(q) : null);   // period, direction and energy of the main swell
+      // Models that split the sea: the main swell first, with its own height, period, energy and direction; then the other parts, and the total sea last
+      // and quiet, because next to the swell's period it reads as the height of that swell (Bob, 2 Jan 2027). Models with the total only: as it was
+      const mn = V_.main && V_.main.some(Boolean) ? V_.main : null, M_ = f => mn.map(q => q ? f(q) : null);
+      m += numRow((mn ? t('mainSwell') + ' (m)' : t('rWave')) + age(vm), mn ? M_(q => q.h) : wv_[0], SW, v => v.toFixed(1), 2.5);
       m += numRow(t(mn ? 'rPerM' : 'rPer'), mn ? M_(q => q.p) : wv_[1], PS, v => Math.round(v), 18);
-      m += dirRow(t(mn ? 'rVdirM' : 'rVdir'), mn ? M_(q => q.d) : wv_[2]);
       m += numRow(t(mn ? 'rEnM' : 'rEn'), mn ? M_(q => energy(q.h, q.p)) : wv_[0].map((h, k) => h == null ? null : seaEnergy(S, vm, V_, spot, k)), ES, fEn, 2000).replace('<tr class="g">', '<tr class="g en">');
+      m += dirRow(t(mn ? 'rVdirM' : 'rVdir'), mn ? M_(q => q.d) : wv_[2]);
       if (comps && hasTotal && !/\(total\)$/.test(L[vm] || '')) {
-        m += compRow(t('rSw1'), V_[0], V_[1], V_[2]);
-        m += compRow(t('rSw2'), V_[9], V_[10], V_[11]);
+        const second = j => mn ? mn.map((q, k) => V_[(q && q.sea ? 0 : 9) + j] ? V_[(q && q.sea ? 0 : 9) + j][k] : null) : V_[9 + j];   // hours when the wind sea leads: the biggest swell goes here
+        if (!mn) m += compRow(t('rSw1'), V_[0], V_[1], V_[2]);
+        m += compRow(t('rSw2'), second(0), second(1), second(2));
         m += compRow(t('rWsea'), V_[6], V_[7], V_[8]);
       }
+      if (mn && hasTotal) m += '<tr class="g tot">' + lab(t('rWave')) + cols.map(k => '<td class="' + dc(k).trim() + '">' + (V_[3][k] == null ? '' : V_[3][k].toFixed(1)) + '</td>').join('') + '</tr>';
     }
     if (W_) m += angleRow(W_[2]);
     if (W_ && W_[3]) m += numRow(t('rTemp'), W_[3], TS, v => Math.round(v), 99);
@@ -1478,16 +1490,18 @@ function drawOverview(S, i, k0, nowS, day) {
     if (!days.length) return '';
     const top = Math.max(2, ...days.flatMap(x => x.q.filter(Boolean).map(q => q.h)));
     const three = (cls, q, f) => '<div class="kf-w3 ' + cls + '">' + q.map(f).join('') + '</div>';
-    const names = [['.w .ar', 'Dir. viento', 'Wind dir.'], ['.w b', 'Viento (kn)', 'Wind (kn)'], ['.w small', 'Rachas (kn)', 'Gusts (kn)'], ['.b', 'Olas (m)', 'Waves (m)'],
-      ['.r .v', 'Dir. olas', 'Wave dir.'], ['.r .p', 'Periodo (s)', 'Period (s)'], ['.r .e', 'Energía (kJ)', 'Energy (kJ)']];
+    const names = [['.wi b', 'Viento (kn)', 'Wind (kn)'], ['.gu .g', 'Rachas (kn)', 'Gusts (kn)'], ['.di .ar', 'Dir. viento', 'Wind dir.'], ['.b', 'Olas (m)', 'Waves (m)'],
+      ['.r .p', 'Periodo (s)', 'Period (s)'], ['.r .e', 'Energía (kJ)', 'Energy (kJ)'], ['.r .v', 'Dir. olas', 'Wave dir.']];
     return '<div class="kf-ovcard kf-ovweek"><div class="kf-wrow"><button type="button" class="kf-wn' + (weekNames ? ' on' : '') + '" id="weekNames" aria-expanded="' + weekNames + '" aria-label="' + (es ? 'Qué es cada fila' : 'What each row is') + '"><i>' + (weekNames ? '‹' : '›') + '</i>' +
       names.map(n => '<span data-of="' + n[0] + '"' + (n[0].startsWith('.r') ? ' class="lt"' : '') + '>' + n[es ? 1 : 2] + '</span>').join('') + '</button><div class="kf-week" id="week" tabindex="0" role="group" aria-label="' + (es ? 'Los próximos días' : 'The days ahead') + '">' + days.map(x => {
       return '<div class="kf-wd' + (x.we ? ' we' : '') + '"><div class="d">' + x.wd + '<small>' + x.dt + '</small></div>' +
         three('h', H, h => '<span>' + h + 'h</span>') +
-        three('', x.q, q => !q || q.w == null ? '<span></span>' : '<span class="w" style="background:' + col(WS, q.w) + ';color:' + ink(col(WS, q.w)) + '">' + arrow(q.d) + '<b>' + Math.round(q.w) + '</b><small>' + (q.g == null ? '' : Math.round(q.g)) + '</small></span>') +
+        three('wi', x.q, q => '<span>' + (q && q.w != null ? '<b>' + Math.round(q.w) + '</b>' : '') + '</span>') +
+        three('gu', x.q, q => q && q.g != null ? '<span class="g" style="background:' + col(WS, q.g) + ';color:' + ink(col(WS, q.g)) + '">' + Math.round(q.g) + '</span>' : '<span></span>') +
+        three('di', x.q, q => '<span>' + (q && q.w != null ? arrow(q.d) : '') + '</span>') +
         three('b', x.q, q => q ? '<span>' + q.h.toFixed(1) + '<i style="height:' + Math.max(3, Math.round(q.h / top * 74)) + 'px"></i></span>' : '<span></span>') +
-        '<div class="r">' + three('v', x.q, q => '<span>' + (q ? arrow(q.v) : '') + '</span>') + three('p', x.q, q => '<span>' + (q && q.p != null ? Math.round(q.p) + 's' : '') + '</span>') +
-        three('e', x.q, q => { const e = q ? fEn(q.e) : ''; return '<span' + (e.length > 4 ? ' class="lg"' : '') + '>' + e + '</span>'; }) + '</div></div>';
+        '<div class="r">' + three('p', x.q, q => '<span>' + (q && q.p != null ? Math.round(q.p) + 's' : '') + '</span>') +
+        three('e', x.q, q => { const e = q ? fEn(q.e) : ''; return '<span' + (e.length > 4 ? ' class="lg"' : '') + '>' + e + '</span>'; }) + three('v', x.q, q => '<span>' + (q ? arrow(q.v) : '') + '</span>') + '</div></div>';
     }).join('') + '</div></div></div>';
   };
   const weekAt = $('week') ? $('week').scrollLeft : 0;   // the box is redrawn every minute: stay on the same day
@@ -1621,6 +1635,12 @@ function hourStrip(series, rows, endS, dir) {   // dir: which column has the dir
   return dirs + rows.map(strip).join('') + '<div class="kf-hrs">' + slots.map(t0 => '<span>' + fH.format(new Date(t0 * 1000)) + '</span>').join('') + '</div>';
 }
 
+// Gran Canaria has two buoys: say which one (Bob, 2 Jan 2027). The others keep the name Puertos del Estado gives them
+function buoyName(b) {
+  const es = currentLang === 'es', two = { 2442: ['Gran Canaria Norte', 'Gran Canaria North'], 1414: ['Gran Canaria Este', 'Gran Canaria East'] }[b.sid];
+  const n = two ? two[es ? 0 : 1] : b.id.replace(/^(boya|buoy)\s+(de\s+)?|\s+(boya|buoy)$/gi, '');
+  return es ? 'Boya ' + n : n + ' buoy';
+}
 // One line under the Overview title: measured wind and waves (the main station and buoy of Latest Readings) from the same hour,
 // the newest one that both have. If one is over 3 h behind the other, only the newer is shown. Older than 12 h: left out
 function latestLine(st, buoy, nowS) {
@@ -1631,12 +1651,15 @@ function latestLine(st, buoy, nowS) {
     else if (b[0] - w[0] > 3 * 3600) w = null;
     else { const both = Math.min(w[0], b[0]) + 1200; w = upTo(st, both); b = upTo(buoy, both); }
   }
-  const el = $('latest'); el.hidden = !w && !b;
+  const el = $('latest'), src = $('latestFrom'); el.hidden = src.hidden = !w && !b;
   if (el.hidden) return;
   const from = d => d == null ? '' : ' ' + compass(d);
   const a = ago(Math.min(w ? w[0] : Infinity, b ? b[0] : Infinity) * 1000);
   el.innerHTML = (es ? 'Última lectura hace ' + a : 'Latest reading ' + a + ' ago') + ': ' + [w && '<b>' + Math.round(w[1]) + (w[2] != null ? '/' + Math.round(w[2]) : '') + ' kn' + from(w[3]) + '</b>',
     b && '<b>' + b[1].toFixed(1) + ' m' + (b[2] != null ? ' / ' + Math.round(b[2]) + ' s' : '') + from(b[3]) + '</b>'].filter(Boolean).join(', ');
+  // which station and which buoy: the place alone, without the town in front ("La Oliva-El Cotillo" → "El Cotillo")
+  const where = n => nice(n.replace(/^[^-]+-\s*/, '').replace('/', ' ').trim()).replace(/ (De|Del|Los|Las|Y)(?= )/g, x => x.toLowerCase());
+  src.textContent = [w && '💨 ' + where(st.name), b && '🌊 ' + buoyName(buoy)].filter(Boolean).join(' · ');
   fitLatest();
 }
 function balanceTop() {   // side by side: compass and main numbers as big as the empty space allows
@@ -1652,7 +1675,7 @@ function balanceTop() {   // side by side: compass and main numbers as big as th
 let weekNames = false; try { weekNames = localStorage.getItem('kf_weeknames') === '1'; } catch (e) {}
 function placeNames() {
   const box = $('weekNames'); if (!box) return;
-  const day = [...document.querySelectorAll('#week .kf-wd')].find(d => d.querySelector('.w .ar')) || document.querySelector('#week .kf-wd'); if (!day) return;
+  const day = [...document.querySelectorAll('#week .kf-wd')].find(d => d.querySelector('.di .ar')) || document.querySelector('#week .kf-wd'); if (!day) return;
   const y0 = box.getBoundingClientRect().top, mid = e => { const r = e.getBoundingClientRect(); return (r.top + r.bottom) / 2 - y0; };
   box.style.setProperty('--blue', Math.round(day.querySelector('.r').getBoundingClientRect().top - y0) + 'px');
   box.querySelectorAll('span').forEach(s => { const e = day.querySelector(s.dataset.of); s.hidden = !e; if (e) s.style.top = (s.dataset.of === '.b' ? e.getBoundingClientRect().bottom - y0 - 12 : mid(e)) + 'px'; });
@@ -1703,7 +1726,7 @@ function renderLive(S, i, k0, nowS, L) {
       hourStrip(o.series, [1, 2].map(j => ({ pick: p => p[j] == null ? null : Math.round(p[j]), scale: WS, inkMax: 28, fmt: v => v })), endS, 3) + '</div>';
   };
   const buoyCard = b => {
-    const title = '🌊 ' + (/boya|buoy/i.test(b.id) ? '' : esc(t('buoy')) + ' ') + esc(b.id) + ' · ' + esc(b.src);
+    const title = '🌊 ' + esc(buoyName(b)) + ' · ' + esc(b.src);
     if (!alive(b)) return silentCard(title, b);
     const last = b.series[b.series.length - 1];
     return '<div class="kf-st"><div class="top"><span>' + title + '</span><span>' +
