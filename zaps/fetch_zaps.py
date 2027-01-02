@@ -310,16 +310,17 @@ def parse_outing(ev, spots, outer_id):
         "problems": problems,
     }
 
-async def auto_notes(prev_notes):
+async def auto_notes(prev_notes, sheet_events=None):
     """Bob's outing notes from relays, merged with the ones found before.
-    Returns ({id: note}, info lines for the report)."""
+    Returns ({id: note}, info lines for the report, {event_hex: other-stuff note}).
+    Other-stuff notes: #Sats4Trash but no "Outing #N", and not a reply."""
     info = []
     try:
         outer_id, pk = auto_miner()
     except Exception as e:
-        return prev_notes, [f"could not read outers: {e}"]
+        return prev_notes, [f"could not read outers: {e}"], {}
     if not pk:
-        return prev_notes, [f"no npub found in outers for {AUTO_MINER_LN}"]
+        return prev_notes, [f"no npub found in outers for {AUTO_MINER_LN}"], {}
     try:
         spots = [(r[0].strip(), r[1].strip()) for r in sheet("Spots")[1:] if len(r) > 1 and r[0].strip()]
     except Exception as e:
@@ -329,21 +330,47 @@ async def auto_notes(prev_notes):
             {"kinds": [1], "authors": [pk], "limit": 300}]          # in case a note has no t tag
     notes = dict(prev_notes)
     dupes = []
+    others = {}
     for ev in await query_all(flts):
         if ev.get("pubkey") != pk:
             continue
         n = parse_outing(ev, spots, outer_id)
         if not n:
+            o = parse_other(ev, outer_id)
+            if o:
+                others[o["event_hex"]] = o
             continue
         old = notes.get(n["id"])
         if old and old["event_hex"] != n["event_hex"]:
             dupes.append(n["id"])
-            if old["created_at"] <= n["created_at"]:
-                continue                     # keep the first note posted with that number
+            # Same number on two notes: the one in the sheet wins, else the first posted.
+            want = (sheet_events or {}).get(n["id"])
+            if want:
+                if old["event_hex"] == want or n["event_hex"] != want:
+                    continue
+            elif old["created_at"] <= n["created_at"]:
+                continue
         notes[n["id"]] = n
     if dupes:
-        info.append("outing numbers posted more than once (first note kept): " + ", ".join(sorted(set(dupes), key=int)))
-    return notes, info
+        info.append("outing numbers on more than one note (the sheet's note kept, else the first): "
+                    + ", ".join(sorted(set(dupes), key=int)))
+    return notes, info, others
+
+def parse_other(ev, outer_id):
+    """An other-stuff note: #Sats4Trash, no "Outing #N", not a reply. Else None."""
+    c = ev.get("content", "")
+    tags = ev.get("tags", [])
+    tagged = any(len(t) > 1 and t[0] == "t" and t[1].lower() == "sats4trash" for t in tags)
+    if "#sats4trash" not in c.lower() and not tagged:
+        return None
+    if re.search(r"outing\s*#\s*\d+", c, re.I):
+        return None
+    # A reply has an "e" tag that isn't just a mention.
+    if any(len(t) > 1 and t[0] == "e" and (len(t) < 4 or t[3] != "mention") for t in tags):
+        return None
+    when = datetime.fromtimestamp(ev["created_at"], tz=timezone.utc).astimezone(TZ)
+    return {"event_hex": ev["id"], "event_id": bech32_encode("note", bytes.fromhex(ev["id"])),
+            "date": when.strftime("%Y-%m-%d"), "created_at": ev["created_at"], "id_outer": outer_id}
 
 # ── NIP-05 check ─────────────────────────────────────────────────────────
 def nip05_ok(nip05, pubkey_hex):
@@ -460,13 +487,28 @@ async def main():
 
     # Stage 2: Bob's own outing notes. Outings not in the sheet yet are added
     # to the zap search too.
-    prev_notes = {}
+    prev_notes, prev_others = {}, {}
     notes_path = os.path.join(OUT_DIR, "notes.json")
     if os.path.exists(notes_path):
         with open(notes_path) as f:
-            prev_notes = {n["id"]: n for n in json.load(f).get("notes", [])}
-    outings, notes_info = await auto_notes(prev_notes)
+            prev_file = json.load(f)
+        prev_notes = {n["id"]: n for n in prev_file.get("notes", [])}
+        prev_others = {o["event_hex"]: o for o in prev_file.get("others", [])}
+    outings, notes_info, found_others = await auto_notes(prev_notes, {v: k for k, v in ids.items()})
     sheet_ids = set(ids.values())
+
+    # Other-stuff notes: remembered, dropped if the sheet already has them, and
+    # numbered (after the last no_notes id) only once they get a zap. Until
+    # then they carry a temporary id so their zaps are still collected.
+    others = dict(prev_others)
+    for h, o in found_others.items():
+        others.setdefault(h, o)
+    others = {h: o for h, o in others.items() if h not in ids}
+    for o in others.values():
+        if o.get("id") in sheet_ids:
+            del o["id"]                      # number taken by a row added by hand: renumber
+    for h, o in others.items():
+        ids[h] = o.get("id") or "c:" + h[:16]
     new_outings = sorted((n for n in outings.values() if n["id"] not in sheet_ids), key=lambda n: int(n["id"]))
     for n in new_outings:
         ids[n["event_hex"]] = n["id"]
@@ -562,6 +604,21 @@ async def main():
         else:
             kept.append(z)
     zaps = kept
+
+    # Number the other-stuff notes that now have a zap.
+    zapped = {z.get("note_event") for z in zaps}
+    taken = [int(v) for v in list(sheet_ids) + [o.get("id", "") for o in others.values()]
+             if str(v).isdigit() and 9000 < int(v) < 100000]
+    nxt = max(taken + [9000]) + 1
+    for o in sorted(others.values(), key=lambda o: o["created_at"]):
+        if not o.get("id") and o["event_hex"] in zapped:
+            o["id"] = str(nxt)
+            nxt += 1
+            ids[o["event_hex"]] = o["id"]
+    for z in zaps + rejected:
+        o = others.get(z.get("note_event"))
+        if o:
+            z["id_note"] = o.get("id") or "c:" + o["event_hex"][:16]
     zaps.sort(key=lambda z: (z["zap_date"], z["receipt"]))
 
     # Zapper profiles (kind 0): name, picture, nip05, lud16. Refreshed for
@@ -621,7 +678,8 @@ async def main():
                                    "note_event", "bolt11", "first_seen", "reason")} for z in rejected
         ], "note_authors": note_authors}, f, indent=1)
     with open(notes_path, "w") as f:
-        json.dump({"generated": now, "notes": sorted(outings.values(), key=lambda n: int(n["id"]))},
+        json.dump({"generated": now, "notes": sorted(outings.values(), key=lambda n: int(n["id"])),
+                   "others": sorted(others.values(), key=lambda o: o["created_at"])},
                   f, indent=1, ensure_ascii=False)
     with open(os.path.join(OUT_DIR, "zappers.json"), "w") as f:
         json.dump({"generated": now, "refreshed": refreshed, "zappers": zappers}, f, indent=1, ensure_ascii=False)
@@ -645,7 +703,7 @@ async def main():
     auto = {}
     for z in zaps:
         auto.setdefault(z["id_note"], []).append((z["npub"], z["sats"]))
-    auto = {n: merge(v) for n, v in auto.items()}
+    auto = {n: merge(v) for n, v in auto.items() if n in sheet_ids}   # compare sheet notes only
     in_sheet = [n for n in manual if n in ids.values()]
     lines = [f"# Zaps: sheet vs relays ({now})", "",
              f"- Notes checked: {len(ids)}",
@@ -710,6 +768,13 @@ async def main():
         for n in new_outings:
             lines.append(f"| {n['id']} | {n['date']} | {n['bags']:g} | {n['minutes']} | {n['spot_id'] or '—'} | "
                          f"{'yes' if n['image_url'] else 'no'} | {'; '.join(n['problems']) or 'ok'} |")
+    shown = sorted((o for o in others.values() if o.get("id")), key=lambda o: int(o["id"]))
+    lines += ["", "## Your other-stuff notes (automatic)", "",
+              f"- #Sats4Trash notes without an outing number: {len(others)} not in the sheet",
+              f"- Shown on the site (at least one zap): {len(shown)}"]
+    if shown:
+        lines += ["", "| id | date | note |", "|---|---|---|"]
+        lines += [f"| {o['id']} | {o['date']} | {o['event_id'][:16]}… |" for o in shown]
     with open(os.path.join(OUT_DIR, "report.md"), "w") as f:
         f.write("\n".join(lines) + "\n")
     print(f"done: {len(zaps)} zaps, {len(zappers)} profiles, {diff} notes differ")
