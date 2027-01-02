@@ -408,14 +408,15 @@ html, body {
   flex: 1; min-width: 0; display: flex; flex-direction: column;
   justify-content: center; gap: 3px;
 }
-.kook-trash .kook-feed-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.kook-trash .kook-feed-top { display: flex; align-items: baseline; gap: 8px; flex-wrap: nowrap; min-width: 0; }
 .kook-trash .kook-feed-date {
   font-family: var(--font-mono); font-size: var(--text-meta);
   font-weight: 700; color: var(--brand-orange); white-space: nowrap;
 }
 .kook-trash .kook-feed-spot {
   font-family: var(--font-serif); font-size: var(--text-body);
-  font-weight: 600; color: #111; min-width: 0; word-break: break-word;
+  font-weight: 600; color: #111; min-width: 0;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;   /* always one line */
 }
 .kook-trash .kook-feed-num {
   font-family: var(--font-mono); font-size: var(--text-label); color: #999; white-space: nowrap;
@@ -554,7 +555,7 @@ html, body {
 .kook-trash .kook-lang { flex: none; }
 @media (max-width: 480px) {
   .kook-trash .kook-header { gap: 8px; }
-  .kook-trash .kook-nav { column-gap: clamp(6px, 2.1vw, 11px); font-size: clamp(9.5px, 2.75vw, 12px); letter-spacing: 0.01em; }
+  .kook-trash .kook-nav { column-gap: clamp(9px, 3.6vw, 18px); font-size: clamp(9.5px, 2.75vw, 12px); letter-spacing: 0.01em; }
   .kook-trash .kook-lang { gap: 3px; }
   .kook-trash .kook-lang button { padding: 3px 5px; font-size: clamp(9.5px, 2.75vw, 12px); letter-spacing: 0.02em; }
 }
@@ -617,8 +618,8 @@ html, body {
     <p class="kook-chart-note" id="trashChartNote"></p>
 
     <!-- RECORDS -->
-    <h2 data-lang-es="">🏅 Récords</h2>
-    <h2 data-lang-en="">🏅 Records</h2>
+    <h2 data-lang-es="">🚀 ATHs</h2>
+    <h2 data-lang-en="">🚀 ATHs</h2>
     <div class="kook-log-best" id="bestGrid"></div>
 
     <!-- OUTINGS FEED -->
@@ -1540,9 +1541,8 @@ function renderFeed(lang) {
         '<div class="kook-feed-top">'+
           '<span class="kook-feed-date">'+fmtFecha(n.date,lang)+'</span>'+
           (spotName ? '<span class="kook-feed-spot">'+escHtml(spotName)+'</span>' : '')+
-          '<span class="kook-feed-num">#'+n.id+'</span>'+
         '</div>'+
-        '<div class="kook-feed-meta"><span><strong>'+bagsStr+'</strong> '+bagWord+minPart+'</span></div>'+
+        '<div class="kook-feed-meta"><span><span class="kook-feed-num">#'+n.id+'</span> · <strong>'+bagsStr+'</strong> '+bagWord+minPart+'</span></div>'+
         '<div class="kook-feed-zapline">'+zapLine+'</div>'+
       '</div>'+
       '<a href="'+noteUrl(n.eventId)+'" target="_blank" rel="noopener" class="kook-feed-link" title="'+escHtml(L.view)+'">›</a>'+

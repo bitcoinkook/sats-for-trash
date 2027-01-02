@@ -993,7 +993,7 @@ html, body {
 .kook-trash .kook-lang { flex: none; }
 @media (max-width: 480px) {
   .kook-trash .kook-header { gap: 8px; }
-  .kook-trash .kook-nav { column-gap: clamp(6px, 2.1vw, 11px); font-size: clamp(9.5px, 2.75vw, 12px); letter-spacing: 0.01em; }
+  .kook-trash .kook-nav { column-gap: clamp(9px, 3.6vw, 18px); font-size: clamp(9.5px, 2.75vw, 12px); letter-spacing: 0.01em; }
   .kook-trash .kook-lang { gap: 3px; }
   .kook-trash .kook-lang button { padding: 3px 5px; font-size: clamp(9.5px, 2.75vw, 12px); letter-spacing: 0.02em; }
 }
@@ -2172,7 +2172,7 @@ function toggleBecome(lang) {
     : (lang === "es" ? "▼ Cerrar" : "▼ Close");
 }
 
-let activeOuterSort = "sats";
+let activeOuterSort = "ratio";   // default: best sats/bag
 function onOuterSortChange() {
   activeOuterSort = document.getElementById("outerSortSelect").value;
   renderOuters(currentLang);
@@ -2206,12 +2206,12 @@ function renderOuters(lang) {
     zaps[n.outerId] = (zaps[n.outerId] || 0) + n.zaps.length;
   });
 
-  // Sort: most sats (default), most bags, or best sats per bag
+  // Sort: best sats per bag (default), most sats, or most bags
   const sortSel = document.getElementById("outerSortSelect");
   if (sortSel) {
     const opts = lang==="es"
-      ? [["sats","Más sats"],["bags","Más bolsas"],["ratio","Mejor sats/bolsa"]]
-      : [["sats","Most sats"],["bags","Most bags"],["ratio","Best sats/bag"]];
+      ? [["ratio","Mejor sats/bolsa"],["sats","Más sats"],["bags","Más bolsas"]]
+      : [["ratio","Best sats/bag"],["sats","Most sats"],["bags","Most bags"]];
     sortSel.innerHTML = opts.map(([v,l]) =>
       '<option value="'+v+'"'+(activeOuterSort===v?' selected':'')+'>'+l+'</option>').join("");
   }
