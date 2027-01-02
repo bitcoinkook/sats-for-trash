@@ -1,0 +1,1706 @@
+{
+ "generated": "2027-01-02T20:12Z",
+ "notes": [
+  {
+   "date": "2026-05-19",
+   "event_id": "note1xjkppenz5j72rjcq6f0x5vqpn50ay303ml0qwn75y3n68kczvktq4nn7as",
+   "event_hex": "34ac10e662a4bca1cb00d25e6a30019d1fd245f1dfde074fd42467a3db026596",
+   "created_at": 1779184357,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/b87f2b5fe776590fc84bfacc92443dc9894ac01ca89da230098fb16fd01cb54b.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 0,
+   "problems": [
+    "no minutes (⏱️ line)",
+    "no bags (💰 line)",
+    "no spot match: (no 📍 line)"
+   ],
+   "id": "19"
+  },
+  {
+   "date": "2026-05-20",
+   "event_id": "note10ehcvflhaadjyvndhqmpl0uqaq46k9tzd0dzptvsusgpkcg494zqtdtkah",
+   "event_hex": "7e6f8627f7ef5b22326db8361fbf80e82bab15626bda20ad90e4101b61152d44",
+   "created_at": 1779269939,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/b51429937221b6bcfd60b7ca705f3ce03f2ab1c3f430389104cdc07d55bd99ff.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 0,
+   "problems": [
+    "no minutes (⏱️ line)",
+    "no bags (💰 line)",
+    "no spot match: (no 📍 line)"
+   ],
+   "id": "20"
+  },
+  {
+   "date": "2026-05-21",
+   "event_id": "note1rncrcmj4jft322sejvl7ms5xu545vscjadxxp2jdjazl5fpz9sssvwyaxq",
+   "event_hex": "1cf03c6e559257152a19933fedc286e52b464312eb4c60aa4d9745fa24222c21",
+   "created_at": 1779350265,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/e901d48e96f489b207f9714b30acad5c501b0e5695193112aad3e107bbe97ac7.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 0,
+   "problems": [
+    "no minutes (⏱️ line)",
+    "no bags (💰 line)",
+    "no spot match: (no 📍 line)"
+   ],
+   "id": "21"
+  },
+  {
+   "date": "2026-05-22",
+   "event_id": "note1zwhzu9yd6q8f224luthf5wh8dnv9j5dxht4hkq5zcckezf3xfcuqjzkn3z",
+   "event_hex": "13ae2e148dd00e952abfe2ee9a3ae76cd85951a6baeb7b0282c62d9126264e38",
+   "created_at": 1779441774,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/f0741e44679080866d38d8042c8125bfbc53a11e84b3ac4e78a0d2a26365506c.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 0,
+   "problems": [
+    "no minutes (⏱️ line)",
+    "no bags (💰 line)",
+    "no spot match: (no 📍 line)"
+   ],
+   "id": "23"
+  },
+  {
+   "date": "2026-05-24",
+   "event_id": "note1lweneyzqdwmcf0lnsufrd3k8g55l50626uhvnyamsew9xhvlw0qqxv2phg",
+   "event_hex": "fbb33c90406bb784bff3871236c6c74529fa3f4ad72ec993bb865c535d9f73c0",
+   "created_at": 1779617093,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/c2ac92d347a3f760117762be3087e25d83bc38bd7febd6f52ce7d4a0ac6926f6.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 0,
+   "problems": [
+    "no minutes (⏱️ line)",
+    "no bags (💰 line)",
+    "no spot match: (no 📍 line)"
+   ],
+   "id": "24"
+  },
+  {
+   "date": "2026-05-24",
+   "event_id": "note1dujhpz67y8hqlcu2wwag5spc3fvlvl489tc25ncg40d85njlgp7s08tf4a",
+   "event_hex": "6f25708b5e21ee0fe38a73ba8a40388a59f67ea72af0aa4f08abda7a4e5f407d",
+   "created_at": 1779641810,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/6ff3ae49ddee095b5d0772d68fd34e596f663db82ba1a61f6d5ea499d2c2aff9.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 0,
+   "problems": [
+    "no minutes (⏱️ line)",
+    "no bags (💰 line)",
+    "no spot match: (no 📍 line)"
+   ],
+   "id": "25"
+  },
+  {
+   "date": "2026-05-25",
+   "event_id": "note13caayrqh68e0ml84sd72xn7jyqpu57muywp9ukx6n4erh0yhy7vs4h59sg",
+   "event_hex": "8e3bd20c17d1f2fdfcf5837ca34fd22003ca7b7c23825e58da9d723bbc972799",
+   "created_at": 1779700202,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/e07507576601752042b04e5ce3ee895f2a3730567dd16b251e48f211b92848dd.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 0,
+   "problems": [
+    "no minutes (⏱️ line)",
+    "no bags (💰 line)",
+    "no spot match: (no 📍 line)"
+   ],
+   "id": "26"
+  },
+  {
+   "date": "2026-05-26",
+   "event_id": "note17e6yay3866ptdy437wx5avvx97ve8p8hvce6ezz2ndfapdpp0t7qkwrnz2",
+   "event_hex": "f6744e9227d682b692b1f38d4eb1862f999384f76633ac884a9b53d0b4217afc",
+   "created_at": 1779789542,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/44fa6dab9044d0c12b03ca5b8d145b4b4fb5fc9b010be8b62b2aa8240899d610.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [
+    "no spot match: (no 📍 line)"
+   ],
+   "id": "27"
+  },
+  {
+   "date": "2026-05-27",
+   "event_id": "note1j7yznhkhamwxs7h4jta40vhg9sepe27mt7x3xx8nzdenudz3a0mqf0jslk",
+   "event_hex": "978829ded7eedc687af592fb57b2e82c321cabdb5f8d1318f313733e3451ebf6",
+   "created_at": 1779870098,
+   "bags": 2.0,
+   "image_url": "https://blossom.primal.net/b2cb861bd88637be24ee66ca9d1eb5a17bd8787da72e840c7dfada1268c01e81.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [
+    "no spot match: (no 📍 line)"
+   ],
+   "id": "28"
+  },
+  {
+   "date": "2026-05-28",
+   "event_id": "note128ralknxaud8jfkfh6rh0n99mucdmeddrpgp8xs8fe4jl2y4kz6s77ckd0",
+   "event_hex": "51c7dfda66ef1a7926c9be8777cca5df30dde5ad1850139a074e6b2fa895b0b5",
+   "created_at": 1779959450,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/cfbc25eef6999cd891f5100d351b6f4cb7e857110ae1e0860b8bc5453f2f86f0.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [
+    "no spot match: (no 📍 line)"
+   ],
+   "id": "29"
+  },
+  {
+   "date": "2026-05-28",
+   "event_id": "note1ge4ehdjskplmh90zg6fw4y04qvs2wf4euryrcaqz4h3cmjgm43cqq88uj9",
+   "event_hex": "466b9bb650b07fbb95e24692ea91f50320a726b9e0c83c7402ade38dc91bac70",
+   "created_at": 1779977086,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/0baefb80039da5324e151c9ad8db1c1d729b004677798fb44fa8163d42b738ad.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [
+    "no spot match: (no 📍 line)"
+   ],
+   "id": "30"
+  },
+  {
+   "date": "2026-05-29",
+   "event_id": "note1x4qhfsc9qhx693kf2h8z7fuzmenj6m85y3k2ahrlq5r4ycwdcrmseyff50",
+   "event_hex": "354174c30505cda2c6c955ce2f2782de672d6cf4246caedc7f05075261cdc0f7",
+   "created_at": 1780049943,
+   "bags": 2.0,
+   "image_url": "https://blossom.primal.net/b2dc25f592d762cfe2461d75f3b45bf12262d8a04fcfd95058de659cf4197e65.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [
+    "no spot match: (no 📍 line)"
+   ],
+   "id": "31"
+  },
+  {
+   "date": "2026-05-30",
+   "event_id": "note1pzfxrmt5amsqpd8kfsqt649fjarssdvc0rajzsmyaxwd2wq2cvtsaj2aqw",
+   "event_hex": "089261ed74eee000b4f64c00bd54a9974708359878fb214364e99cd5380ac317",
+   "created_at": 1780135948,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/6d038a717667f6a680dd3729baa2b491fe742cb6c7657635eaf2e8e7503bc825.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 10,
+   "problems": [
+    "no spot match: (no 📍 line)"
+   ],
+   "id": "32"
+  },
+  {
+   "date": "2026-06-01",
+   "event_id": "note13d7ujphvte2225yj92lc895klavc0nmzznnwxz0df5yvj0lwauyqkamq7a",
+   "event_hex": "8b7dc906ec5e54a550922abf839696ff5987cf6214e6e309ed4d08c93feeef08",
+   "created_at": 1780309733,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/1418d51015d3c9b924392f927dd7831758d23a153d00a03f06e5bcc20064c7fd.jpg",
+   "spot_id": "7",
+   "id_outer": "1",
+   "minutes": 20,
+   "problems": [],
+   "id": "34"
+  },
+  {
+   "date": "2026-06-02",
+   "event_id": "note173hzwu4n3mxd6g2g0nek7kxe072a93z0226874lg56y0luwy3kgswartsu",
+   "event_hex": "f46e2772b38eccdd21487cf36f58d97f95d2c44f52b47f57e8a688fff1c48d91",
+   "created_at": 1780393343,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/23e91bc5102f051057345067a80e971d0c8ac069a141c3b33521ecab3ae04e86.jpg",
+   "spot_id": "7",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [],
+   "id": "35"
+  },
+  {
+   "date": "2026-06-03",
+   "event_id": "note1q45exvj5zj0ufuru4xcyzyftk7r0gntgjrzz06xuavjr6t30tnjswzuf4p",
+   "event_hex": "0569933254149fc4f07ca9b041112bb786f44d6890c427e8dceb243d2e2f5ce5",
+   "created_at": 1780475840,
+   "bags": 2.0,
+   "image_url": "https://blossom.primal.net/c30c14bd4aca0cbeab78cb41a77058e5dbd8ccc9f734cbde8fb54898cedb085a.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [],
+   "id": "36"
+  },
+  {
+   "date": "2026-06-05",
+   "event_id": "note1eelu8v4ya6x6hgxg6xle2nn8puewrsk235skrnzywgn57uqm6rzqt5zw76",
+   "event_hex": "ce7fc3b2a4ee8daba0c8d1bf954e670f32e1c2ca8d2161cc4472274f701bd0c4",
+   "created_at": 1780676626,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/384d34e645d1fb15346b5a74b7c53d3f1278a076309abf786e1663ecd6dbf1e7.jpg",
+   "spot_id": "7",
+   "id_outer": "1",
+   "minutes": 25,
+   "problems": [],
+   "id": "37"
+  },
+  {
+   "date": "2026-06-06",
+   "event_id": "note126njw8p6n0ghcrfwnsp2apzchs7kd09exe36zlj8mgpr56fn5r0s5m4uym",
+   "event_hex": "56a7271c3a9bd17c0d2e9c02ae8458bc3d66bcb93663a17e47da023a6933a0df",
+   "created_at": 1780763556,
+   "bags": 2.0,
+   "image_url": "https://blossom.primal.net/f3ec8298eff05d58a0f8edf287f376eb968b02d706e96a8bc66f2e5d3158bb97.jpg",
+   "spot_id": "7",
+   "id_outer": "1",
+   "minutes": 20,
+   "problems": [],
+   "id": "38"
+  },
+  {
+   "date": "2026-06-07",
+   "event_id": "note1d5hcjn5daz4dgrlk36lxv3q4j2jeh2fqp6nf73m04jnksxg0uk2q46kyry",
+   "event_hex": "6d2f894e8de8aad40ff68ebe66441592a59ba9200ea69f476faca768190fe594",
+   "created_at": 1780826192,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/4490db3d9daee128989952f466e65c744bc3cf938c6797592c4586caffd2cfb7.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 10,
+   "problems": [],
+   "id": "39"
+  },
+  {
+   "date": "2026-06-08",
+   "event_id": "note1uad99jegdeu2c9pp5sqdwtxpvaf745tnexya75aalg0agzawjcequfvrfn",
+   "event_hex": "e75a52cb286e78ac1421a400d72cc16753ead173c989df53bdfa1fd40bae9632",
+   "created_at": 1780909671,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/6f20d53dd4adf1044ed7700971e9fc18328f75fae56cb936f2f59d954012e2d5.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 20,
+   "problems": [],
+   "id": "40"
+  },
+  {
+   "date": "2026-06-09",
+   "event_id": "note1l73smj84psuy6zh22s7666u9rapzvhyrh0d7mcsg0ys84h8dz33sza7qn3",
+   "event_hex": "ffa30dc8f50c384d0aea543dad6b851f42265c83bbdbede20879207adced1463",
+   "created_at": 1781025640,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/02c4b30584b89152eeb371ca500f012cc7746f49966b47d2f9b8e9be663335a3.jpg",
+   "spot_id": "7",
+   "id_outer": "1",
+   "minutes": 10,
+   "problems": [],
+   "id": "41"
+  },
+  {
+   "date": "2026-06-10",
+   "event_id": "note16k6vt3k9xdvwn5c87gk584g28a4vc0sn2km6xu60r8urm406g3uq7hfjmj",
+   "event_hex": "d5b4c5c6c53358e9d307f22d43d50a3f6acc3e1355b7a3734f19f83dd5fa4478",
+   "created_at": 1781084422,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/061a7329239a1780a78fad9bd9810ad4b846aa55aa5b0f537ddbe6e6bdf33c47.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 45,
+   "problems": [
+    "no bags (💰 line)"
+   ],
+   "id": "42"
+  },
+  {
+   "date": "2026-06-11",
+   "event_id": "note1s3gxx02t2ur90akv9r0plswg4ynz9hzj0sktt4xznkt2raklstxq2y2sph",
+   "event_hex": "8450633d4b570657f6cc28de1fc1c8a92622dc527c2cb5d4c29d96a1f6df82cc",
+   "created_at": 1781202579,
+   "bags": 21.0,
+   "image_url": "https://blossom.primal.net/2aec09d1996c95016395cbd2979da5180f5cb9ecc24dbab5e4bb3a86a196874c.jpg",
+   "spot_id": "2",
+   "id_outer": "1",
+   "minutes": 60,
+   "problems": [],
+   "id": "43"
+  },
+  {
+   "date": "2026-06-14",
+   "event_id": "note1qhkdg2ttcw2w0mw8c3jj4kdl443n6ckqm0ps6z30y2uts5qewpnq3sqxx3",
+   "event_hex": "05ecd4296bc394e7edc7c4652ad9bfad633d62c0dbc30d0a2f22b8b850197066",
+   "created_at": 1781456020,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/20c68af3d6a0d1dd12eefe77d3b11eb873d4d792ff9bd1ca1f90b2f2b48a4788.jpg",
+   "spot_id": "7",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [],
+   "id": "44"
+  },
+  {
+   "date": "2026-06-17",
+   "event_id": "note16h3t0h856lw2mf0da8m28k45she4djut3jv42d3v7juygys6r22sjlwkze",
+   "event_hex": "d5e2b7dcf4d7dcada5ede9f6a3dab485f356cb8b8c9955362cf4b844121a1a95",
+   "created_at": 1781687026,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/d96a53a15cb755092e289c832d507216bcbf34c794e588ca908250804049d1fb.jpg",
+   "spot_id": "7",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "45"
+  },
+  {
+   "date": "2026-06-18",
+   "event_id": "note1rvpw7ervswmvdslc66e9cwc9yqw4ydzxur039cy6sr6qc9jpajzslrwghv",
+   "event_hex": "1b02ef646c83b6c6c3f8d6b25c3b05201d523446e0df12e09a80f40c1641ec85",
+   "created_at": 1781772344,
+   "bags": 2.0,
+   "image_url": "https://blossom.primal.net/b317d8bd84ec70a7352d2b8bc11e783e047a7e6ea41481e54b7853d0ba3a74d3.jpg",
+   "spot_id": "7",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "46"
+  },
+  {
+   "date": "2026-06-28",
+   "event_id": "note1l0wnqqsqrg066xg72jsdadeg2rtt0l5djalndd328vh7usv303rqxp736p",
+   "event_hex": "fbdd3002001a1fad191e54a0deb72850d6b7fe8d977f36b62a3b2fee41917c46",
+   "created_at": 1782662784,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/a41679420577a91e3f85303fa580d1807c873fb3a4febb516106a85993144094.jpg",
+   "spot_id": "8",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [],
+   "id": "47"
+  },
+  {
+   "date": "2026-06-29",
+   "event_id": "note19ccsdg84l44ny7l08ryw80e2vf2m8h0dd38kuwmeh2n78f60x27qz8x7he",
+   "event_hex": "2e3106a0f5fd6b327bef38c8e3bf2a6255b3dded6c4f6e3b79baa7e3a74f32bc",
+   "created_at": 1782724645,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/3f749917d8007cfaffc8215c72ba6b628644df0983df5e4ba5d6f2180848825e.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [
+    "no spot match: 📍Corralejo \"La Tritu\" . FV North, Canaries."
+   ],
+   "id": "48"
+  },
+  {
+   "date": "2026-06-30",
+   "event_id": "note1pvxcp3vlkn5rvk27yc4j6zjkp2zrdnng7hh32k80f9cda4heuqlsnn7hn5",
+   "event_hex": "0b0d80c59fb4e836595e262b2d0a560a8436ce68f5ef1558ef4970ded6f9e03f",
+   "created_at": 1782810190,
+   "bags": 4.0,
+   "image_url": "https://blossom.primal.net/0fd995449ff72918544a5de1b6a73e8661fb204a904def3475edaee7a7da192c.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "49"
+  },
+  {
+   "date": "2026-07-01",
+   "event_id": "note1dpw8tkrh0cgdnzsgucgr2plycu7xa2g6mknde54vrcy0h0hnzcwsswvkpz",
+   "event_hex": "685c75d8777e10d98a08e6103507e4c73c6ea91adda6dcd2ac1e08fbbef3161d",
+   "created_at": 1782889433,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/150da4eeeb500772c04268848015eb9026b2077d40e288facf3203b206c48993.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 20,
+   "problems": [],
+   "id": "50"
+  },
+  {
+   "date": "2026-07-03",
+   "event_id": "note1w62pvwsl83fqn3p97sx4mar5d75lc59u3h9gqjnax26t6wkd26nqgryx9l",
+   "event_hex": "7694163a1f3c5209c425f40d5df4746fa9fc50bc8dca804a7d32b4bd3acd56a6",
+   "created_at": 1783084587,
+   "bags": 3.0,
+   "image_url": "https://blossom.primal.net/1c4755bbc9efa6d4abeb3c2586569fcde8768dc5a9d98ad03578a1584c91edd9.jpg",
+   "spot_id": "9",
+   "id_outer": "1",
+   "minutes": 60,
+   "problems": [],
+   "id": "51"
+  },
+  {
+   "date": "2026-07-05",
+   "event_id": "note1rphhe0rgkch8xaae7fhc3ajxy3llqrn9d6flsw6lnmaayhxpgswsjpq8uy",
+   "event_hex": "186f7cbc68b62e7377b9f26f88f646247ff00e656e93f83b5f9efbd25cc1441d",
+   "created_at": 1783240125,
+   "bags": 3.0,
+   "image_url": "https://blossom.primal.net/eddc6a5b33c1a573da010f57306d1e877a407e834630fb2d495c96f6694f5304.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 45,
+   "problems": [
+    "no spot match: 📍 Corralejo \"La Tritu\" . FV North, Canaries."
+   ],
+   "id": "52"
+  },
+  {
+   "date": "2026-07-06",
+   "event_id": "note1hta969dqpfmvvkcvdhl4mee5vjrgajtthe0lp0anlgj4xhta82fs3pexh4",
+   "event_hex": "bafa5d15a00a76c65b0c6dff5de73464868ec96bbe5ff0bfb3fa25535d7d3a93",
+   "created_at": 1783329045,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/fa8f48dc34796a368eb20345e9186b22099604bac5704e987a467c4f3355cee7.jpg",
+   "spot_id": "7",
+   "id_outer": "1",
+   "minutes": 20,
+   "problems": [],
+   "id": "53"
+  },
+  {
+   "date": "2026-07-16",
+   "event_id": "note1tydsva8z22wnp6g8f0y3cg98mlwuh5gk528dt0ygsxnhu39mepksj0mn5j",
+   "event_hex": "591b0674e2529d30e9074bc91c20a7dfddcbd116a28ed5bc8881a77e44bbc86d",
+   "created_at": 1784201595,
+   "bags": 2.0,
+   "image_url": "https://blossom.primal.net/0554b82f57786461b9c26ddb772cd5ec8aebbaa017bd796e20593c94def57a55.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 10,
+   "problems": [
+    "no spot match: 📍 El Burro, Dunas de Corralejo. FV North, Canaries."
+   ],
+   "id": "62"
+  },
+  {
+   "date": "2026-07-18",
+   "event_id": "note16gf322xfnp7tp7xtsqa82ya6gug340j4qfjrw3j669lan2j4xkhqnertg4",
+   "event_hex": "d2131528c9987cb0f8cb803a7513ba47111abe55026437465ad17fd9aa5535ae",
+   "created_at": 1784370537,
+   "bags": 2.0,
+   "image_url": "https://blossom.primal.net/da6caa4302bb236f61cd8a76323e43b10733d1990d1cb5ecd89ff94a4805798c.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [
+    "no spot match: 📍 El Burro, Dunas de Corralejo. FV North, Canaries."
+   ],
+   "id": "63"
+  },
+  {
+   "date": "2026-07-19",
+   "event_id": "note16eygtpqtun3cjavgdwu26774ep8jjryzsnf74jxwh3fxdsjm7pfsy3rqa0",
+   "event_hex": "d64885840be4e38975886bb8ad7bd5c84f290c8284d3eac8cebc5266c25bf053",
+   "created_at": 1784455055,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/99229cf8bff748be49d9655db457368326067a9559ba65a0d68e5c27819dcec7.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 45,
+   "problems": [
+    "no bags (💰 line)"
+   ],
+   "id": "64"
+  },
+  {
+   "date": "2026-07-20",
+   "event_id": "note1h6st8e28r8k2q3x5fcvs6pga02gvwcu0su5vlgvnmqll4chqekfsx82szt",
+   "event_hex": "bea0b3e54719eca044d44e190d051d7a90c7638f8728cfa193d83ffae2e0cd93",
+   "created_at": 1784543076,
+   "bags": 3.0,
+   "image_url": "https://blossom.primal.net/a91849d95b5b9b67c50378a0aa28cadccec24ea668a9b9c85d485feca95b46b3.jpg",
+   "spot_id": "2",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "65"
+  },
+  {
+   "id": "103",
+   "date": "2026-09-13",
+   "event_id": "note1px3d3jerh0yj6rgnm2sx7jkjpkyq7352gf8jne54mgmfgjy9gy9qm3v8w2",
+   "event_hex": "09a2d8cb23bbc92d0d13daa06f4ad20d880f468a424f29e695da36944885410a",
+   "created_at": 1789294529,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/870a9b6c82ef6e906cb4f8c9d3858284057ab4180b498298d7ca1dbac7c05922.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 20,
+   "problems": [
+    "no spot match: 📍 La Cancela, Lajares. FV North, Canaries."
+   ]
+  },
+  {
+   "date": "2026-09-23",
+   "event_id": "note1qusssq3zd9460gjddnm8h00cx24m27p300ymaflh86qyspfwtl4smt9206",
+   "event_hex": "0721080222696ba7a24d6cf67bbdf832abb578317bc9bea7f73e8048052e5feb",
+   "created_at": 1790155460,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/c0d525ee926bbd3b0fd2caeb18cc71e3bda4c4a22cbe5952de96cd5da4e0bbf0.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 10,
+   "problems": [
+    "no spot match: 📍 La Cancela, Lajares. FV North, Canaries."
+   ],
+   "id": "106"
+  },
+  {
+   "date": "2026-09-25",
+   "event_id": "note1ymaugnpp69shmu3u4ntxgygtga9nnzdxfwnpwjgqyd2nfkw58ufs8f34yu",
+   "event_hex": "26fbc44c21d1617df23cacd664110b474b3989a64ba6174900235534d9d43f13",
+   "created_at": 1790326923,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/5f6d48be817a3d7393a67577d7153945047186f7f88eecad3c3f03b77258fae3.jpg",
+   "spot_id": "9",
+   "id_outer": "1",
+   "minutes": 40,
+   "problems": [],
+   "id": "107"
+  },
+  {
+   "date": "2026-09-27",
+   "event_id": "note1geygne74hhlc8agnnzgua7yqsqumlpve65xrfs6dfpp6xqsl9mesdvcp0p",
+   "event_hex": "464889e7d5bdff83f5139891cef8808039bf8599d50c34c34d4843a3021f2ef3",
+   "created_at": 1790498933,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/9642657271702fd2ae1dd14938ad87abc21a15b13bd2eb746dc546c50a0ffd61.jpg",
+   "spot_id": "5",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "108"
+  },
+  {
+   "date": "2026-09-29",
+   "event_id": "note1ezglfav4mxwvtylk98tdlyy2z7e2sz2mws743vxxwup2yeex2r4svhnh82",
+   "event_hex": "c891f4f595d99cc593f629d6df908a17b2a8095b743d58b0c67702a2672650eb",
+   "created_at": 1790704414,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/e4337994597621d8dd744771b5edbc16ce152ecdc3bcaed4538a117506aef974.jpg",
+   "spot_id": "3",
+   "id_outer": "1",
+   "minutes": 40,
+   "problems": [],
+   "id": "109"
+  },
+  {
+   "date": "2026-10-02",
+   "event_id": "note1uhwfvxsnjfpvwmrcun6h2ckctfftn0g5prxntxnjqslsag25yqxssxvgc6",
+   "event_hex": "e5dc961a139242c76c78e4f57562d85a52b9bd1408cd359a72043f0ea154200d",
+   "created_at": 1790934512,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/a49384290213bc3b1134c93a8903a2f307c346da8e8588df27434712470f7848.jpg",
+   "spot_id": "5",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "110"
+  },
+  {
+   "date": "2026-10-04",
+   "event_id": "note177wf75rr8ppvktynfzqgxffp3csaztdjywk9tpvlszcnndk23zyqtl4v0u",
+   "event_hex": "f79c9f50633842cb2c9348808325218e21d12db223ac55859f80b139b6ca8888",
+   "created_at": 1791120331,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/8fc6b5861a416581acc96e656014c8435e04ac8900315d3b6d2f2003639666c7.jpg",
+   "spot_id": "3",
+   "id_outer": "1",
+   "minutes": 40,
+   "problems": [
+    "no bags (💰 line)"
+   ],
+   "id": "111"
+  },
+  {
+   "date": "2026-10-07",
+   "event_id": "note1z68h2uqkn7ppfrjlnsmvfela3f7dx7pzeusjk8qa0qjn3qunc7hq3sas2d",
+   "event_hex": "168f7570169f82148e5f9c36c4e7fd8a7cd37822cf212b1c1d7825388393c7ae",
+   "created_at": 1791363496,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/d4fac87a6bfe650b8039d19ffc32e184bf4c23f93ae10046c77f2a8e9f5d5558.jpg",
+   "spot_id": "9",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [],
+   "id": "113"
+  },
+  {
+   "date": "2026-10-08",
+   "event_id": "note1fgdmcys6p5d699pup7sjmfc9q2adpzuz33n7p3zjhd6ky0hq8j5qcaewjv",
+   "event_hex": "4a1bbc121a0d1ba2943c0fa12da70502bad08b828c67e0c452bb75623ee03ca8",
+   "created_at": 1791483733,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/260162b6ca538740d690f87fd8ddadd214fe2fe3ff2e0463ec2e2002a4c1b489.jpg",
+   "spot_id": "9",
+   "id_outer": "1",
+   "minutes": 25,
+   "problems": [],
+   "id": "114"
+  },
+  {
+   "date": "2026-10-10",
+   "event_id": "note1c93nphrsxk74f8kcp7kz39yhqy7saal5lk9xu8regtzc3zcs648sgu42c3",
+   "event_hex": "c16330dc7035bd549ed80fac289497013d0ef7f4fd8a6e1c7942c5888b10d54f",
+   "created_at": 1791624306,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/8a7fba4cd9980402ad1d1c470ce18f59d33813a9e07219a9f94350544c12e6a5.jpg",
+   "spot_id": "3",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [
+    "no bags (💰 line)"
+   ],
+   "id": "115"
+  },
+  {
+   "date": "2026-10-11",
+   "event_id": "note1c88e60t6uyq0q2e6f3ssxyfrey5w8wtxwplt0e2j8jsq8h8kh2lqdlpxnf",
+   "event_hex": "c1cf9d3d7ae100f02b3a4c61031123c928e3b966707eb7e5523ca003dcf6babe",
+   "created_at": 1791710146,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/8003ebc5a3125e4d16334d0fa7b88fc8836baf73771cb60f7855957cef16918d.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "116"
+  },
+  {
+   "date": "2026-10-12",
+   "event_id": "note1tc2fz80rwajlfc7e077se28yz3y48zg2ydafff7nkee07yz5suvq5fwzjx",
+   "event_hex": "5e14911de37765f4e3d97fbd0ca8e4144953890a237a94a7d3b672ff10548718",
+   "created_at": 1791804581,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/6477fa5515c49074523fb16e8b327ce53dfeefdd5a2e4970a9f2560192dfa4b9.jpg",
+   "spot_id": "9",
+   "id_outer": "1",
+   "minutes": 40,
+   "problems": [],
+   "id": "117"
+  },
+  {
+   "date": "2026-10-13",
+   "event_id": "note1yjqsaslzq9w49fl4w3ytc4890x2x298ddqj36rmadmjkplva0ahs0zcnmt",
+   "event_hex": "24810ec3e2015d52a7f57448bc54e579946514ed68251d0f7d6ee560fd9d7f6f",
+   "created_at": 1791883703,
+   "bags": 2.0,
+   "image_url": "https://blossom.primal.net/149aa175198509b63d13f224d17c3bb6ef8678c9fa4f3c91b7a65511d9d8641d.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "118"
+  },
+  {
+   "date": "2026-10-14",
+   "event_id": "note10s0fve7jp6q4uxeuly8j465xypsl9knzdypsug5cyexq5mvm4mzskr7prk",
+   "event_hex": "7c1e9667d20e815e1b3cf90f2aea862061f2da6269030e2298264c0a6d9baec5",
+   "created_at": 1791967993,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/a150b550bef328b202ead78daf05b93007b823122b7c26d9445e760f76d236e4.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [
+    "no spot match: 📍 Morro Feancisco, FV North, Canaries."
+   ],
+   "id": "119"
+  },
+  {
+   "date": "2026-10-15",
+   "event_id": "note123k72ljs75cq40f3ph2fs76gvnrw55jwvhse3af2qhk7046cswnqjph27x",
+   "event_hex": "546de57e50f5300abd310dd4987b4864c6ea524e65e198f52a05ede7d75883a6",
+   "created_at": 1792053615,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/df2b95e95259742990949ed5d12695a88f586542fdca2f51349b709af22d6751.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 20,
+   "problems": [],
+   "id": "120"
+  },
+  {
+   "date": "2026-10-16",
+   "event_id": "note1zwlma5kly9u62a7n2rl0wu3h50rxtm45phq7g9vsxd5mud2299dqkwumvc",
+   "event_hex": "13bfbed2df2179a577d350fef77237a3c665eeb40dc1e415903369be354a295a",
+   "created_at": 1792135687,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/35bbee3ea51b7037222244d97b2b6ca68cc8858f2f366041b1650712db88e9d8.jpg",
+   "spot_id": "9",
+   "id_outer": "1",
+   "minutes": 40,
+   "problems": [],
+   "id": "121"
+  },
+  {
+   "date": "2026-10-18",
+   "event_id": "note1qzl7mkwe3jpydhfngryegma2eusum7hyqs6rdcxpmzxdqkgkydwqm6zpla",
+   "event_hex": "00bfedd9d98c8246dd3340c9946faacf21cdfae4043436e0c1d88cd05916235c",
+   "created_at": 1792309584,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/3cc6825e5847bae89662de3d873247d0d3e8601d7b4485036d5e78e3faca92da.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [],
+   "id": "122"
+  },
+  {
+   "date": "2026-10-19",
+   "event_id": "note1eccr4pdp2ymr0d3qgtdwqs8c4t5y5pedztcgdlqkqzkr3y5mlzusqg8mh0",
+   "event_hex": "ce303a85a1513637b62042dae040f8aae84a072d12f086fc1600ac38929bf8b9",
+   "created_at": 1792402080,
+   "bags": 3.0,
+   "image_url": "https://blossom.primal.net/ad449d2af3a7005124eb6f7014d4eafe5c0fdf25ad59bdbdf5acd8f872a26fc1.jpg",
+   "spot_id": "11",
+   "id_outer": "1",
+   "minutes": 45,
+   "problems": [],
+   "id": "123"
+  },
+  {
+   "date": "2026-10-21",
+   "event_id": "note1smcxkwz5cwc2q7jm83mcacfh39h5qhlumce538rn8tk2a6qytt5q8uejwz",
+   "event_hex": "86f06b3854c3b0a07a5b3c778ee137896f405ffcde33489c733aecaee8045ae8",
+   "created_at": 1792578378,
+   "bags": 3.0,
+   "image_url": "https://blossom.primal.net/5483194e8df00f178d97e2f4e163981edc04dc37be1fcf8a43093aa2a842cd35.jpg",
+   "spot_id": "11",
+   "id_outer": "1",
+   "minutes": 45,
+   "problems": [],
+   "id": "124"
+  },
+  {
+   "date": "2026-10-22",
+   "event_id": "note1tt53t2sayh8hfdpp8394sjcez5zed0vxe7t4z9td4520e88s5yrqctr3kn",
+   "event_hex": "5ae915aa1d25cf74b4213c4b584b19150596bd86cf9751156dad14fc9cf0a106",
+   "created_at": 1792655617,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/5bb4fa410344c582b9a47acc06b168c638870779c4a3675fa18abf69f01eeded.jpg",
+   "spot_id": "11",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [],
+   "id": "125"
+  },
+  {
+   "date": "2026-10-23",
+   "event_id": "note1gjan39f9af6dazz90n8mm2pq02t2sqk8wclv75qzm40texc7nx7sgka6gu",
+   "event_hex": "44bb389525ea74de88457ccfbda8207a96a802c7763ecf5002dd5ebc9b1e99bd",
+   "created_at": 1792746272,
+   "bags": 5.0,
+   "image_url": "https://blossom.primal.net/0f71e4be423a23205d538e889d016e51329364e202390e7906c014dca6026cf5.jpg",
+   "spot_id": "1",
+   "id_outer": "1",
+   "minutes": 45,
+   "problems": [],
+   "id": "126"
+  },
+  {
+   "date": "2026-10-24",
+   "event_id": "note1ryhe2ahug6uduqud8zunu6tx2z3t3n3wpacaefcjczp903pgpyzssqyhuw",
+   "event_hex": "192f9576fc46b8de038d38b93e696650a2b8ce2e0f71dca712c08257c4280905",
+   "created_at": 1792832262,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/13475474384c3cd5d87bfa07e7b8675ebab9001d4677b428e31daa32e1c57ac5.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 25,
+   "problems": [],
+   "id": "127"
+  },
+  {
+   "date": "2026-10-25",
+   "event_id": "note1tulz3wzfmsv0xvxhxntm65xhrs5gaem8emkf25020ve7v00kxazqhv3kxg",
+   "event_hex": "5f3e28b849dc18f330d734d7bd50d71c288ee767ceec9551ea7b33e63df63744",
+   "created_at": 1792915496,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/d6698c37d74dd88b3f8c7af563c5846c26bbdd8fbd58287755599e013f23af12.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 20,
+   "problems": [],
+   "id": "128"
+  },
+  {
+   "date": "2026-10-26",
+   "event_id": "note16agg7fedzk7cjpv8uu9eky8grupaqsu5fxtzd4ha5wsp7m2vctdqfz28cy",
+   "event_hex": "d7508f272d15bd890587e70b9b10e81f03d04394499626d6fda3a01f6d4cc2da",
+   "created_at": 1793008921,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/0b0a51b912a0f2ab5f290efb847eef4312afe80b0693f8d51b869d38d9beffef.jpg",
+   "spot_id": "9",
+   "id_outer": "1",
+   "minutes": 20,
+   "problems": [],
+   "id": "129"
+  },
+  {
+   "date": "2026-10-27",
+   "event_id": "note1frdmvzvcjnpslvfjed6kxcqf4pqpd7w5f5nhqh6smuexrs2nsztqc69rpp",
+   "event_hex": "48dbb6099894c30fb132cb75636009a84016f9d44d27705f50df3261c1538096",
+   "created_at": 1793099338,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/369b327c8d57991603772b6b8162933e45979b89b695fdb50effa797b49408b3.jpg",
+   "spot_id": "3",
+   "id_outer": "1",
+   "minutes": 40,
+   "problems": [],
+   "id": "130"
+  },
+  {
+   "date": "2026-10-28",
+   "event_id": "note1y6qckaqktqxsz27kcy54kvl230tntda55zcmsg9pynx7krfdednsdmg35k",
+   "event_hex": "26818b7416580d012bd6c1295b33ea8bd735b7b4a0b1b820a124cdeb0d2dcb67",
+   "created_at": 1793182069,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/d34008e585ac925cfbd66c5e6b85659aa2a06f408146e5e4df9488f1a37da099.jpg",
+   "spot_id": "1",
+   "id_outer": "1",
+   "minutes": 45,
+   "problems": [],
+   "id": "131"
+  },
+  {
+   "date": "2026-10-29",
+   "event_id": "note1tjs4sgswnh325ftf3evcv6q6ytjng4au8t7xmyxspt9xlpdnpmksdgj4u5",
+   "event_hex": "5ca158220e9de2aa25698e5986681a22e53457bc3afc6d90d00aca6f85b30eed",
+   "created_at": 1793288568,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/fa00c2a0e585e32673a23db70cdb4b0b36deb82921fe843317c51e46d681ba7a.jpg",
+   "spot_id": "3",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [
+    "no bags (💰 line)"
+   ],
+   "id": "132"
+  },
+  {
+   "date": "2026-10-31",
+   "event_id": "note1xmpte6ehcx7atqt39tmr04hka09aktk65rt4gjdmz4vykesa797qcwkt8u",
+   "event_hex": "36c2bceb37c1bdd581712af637d6f6ebcbdb2edaa0d75449bb15584b661df17c",
+   "created_at": 1793438854,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/8ad783297a4ed099ad967358396990cdf1f6ac03bc3e605229d6e3d232851568.jpg",
+   "spot_id": "9",
+   "id_outer": "1",
+   "minutes": 40,
+   "problems": [],
+   "id": "133"
+  },
+  {
+   "date": "2026-11-01",
+   "event_id": "note1q60sdxk9fx5vwt0ekrjf2rtpvm40tp93cfas692ak6tmyu8wq9cqqg2s94",
+   "event_hex": "069f069ac549a8c72df9b0e4950d6166eaf584b1c27b0d155db697b270ee0170",
+   "created_at": 1793533403,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/b2a496a9d73f8075d759e5e7e1d486e5ee8b463352d59f7c35dd59c70fe92ff5.jpg",
+   "spot_id": "1",
+   "id_outer": "1",
+   "minutes": 40,
+   "problems": [],
+   "id": "134"
+  },
+  {
+   "date": "2026-11-04",
+   "event_id": "note102qzkd6sde0hz5ha50hy4f8yzw7dccw5pzd6qv3vyxzm9duxd5wshyy2l7",
+   "event_hex": "7a802b37506e5f7152fda3ee4aa4e413bcdc61d4089ba0322c2185b2b7866d1d",
+   "created_at": 1793787029,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/b3d0cfdf7749f2204f5934504d0ed4e5d4e288b6f5d1264289f5e4f618e22aea.jpg",
+   "spot_id": "1",
+   "id_outer": "1",
+   "minutes": 45,
+   "problems": [],
+   "id": "135"
+  },
+  {
+   "date": "2026-11-05",
+   "event_id": "note1apdws2w0qc5z9sphhaakpmndlgzvwf370kvrkl8t34ej7rsecntqmeqvz6",
+   "event_hex": "e85ae829cf062822c037bf7b60ee6dfa04c7263e7d983b7ceb8d732f0e19c4d6",
+   "created_at": 1793871698,
+   "bags": 0.0,
+   "image_url": "https://blossom.primal.net/71bf22110d8141e39126af4230e5bdd9ab181abf4a6aa041c7cf6db8dc64ecc8.jpg",
+   "spot_id": "1",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [
+    "no bags (💰 line)"
+   ],
+   "id": "136"
+  },
+  {
+   "date": "2026-11-06",
+   "event_id": "note1g820d3vnvr8s6euklf5w8wef26epag2r6njpfl22t4e7vv2vx7sqhlrj70",
+   "event_hex": "41d4f6c59360cf0d6796fa68e3bb2956b21ea143d4e414fd4a5d73e6314c37a0",
+   "created_at": 1793987391,
+   "bags": 2.0,
+   "image_url": "https://blossom.primal.net/14d0372bac66e2713226abe62e08b22bd69ce3803f6730ff59c2c7d2703979cd.jpg",
+   "spot_id": "3",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "137"
+  },
+  {
+   "date": "2026-11-07",
+   "event_id": "note1tew3lcd8lz5nhcpadcyhyx05gx2ue2yvr9rmuwjk6jppf0qp2y3spg4raj",
+   "event_hex": "5e5d1fe1a7f8a93be03d6e097219f44195cca88c1947be3a56d48214bc015123",
+   "created_at": 1794046882,
+   "bags": 2.0,
+   "image_url": "https://blossom.primal.net/bb8446a1ac9e9a31cea2f39e61da984500a66c554010d1e86531b0ae965907c5.jpg",
+   "spot_id": "3",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "138"
+  },
+  {
+   "date": "2026-11-08",
+   "event_id": "note1fr0at9q6x5huhjrtd5uwq7l9mrdrsg4lugljkcmv7hmqsl0dq2espkvdmf",
+   "event_hex": "48dfd5941a352fcbc86b6d38e07be5d8da3822bfe23f2b636cf5f6087ded02b3",
+   "created_at": 1794131618,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/8f0035ab47133059759ae815a0204253550f54b905f7b631a4b2542278e978d4.jpg",
+   "spot_id": "9",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "139"
+  },
+  {
+   "date": "2026-11-16",
+   "event_id": "note1cwj8l2utqj93f7tkql7h9jlthqa97ycs6znz2dn58c0wxmlxpfvstxun8l",
+   "event_hex": "c3a47fab8b048b14f97607fd72cbebb83a5f1310d0a62536743e1ee36fe60a59",
+   "created_at": 1794823205,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/385017f47f7ccbe0ee56ea48b1a1cc5183202181db382e0f92af88f187e3b7cd.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 20,
+   "problems": [
+    "no bags (💰 line)"
+   ],
+   "id": "145"
+  },
+  {
+   "date": "2026-11-18",
+   "event_id": "note146dl0xr80md5lrl46ez2vgelj2x52xhsuflsawd9tesk3zq498psqc2cdf",
+   "event_hex": "ae9bf798677edb4f8ff5d644a6233f928d451af0e27f0eb9a55e6168881529c3",
+   "created_at": 1794994665,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/1e3ad89f48b9f29491f12ac703de42353d75a482b8f15ef8d1ec10dc37530dbf.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [
+    "no bags (💰 line)"
+   ],
+   "id": "146"
+  },
+  {
+   "date": "2026-11-19",
+   "event_id": "note1j9cxmn53xnpg9nrujztl29q39y0k2hq578jccrsl0k34mx8dn5hq8zxfxh",
+   "event_hex": "91706dce9134c282cc7c9097f51411291f655c14f1e58c0e1f7da35d98ed9d2e",
+   "created_at": 1795085160,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/08afce4e01aeb4d03a9594948f600d7b766c89d182793a9f5541ffd1f408d37a.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [
+    "no bags (💰 line)"
+   ],
+   "id": "147"
+  },
+  {
+   "date": "2026-11-20",
+   "event_id": "note15qvk32ya2s8xd2wwzgg7sl7h7cgnu5640gz52fssk9pja7fp262qgxnsvm",
+   "event_hex": "a01968a89d540e66a9ce1211e87fd7f6113e53557a05452610b1432ef9215694",
+   "created_at": 1795171625,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/67a1f9d4579778756655104710d591758780fd8a57087636ba283d2d16b6d3d6.jpg",
+   "spot_id": "1",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "148"
+  },
+  {
+   "date": "2026-11-21",
+   "event_id": "note1lmuv4my6nm9gmccnmnse9z2ge95lrzpkgn4hh09klcd4g9gk3etqhup7jw",
+   "event_hex": "fef8caec9a9eca8de313dce1928948c969f1883644eb7bbcb6fe1b5415168e56",
+   "created_at": 1795267612,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/4f709c6bc5692fff67cf4a0332273d52a4c59620c00a9e9569af662230fa9aea.jpg",
+   "spot_id": "3",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "149"
+  },
+  {
+   "date": "2026-11-22",
+   "event_id": "note154njq04p93vgn09fmvwj3w96xsgqfdqqjx26zmu4953rt5z59xasruj3mc",
+   "event_hex": "a567203ea12c5889bca9db1d28b8ba341004b4009195a16f952d2235d05429bb",
+   "created_at": 1795345186,
+   "bags": 4.0,
+   "image_url": "https://blossom.primal.net/dff148c54111942688c5be10f60f0d1de3e98257bb3d3fdf750339d929d30ced.jpg",
+   "spot_id": "9",
+   "id_outer": "1",
+   "minutes": 60,
+   "problems": [],
+   "id": "150"
+  },
+  {
+   "date": "2026-11-23",
+   "event_id": "note16lljecvv7xkyd50sdtq4lvj839dwkvxt3dr5dlkfuet79zt6g29syeayyk",
+   "event_hex": "d7ff2ce18cf1ac46d1f06ac15fb247895aeb30cb8b4746fec9e657e2897a428b",
+   "created_at": 1795458811,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/a1da10ab4955e64041439213e38b82f61e5abd1c96418ce3c447640b8fa28903.jpg",
+   "spot_id": "15",
+   "id_outer": "1",
+   "minutes": 40,
+   "problems": [],
+   "id": "151"
+  },
+  {
+   "date": "2026-11-24",
+   "event_id": "note1uwfnphmapnrqk8ek9pcetxaq75vharauz5lc07ac5qdkqw4syp9qfw9dtl",
+   "event_hex": "e39330df7d0cc60b1f362871959ba0f5197e8fbc153f87fbb8a01b603ab0204a",
+   "created_at": 1795521196,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/fbf3336744926579d34ae90c5993a52baa6870c53fe851755ae600d177a51097.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "153"
+  },
+  {
+   "date": "2026-11-25",
+   "event_id": "note1xvrhqhwy2ysqrh0ajrl29y64du8sgtrcdrgxc4fdfl2e4q2wyh2sy3mj73",
+   "event_hex": "3307705dc4512001ddfd90fea293556f0f042c7868d06c552d4fd59a814e25d5",
+   "created_at": 1795602261,
+   "bags": 3.0,
+   "image_url": "https://blossom.primal.net/88626608393a6158c56d4a9b4798e67edbdfedc10716c03db750759522b64cc6.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [
+    "no spot match: 📍 \"La Tritu\", Dunas de Corralejo, FV, Canaries."
+   ],
+   "id": "154"
+  },
+  {
+   "date": "2026-11-26",
+   "event_id": "note1cdygnpm5v3p6vqlf7qln5qczayqlp0ntqfwgy2vltsfvzpe0rn3q6vxag7",
+   "event_hex": "c3488987746443a603e9f03f3a0302e901f0be6b025c82299f5c12c1072f1ce2",
+   "created_at": 1795692195,
+   "bags": 2.0,
+   "image_url": "https://blossom.primal.net/b7802d8eab0c9a129df650ab1c70826f0604e8324a38523169f4ab99390e3db8.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 20,
+   "problems": [
+    "no spot match: 📍 \"La Tritu\", Dunas de Corralejo, FV, Canaries."
+   ],
+   "id": "155"
+  },
+  {
+   "date": "2026-11-27",
+   "event_id": "note15kr042lt0r76d6pxls0dwpar2w8esfcj4z6msec3w6xlh6y96c2sdgzaqv",
+   "event_hex": "a586faabeb78fda6e826fc1ed707a3538f982712a8b5b86711768dfbe885d615",
+   "created_at": 1795774356,
+   "bags": 2.0,
+   "image_url": "https://blossom.primal.net/2ecb7a301f6fa6c63a1514163a390f385edaff5491d75aaf423c57ac86308279.jpg",
+   "spot_id": "12",
+   "id_outer": "1",
+   "minutes": 45,
+   "problems": [],
+   "id": "156"
+  },
+  {
+   "date": "2026-11-28",
+   "event_id": "note1swl6c6q8f6xpae8pqjfwvhafpm5hhmlq6nkkec7nh936mrayvefqg62n7j",
+   "event_hex": "83bfac68074e8c1ee4e10492e65fa90ee97befe0d4ed6ce3d3b963ad8fa46652",
+   "created_at": 1795880915,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/9a58969956e7cae9bddea0641714cf546d2d25edc5eebcf9e00be3cbd0cdd688.jpg",
+   "spot_id": "9",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "157"
+  },
+  {
+   "date": "2026-11-29",
+   "event_id": "note1eerukrq0ay0ed4qsxlh3my6t2wvvrt6mgpqluurrngq26hzfmffqx654tq",
+   "event_hex": "ce47cb0c0fe91f96d41037ef1d934b5398c1af5b4041fe70639a00ad5c49da52",
+   "created_at": 1795945987,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/aa9ea83b336ab7b0a0182d04b3d8d8d372a5bcd27cdcba94bc387ec870fc3f61.jpg",
+   "spot_id": "1",
+   "id_outer": "1",
+   "minutes": 25,
+   "problems": [],
+   "id": "159"
+  },
+  {
+   "date": "2026-11-30",
+   "event_id": "note1f6flcw6vs7qmyl9ys7vnlcnlrlflfr2l7dg5jqgh9rryedupcz3qxt8fpf",
+   "event_hex": "4e93fc3b4c8781b27ca487993fe27f1fd3f48d5ff35149011728c64cb781c0a2",
+   "created_at": 1796036908,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/bdf136ebfe09e60748fdce62ec405327309a51b04d102939329b05dd0f60c337.jpg",
+   "spot_id": "",
+   "id_outer": "1",
+   "minutes": 20,
+   "problems": [
+    "no spot match: 📍 La Tritu, Dunas de Corralejo, FV, Canaries."
+   ],
+   "id": "160"
+  },
+  {
+   "date": "2026-12-01",
+   "event_id": "note12pm4x63gl57hmu49vaswc3g2gq3kah9kg2ukphhz2crhpjg7zc6qa57u6k",
+   "event_hex": "5077536a28fd3d7df2a56760ec450a40236edcb642b960dee2560770c91e1634",
+   "created_at": 1796150461,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/c65b8931d2b32a100a808306567a864ec356a9f14385bfbd938b57bd24f69b9a.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 40,
+   "problems": [
+    "no bags (💰 line)"
+   ],
+   "id": "161"
+  },
+  {
+   "date": "2026-12-02",
+   "event_id": "note1766furu0km66snhc0xjqmc0u2jlfl0cqgmtfl57a090f6s0xaklq5zhtnc",
+   "event_hex": "f6b49e0f8fb6f5a84ef879a40de1fc54be9fbf0046d69fd3dd795e9d41e6edbe",
+   "created_at": 1796205180,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/fa5aa517af590867163632d6ec79d940acef80458ce67ef17f386495f5c5186a.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 20,
+   "problems": [],
+   "id": "162"
+  },
+  {
+   "date": "2026-12-05",
+   "event_id": "note1va4r5ha90jktqrl7x3wh05cz9vyv2ndvswf6hq0gng6wf6eraukq4esyhu",
+   "event_hex": "676a3a5fa57cacb00ffe345d77d3022b08c54dac8393ab81e89a34e4eb23ef2c",
+   "created_at": 1796467522,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/c3f5c19b4c1913cc784e8e041812fe02db257a9dcf431446c8ded8243df0e636.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 60,
+   "problems": [
+    "no bags (💰 line)"
+   ],
+   "id": "163"
+  },
+  {
+   "date": "2026-12-06",
+   "event_id": "note1dmaggh6pmjr2h9k4062kzhjd3dd3sg326tc9fgmmv3lmandaspuqasgq63",
+   "event_hex": "6efa845f41dc86ab96d57e95615e4d8b5b18222ad2f054a37b647fbecdbd8078",
+   "created_at": 1796556366,
+   "bags": 4.0,
+   "image_url": "https://blossom.primal.net/7d284757d40d37c20a2bee5db9fe4e3abff15aa0a18077cb141f5386b6f5ccc3.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 120,
+   "problems": [],
+   "id": "164"
+  },
+  {
+   "date": "2026-12-07",
+   "event_id": "note1prjvt7gcjf9t9x9cj29yj7hsgammswjf7aep2tdvwx75kk4erj0sr3mdt8",
+   "event_hex": "08e4c5f918924ab298b8928a497af04777b83a49f772152dac71bd4b5ab91c9f",
+   "created_at": 1796643543,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/cb60c52e9bb1703b976ec3d11f3759ff3035823a1833952db553a693b58a98a2.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 90,
+   "problems": [
+    "no bags (💰 line)"
+   ],
+   "id": "165"
+  },
+  {
+   "date": "2026-12-07",
+   "event_id": "note1adddyc6ch3jswzfe99q8l7uvuqxve85rnunzktfca4tzv7sz8lsq0gwz90",
+   "event_hex": "eb5ad26358bc6507093929407ffb8ce00ccc9e839f262b2d38ed56267a023fe0",
+   "created_at": 1796664033,
+   "bags": 2.0,
+   "image_url": "https://blossom.primal.net/5194480eadfae5964156c164dadb32c074e7b4e61a67a1836ce681f796ef7408.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 90,
+   "problems": [],
+   "id": "166"
+  },
+  {
+   "date": "2026-12-08",
+   "event_id": "note1ex5rchw5qggqa987jjd9fkau0lgkzmk9y5sfn72m5rjna4t6cqss54lwqa",
+   "event_hex": "c9a83c5dd402100e94fe949a54dbbc7fd1616ec5252099f95ba0e53ed57ac021",
+   "created_at": 1796720952,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/d06059ec7232cfbe5302226e1b3c01a4e014cb4d1ac8d7c589b6828e242baaea.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "167"
+  },
+  {
+   "date": "2026-12-08",
+   "event_id": "note1wxurcrs57f45w0ngnt4cgx840p5q39qvmqy67kn40xnm0uslldqshrn862",
+   "event_hex": "71b83c0e14f26b473e689aeb8418f5786808940cd809af5a7579a7b7f21ffb41",
+   "created_at": 1796746834,
+   "bags": 3.0,
+   "image_url": "https://blossom.primal.net/033e83cece92377bf75eadd3aaabd2ada6799fc1f2c2c2f69f9cc2e2cdce3c7f.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 60,
+   "problems": [],
+   "id": "168"
+  },
+  {
+   "date": "2026-12-09",
+   "event_id": "note1ewsam8w373mt0kr3hesxvw6lpw0rlg7892y9lhet26vx96v6v5gszuuln8",
+   "event_hex": "cba1dd9dd1f476b7d871be60663b5f0b9e3fa3c72a885fdf2b569862e99a6511",
+   "created_at": 1796817923,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/e691ae906cd7bec6f8c67b6eb9bbdc8a8637f041ec397138f64938f6d2a39c7a.jpg",
+   "spot_id": "9",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "169"
+  },
+  {
+   "date": "2026-12-10",
+   "event_id": "note1xv3ucm08fx2jrzckh0lr76h9mvgyuw5eeayu55nwnjvrwvnq56as864p9q",
+   "event_hex": "3323cc6de74995218b16bbfe3f6ae5db104e3a99cf49ca526e9c98373260a6bb",
+   "created_at": 1796900322,
+   "bags": 4.0,
+   "image_url": "https://blossom.primal.net/d777f7b39cc3447e2c737eb1067afec7bc34c50c5a71e804b68813cd5da0a473.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 90,
+   "problems": [],
+   "id": "170"
+  },
+  {
+   "date": "2026-12-10",
+   "event_id": "note1hrpl8rgdyz94qw4uapw0ckqq3myuqzys4z5ag7wujead6c858p0sr3trw2",
+   "event_hex": "b8c3f38d0d208b503abce85cfc58008ec9c00890a8a9d479dc967add60f4385f",
+   "created_at": 1796925212,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/5039da1cc465f60b9498881721a2a3ad7093a04e9ee1e1705a4d239f85bf2d5d.jpg",
+   "spot_id": "11",
+   "id_outer": "1",
+   "minutes": 10,
+   "problems": [],
+   "id": "171"
+  },
+  {
+   "date": "2026-12-11",
+   "event_id": "note1674ww86tt0yefw27hk98sftj6kg2frd9quzapak4ghx7azd9lh8srfekjj",
+   "event_hex": "d7aae71f4b5bc994b95ebd8a782572d590a48da50705d0f6d545cdee89a5fdcf",
+   "created_at": 1796980997,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/cd3eb2995ac10984132e84a253a4a2d545c83244e5d97a8ce72a58e8ff6a189b.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 40,
+   "problems": [],
+   "id": "172"
+  },
+  {
+   "date": "2026-12-11",
+   "event_id": "note1kushxyk6evwawzw57cvft2vsr3zk56pljzs72zy569ttd435vu8sjtq0vc",
+   "event_hex": "b7217312dacb1dd709d4f61895a9901c456a683f90a1e50894d156b6d634670f",
+   "created_at": 1797011551,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/df5daadafa1733a77aee0947292711391177480d953f12cc6ff4032567cc1d6a.jpg",
+   "spot_id": "9",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "173"
+  },
+  {
+   "date": "2026-12-12",
+   "event_id": "note1cwm2mkgcluu6yu3s5hnss6llqnqj0e79yukesp0avhuxjk2p2fnqcd399v",
+   "event_hex": "c3b6add918ff39a27230a5e7086bff04c127e7c5272d9805fd65f86959415266",
+   "created_at": 1797071345,
+   "bags": 0,
+   "image_url": "https://blossom.primal.net/42933ae36586ca9788e9935b81aa4875609e5600dc638c351003772fb2e495cc.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 40,
+   "problems": [
+    "no bags (💰 line)"
+   ],
+   "id": "174"
+  },
+  {
+   "date": "2026-12-13",
+   "event_id": "note1lfyw4k5dvqhlxz78jzzt89d58f8ugk5dm88v3p77h7neg5965j6scrpk8y",
+   "event_hex": "fa48eada8d602ff30bc79084b395b43a4fc45a8dd9cec887debfa79450baa4b5",
+   "created_at": 1797159969,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/daf0cfde29b15119d376dcf0d88cdffe816068311171276ef6af2975497e46c6.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [],
+   "id": "176"
+  },
+  {
+   "date": "2026-12-14",
+   "event_id": "note1l7ak7wjj0p672k76y5wwsunxyjudyqj5nxnnfdjg90cuyuujvhqqce2h5l",
+   "event_hex": "ffbb6f3a527875e55bda251ce8726624b8d2025499a734b6482bf1c2739265c0",
+   "created_at": 1797242760,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/d64b7886472685851f57091b04020214b66dc583ea15f921dc8113bf8d117da5.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "177"
+  },
+  {
+   "date": "2026-12-17",
+   "event_id": "note1744m7rtv569pgsrumyy22cxkhljdtx5ngrvn62edrevzenhcqtls4vkru7",
+   "event_hex": "f56bbf0d6ca68a14407cd908a560d6bfe4d59a9340d93d2b2d1e582ccef802ff",
+   "created_at": 1797503311,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/c31c510da1553711cf69b0c5ddda69b378660ab8e2e41d7a335950ef4926a304.jpg",
+   "spot_id": "3",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "178"
+  },
+  {
+   "date": "2026-12-19",
+   "event_id": "note1ehujtu57qp6jn3epf5mu9x8c0nhu3pl5rmwcah83wkfz5p6shjgqd68q07",
+   "event_hex": "cdf925f29e007529c7214d37c298f87cefc887f41edd8edcf175922a0750bc90",
+   "created_at": 1797673792,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/68f2ae82e138cac2df9d10b7e7bb462af9ffde5a057a9eb3a9ed8e94c2856fc9.jpg",
+   "spot_id": "3",
+   "id_outer": "1",
+   "minutes": 20,
+   "problems": [],
+   "id": "179"
+  },
+  {
+   "date": "2026-12-20",
+   "event_id": "note1caywjcrgh24kulylugrypp2xq8hsa2v8lfvmjrrtmu6hrepl699st3xsk3",
+   "event_hex": "c748e96068baab6e7c9fe20640854601ef0ea987fa59b90c6bdf3571e43fd14b",
+   "created_at": 1797762953,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/354b6eeb8ab99187031cd55b17315b54b5e74581d53522dc39ae13c288046554.jpg",
+   "spot_id": "3",
+   "id_outer": "1",
+   "minutes": 40,
+   "problems": [],
+   "id": "180"
+  },
+  {
+   "date": "2026-12-22",
+   "event_id": "note1f2ptckyh7h40fp3s5ne68wpjt0q99v75wpglyx768pk8ju26rtjsz7fllr",
+   "event_hex": "4a82bc5897f5eaf48630a4f3a3b8325bc052b3d47051f21bda386c79715a1ae5",
+   "created_at": 1797959698,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/1042d0629475cf26bf197c5cf61f0eef9bcf11e06067c4c5f81ff9cf72c8389d.jpg",
+   "spot_id": "17",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [],
+   "id": "181"
+  },
+  {
+   "date": "2026-12-27",
+   "event_id": "note1rls0cza7nta23c39f0hv8q5lz4w5t8y9j27clqfy7mruncxq3lkqmxcu7m",
+   "event_hex": "1fe0fc0bbe9afaa8e2254beec3829f155d459c8592bd8f8124f6c7c9e0c08fec",
+   "created_at": 1798393428,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/2c35723e08299f4ee5db78aa93e6bd6038be348e7526f0bc7edaf999f16a09d4.jpg",
+   "spot_id": "11",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [],
+   "id": "182"
+  },
+  {
+   "date": "2026-12-29",
+   "event_id": "note1uyflqxghxmxzkqeg7xwr6zrz5sj94sr8wpl6uhngqueycu60qwpslqqdjv",
+   "event_hex": "e113f0191736cc2b0328f19c3d0862a4245ac067707fae5e6807324c734f0383",
+   "created_at": 1798533374,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/d9966421eb76d1f57d7809ce658bd47790dbc8bed50b7f22f7f88ed8ab198d08.jpg",
+   "spot_id": "17",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [],
+   "id": "183"
+  },
+  {
+   "date": "2026-12-30",
+   "event_id": "note1vdeueg628ul0p7vy0umxg5v6dzq03k6wakdnakkdgqm6vs8klhps42eqm9",
+   "event_hex": "6373cca34a3f3ef0f9847f3664519a6880f8db4eed9b3edacd4037a640f6fdc3",
+   "created_at": 1798654022,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/7683760a0a45c16e82199bd0d6085f9ac9ef6b5188f913bb9271b18d6d57a112.jpg",
+   "spot_id": "17",
+   "id_outer": "1",
+   "minutes": 15,
+   "problems": [],
+   "id": "184"
+  },
+  {
+   "date": "2027-01-01",
+   "event_id": "note167mqezd7m33drsn39rls5wv6vznfcwszu9c89d2xz2rxgh3gv02sk366lt",
+   "event_hex": "d7b60c89bedc62d1c27128ff0a399a60a69c3a02e17072b5461286645e2863d5",
+   "created_at": 1798805070,
+   "bags": 1.0,
+   "image_url": "https://blossom.primal.net/b609b622cd00a84ce692a8ede02845f7b64094781e0b9220822c1f1cd3945b3d.jpg",
+   "spot_id": "2",
+   "id_outer": "1",
+   "minutes": 10,
+   "problems": [],
+   "id": "185"
+  },
+  {
+   "date": "2027-01-02",
+   "event_id": "note1kjsfryevxxgxrtqf0uuckt99h8pudmhtxnlqfdnccy3xjtpagyvqkem3gm",
+   "event_hex": "b4a091932c319061ac097f398b2ca5b9c3c6eeeb34fe04b678c122692c3d4118",
+   "created_at": 1798885046,
+   "bags": 0.5,
+   "image_url": "https://blossom.primal.net/61d8bd5aef647a73c0d733c8fa87ec37e9cc41aefd11a63ebde1ef51d91e5cb5.jpg",
+   "spot_id": "4",
+   "id_outer": "1",
+   "minutes": 30,
+   "problems": [],
+   "id": "186"
+  }
+ ],
+ "others": [
+  {
+   "event_hex": "374adba44e1be7710ce28036814d26dc70122aa5deeddf6980990d8ed6ff622a",
+   "event_id": "note1xa9dhfzwr0nhzr8zsqmgznfxm3cpy249mmka76vqnyxca4hlvg4qvfdn23",
+   "date": "2026-05-20",
+   "created_at": 1779275017,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "50d2719a4c6535a19007eca5d56371d40c4d572233881926142c86657a927a5e",
+   "event_id": "note12rf8rxjvv566ryq8ajja2cm36sxy64ezxwypjfs59jrx275j0f0qwe9e5f",
+   "date": "2026-05-20",
+   "created_at": 1779277992,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "05ed4116bdc9840bfec17b07a87a85338e09193a1edc8c15f0fc50adb3f414e5",
+   "event_id": "note1qhk5z94aexzqhlkp0vr6s759xw8qjxf6rmwgc90sl3g2mvl5znjs3kn45f",
+   "date": "2026-05-25",
+   "created_at": 1779718480,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "10f9fe58837a744ecfed790ad0231e79ff153522c23ae483e13bab796cf75b4c",
+   "event_id": "note1zrulukyr0f6yanld0y9dqgc708l32dfzcgawfqlp8w4hjm8htdxqrlahl3",
+   "date": "2026-05-25",
+   "created_at": 1779725404,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "a293fc884daf666960e75bc8c50bab239c9d04fa88cdf3d63f00fbfd2c408c95",
+   "event_id": "note152flezzd4anxjc88t0yv2zatywwf6p863rxl843lqral6tzq3j2snyajmv",
+   "date": "2026-06-05",
+   "created_at": 1780669151,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "171bdaac1782a7b4c588ec511abf9a7daa162ed670658de4ddf601852caab06d",
+   "event_id": "note1zuda4tqhs2nmf3vga3g340u60k4pvtkkwpjcmexa7cqc2t92kpksy0jxyc",
+   "date": "2026-06-14",
+   "created_at": 1781467111,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "87dfb693e759d05fbbdd98a8f9c68bd3fa016600075a223270c64118de84d453",
+   "event_id": "note1sl0mdyl8t8g9lw7anz50n35t60aqzesqqadzyvnsceq33h5y63fsgvd7fc",
+   "date": "2026-07-07",
+   "created_at": 1783428160,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "394dbb6d3b333330aa7328b5d0766bc64f18503aae8dcbe87c678d8ee7104a86",
+   "event_id": "note189xmkmfmxvenp2nn9z6aqantce83s5p646xuh6ruv7xcaecsf2rqz63l5n",
+   "date": "2026-10-11",
+   "created_at": 1791715729,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "4938a7bc167e3668c3847f66fbcd83108ad97306a360c22dbb549f3100ceee4b",
+   "event_id": "note1fyu200qk0cmx3suy0an0hnvrzz9djucx5dsvytdm2j0nzqxwae9s7rqamw",
+   "date": "2026-10-17",
+   "created_at": 1792235686,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "e604e6dd16e81301d25c248040648cc8fe7fabb729bb7855fd92653d93b67c95",
+   "event_id": "note1uczwdhgkaqfsr5juyjqyqeyverl8l2ah9xahs40ajfjnmyak0j2szr63wt",
+   "date": "2026-10-18",
+   "created_at": 1792330645,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "2120c3839380f82a8d6a456140dc39c9c30d68e957f83a2fdb354698698e387d",
+   "event_id": "note1yysv8qunsruz4rt2g4s5phpee8ps668f2lur5t7mx4rfs6vw8p7sx2zee9",
+   "date": "2026-11-16",
+   "created_at": 1794829234,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "ce5f1f33ffb244f36192be67e6111f77983dce7fd7746d6df49ce9e1dde46b00",
+   "event_id": "note1ee037vllkfz0xcvjhen7vyglw7vrmnnl6a6x6m05nn57rh0ydvqqpr65jz",
+   "date": "2026-11-19",
+   "created_at": 1795125531,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "a481f75bde781fa3571b825689f959cd337a9e55208a8ad3574b11fd2c067b53",
+   "event_id": "note15jqlwk770q06x4cmsftgn72ee5eh48j4yz9g456hfvgl6tqx0dfs3tj6as",
+   "date": "2026-11-23",
+   "created_at": 1795432906,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "2b8cf83d881efe0f00aeb80976f488368b2d2b6345830b5e05ac7dc48968dcd3",
+   "event_id": "note19wx0s0vgrmlq7q9whqyhdaygx69j62mrgkpskhs9437ufztgmnfsa228ta",
+   "date": "2026-11-27",
+   "created_at": 1795783122,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "4209b8566ae320f5635519de543b4b8445e3074c987433445bba83dda578db30",
+   "event_id": "note1ggyms4n2uvs02c64r809gw6ts3z7xp6vnp6rx3zmh2pamftcmvcq9nw98r",
+   "date": "2026-11-28",
+   "created_at": 1795885189,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "0a5e978ee76cdd883e6897d10af4421181b23db3eeb4d72e7f8d51fb2d45839e",
+   "event_id": "note1pf0f0rh8dnwcs0ngjlgs4azzzxqmy0dna66dwtnl34glkt29sw0qgjdt8h",
+   "date": "2026-11-28",
+   "created_at": 1795893023,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "637a69dfab0476ba0832ea6d6dd5ead3f3ab7981898c2cc60bf8ca97c31f8240",
+   "event_id": "note1vdaxnhatq3mt5zpjafkkm40260e6k7vp3xxze3stlr9f0sclsfqqm3q9sp",
+   "date": "2026-11-29",
+   "created_at": 1795955053,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "8a3e7e055388132bbbaf01b2c38d1970efe6e7998f7e4f0e7685a8b0ce4b7db3",
+   "event_id": "note13gl8up2n3qfjhwa0qxev8rgewrh7deue3aly7rnksk5tpnjt0keswvdws8",
+   "date": "2026-11-29",
+   "created_at": 1795972202,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "33c2713c0ca64880e39a0977c614eaad3419f116a00f392fccb0162003845b86",
+   "event_id": "note1x0p8z0qv5eygpcu6p9muv982456pnugk5q8njt7vkqtzqquytwrqeuf8hp",
+   "date": "2026-11-30",
+   "created_at": 1796064906,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "3e9c2c2705c0408cc0716dbb3bacc619f5a77619bd528c7a1e9fe5dfc1d45e4f",
+   "event_id": "note186wzcfc9cpqgesr3dkanhtxxr866waseh4fgc7s7nljalsw5te8sxlfw8g",
+   "date": "2026-11-30",
+   "created_at": 1796066382,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "129508e5cb3f211f755116fb1e3f35e3594fea00fd6be25682cb4f4949721176",
+   "event_id": "note1z22s3ewt8us37a23zma3u0e4udv5l6sql447y45zed85jjtjz9mqmnhpwk",
+   "date": "2026-12-11",
+   "created_at": 1796995461,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "cb8a8fa14deaf8fd7838c8934e02110219187e3d19f9c4fb25a78fe2049d94de",
+   "event_id": "note1ew9glg2datu067pcezf5uqs3qgv3sl3ar8uuf7e95787ypyajn0qp2tm57",
+   "date": "2026-12-12",
+   "created_at": 1797080720,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "8942912d205d298bf415aac597e2d1d49032dc74e20250920b9335c5d3e791d0",
+   "event_id": "note139pfztfqt55chaq44tze0ck36jgr9hr5ugp9pystjv6ut5l8j8gqee454d",
+   "date": "2026-12-27",
+   "created_at": 1798357857,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "771042c022fc464abed034003587ff89e4d33946981124d048b54dc198c9907b",
+   "event_id": "note1wugy9spzl3ry40ksxsqrtpll38jdxw2xnqgjf5zgk4xurxxfjpasd2eg8s",
+   "date": "2026-12-28",
+   "created_at": 1798452526,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "2cfb8c7f494897437d1647d9b4fe1755fc277937d46f60f4ceea90093e4c5bd4",
+   "event_id": "note19naccl6ffzt5xlgkglvmflsh2h7zw7fh63hkpaxwa2gqj0jvt02q0yreaz",
+   "date": "2027-01-01",
+   "created_at": 1798812165,
+   "id_outer": "1"
+  },
+  {
+   "event_hex": "41cbc3b48555fd28506de81377ecf239710b696e211d56d3796dc52d8b41ac71",
+   "event_id": "note1g89u8dy92h7js5rdaqfh0m8j89csk6twyyw4d5medhzjmz6p43cskas5k5",
+   "date": "2027-01-02",
+   "created_at": 1798907162,
+   "id_outer": "1"
+  }
+ ],
+ "miners": []
+}

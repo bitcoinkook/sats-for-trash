@@ -1,0 +1,5505 @@
+{
+ "generated": "2027-01-02T20:12Z",
+ "about": "Sats for Trash (satsfortrash.com): beach and street cleanups posted on Nostr and rewarded with zaps. Zaps are counted one per account per note; self-zaps don't count. Other-stuff and Trust Me Bro ids are shown on the site minus 9000 and 100000.",
+ "totals": {
+  "outings": 186,
+  "bags": 254.8,
+  "minutes": 4995,
+  "sats": 106620,
+  "zaps": 394
+ },
+ "trash_miners": [
+  {
+   "id": "1",
+   "name": "Bob☀️🌍🌕",
+   "npub": "npub15r3rm0jjkqyaqf8e5yrxuu5y0z2xmrypnt6nqtgerdqmahcz29js0xdaeh"
+  },
+  {
+   "id": "2",
+   "name": "Turiz",
+   "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr"
+  },
+  {
+   "id": "3",
+   "name": "Bitcoin Makueni",
+   "npub": "npub1al9wl7han3nnh4zv78qm2r8lhu3frmysps948ctxdzzkfztu06hswjuds8"
+  }
+ ],
+ "spots": [
+  {
+   "id": "1",
+   "name": "Playa del Mejillón"
+  },
+  {
+   "id": "2",
+   "name": "Dunas de Corralejo, \"La Tritu\""
+  },
+  {
+   "id": "3",
+   "name": "Charco del Bristol"
+  },
+  {
+   "id": "4",
+   "name": "Montaña de San Rafael"
+  },
+  {
+   "id": "5",
+   "name": "Lajares, La Cancela"
+  },
+  {
+   "id": "6",
+   "name": "Dunas de Corralejo, Playa del Pozo"
+  },
+  {
+   "id": "7",
+   "name": "Montaña del Cuervo"
+  },
+  {
+   "id": "8",
+   "name": "Corralejo G. C"
+  },
+  {
+   "id": "9",
+   "name": "Caletilla Negra"
+  },
+  {
+   "id": "10",
+   "name": "Dunas de Corralejo, El Burro"
+  },
+  {
+   "id": "11",
+   "name": "Morro Francisco"
+  },
+  {
+   "id": "12",
+   "name": "Mirador de Morro Francisco"
+  },
+  {
+   "id": "13",
+   "name": "Dunas de Corralejo, Los hoteles"
+  },
+  {
+   "id": "14",
+   "name": "Ruiru, Kenya"
+  },
+  {
+   "id": "15",
+   "name": "Generoso"
+  },
+  {
+   "id": "16",
+   "name": "Makueni, Kenia"
+  },
+  {
+   "id": "17",
+   "name": "Corralejo, Centro de Salud"
+  }
+ ],
+ "outings": [
+  {
+   "id": "1",
+   "date": "2026-05-01",
+   "note": "https://njump.me/2aa4874a2c73c902a9fa121fe7de5e98065a1573f4fb87e9fea08bdf72a24ca0",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "1",
+   "spot_name": "Playa del Mejillón",
+   "bags": 0.69,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/a52854e46fc815f344a8ef7a805cebd41e958403253eb193db4bac251c7c659b.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "date": "2026-05-02",
+   "note": "https://njump.me/fbe43cb7075df235746d9b947e79c5ae7ee58d95dcb5d8b190a4bf371d744365",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/0ca946d6a120a63ebfac1056c2db614ec6f37326acc72fca77acde789db50655.jpg",
+   "sats": 7777,
+   "zaps": [
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 7777,
+     "date": "2026-05-02",
+     "name": "sourcenode"
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "date": "2026-05-03",
+   "note": "https://njump.me/87ce1a50482bfbbe19731ca5f4082c08ffb101b10e9728f61eecfe980bf58e26",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 1.69,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/a52cbd5ced33475c16118a5faded9cd72d5c38c07c8f4aaa01dff830887cf329.jpg",
+   "sats": 283,
+   "zaps": [
+    {
+     "npub": "npub12akj8hpakgzk6gygf9rzlm343nulpue3pgkx8jmvyeayh86cfrus4x6fdh",
+     "sats": 128,
+     "date": "2026-05-03",
+     "name": "ynniv"
+    },
+    {
+     "npub": "npub1xr4fc2544mq8n4ts5zmene0qtx0tsmqhqm930yxjelggdzfmvq5qved3nu",
+     "sats": 42,
+     "date": "2026-05-03",
+     "name": "Sam Magner"
+    },
+    {
+     "npub": "npub1hq7fz9q8c4mqqs6xz48nzpme6tqvulc2u6j6qf3qe0kzude462eqnefhvp",
+     "sats": 21,
+     "date": "2026-05-03",
+     "name": "DOUG WILSON"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-05-03",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub1y83pmc9f03kp0636gnwaaqaana2xjp3lcyx6n9mxn9gwp8l5052s3vdaxk",
+     "sats": 21,
+     "date": "2026-05-03",
+     "name": "Ryan Reynolds"
+    },
+    {
+     "npub": "npub13n4yep3vheu9xaprd2k9vvysyv6v03vkkjyp78wuzuw72hnu9vsqfdtv2n",
+     "sats": 21,
+     "date": "2026-05-03",
+     "name": "Ryan Froggatt"
+    },
+    {
+     "npub": "npub1xq74w6cj2nv73p64jnzd6z0pqs57fm3mgrjnl4wrlzm3pvwunvwssu3kug",
+     "sats": 21,
+     "date": "2026-05-03",
+     "name": "The Bohemian Bitcoiner 🇬🇧🇨🇿"
+    },
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 7,
+     "date": "2026-05-03",
+     "name": "sourcenode"
+    },
+    {
+     "npub": "npub1ulzl2ge5zeyufhrd3u49n8jazswwdu5fhdv0srjj3lnaw872c5vsjnt09t",
+     "sats": 1,
+     "date": "2026-05-03",
+     "name": "BlueWizard"
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "date": "2026-05-05",
+   "note": "https://njump.me/3add6c386e97bc5c4adef95781872b6c15ea8033de311b109c2275538d14333d",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/2bc53f0ea16f23273d38cb34d4c4380ef3c161b15cbba297395c7cf95cd6fd64.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "date": "2026-05-08",
+   "note": "https://njump.me/f40638d16cf7063e77fbc2a32b0077e533baf20a29e804fe0e35f84bbf106dda",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/ccdb692e36dfe9a3e0ec029f9d64c2f8e1f0a2b7c2a15a4fe35dfaa0ac811c64.jpg",
+   "sats": 99,
+   "zaps": [
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 77,
+     "date": "2026-05-08",
+     "name": "sourcenode"
+    },
+    {
+     "npub": "npub1dd3k7ku95jhpyh9y7pgx9qrh2ykvtfl5lnncqzzt2gyhgw0a04ysm4paad",
+     "sats": 21,
+     "date": "2026-05-08",
+     "name": "devsigner"
+    },
+    {
+     "npub": "npub1ulzl2ge5zeyufhrd3u49n8jazswwdu5fhdv0srjj3lnaw872c5vsjnt09t",
+     "sats": 1,
+     "date": "2026-05-08",
+     "name": "BlueWizard"
+    }
+   ]
+  },
+  {
+   "id": "6",
+   "date": "2026-05-09",
+   "note": "https://njump.me/b00f64fec32e6bc9f00d5850ea2b1883f59bd465a1d635bf348bdcd42285e312",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/5c3551e10f986cdcd053b5f0841f024ea7accbb0e92dd0782a6494af0ff0d50c.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "7",
+   "date": "2026-05-09",
+   "note": "https://njump.me/e2349239056a605d7912cc484adf9c99b7fdf59258280d6fd323c295b8f99247",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/4f204b57fc250384dee9d2678011f60249155075bc14415b7c22a7a56cee5c0a.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "8",
+   "date": "2026-05-10",
+   "note": "https://njump.me/f6c0671985c2daf65e48beb082614e3efc56501e0d7ab68cda8091b660c6fec7",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 0.42,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/afa73964f9a1c510dfcb0ebbcc348afde6c2dc7ba5e849c5ae885a076bac816c.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "9",
+   "date": "2026-05-11",
+   "note": "https://njump.me/e5b5ac557c1c0ba810ee0e001974377a0800efcf44c7f928ca54e228467f316d",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/7d122bac2fd4accffba898c44d40e11a663fc48bbd9b73109a2e04bb769ce64f.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "10",
+   "date": "2026-05-11",
+   "note": "https://njump.me/d27223d0aa783ff3992635495df5335abfc3d1dacfe224461735ad81d99c2d76",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/c63660e6107512862dcbd16c5b57050000c460c7199abcdcb6498bcc0484750d.jpg",
+   "sats": 777,
+   "zaps": [
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 777,
+     "date": "2026-05-11",
+     "name": "sourcenode"
+    }
+   ]
+  },
+  {
+   "id": "11",
+   "date": "2026-05-12",
+   "note": "https://njump.me/8a4590c57e6cd7471ee46d7d91bfd131a275a159b4e38e0fbf1db096f304505d",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/a5f83e08ad019d6ceba26eb52f0d69bc071054a75aaffa4bdcd6800bd94cc664.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "12",
+   "date": "2026-05-13",
+   "note": "https://njump.me/84d80caa77e2eaf771508c51ecf1db45384b8203e120b158beca570c495dcc05",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/772c27cc5a46729f00d8efd939476f5435255439249681eb7c2fd348970ea821.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-05-13",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "13",
+   "date": "2026-05-14",
+   "note": "https://njump.me/a0b53b6c4f7bd80d96363bb12309713be568e188c22444fc32ff8ca600e68866",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 2.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/429461af77c433786ef80b875a6b425a99e7a26762821e99ddaeac1cf45f86aa.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1frf3v7m4nd6l6g69635wcaq03p2e72srfux0m27dkjy2hpn785jqstjver",
+     "sats": 21,
+     "date": "2026-05-14",
+     "name": "Danny"
+    }
+   ]
+  },
+  {
+   "id": "14",
+   "date": "2026-05-15",
+   "note": "https://njump.me/ee67a23b4cbaaf23f8c4062281c80874d385cbbbe89379fb1d22c00ee333c34b",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/4d2a771f7db5a8f5297b2f237d0059467e1435786ad6d1a89bc690f2c2683dc7.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 7,
+     "date": "2026-05-15",
+     "name": "sourcenode"
+    }
+   ]
+  },
+  {
+   "id": "15",
+   "date": "2026-05-15",
+   "note": "https://njump.me/9922399c5457b5c7489b65a4f88e507e98d1a71277ab5927e403a6e4dbf68ff8",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/2ca8a9b4b84bd30a71cb3fba6309ee3aa963a0e1be214c10bcb6ce9f69f0eaaf.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "16",
+   "date": "2026-05-16",
+   "note": "https://njump.me/29f272a3a4c39965b0ea6dd15637b10f9f89c0faf3ad8507cd132067df49b702",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/930e89a8a2cdd37aae06177ad530e4e2aec1cf88f3416caddcc45c3ff2af6c69.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "17",
+   "date": "2026-05-17",
+   "note": "https://njump.me/8032be8d0d6b92f4cd78c2cdc74584430d9d2a8ab218abb0ea8864a25b7087e8",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/4e9268a104cd1fcd818deb2d80e5695252409f0e7e4491b153c33ddee62ed9f8.jpg",
+   "sats": 1041,
+   "zaps": [
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 777,
+     "date": "2026-05-17",
+     "name": "sourcenode"
+    },
+    {
+     "npub": "npub1995y964wmxl94crx3ksfley24szjr390skdd237ex9z7ttp5c9lqld8vtf",
+     "sats": 222,
+     "date": "2026-05-17",
+     "name": "franny"
+    },
+    {
+     "npub": "npub1y83pmc9f03kp0636gnwaaqaana2xjp3lcyx6n9mxn9gwp8l5052s3vdaxk",
+     "sats": 21,
+     "date": "2026-05-17",
+     "name": "Ryan Reynolds"
+    },
+    {
+     "npub": "npub1nfpl8mjn6e7xesj2amdz7464frdn2tmqlzuan97wx25et0f48evszsjspn",
+     "sats": 21,
+     "date": "2026-05-17",
+     "name": "Andro"
+    }
+   ]
+  },
+  {
+   "id": "18",
+   "date": "2026-05-18",
+   "note": "https://njump.me/ee06efd5de1dd1302479fd57757bca86678c8b95a4d75ed4ea0f0ba69ae26e1c",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/117ef1008127752a3a1cf2a71dc6ef474bd008254d42950fdbb351eb683185db.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "19",
+   "date": "2026-05-19",
+   "note": "https://njump.me/34ac10e662a4bca1cb00d25e6a30019d1fd245f1dfde074fd42467a3db026596",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 0.69,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/2dea5c06c14e22b9ca3396183bc475a93fa20f3385a10f5757e294ace23631c0.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 77,
+     "date": "2026-05-19",
+     "name": "sourcenode"
+    }
+   ]
+  },
+  {
+   "id": "20",
+   "date": "2026-05-20",
+   "note": "https://njump.me/7e6f8627f7ef5b22326db8361fbf80e82bab15626bda20ad90e4101b61152d44",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/b51429937221b6bcfd60b7ca705f3ce03f2ab1c3f430389104cdc07d55bd99ff.jpg",
+   "sats": 42,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-05-20",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub1y83pmc9f03kp0636gnwaaqaana2xjp3lcyx6n9mxn9gwp8l5052s3vdaxk",
+     "sats": 21,
+     "date": "2026-05-20",
+     "name": "Ryan Reynolds"
+    }
+   ]
+  },
+  {
+   "id": "21",
+   "date": "2026-05-21",
+   "note": "https://njump.me/1cf03c6e559257152a19933fedc286e52b464312eb4c60aa4d9745fa24222c21",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/e901d48e96f489b207f9714b30acad5c501b0e5695193112aad3e107bbe97ac7.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "22",
+   "date": "2026-05-21",
+   "note": "https://njump.me/e3f3081425b5dace0204606c35b1df66087d0b03c37d0e6540d0db7ab2f215c0",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "6",
+   "spot_name": "Dunas de Corralejo, Playa del Pozo",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/11cd5d9e2677aa331a4518ee8fffefc890bee3724c6f5a81b75e23e42921800c.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "23",
+   "date": "2026-05-22",
+   "note": "https://njump.me/13ae2e148dd00e952abfe2ee9a3ae76cd85951a6baeb7b0282c62d9126264e38",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 0.21,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/f0741e44679080866d38d8042c8125bfbc53a11e84b3ac4e78a0d2a26365506c.jpg",
+   "sats": 49,
+   "zaps": [
+    {
+     "npub": "npub1cllf97qv29kqc493t6xj26kqw2qsxmvnf6sl7w0mpnv2plt8wumqta3zny",
+     "sats": 21,
+     "date": "2026-05-22",
+     "name": "Matt"
+    },
+    {
+     "npub": "npub1y83pmc9f03kp0636gnwaaqaana2xjp3lcyx6n9mxn9gwp8l5052s3vdaxk",
+     "sats": 21,
+     "date": "2026-05-22",
+     "name": "Ryan Reynolds"
+    },
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "24",
+   "date": "2026-05-24",
+   "note": "https://njump.me/fbb33c90406bb784bff3871236c6c74529fa3f4ad72ec993bb865c535d9f73c0",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 2.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/2cd1bc8c0c05715885fee5092dc1c9aeaa1055a6a04d0e5c6535c4ad8f39e8be.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1y83pmc9f03kp0636gnwaaqaana2xjp3lcyx6n9mxn9gwp8l5052s3vdaxk",
+     "sats": 21,
+     "date": "2026-05-24",
+     "name": "Ryan Reynolds"
+    }
+   ]
+  },
+  {
+   "id": "25",
+   "date": "2026-05-24",
+   "note": "https://njump.me/6f25708b5e21ee0fe38a73ba8a40388a59f67ea72af0aa4f08abda7a4e5f407d",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 2.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/1b3c364592ae8ddbf5f9f360061487a15807f112f953498e08c1f1c6fceec64d.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "26",
+   "date": "2026-05-25",
+   "note": "https://njump.me/8e3bd20c17d1f2fdfcf5837ca34fd22003ca7b7c23825e58da9d723bbc972799",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/40b7a32cd8994f0e8db66f9e2ad624a26cee426139dff06f85e1e64ff39311b4.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "27",
+   "date": "2026-05-26",
+   "note": "https://njump.me/f6744e9227d682b692b1f38d4eb1862f999384f76633ac884a9b53d0b4217afc",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/44fa6dab9044d0c12b03ca5b8d145b4b4fb5fc9b010be8b62b2aa8240899d610.jpg",
+   "sats": 63,
+   "zaps": [
+    {
+     "npub": "npub1nusw8xm5ypn7ya3mmrjcnyfm0g9p403vc54jj772q3enrrl5637se5a4ne",
+     "sats": 42,
+     "date": "2026-05-26",
+     "name": "jnrynlds"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-05-26",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "28",
+   "date": "2026-05-27",
+   "note": "https://njump.me/978829ded7eedc687af592fb57b2e82c321cabdb5f8d1318f313733e3451ebf6",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 2.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/b2cb861bd88637be24ee66ca9d1eb5a17bd8787da72e840c7dfada1268c01e81.jpg",
+   "sats": 42,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-05-27",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 21,
+     "date": "2026-05-27",
+     "name": "Benking"
+    }
+   ]
+  },
+  {
+   "id": "29",
+   "date": "2026-05-28",
+   "note": "https://njump.me/51c7dfda66ef1a7926c9be8777cca5df30dde5ad1850139a074e6b2fa895b0b5",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/97dba181d5e1891b7af7f6695ffc1545ca34e1b880fc072c85c64583ef7e291b.jpg",
+   "sats": 42,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-05-28",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub1y83pmc9f03kp0636gnwaaqaana2xjp3lcyx6n9mxn9gwp8l5052s3vdaxk",
+     "sats": 21,
+     "date": "2026-05-28",
+     "name": "Ryan Reynolds"
+    }
+   ]
+  },
+  {
+   "id": "30",
+   "date": "2026-05-28",
+   "note": "https://njump.me/466b9bb650b07fbb95e24692ea91f50320a726b9e0c83c7402ade38dc91bac70",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/b33751d18ecabb44ec9cf91a5aee871459e1332c438e00e7b38f46c6f13ae900.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "31",
+   "date": "2026-05-29",
+   "note": "https://njump.me/354174c30505cda2c6c955ce2f2782de672d6cf4246caedc7f05075261cdc0f7",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 2.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/32349c2407ead5bddd4abe69983c09bfbd4c785b7065662ef0598095fd1a4bcc.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "32",
+   "date": "2026-05-30",
+   "note": "https://njump.me/089261ed74eee000b4f64c00bd54a9974708359878fb214364e99cd5380ac317",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/3c2f4f23dfa2ef03a5209395ad0dd56edcea36801863497849efd3de127d2e21.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-05-30",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "33",
+   "date": "2026-05-31",
+   "note": "https://njump.me/f24b8339504c2f508d953699d33c763b65b39358aeb51a49e72f3cb14a8690c3",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 3.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/50c9cd603e55604ba121997e5943cab4b05e4da242d75ab67065693dff672b97.jpg",
+   "sats": 107,
+   "zaps": [
+    {
+     "npub": "npub1frf3v7m4nd6l6g69635wcaq03p2e72srfux0m27dkjy2hpn785jqstjver",
+     "sats": 33,
+     "date": "2026-05-31",
+     "name": "Danny"
+    },
+    {
+     "npub": "npub1ul435qhe7jl5kgfwr0s8rkzdfnj9vcz3mmhshyuv0vu60tesrscshxccgu",
+     "sats": 30,
+     "date": "2026-05-31",
+     "name": "HealingKath"
+    },
+    {
+     "npub": "npub1q8gth72n0mcl6rwls905rsvfvuu0dgaq7cq028rc9d7c3ygnp4xq84awvk",
+     "sats": 21,
+     "date": "2026-05-31",
+     "name": "Filou"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-05-31",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub18fcen5etcswwws5xdq5cu4fc78zu0zvyves7aq2mk3qu8r2fjydqvl4738",
+     "sats": 2,
+     "date": "2026-06-01",
+     "name": "idoumou"
+    }
+   ]
+  },
+  {
+   "id": "34",
+   "date": "2026-06-01",
+   "note": "https://njump.me/8b7dc906ec5e54a550922abf839696ff5987cf6214e6e309ed4d08c93feeef08",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/f30fb1ef25b631f9683ce1465e3db5fa49bec99db3e2c78428d5ede07f04768e.jpg",
+   "sats": 1023,
+   "zaps": [
+    {
+     "npub": "npub10tt00tt07exx7mgf9td0026mx454hq6dyl9vwm72aeyf0tljf8msjs3z28",
+     "sats": 1000,
+     "date": "2026-06-01",
+     "name": "otto"
+    },
+    {
+     "npub": "npub1ekg23ya6t2npktwa26sw3d74htpnmeeaqg0sz2n03rzwpaa483fqyzqwns",
+     "sats": 21,
+     "date": "2026-06-02",
+     "name": "SatsOil"
+    },
+    {
+     "npub": "npub18fcen5etcswwws5xdq5cu4fc78zu0zvyves7aq2mk3qu8r2fjydqvl4738",
+     "sats": 2,
+     "date": "2026-06-01",
+     "name": "idoumou"
+    }
+   ]
+  },
+  {
+   "id": "35",
+   "date": "2026-06-02",
+   "note": "https://njump.me/f46e2772b38eccdd21487cf36f58d97f95d2c44f52b47f57e8a688fff1c48d91",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/5ab0c4062b7f0c91601e6865954ea43f0e19817440aa429e436a298ac9a74505.jpg",
+   "sats": 22,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-06-02",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub174wmetm3uu95kd29paxh9w8rjrgxv9pux6pn9x20e9pwdmrz58jql2vajv",
+     "sats": 1,
+     "date": "2026-06-02",
+     "name": "Bitcoinist.App"
+    }
+   ]
+  },
+  {
+   "id": "36",
+   "date": "2026-06-03",
+   "note": "https://njump.me/0569933254149fc4f07ca9b041112bb786f44d6890c427e8dceb243d2e2f5ce5",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.42,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/fd589466afae27ac1759e37747b10397c63cb7527e8d0d657f1cbaab37b817e7.jpg",
+   "sats": 32,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-06-03",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv",
+     "sats": 11,
+     "date": "2026-06-03",
+     "name": "tize"
+    }
+   ]
+  },
+  {
+   "id": "37",
+   "date": "2026-06-05",
+   "note": "https://njump.me/ce7fc3b2a4ee8daba0c8d1bf954e670f32e1c2ca8d2161cc4472274f701bd0c4",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 1.0,
+   "minutes": 25,
+   "photo": "https://blossom.primal.net/f44f3d925ad4d606fe209835c5be2008db458b6ba129ec1c044eb30c5683a692.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "38",
+   "date": "2026-06-06",
+   "note": "https://njump.me/56a7271c3a9bd17c0d2e9c02ae8458bc3d66bcb93663a17e47da023a6933a0df",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 2.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/f9959dbf33e5df668ca5d5089212eb4002b4a4fbacb83adade41abc0b4957f3b.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "39",
+   "date": "2026-06-07",
+   "note": "https://njump.me/6d2f894e8de8aad40ff68ebe66441592a59ba9200ea69f476faca768190fe594",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/8c27beab80dc2f3e488b2de9a7a1ede1c1ebe06adc25aa678958429301687809.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "40",
+   "date": "2026-06-08",
+   "note": "https://njump.me/e75a52cb286e78ac1421a400d72cc16753ead173c989df53bdfa1fd40bae9632",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/53eb6f38ff85b5c630cba12c6ca55b0d294672339f24a9d3b5bfaa3422161fb4.jpg",
+   "sats": 11,
+   "zaps": [
+    {
+     "npub": "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv",
+     "sats": 11,
+     "date": "2026-06-08",
+     "name": "tize"
+    }
+   ]
+  },
+  {
+   "id": "41",
+   "date": "2026-06-09",
+   "note": "https://njump.me/ffa30dc8f50c384d0aea543dad6b851f42265c83bbdbede20879207adced1463",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/02c4b30584b89152eeb371ca500f012cc7746f49966b47d2f9b8e9be663335a3.jpg",
+   "sats": 3,
+   "zaps": [
+    {
+     "npub": "npub1yl9dz446p22k4qz56aldrtg44wdnh6vf4mw5eqx430kpjxppt0ws04wxz7",
+     "sats": 3,
+     "date": "2026-06-09",
+     "name": "Richard"
+    }
+   ]
+  },
+  {
+   "id": "42",
+   "date": "2026-06-10",
+   "note": "https://njump.me/d5b4c5c6c53358e9d307f22d43d50a3f6acc3e1355b7a3734f19f83dd5fa4478",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.69,
+   "minutes": 45,
+   "photo": "https://blossom.primal.net/dd1b1ff82adccfae5aebb0dfa7cdf9f46fe213313536fdef63278f1e071c8f5a.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "43",
+   "date": "2026-06-11",
+   "note": "https://njump.me/8450633d4b570657f6cc28de1fc1c8a92622dc527c2cb5d4c29d96a1f6df82cc",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 21.0,
+   "minutes": 60,
+   "photo": "https://blossom.primal.net/f21ae39a5d5932feb2d48a1a30e9b0190aa89706ff2ecb5f26732c1381e011d2.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "44",
+   "date": "2026-06-14",
+   "note": "https://njump.me/05ecd4296bc394e7edc7c4652ad9bfad633d62c0dbc30d0a2f22b8b850197066",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/20c68af3d6a0d1dd12eefe77d3b11eb873d4d792ff9bd1ca1f90b2f2b48a4788.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "45",
+   "date": "2026-06-17",
+   "note": "https://njump.me/d5e2b7dcf4d7dcada5ede9f6a3dab485f356cb8b8c9955362cf4b844121a1a95",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/6fece49e81f420e372daaeb987bb623370f378a76a9e8a0201e9ea51b2f6569c.jpg",
+   "sats": 42,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-06-17",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub1y83pmc9f03kp0636gnwaaqaana2xjp3lcyx6n9mxn9gwp8l5052s3vdaxk",
+     "sats": 21,
+     "date": "2026-06-17",
+     "name": "Ryan Reynolds"
+    }
+   ]
+  },
+  {
+   "id": "46",
+   "date": "2026-06-18",
+   "note": "https://njump.me/1b02ef646c83b6c6c3f8d6b25c3b05201d523446e0df12e09a80f40c1641ec85",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 2.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/190cbbdc23f5d5826b35ccb42ea653a8e9f33cdac7fbbae4994d8c1f1d9eec76.jpg",
+   "sats": 1347,
+   "zaps": [
+    {
+     "npub": "npub1k66lg2nejc280fphdpjahhd6jc7nxavk3qxxr98deucdawcvyjpq8z65x4",
+     "sats": 1021,
+     "date": "2026-06-18",
+     "name": "shredder"
+    },
+    {
+     "npub": "npub1cllf97qv29kqc493t6xj26kqw2qsxmvnf6sl7w0mpnv2plt8wumqta3zny",
+     "sats": 100,
+     "date": "2026-06-18",
+     "name": "Matt"
+    },
+    {
+     "npub": "npub1lxktpvp5cnq3wl5ctu2x88e30mc0ahh8v47qvzc5dmneqqjrzlkqpm5xlc",
+     "sats": 100,
+     "date": "2026-06-18",
+     "name": "DarthCoin ₿⚡️"
+    },
+    {
+     "npub": "npub1lu5sclh835e7rx3vdtv25eez60qksl8c5vy9mp5vg4sl5mrukn4qhmmyfr",
+     "sats": 42,
+     "date": "2026-06-18",
+     "name": ""
+    },
+    {
+     "npub": "npub1jx702fwvkdtqkhd9p8n6ctgnycpl6whsx07a0h9s9h2hlgx6q60svk2c49",
+     "sats": 42,
+     "date": "2026-06-18",
+     "name": "Bitcoin Beans"
+    },
+    {
+     "npub": "npub19k635zk8ezut56zymauh6dtq7gvwgt5leaymxs62lmjxkzz2zglsm5dz89",
+     "sats": 21,
+     "date": "2026-06-18",
+     "name": "domo"
+    },
+    {
+     "npub": "npub1kgh77xxt7hhtt4u528hecnx69rhagla8jj3tclgyf9wvkxa6dc0szxkuut",
+     "sats": 21,
+     "date": "2026-06-18",
+     "name": "Kräftig"
+    }
+   ]
+  },
+  {
+   "id": "47",
+   "date": "2026-06-28",
+   "note": "https://njump.me/fbdd3002001a1fad191e54a0deb72850d6b7fe8d977f36b62a3b2fee41917c46",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "8",
+   "spot_name": "Corralejo G. C",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/4d5a907e6a6de9b66fd6d54762f59ccca81816c7c8969853225ad8065e26ab7c.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 21,
+     "date": "2026-06-28",
+     "name": "Benking"
+    }
+   ]
+  },
+  {
+   "id": "48",
+   "date": "2026-06-29",
+   "note": "https://njump.me/2e3106a0f5fd6b327bef38c8e3bf2a6255b3dded6c4f6e3b79baa7e3a74f32bc",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/ab524e61caa17437ae7325898d1b39f7edd9eacad21e595924a340cea36cb143.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "49",
+   "date": "2026-06-30",
+   "note": "https://njump.me/0b0d80c59fb4e836595e262b2d0a560a8436ce68f5ef1558ef4970ded6f9e03f",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.21,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/0fd995449ff72918544a5de1b6a73e8661fb204a904def3475edaee7a7da192c.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-06-30",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "50",
+   "date": "2026-07-01",
+   "note": "https://njump.me/685c75d8777e10d98a08e6103507e4c73c6ea91adda6dcd2ac1e08fbbef3161d",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/d762e626d1efc2345f274932f0ea9f1f404b50a39794d6daff7f99ba7834b174.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-07-01",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "51",
+   "date": "2026-07-03",
+   "note": "https://njump.me/7694163a1f3c5209c425f40d5df4746fa9fc50bc8dca804a7d32b4bd3acd56a6",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 3.0,
+   "minutes": 60,
+   "photo": "https://blossom.primal.net/f86dc2219c34954703de1349332ed40d98d872d10edadb3c16b47d6496f578a4.jpg",
+   "sats": 3,
+   "zaps": [
+    {
+     "npub": "npub1yl9dz446p22k4qz56aldrtg44wdnh6vf4mw5eqx430kpjxppt0ws04wxz7",
+     "sats": 3,
+     "date": "2026-07-03",
+     "name": "Richard"
+    }
+   ]
+  },
+  {
+   "id": "52",
+   "date": "2026-07-05",
+   "note": "https://njump.me/186f7cbc68b62e7377b9f26f88f646247ff00e656e93f83b5f9efbd25cc1441d",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 3.0,
+   "minutes": 45,
+   "photo": "https://blossom.primal.net/8664bf472bf837c01fc01ed5f4b52f5ee944fe44340eabbf7d8e25af323be457.jpg",
+   "sats": 63,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 42,
+     "date": "2026-07-05",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 21,
+     "date": "2026-07-05",
+     "name": "Benking"
+    }
+   ]
+  },
+  {
+   "id": "53",
+   "date": "2026-07-06",
+   "note": "https://njump.me/bafa5d15a00a76c65b0c6dff5de73464868ec96bbe5ff0bfb3fa25535d7d3a93",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/74165f29461b50bdc2510679af1c0289768f65cecebebe6d6c549363e025f3e3.jpg",
+   "sats": 271,
+   "zaps": [
+    {
+     "npub": "npub12vkcxr0luzwp8e673v29eqjhrr7p9vqq8asav85swaepclllj09sylpugg",
+     "sats": 250,
+     "date": "2026-07-06",
+     "name": "primal"
+    },
+    {
+     "npub": "npub1al9wl7han3nnh4zv78qm2r8lhu3frmysps948ctxdzzkfztu06hswjuds8",
+     "sats": 21,
+     "date": "2026-07-06",
+     "name": "₿itcoin Makueni 🇰🇪"
+    }
+   ]
+  },
+  {
+   "id": "54",
+   "date": "2026-07-08",
+   "note": "https://njump.me/cb33d6da187f0d85ac32bd0fc5a06a71e03d8972d12cf02646ddc0bc19acb03e",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.69,
+   "minutes": 60,
+   "photo": "https://blossom.primal.net/7e99c7d7fec2408d2e53259770afa6970ed42072a8c3b08c61928b6bb40e3dab.jpg",
+   "sats": 7,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "55",
+   "date": "2026-07-09",
+   "note": "https://njump.me/74235b3ef38aac3671654f05bbbf315db2f37ff2a77196a4899952b807b0a141",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 2.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/1980917c89183d821ad601d3a6d558ae2411162cca35453a8b04f424f8eaaa61.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-07-09",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "56",
+   "date": "2026-07-10",
+   "note": "https://njump.me/a58b6dc2290eebd915e06ea9ac4fe74af889b5a80fbb72fe56dd37f0ab2c1f94",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 2.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/cf4e38241ae2eda2a966ab7bdfcb720df17b5e999a5bc3ab5d6f0940d2c12703.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-07-10",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "57",
+   "date": "2026-07-11",
+   "note": "https://njump.me/dcad6d15db1852812212f6ff2e86afa07397f06929d5cf24b79551ddf3a32de7",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 3.0,
+   "minutes": 45,
+   "photo": "https://blossom.primal.net/8a42f8d03f16192d1bab777b42bae977f0e3d55cb9387a690fb6c33eb110f68b.jpg",
+   "sats": 32,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-07-11",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 11,
+     "date": "2026-07-11",
+     "name": "Bitcoinash"
+    }
+   ]
+  },
+  {
+   "id": "58",
+   "date": "2026-07-12",
+   "note": "https://njump.me/66614d7389106ebca604502d876858cf1f74cda1402af53ae93188a324915cb4",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/575947bf6682da8eae2f74fd2e02c583c5166feaefd21dbb9d18e0556ba5ab46.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "59",
+   "date": "2026-07-13",
+   "note": "https://njump.me/84033f172ef17806249c932e1d69653d95b691f4ead8438cf9c20467a87e353e",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/07679274a777359feb64a6b1a791e406ea9464fd799c4f1719e6d2ea03822bb3.jpg",
+   "sats": 24,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-07-13",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 3,
+     "date": "2026-07-13",
+     "name": "Benking"
+    }
+   ]
+  },
+  {
+   "id": "60",
+   "date": "2026-07-14",
+   "note": "https://njump.me/115d4894cc0f22e5464c4984826c8b4225cc013032c4fa277270067cf4f4464c",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/1b2707cb00f54680422b2645bdd3e159c7303b9a3cd078bf3e9a579b98917904.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "61",
+   "date": "2026-07-15",
+   "note": "https://njump.me/8f4683ed9fe3b652938a79144079b380ae99ce3675dce5ff17f32557017b8f9f",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/bd19285379a312d53a49bde2a08ae5d17fcd825dc1287ce4a5315606745920bb.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "62",
+   "date": "2026-07-16",
+   "note": "https://njump.me/591b0674e2529d30e9074bc91c20a7dfddcbd116a28ed5bc8881a77e44bbc86d",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "10",
+   "spot_name": "Dunas de Corralejo, El Burro",
+   "bags": 0.42,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/0554b82f57786461b9c26ddb772cd5ec8aebbaa017bd796e20593c94def57a55.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1y83pmc9f03kp0636gnwaaqaana2xjp3lcyx6n9mxn9gwp8l5052s3vdaxk",
+     "sats": 21,
+     "date": "2026-07-16",
+     "name": "Ryan Reynolds"
+    }
+   ]
+  },
+  {
+   "id": "63",
+   "date": "2026-07-18",
+   "note": "https://njump.me/d2131528c9987cb0f8cb803a7513ba47111abe55026437465ad17fd9aa5535ae",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "10",
+   "spot_name": "Dunas de Corralejo, El Burro",
+   "bags": 0.69,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/da6caa4302bb236f61cd8a76323e43b10733d1990d1cb5ecd89ff94a4805798c.jpg",
+   "sats": 777,
+   "zaps": [
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 777,
+     "date": "2026-07-18",
+     "name": "sourcenode"
+    }
+   ]
+  },
+  {
+   "id": "64",
+   "date": "2026-07-19",
+   "note": "https://njump.me/d64885840be4e38975886bb8ad7bd5c84f290c8284d3eac8cebc5266c25bf053",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.42,
+   "minutes": 45,
+   "photo": "https://blossom.primal.net/4fa9fd81e4951e3a671d0f54fd9f0f1f14ce63e716d58386f682c36c648b3ace.jpg",
+   "sats": 20,
+   "zaps": [
+    {
+     "npub": "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv",
+     "sats": 11,
+     "date": "2026-07-19",
+     "name": "tize"
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 9,
+     "date": "2026-07-19",
+     "name": "Benking"
+    }
+   ]
+  },
+  {
+   "id": "65",
+   "date": "2026-07-20",
+   "note": "https://njump.me/bea0b3e54719eca044d44e190d051d7a90c7638f8728cfa193d83ffae2e0cd93",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 3.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/a91849d95b5b9b67c50378a0aa28cadccec24ea668a9b9c85d485feca95b46b3.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-07-20",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "66",
+   "date": "2026-07-22",
+   "note": "https://njump.me/b86bdc99ce622411b435c59f5bff567ab4d5ba03c3ee4f88e89cee3484844fa5",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 2.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/fd669213d94037b3f64597f4244f183e68a743b7efb5511a31b45ca6bd64afbe.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-07-22",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "67",
+   "date": "2026-07-24",
+   "note": "https://njump.me/96a615d6aaa58123bcfbb035ac1117a638e87b9dbfe4442ce50a87f7b356b7eb",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/ed79f3b0f52d5b52b59b7004629d60826d43322cec010a7c52d802d0b855e605.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "68",
+   "date": "2026-07-25",
+   "note": "https://njump.me/3eedd2f9fabc363a8a8928afe33acd7a58c50d314753f901b49c8a9902971eb3",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/e9ebef6e0c69bb1b9f71ef80f7afbf296c601f0b96fcdd3404307dd25b9c721b.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "69",
+   "date": "2026-07-27",
+   "note": "https://njump.me/6b90dc6cd52bf3be570ffb30be0cdd3d4c134e7c9cae07639a500c103a23107a",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/65f476a74014e256f7f90b87ebb694308f23f6a0ab62337376067e4b59064554.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "70",
+   "date": "2026-07-28",
+   "note": "https://njump.me/3005e552ff1e24e33deb1f744d7455a75deffc9cdf3010104526bcb4c603ab55",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "10",
+   "spot_name": "Dunas de Corralejo, El Burro",
+   "bags": 1.0,
+   "minutes": 45,
+   "photo": "https://blossom.primal.net/58f02328684a3265fb5eb36bb8ef3ac7877c335a6451479c457479d8a9e7d5a1.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "71",
+   "date": "2026-07-30",
+   "note": "https://njump.me/207b0e65418fd91ea5c4501613c567721d93e9884f0234fca48082397e4755fe",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 2.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/3ce93d5ba7ff8c7e2d9362a7726bedae11752e331de92a85ffeab56758a70a84.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "72",
+   "date": "2026-07-31",
+   "note": "https://njump.me/af0e437d1eda3f994003f51fddedabf9cc659238315083042b4ef4e3a4979cdb",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "7",
+   "spot_name": "Montaña del Cuervo",
+   "bags": 0.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/cdd046c2815a05e96bf064aab2ebaad2f2088240f35172e76de03ec774512de2.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "73",
+   "date": "2026-08-01",
+   "note": "https://njump.me/3a0f33e15b1025eb7fdad13ba4fc796f31e06d82928fab0a39bee55c636e908e",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 5,
+   "photo": "https://blossom.primal.net/a2e68d9906f4c4755d28ca0c181fb3594825dfaea1a6cd6b4c0be23490933ceb.jpg",
+   "sats": 87,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 9,
+     "date": "2026-08-01",
+     "name": "Benking"
+    },
+    {
+     "npub": "npub1htq2rwh9udp284p0g9geak0j0mrnzff32kf6aqzaxr4mxfzusu8qefemca",
+     "sats": 1,
+     "date": "2026-08-01",
+     "name": "Markus Fruehauf"
+    }
+   ]
+  },
+  {
+   "id": "74",
+   "date": "2026-08-04",
+   "note": "https://njump.me/a84ca49a5c3502818715c443e596f2490140902d0953bccb39deaadbf9858a2b",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/1bb9fb0e4a97c740b48e0708272bf912941d73823a20eca0db6990c5ddc51e17.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "75",
+   "date": "2026-08-05",
+   "note": "https://njump.me/7563d15f13580edd987d2b0f5e9af5688732363ab1b44b5aec01527793e8b178",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/49b7a2bda447ec4de8ce68faba1da5c12ca010bd234a1e9c8b51c337490dd055.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "76",
+   "date": "2026-08-07",
+   "note": "https://njump.me/020671a6d8a34515e5221e87d6b4bc0b5e587770a7fd1d3b102a28f12b351880",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/1dd226af849a2bd365f980359596e5da9cb5a66b636c88fc405b008eb754c812.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "77",
+   "date": "2026-08-08",
+   "note": "https://njump.me/5b90a4025aa1c8970b83ae48999fa87eeee9d022ddf992cf6731b3e2451a2883",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/fec86719885a47b8d5e6450cf1971d05e8557e49cb8819272baffe9881eadf05.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "78",
+   "date": "2026-08-13",
+   "note": "https://njump.me/4412c6db575ddae91b2d19b4c3155fb0d2c4b6b51765491d7424403e8e9514a0",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/36f29ad4d5459dd7a733e201bfa2c90fb778febce2bf49f9aa9ddfad85d0077d.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub12gf32zhd7msjenmc8rks8khkr94wc6ae7yycw2fmkzppa8wscf2q38v5wy",
+     "sats": 21,
+     "date": "",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "id": "79",
+   "date": "2026-08-14",
+   "note": "https://njump.me/305adbc05c5467d6c4d6f9eebe390547191abfc315df4be8783c14780aaf72c3",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 3.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/126ff5326f6b5c591e1978e504f4a99abdb30b597efd6b74cae715f642ee2237.jpg",
+   "sats": 30,
+   "zaps": [
+    {
+     "npub": "npub12gf32zhd7msjenmc8rks8khkr94wc6ae7yycw2fmkzppa8wscf2q38v5wy",
+     "sats": 21,
+     "date": "",
+     "name": ""
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 9,
+     "date": "2026-08-14",
+     "name": "Benking"
+    }
+   ]
+  },
+  {
+   "id": "80",
+   "date": "2026-08-15",
+   "note": "https://njump.me/5537940dd984a5c27057fcf079f26944bf9f5271986125ef3f205f148fcb6614",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/f2600c8c1bac5271117ac563e295e09095099a3a4eb8852fcadcb14b4d219db3.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "81",
+   "date": "2026-08-16",
+   "note": "https://njump.me/ec3312e2b4ed8a73d2c0af2ddfde53fd306d1f1dc25788a548e5038616d2e99e",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.69,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/862f670b49b73e2e1b38ac0d70ed80f5dad46929f35a36cc9c142ad980d92856.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "82",
+   "date": "2026-08-18",
+   "note": "https://njump.me/de937cb64f8e38eb1f8d06eed10e0e04f30a3000dc7a01aff061a97e892bfba5",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 2.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/57c7b920b9fc2ba661a58c11475c06cd79606668377ccc61c51be40ddcc7ddd5.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "83",
+   "date": "2026-08-19",
+   "note": "https://njump.me/27c14f7123a915b66064f0a5aa48d69b55b08256b55e6ed1df7a6f6643df6e20",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/ecb88a7a9ef91884cb5f496da2815ca80b28b05498a1b4c390b839b1e9842e26.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "84",
+   "date": "2026-08-19",
+   "note": "https://njump.me/2bb3652bda0dc1f8c2e532000276a4d5801f3785fedd19c60d329afa5fd287ba",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/8f1bdb201d566f80cf5176c0ee1da8ffa3d1f0d411584dba01b47cce0dd97c30.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "85",
+   "date": "2026-08-20",
+   "note": "https://njump.me/26d03f425646f4a2bc1261ee62d940a31224af0e1c21b233492c6115639b057c",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/32417e13ba48318820b69962a5999ac8873c4ca202bafaad0af3090f09e2cf01.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "86",
+   "date": "2026-08-22",
+   "note": "https://njump.me/4ae032b085d068c96fd741dc306f1022c9938cc99f586c21f9be37350abfdb97",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "11",
+   "spot_name": "Morro Francisco",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/9b15a472c7fd81973c019294c730391fabaede56935457a8e058d428c4b97ba8.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "87",
+   "date": "2026-08-24",
+   "note": "https://njump.me/2e7eaed85d06d74e69ef4397b34d1dea13e8a9eaa4a873eee6b2029f426e0f67",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/960c834a193efc2563fb762c55e945ea094456dc0331f973a4fb2e696e308b8a.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "88",
+   "date": "2026-08-25",
+   "note": "https://njump.me/3533e2f9d301ff7b1505b1740aba63e0f34403916022545fe70702cbbb5d37f1",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/740d0cbed19d5014b671afcab0a482633f8e66a253b72220f8b2bef2e454a6ed.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "89",
+   "date": "2026-08-26",
+   "note": "https://njump.me/5e9cecdf624927f7dc294d75672f5f75cc691729f9d0751dfe097f26e5b894d2",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "12",
+   "spot_name": "Mirador de Morro Francisco",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/7ea7435b80583b7a228ce5871d80599034ecfe30e3ee431d2fd95506b493a80d.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "90",
+   "date": "2026-08-27",
+   "note": "https://njump.me/515a1496bebab079a197179035ed3d92288a167ded7c86d480aa995143a7c2ea",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "12",
+   "spot_name": "Mirador de Morro Francisco",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/389a0e0e71c5bc4a92ced590caa5b72dff78a37936219cd4a6af58b9731eb364.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "91",
+   "date": "2026-08-28",
+   "note": "https://njump.me/2821ca6474907e76ceaebfc7c769af816dbdf109f217a8d73097ef20da24d54b",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/0a3270aa7219fc02a7de36a336cdf60cf6037a44fba9c71f9b0fc4665bb305f9.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "92",
+   "date": "2026-08-29",
+   "note": "https://njump.me/2420a8de80dbfb2bd263ec699dffe281e09779ae176a25d1a666734c0f0c1524",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/30c7d30aa11719ea502e95e87f6b91a79dbba2e0264d5a60f1ded5a841d98d73.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-08-29",
+     "name": "Bitcoinash"
+    }
+   ]
+  },
+  {
+   "id": "93",
+   "date": "2026-08-31",
+   "note": "https://njump.me/06ce6324b08699378bc07d08332ec8f3cd895308c79c2d3f22a0beef0c3132bd",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 45,
+   "photo": "https://blossom.primal.net/4e9e81eeb6e31ae4d03f2046e7293f452b7cb4acb080622da63bc36cf30dd1ea.jpg",
+   "sats": 203,
+   "zaps": [
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 126,
+     "date": "2026-09-28",
+     "name": "Bitcoin Famba"
+    },
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "94",
+   "date": "2026-09-01",
+   "note": "https://njump.me/27527d6765eff8c2df612be50334342d8073e26fe928433835999a2fc5270caf",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/39db2a60422b3d09466b7a3b01f6256a5502f2e774c5b90059e1895067e4dc1c.jpg",
+   "sats": 203,
+   "zaps": [
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 126,
+     "date": "2026-09-28",
+     "name": "Bitcoin Famba"
+    },
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "95",
+   "date": "2026-09-02",
+   "note": "https://njump.me/d294182ecf916546218bc6ca71018cd7a57ab2eea80535717af174fe425923ca",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "13",
+   "spot_name": "Dunas de Corralejo, Los hoteles",
+   "bags": 2.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/3b83f715f527a9b8edb63a085e173bfb9006a587d53698162c24bc09e9de45d3.jpg",
+   "sats": 444,
+   "zaps": [
+    {
+     "npub": "npub10tt00tt07exx7mgf9td0026mx454hq6dyl9vwm72aeyf0tljf8msjs3z28",
+     "sats": 444,
+     "date": "2026-09-02",
+     "name": "otto"
+    }
+   ]
+  },
+  {
+   "id": "96",
+   "date": "2026-09-03",
+   "note": "https://njump.me/40d4836b4b47992444532ee4de1fec67d4f79f88e3281339a39868a7ee5999f5",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 2.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/8efd652dda402f11d9437a9449b187e274b3c9876dc260942ca110a9973b9367.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "97",
+   "date": "2026-09-04",
+   "note": "https://njump.me/53234c1070604301c125146ae1f3d2a4e1fdf9addf5ed4c73e06bcefc04b6898",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/7b5b9e76be2889103d115530eaf8b8d0bad0d196576c17be75a9e182caf399c3.jpg",
+   "sats": 66,
+   "zaps": [
+    {
+     "npub": "npub1ul435qhe7jl5kgfwr0s8rkzdfnj9vcz3mmhshyuv0vu60tesrscshxccgu",
+     "sats": 45,
+     "date": "2026-09-04",
+     "name": "HealingKath"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-09-04",
+     "name": "Bitcoinash"
+    }
+   ]
+  },
+  {
+   "id": "98",
+   "date": "2026-09-05",
+   "note": "https://njump.me/6c1c50d7c28e68b103617794ec98a23cf4bdf6484a0beb4e3a40a9c1a5b14845",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 2.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/f8204587a62bcf7e6a7a8628728845d46e827e88f13114c482e5652f13c10e37.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "99",
+   "date": "2026-09-07",
+   "note": "https://njump.me/4cb21d9147122d64ecb1ff81729e8f4dc3df3b4f693637c23a7e95c356448b04",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/48f68f8012771ccd4045386436b98ddb7cdd4cc9e4d4629d00b3b0a1be6c6cfa.jpg",
+   "sats": 25,
+   "zaps": [
+    {
+     "npub": "npub1xy7fc2dgh4x5m25tcjws5feyauv0xapye45h4j7kaugvez2kufjswhn25z",
+     "sats": 25,
+     "date": "2026-09-07",
+     "name": "EnProfMo-The Normal Lad"
+    }
+   ]
+  },
+  {
+   "id": "100",
+   "date": "2026-09-08",
+   "note": "https://njump.me/29dc2f54603839ca4c6d8977a54dfeb5d534bf14729a815eda2423b1711a7245",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/ff94ac16ba8b65660cb0dc5dd29c685ced7063915c1282295c24865df7f4e6c7.jpg",
+   "sats": 203,
+   "zaps": [
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 126,
+     "date": "2026-09-28",
+     "name": "Bitcoin Famba"
+    },
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "101",
+   "date": "2026-09-09",
+   "note": "https://njump.me/23f3d9fcf0e8353d9bf6173fb38a7bdcb9502e027b5546a4eacc504a96352611",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.69,
+   "minutes": 45,
+   "photo": "https://blossom.primal.net/5d1bdfe2c4ca0b479bfb1f1e03b7e75bc7e39682ce5a10f1b409e76b03ca52b7.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-28",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "102",
+   "date": "2026-09-10",
+   "note": "https://njump.me/94f766497e8d2967f898e9085084c7a9e7d93da3b81620d1ad8400c5abd51e4f",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "11",
+   "spot_name": "Morro Francisco",
+   "bags": 2.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/940c25395975dc01fa33c816c775b13ec893deb283464ebfb5f7db2341dc6750.jpg",
+   "sats": 57,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-09-10",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-09-12",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub1ul435qhe7jl5kgfwr0s8rkzdfnj9vcz3mmhshyuv0vu60tesrscshxccgu",
+     "sats": 15,
+     "date": "2026-09-10",
+     "name": "HealingKath"
+    }
+   ]
+  },
+  {
+   "id": "103",
+   "date": "2026-09-13",
+   "note": "https://njump.me/09a2d8cb23bbc92d0d13daa06f4ad20d880f468a424f29e695da36944885410a",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 0.69,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/59c748d9375a7d82cc1172ff832375a60a93d14fae6f568ccb19f32e8c6609d9.jpg",
+   "sats": 238,
+   "zaps": [
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 168,
+     "date": "2026-09-28",
+     "name": "Bitcoin Famba"
+    },
+    {
+     "npub": "npub176c04x9alcwvtf3e3cg4xgk9dwsw3lepzg756dsf3m0hkhvfw08qp8aq8f",
+     "sats": 42,
+     "date": "2026-09-26",
+     "name": "Mmmballin"
+    },
+    {
+     "npub": "npub120gr9qge7e5t4zdahy79t3udcpl46h92z06j9s2r6k02ep6kn6ms5g5hj4",
+     "sats": 21,
+     "date": "2026-09-23",
+     "name": "shaylen_carson"
+    },
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-26",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "104",
+   "date": "2026-09-16",
+   "note": "https://njump.me/be934a07ac8085c641a7ea7549a8991b0b66362309117b0f580e445855b54e30",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/067d4c63e7867042c0f97972e9b7352407d7228c2ac2a6cf7fac96cfb9507e0c.jpg",
+   "sats": 168,
+   "zaps": [
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 126,
+     "date": "2026-09-28",
+     "name": "Bitcoin Famba"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 42,
+     "date": "2026-09-16",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "105",
+   "date": "2026-09-18",
+   "note": "https://njump.me/12203da1df10da70a6f710817aac6a81778d78c480aa9619496d7f5e3a6fb789",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/90ff81341e2ae51aafd5bc0b384fbe772d4ea2194449d2e3597e8874175b6897.jpg",
+   "sats": 168,
+   "zaps": [
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 126,
+     "date": "2026-09-28",
+     "name": "Bitcoin Famba"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-09-18",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-09-18",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "106",
+   "date": "2026-09-23",
+   "note": "https://njump.me/0721080222696ba7a24d6cf67bbdf832abb578317bc9bea7f73e8048052e5feb",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/dc73a31e91236f14d14537a78529329484a20d0d989e5b263e1ee03fd2d4ba03.png",
+   "sats": 136,
+   "zaps": [
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 84,
+     "date": "2026-09-28",
+     "name": "Bitcoin Famba"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-09-23",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-09-23",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub1xy7fc2dgh4x5m25tcjws5feyauv0xapye45h4j7kaugvez2kufjswhn25z",
+     "sats": 10,
+     "date": "2026-09-23",
+     "name": "EnProfMo-The Normal Lad"
+    }
+   ]
+  },
+  {
+   "id": "107",
+   "date": "2026-09-25",
+   "note": "https://njump.me/26fbc44c21d1617df23cacd664110b474b3989a64ba6174900235534d9d43f13",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/2273a97d0532dba5aa5687abdefc12603e4032569647bf94ec7a381b43296723.jpg",
+   "sats": 268,
+   "zaps": [
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 126,
+     "date": "2026-09-28",
+     "name": "Bitcoin Famba"
+    },
+    {
+     "npub": "npub1u53hqga9czffu7hqu5fg6sdgyycnssqwcygdh6wc52f83u3t0sfstpnzt7",
+     "sats": 100,
+     "date": "2026-09-28",
+     "name": "Helen Yrmom"
+    },
+    {
+     "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr",
+     "sats": 21,
+     "date": "2026-09-25",
+     "name": "Turiz"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-09-25",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "108",
+   "date": "2026-09-27",
+   "note": "https://njump.me/464889e7d5bdff83f5139891cef8808039bf8599d50c34c34d4843a3021f2ef3",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/335645c10d94cc0d38b92fb8686b13e119f0611d608cc2378d24d9155c4d6feb.jpg",
+   "sats": 254,
+   "zaps": [
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 126,
+     "date": "2026-09-28",
+     "name": "Bitcoin Famba"
+    },
+    {
+     "npub": "npub1u53hqga9czffu7hqu5fg6sdgyycnssqwcygdh6wc52f83u3t0sfstpnzt7",
+     "sats": 100,
+     "date": "2026-09-28",
+     "name": "Helen Yrmom"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-09-27",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 7,
+     "date": "2026-09-27",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "109",
+   "date": "2026-09-29",
+   "note": "https://njump.me/c891f4f595d99cc593f629d6df908a17b2a8095b743d58b0c67702a2672650eb",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 1.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/e4337994597621d8dd744771b5edbc16ce152ecdc3bcaed4538a117506aef974.jpg",
+   "sats": 119,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-09-30",
+     "name": "Bara"
+    },
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 42,
+     "date": "2026-10-09",
+     "name": "Bitcoin Famba"
+    }
+   ]
+  },
+  {
+   "id": "110",
+   "date": "2026-10-02",
+   "note": "https://njump.me/e5dc961a139242c76c78e4f57562d85a52b9bd1408cd359a72043f0ea154200d",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "5",
+   "spot_name": "Lajares, La Cancela",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/a2d34979000722540e1ff8148e6f43c3690b90adc42e09826aa35b6f0fb95258.jpg",
+   "sats": 1174,
+   "zaps": [
+    {
+     "npub": "npub1sjcqygrzke0eennuppyn204dx6erkmqs7c39h4wsk56j04zcgv3s4tjx9d",
+     "sats": 1111,
+     "date": "2026-10-02",
+     "name": "lemon"
+    },
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 42,
+     "date": "2026-10-09",
+     "name": "Bitcoin Famba"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-10-02",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "111",
+   "date": "2026-10-04",
+   "note": "https://njump.me/f79c9f50633842cb2c9348808325218e21d12db223ac55859f80b139b6ca8888",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 0.58,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/17e957a509c1a1523499d531ba39f3dafd461e71caa16c0eaab922902c74785c.jpg",
+   "sats": 63,
+   "zaps": [
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 42,
+     "date": "2026-10-09",
+     "name": "Bitcoin Famba"
+    },
+    {
+     "npub": "npub1qhy6ajr09s97sx2spdlha3max8ry8v2srqhvwgqmfw95gkgp7tpqs36srq",
+     "sats": 21,
+     "date": "2026-10-05",
+     "name": "Matt"
+    }
+   ]
+  },
+  {
+   "id": "112",
+   "date": "2026-10-06",
+   "note": "https://njump.me/3052ef23f2bb39619ea420e0f333dd95c1bb60d4beea7ffce39bcaecaeeb5019",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.58,
+   "minutes": 60,
+   "photo": "https://blossom.primal.net/9db79999c07d07d3c73fa59bd77dac112bd972ae3986355c9576f3a9c2edb342.jpg",
+   "sats": 51,
+   "zaps": [
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-10-06",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 21,
+     "date": "2026-10-09",
+     "name": "Bitcoin Famba"
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 9,
+     "date": "2026-10-06",
+     "name": "Benking"
+    }
+   ]
+  },
+  {
+   "id": "113",
+   "date": "2026-10-07",
+   "note": "https://njump.me/168f7570169f82148e5f9c36c4e7fd8a7cd37822cf212b1c1d7825388393c7ae",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/9a719b79f61d21f1c512023516deb3f49dd3fab4485a6d1d034346bfb04d6b7a.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 21,
+     "date": "2026-10-09",
+     "name": "Bitcoin Famba"
+    }
+   ]
+  },
+  {
+   "id": "114",
+   "date": "2026-10-08",
+   "note": "https://njump.me/4a1bbc121a0d1ba2943c0fa12da70502bad08b828c67e0c452bb75623ee03ca8",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 25,
+   "photo": "https://blossom.primal.net/d1989ea753f54acb8b1d4ece5f2eaec4889b3246d809fbb1644e9b5861a79ed3.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr",
+     "sats": 21,
+     "date": "2026-10-08",
+     "name": "Turiz"
+    }
+   ]
+  },
+  {
+   "id": "115",
+   "date": "2026-10-10",
+   "note": "https://njump.me/c16330dc7035bd549ed80fac289497013d0ef7f4fd8a6e1c7942c5888b10d54f",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 0.58,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/b6a666e770a7e9f0b78ee9f9d988c879b2cf24d83170c8a73f181a416a7b703c.jpg",
+   "sats": 441,
+   "zaps": [
+    {
+     "npub": "npub1sjcqygrzke0eennuppyn204dx6erkmqs7c39h4wsk56j04zcgv3s4tjx9d",
+     "sats": 420,
+     "date": "2026-10-10",
+     "name": "lemon"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-10-10",
+     "name": "Bitcoinash"
+    }
+   ]
+  },
+  {
+   "id": "116",
+   "date": "2026-10-11",
+   "note": "https://njump.me/c1cf9d3d7ae100f02b3a4c61031123c928e3b966707eb7e5523ca003dcf6babe",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/59a702c49d41a9c34a6997e443c35ed53d493e878726447e7551728744533751.jpg",
+   "sats": 94,
+   "zaps": [
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 52,
+     "date": "2026-10-18",
+     "name": "Yorgos"
+    },
+    {
+     "npub": "npub1468024mrwz6uhywjvt8s6vw4e604egnv8tfd2m2utrmqyd3nu3fsutvgjn",
+     "sats": 42,
+     "date": "2026-10-11",
+     "name": "Connie"
+    }
+   ]
+  },
+  {
+   "id": "117",
+   "date": "2026-10-12",
+   "note": "https://njump.me/5e14911de37765f4e3d97fbd0ca8e4144953890a237a94a7d3b672ff10548718",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/35197b69e5b6ca3b85cc9eb70c04eebbe8c6579cb167c52aa81bb41513bca218.jpg",
+   "sats": 72,
+   "zaps": [
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 52,
+     "date": "2026-10-18",
+     "name": "Yorgos"
+    },
+    {
+     "npub": "npub13kwjkaunpmj5aslyd7hhwnwaqswmknj25dddglqztzz29pkavhaq25wg2a",
+     "sats": 20,
+     "date": "2026-10-12",
+     "name": "Maria2000"
+    }
+   ]
+  },
+  {
+   "id": "118",
+   "date": "2026-10-13",
+   "note": "https://njump.me/24810ec3e2015d52a7f57448bc54e579946514ed68251d0f7d6ee560fd9d7f6f",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 2.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/25e50e4ac7ca595da231b2209da7771106fe73fe3d783a3028f3ced3b76db1c8.jpg",
+   "sats": 32,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-10-13",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv",
+     "sats": 11,
+     "date": "2026-10-13",
+     "name": "tize"
+    }
+   ]
+  },
+  {
+   "id": "119",
+   "date": "2026-10-14",
+   "note": "https://njump.me/7c1e9667d20e815e1b3cf90f2aea862061f2da6269030e2298264c0a6d9baec5",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "11",
+   "spot_name": "Morro Francisco",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/c264afaf3ae2eea5cfdd1ec0e37d0a4d6947f91e24b58dc23b4f46e8e571f280.jpg",
+   "sats": 1021,
+   "zaps": [
+    {
+     "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr",
+     "sats": 1000,
+     "date": "2026-10-14",
+     "name": "Turiz"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-10-14",
+     "name": "Bitcoinash"
+    }
+   ]
+  },
+  {
+   "id": "120",
+   "date": "2026-10-15",
+   "note": "https://njump.me/546de57e50f5300abd310dd4987b4864c6ea524e65e198f52a05ede7d75883a6",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/970e1d53c2d126c09146fceb66bfbe96e6b347ccbc090c94585b2749f1150792.jpg",
+   "sats": 42,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 21,
+     "date": "2026-10-15",
+     "name": "Bara"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-10-15",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "121",
+   "date": "2026-10-16",
+   "note": "https://njump.me/13bfbed2df2179a577d350fef77237a3c665eeb40dc1e415903369be354a295a",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/9453bcbddbb832b784e2d7861eba3a79dc934c11ff3baa448c557c2b5cdcb848.jpg",
+   "sats": 42,
+   "zaps": [
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 42,
+     "date": "2026-10-18",
+     "name": "Yorgos"
+    }
+   ]
+  },
+  {
+   "id": "122",
+   "date": "2026-10-18",
+   "note": "https://njump.me/00bfedd9d98c8246dd3340c9946faacf21cdfae4043436e0c1d88cd05916235c",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/339f660e9cb4601186eb5e3092407c69c1abab1d374a346dae3828e020d94e28.jpg",
+   "sats": 20110,
+   "zaps": [
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 20022,
+     "date": "2026-10-18",
+     "name": "Yorgos"
+    },
+    {
+     "npub": "npub18ug6hvhzxhdz6nw6t4k7ktcjx9e5w6n5tg7226y458g0vv4y9aqq3r20ex",
+     "sats": 77,
+     "date": "2026-10-18",
+     "name": "徒 setto セット probably"
+    },
+    {
+     "npub": "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv",
+     "sats": 11,
+     "date": "2026-10-18",
+     "name": "tize"
+    }
+   ]
+  },
+  {
+   "id": "123",
+   "date": "2026-10-19",
+   "note": "https://njump.me/ce303a85a1513637b62042dae040f8aae84a072d12f086fc1600ac38929bf8b9",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "11",
+   "spot_name": "Morro Francisco",
+   "bags": 3.0,
+   "minutes": 45,
+   "photo": "https://blossom.primal.net/66fd338cd5cdf343f1860a72623e80795a1f81679b93d085cba375e0a314a3ba.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 21,
+     "date": "2026-10-23",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "124",
+   "date": "2026-10-21",
+   "note": "https://njump.me/86f06b3854c3b0a07a5b3c778ee137896f405ffcde33489c733aecaee8045ae8",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "11",
+   "spot_name": "Morro Francisco",
+   "bags": 3.0,
+   "minutes": 45,
+   "photo": "https://blossom.primal.net/bbdbd6564f0f54af982ea54733072c16f9b55c8c7b207dbee331465518f46417.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 21,
+     "date": "2026-10-23",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "125",
+   "date": "2026-10-22",
+   "note": "https://njump.me/5ae915aa1d25cf74b4213c4b584b19150596bd86cf9751156dad14fc9cf0a106",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "11",
+   "spot_name": "Morro Francisco",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/79a03a77f004b5f6407eb068bef474fcf412014f440b7c5839fd5338ee1455b3.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-10-23",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "126",
+   "date": "2026-10-23",
+   "note": "https://njump.me/44bb389525ea74de88457ccfbda8207a96a802c7763ecf5002dd5ebc9b1e99bd",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "1",
+   "spot_name": "Playa del Mejillón",
+   "bags": 5.0,
+   "minutes": 45,
+   "photo": "https://blossom.primal.net/d3e272edf0ee22902274e450346368f4f1028e2f0b3c461503995ebc3f84aba5.jpg",
+   "sats": 94,
+   "zaps": [
+    {
+     "npub": "npub1dekgf8uc6l4h5duwrtt6dkmzu3wfy4e38r0q5lxt4096xacv9d8s7qykxc",
+     "sats": 42,
+     "date": "2026-10-25",
+     "name": "Bram from NL 🇳🇱"
+    },
+    {
+     "npub": "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv",
+     "sats": 21,
+     "date": "2026-10-23",
+     "name": "tize"
+    },
+    {
+     "npub": "npub1tan2cwtf8s7zxvck79qllzaa7smy03y9ftd50gk6jnag2htnslssyfhjmr",
+     "sats": 21,
+     "date": "2026-10-25",
+     "name": "Staci"
+    },
+    {
+     "npub": "npub1w0j40hm2rkt2tkl3yjp7trwu7zcnjxk03nksvsj49htu7lxmgezq4cgja3",
+     "sats": 10,
+     "date": "2026-10-23",
+     "name": "Mr.MuHash"
+    }
+   ]
+  },
+  {
+   "id": "127",
+   "date": "2026-10-24",
+   "note": "https://njump.me/192f9576fc46b8de038d38b93e696650a2b8ce2e0f71dca712c08257c4280905",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 25,
+   "photo": "https://blossom.primal.net/86524de9bc98d5732d2d5dd0f4b6ee1fa1d3cf384b4b7e25c17c433dff86472a.jpg",
+   "sats": 77,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 77,
+     "date": "2026-10-24",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "128",
+   "date": "2026-10-25",
+   "note": "https://njump.me/5f3e28b849dc18f330d734d7bd50d71c288ee767ceec9551ea7b33e63df63744",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/c207151b662cee2fcfc89f09094d8171ea50a18c7114880becdc6d194a7860e1.jpg",
+   "sats": 168,
+   "zaps": [
+    {
+     "npub": "npub1dekgf8uc6l4h5duwrtt6dkmzu3wfy4e38r0q5lxt4096xacv9d8s7qykxc",
+     "sats": 126,
+     "date": "2026-10-25",
+     "name": "Bram from NL 🇳🇱"
+    },
+    {
+     "npub": "npub1tan2cwtf8s7zxvck79qllzaa7smy03y9ftd50gk6jnag2htnslssyfhjmr",
+     "sats": 21,
+     "date": "2026-10-25",
+     "name": "Staci"
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 11,
+     "date": "2026-10-25",
+     "name": "Benking"
+    },
+    {
+     "npub": "npub1e0f072k223nkn2x6dvknsak6g7spae5s92xwqc9f24r3kzujkytqngy34y",
+     "sats": 10,
+     "date": "2026-10-25",
+     "name": "Haleen"
+    }
+   ]
+  },
+  {
+   "id": "129",
+   "date": "2026-10-26",
+   "note": "https://njump.me/d7508f272d15bd890587e70b9b10e81f03d04394499626d6fda3a01f6d4cc2da",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/baf815b479fe9b6c734d590493c7b3fd4eaf7a0e39e34f66abb3eb6b250a6c81.jpg",
+   "sats": 11,
+   "zaps": [
+    {
+     "npub": "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv",
+     "sats": 11,
+     "date": "2026-12-01",
+     "name": "tize"
+    }
+   ]
+  },
+  {
+   "id": "130",
+   "date": "2026-10-27",
+   "note": "https://njump.me/48dbb6099894c30fb132cb75636009a84016f9d44d27705f50df3261c1538096",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/24d5bb9cbcf8361c666e2de442375de45c35b73678f2421821dc77eb52e25aac.jpg",
+   "sats": 20,
+   "zaps": [
+    {
+     "npub": "npub13kwjkaunpmj5aslyd7hhwnwaqswmknj25dddglqztzz29pkavhaq25wg2a",
+     "sats": 20,
+     "date": "2026-10-27",
+     "name": "Maria2000"
+    }
+   ]
+  },
+  {
+   "id": "131",
+   "date": "2026-10-28",
+   "note": "https://njump.me/26818b7416580d012bd6c1295b33ea8bd735b7b4a0b1b820a124cdeb0d2dcb67",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "1",
+   "spot_name": "Playa del Mejillón",
+   "bags": 1.0,
+   "minutes": 45,
+   "photo": "https://blossom.primal.net/e9d05bb8117463fd54ce8c125212d60003f1139e3df5000dcef91a3e82e9efd5.jpg",
+   "sats": 30,
+   "zaps": [
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-10-28",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub14a09creskg69nlrvm0r4csdt9var00xcu6g9ypw9yfy9wfu08nesm8f2s4",
+     "sats": 9,
+     "date": "2026-10-28",
+     "name": "A9"
+    }
+   ]
+  },
+  {
+   "id": "132",
+   "date": "2026-10-29",
+   "note": "https://njump.me/5ca158220e9de2aa25698e5986681a22e53457bc3afc6d90d00aca6f85b30eed",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 0.42,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/a55385dfde1bc273876f36de43e636439f902ded47ef1e7d32bbf9799334fef1.jpg",
+   "sats": 788,
+   "zaps": [
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 777,
+     "date": "2026-10-29",
+     "name": "sourcenode"
+    },
+    {
+     "npub": "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv",
+     "sats": 11,
+     "date": "2026-10-29",
+     "name": "tize"
+    }
+   ]
+  },
+  {
+   "id": "133",
+   "date": "2026-10-31",
+   "note": "https://njump.me/36c2bceb37c1bdd581712af637d6f6ebcbdb2edaa0d75449bb15584b661df17c",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/a5a3fa6e88c2e69b0eca0c8520ad3e512dc074e712c682e0d7ea871a4748c4ee.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1ucerdfkcv9t0m5kjewtxegaapnz9n28hcgtyhrq8h6jerhf730tqpvlymj",
+     "sats": 21,
+     "date": "2026-10-31",
+     "name": "resin man (layer1.studio)"
+    }
+   ]
+  },
+  {
+   "id": "134",
+   "date": "2026-11-01",
+   "note": "https://njump.me/069f069ac549a8c72df9b0e4950d6166eaf584b1c27b0d155db697b270ee0170",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "1",
+   "spot_name": "Playa del Mejillón",
+   "bags": 1.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/1fff4756631c7a2cb1578e4b110e9e1f33c597bc15eb4dfdb215e19e266e1afd.jpg",
+   "sats": 500,
+   "zaps": [
+    {
+     "npub": "npub1cllf97qv29kqc493t6xj26kqw2qsxmvnf6sl7w0mpnv2plt8wumqta3zny",
+     "sats": 500,
+     "date": "2026-11-01",
+     "name": "Matt"
+    }
+   ]
+  },
+  {
+   "id": "135",
+   "date": "2026-11-04",
+   "note": "https://njump.me/7a802b37506e5f7152fda3ee4aa4e413bcdc61d4089ba0322c2185b2b7866d1d",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "1",
+   "spot_name": "Playa del Mejillón",
+   "bags": 1.0,
+   "minutes": 45,
+   "photo": "https://blossom.primal.net/942a2a4b3713cd01045bbe92446cd4dbf3eb02e96814733c13e1a17ca2c87b59.jpg",
+   "sats": 31,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-04",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub1e0f072k223nkn2x6dvknsak6g7spae5s92xwqc9f24r3kzujkytqngy34y",
+     "sats": 10,
+     "date": "2026-11-04",
+     "name": "Haleen"
+    }
+   ]
+  },
+  {
+   "id": "136",
+   "date": "2026-11-05",
+   "note": "https://njump.me/e85ae829cf062822c037bf7b60ee6dfa04c7263e7d983b7ceb8d732f0e19c4d6",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 0.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/8d915d6de5f6fac24754afb5d4a60d9e729e25122c3217b44ceaaeff54f2481f.jpg",
+   "sats": 60,
+   "zaps": [
+    {
+     "npub": "npub13pnmakf738yn6rv2ex9jgs7924renmderyp5d9rtztsr7ymxg3gqej06vw",
+     "sats": 27,
+     "date": "2026-11-07",
+     "name": "IntuitiveGuy☯️"
+    },
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 22,
+     "date": "2026-11-05",
+     "name": "Yorgos"
+    },
+    {
+     "npub": "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv",
+     "sats": 11,
+     "date": "2026-11-05",
+     "name": "tize"
+    }
+   ]
+  },
+  {
+   "id": "137",
+   "date": "2026-11-06",
+   "note": "https://njump.me/41d4f6c59360cf0d6796fa68e3bb2956b21ea143d4e414fd4a5d73e6314c37a0",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 2.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/7b7282c97e2ea898e87e3b4a282fd2e90e2dc85dec6fddfa05fdf6953cbcf3f4.jpg",
+   "sats": 70,
+   "zaps": [
+    {
+     "npub": "npub13pnmakf738yn6rv2ex9jgs7924renmderyp5d9rtztsr7ymxg3gqej06vw",
+     "sats": 27,
+     "date": "2026-11-07",
+     "name": "IntuitiveGuy☯️"
+    },
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 22,
+     "date": "2026-11-06",
+     "name": "Yorgos"
+    },
+    {
+     "npub": "npub1x3kuj0yje9a3gjcn494nkdkyq5ncul0ymvccfcyhljhqvhjpqjzqu798q8",
+     "sats": 21,
+     "date": "2026-11-06",
+     "name": "Agent 21"
+    }
+   ]
+  },
+  {
+   "id": "138",
+   "date": "2026-11-07",
+   "note": "https://njump.me/5e5d1fe1a7f8a93be03d6e097219f44195cca88c1947be3a56d48214bc015123",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 2.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/de864563aec112888ee6e43d6f02adeea5a8e9c00e10be70691f7c1ad2b2b272.jpg",
+   "sats": 343,
+   "zaps": [
+    {
+     "npub": "npub1dm4p4c0rm8qhcay6m2375semcgh796l84hg2kjqmkq7asqpvjutsd692f3",
+     "sats": 100,
+     "date": "2026-11-07",
+     "name": "Energy Producer"
+    },
+    {
+     "npub": "npub1srqgvupkre8hggp5new59qdnpgr9lhnz23yf78p9tdrqraq04pwq9hpxxh",
+     "sats": 89,
+     "date": "2026-11-07",
+     "name": "Code"
+    },
+    {
+     "npub": "npub13pnmakf738yn6rv2ex9jgs7924renmderyp5d9rtztsr7ymxg3gqej06vw",
+     "sats": 27,
+     "date": "2026-11-07",
+     "name": "IntuitiveGuy☯️"
+    },
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 22,
+     "date": "2026-11-07",
+     "name": "Yorgos"
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 21,
+     "date": "2026-11-07",
+     "name": "Benking"
+    },
+    {
+     "npub": "npub1fvxn0kn8ecg8vh4h9q83t9d7ga2zh0xqpxhr3t5alszqfeg3akasxkmrnu",
+     "sats": 21,
+     "date": "2026-11-07",
+     "name": "matts "
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-07",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub19t7pnj0tq7d8w2a6vaexrdh0sp7emrll52k9m90rjdvu326znhus0ex5dh",
+     "sats": 21,
+     "date": "2026-11-07",
+     "name": "UppercaseDANIEL"
+    },
+    {
+     "npub": "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv",
+     "sats": 11,
+     "date": "2026-11-07",
+     "name": "tize"
+    },
+    {
+     "npub": "npub1e0f072k223nkn2x6dvknsak6g7spae5s92xwqc9f24r3kzujkytqngy34y",
+     "sats": 10,
+     "date": "2026-11-07",
+     "name": "Haleen"
+    }
+   ]
+  },
+  {
+   "id": "139",
+   "date": "2026-11-08",
+   "note": "https://njump.me/48dfd5941a352fcbc86b6d38e07be5d8da3822bfe23f2b636cf5f6087ded02b3",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/2e5d765fe96a40944443707363edf02e0929aa2a670f38a8fd3a5e95811564c8.jpg",
+   "sats": 543,
+   "zaps": [
+    {
+     "npub": "npub1cllf97qv29kqc493t6xj26kqw2qsxmvnf6sl7w0mpnv2plt8wumqta3zny",
+     "sats": 500,
+     "date": "2026-11-08",
+     "name": "Matt"
+    },
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 22,
+     "date": "2026-11-08",
+     "name": "Yorgos"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-11-08",
+     "name": "Bitcoinash"
+    }
+   ]
+  },
+  {
+   "id": "140",
+   "date": "2026-11-11",
+   "note": "https://njump.me/1e1e85b4a7979e9d5523c346c30d0e6c5b884184c7c7456ac906c604acd424b6",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "11",
+   "spot_name": "Morro Francisco",
+   "bags": 3.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/2167b6e043abd274ca003191c93967438ed45c8e95e6ac5f88be7dde9ce0558d.jpg",
+   "sats": 840,
+   "zaps": [
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 777,
+     "date": "2026-11-11",
+     "name": "sourcenode"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-11",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-11-11",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub1fzmsktrngnw7xwdts6d70384uy06ux7flhfwa66q9j8wmwamjjjq3m2fuu",
+     "sats": 21,
+     "date": "2026-11-12",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "id": "141",
+   "date": "2026-11-12",
+   "note": "https://njump.me/f769f4299e1362bd43ddbfe20feb97eacdf34052a98c457e77eb6c74e4f2f392",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "11",
+   "spot_name": "Morro Francisco",
+   "bags": 3.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/b98c441ad29346b5d5e9a3c1bb8e9e372e957bcf0413087f041402236a8d464e.jpg",
+   "sats": 42,
+   "zaps": [
+    {
+     "npub": "npub1fzmsktrngnw7xwdts6d70384uy06ux7flhfwa66q9j8wmwamjjjq3m2fuu",
+     "sats": 21,
+     "date": "2026-11-12",
+     "name": ""
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-12",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "142",
+   "date": "2026-11-13",
+   "note": "https://njump.me/c3c54561d4804a5cb80b6bce1cb5f01942f1ccee674e264d910b44424ee9e52f",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 3.0,
+   "minutes": 45,
+   "photo": "https://blossom.primal.net/d992003d96fe765b857912718a5e3ee1b40c5f654a88e514215b8f34f738da0b.jpg",
+   "sats": 1111,
+   "zaps": [
+    {
+     "npub": "npub1sjcqygrzke0eennuppyn204dx6erkmqs7c39h4wsk56j04zcgv3s4tjx9d",
+     "sats": 1111,
+     "date": "2026-11-14",
+     "name": "lemon"
+    }
+   ]
+  },
+  {
+   "id": "143",
+   "date": "2026-11-14",
+   "note": "https://njump.me/54a347b31aa0856c5a80da413231fca0c56a476df902676f75b9cecd64626458",
+   "trash_miner": "2",
+   "trash_miner_name": "Turiz",
+   "spot": "14",
+   "spot_name": "Ruiru, Kenya",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/b1be02f2570f6f4b9bc8a8c466060939634d3c940f3d014328d5d3d92619ab4a.jpg",
+   "sats": 2218,
+   "zaps": [
+    {
+     "npub": "npub1sjcqygrzke0eennuppyn204dx6erkmqs7c39h4wsk56j04zcgv3s4tjx9d",
+     "sats": 1000,
+     "date": "2026-11-14",
+     "name": "lemon"
+    },
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 777,
+     "date": "2026-11-14",
+     "name": "sourcenode"
+    },
+    {
+     "npub": "npub15r3rm0jjkqyaqf8e5yrxuu5y0z2xmrypnt6nqtgerdqmahcz29js0xdaeh",
+     "sats": 420,
+     "date": "2026-11-14",
+     "name": "Bob 🌞🌍🌚 - 58oz Gang"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-11-14",
+     "name": "Bitcoinash"
+    }
+   ]
+  },
+  {
+   "id": "144",
+   "date": "2026-11-15",
+   "note": "https://njump.me/2cdc2dbb51fa99bf8b582f486006449d44be7e24b9872a322c7b0efb4c72f7d9",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "15",
+   "spot_name": "Generoso",
+   "bags": 1.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/84aac79e3f432290253ab7f4a5dc3669aba4e85921f8943589a63a3471904759.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v",
+     "sats": 21,
+     "date": "2026-12-14",
+     "name": "Bara"
+    }
+   ]
+  },
+  {
+   "id": "145",
+   "date": "2026-11-16",
+   "note": "https://njump.me/c3a47fab8b048b14f97607fd72cbebb83a5f1310d0a62536743e1ee36fe60a59",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.69,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/6344a639899792b06a5e4190ebe2cdd8a2a2cff2078ce54d01f4d24704f48068.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-16",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "146",
+   "date": "2026-11-18",
+   "note": "https://njump.me/ae9bf798677edb4f8ff5d644a6233f928d451af0e27f0eb9a55e6168881529c3",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.69,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/fcf7eed8e1c81562811f573992599723ccdc0f14d1b43048d7d43b9c92dadf50.jpg",
+   "sats": 42,
+   "zaps": [
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-11-18",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-18",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "147",
+   "date": "2026-11-19",
+   "note": "https://njump.me/91706dce9134c282cc7c9097f51411291f655c14f1e58c0e1f7da35d98ed9d2e",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.69,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/3eb614cf2a7cfcbfb46bafe4ab0313149f2d6cc99b49bbba983b7b5b6d79f3e1.jpg",
+   "sats": 52,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-19",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub1y83pmc9f03kp0636gnwaaqaana2xjp3lcyx6n9mxn9gwp8l5052s3vdaxk",
+     "sats": 21,
+     "date": "2026-11-19",
+     "name": "Ryan Reynolds"
+    },
+    {
+     "npub": "npub1e0f072k223nkn2x6dvknsak6g7spae5s92xwqc9f24r3kzujkytqngy34y",
+     "sats": 10,
+     "date": "2026-11-19",
+     "name": "Haleen"
+    }
+   ]
+  },
+  {
+   "id": "148",
+   "date": "2026-11-20",
+   "note": "https://njump.me/a01968a89d540e66a9ce1211e87fd7f6113e53557a05452610b1432ef9215694",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "1",
+   "spot_name": "Playa del Mejillón",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/fcf1e4699ff5c832981220b43fdb9b9400f7e714237159c9167dbfe25019a24f.jpg",
+   "sats": 339,
+   "zaps": [
+    {
+     "npub": "npub1ekg23ya6t2npktwa26sw3d74htpnmeeaqg0sz2n03rzwpaa483fqyzqwns",
+     "sats": 210,
+     "date": "2026-11-20",
+     "name": "SatsOil"
+    },
+    {
+     "npub": "npub15dccx7yuxu6gs5ak4elylwxzgxucxy6qdm3ztlfmluwfr7n2u9hq4ug5zv",
+     "sats": 108,
+     "date": "2026-11-21",
+     "name": "Chris Krause"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-20",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "149",
+   "date": "2026-11-21",
+   "note": "https://njump.me/fef8caec9a9eca8de313dce1928948c969f1883644eb7bbcb6fe1b5415168e56",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/5b484fae916d26876a944c1c9f90b426fa3253f22829487e709fbbd70a580053.jpg",
+   "sats": 7798,
+   "zaps": [
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 7777,
+     "date": "2026-11-21",
+     "name": "sourcenode"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-21",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "150",
+   "date": "2026-11-22",
+   "note": "https://njump.me/a567203ea12c5889bca9db1d28b8ba341004b4009195a16f952d2235d05429bb",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 4.0,
+   "minutes": 60,
+   "photo": "https://blossom.primal.net/2cca22a58237a30e2ca398a503f68f4ceeb6e3ec5376c5e1cc36572d5f0da9c6.jpg",
+   "sats": 798,
+   "zaps": [
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 777,
+     "date": "2026-11-22",
+     "name": "sourcenode"
+    },
+    {
+     "npub": "npub13kwjkaunpmj5aslyd7hhwnwaqswmknj25dddglqztzz29pkavhaq25wg2a",
+     "sats": 21,
+     "date": "2026-11-22",
+     "name": "Maria2000"
+    }
+   ]
+  },
+  {
+   "id": "151",
+   "date": "2026-11-23",
+   "note": "https://njump.me/d7ff2ce18cf1ac46d1f06ac15fb247895aeb30cb8b4746fec9e657e2897a428b",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "15",
+   "spot_name": "Generoso",
+   "bags": 1.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/43c1514049e74671f57c079f22ef67e8622845c9cabab7e5f3d3d19c2dd78347.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-23",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "152",
+   "date": "2026-11-24",
+   "note": "https://njump.me/a3464b1cd66a21fb971f0a0270c66e5f1be5daa7cc5348965b0ce1842a594c23",
+   "trash_miner": "2",
+   "trash_miner_name": "Turiz",
+   "spot": "14",
+   "spot_name": "Ruiru, Kenya",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr.blossom.band/c4e0b71b0475e5424b9a8065eaf7acc3d601c8c71f98032f2adf53bba19f3c3a.jpg",
+   "sats": 420,
+   "zaps": [
+    {
+     "npub": "npub15r3rm0jjkqyaqf8e5yrxuu5y0z2xmrypnt6nqtgerdqmahcz29js0xdaeh",
+     "sats": 420,
+     "date": "2026-11-24",
+     "name": "Bob 🌞🌍🌚 - 58oz Gang"
+    }
+   ]
+  },
+  {
+   "id": "153",
+   "date": "2026-11-24",
+   "note": "https://njump.me/e39330df7d0cc60b1f362871959ba0f5197e8fbc153f87fbb8a01b603ab0204a",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/b9eeaf6371e092c0e849e1c0160275c592aaef00be7ceb4ffde78a50199a57a9.jpg",
+   "sats": 0,
+   "zaps": []
+  },
+  {
+   "id": "154",
+   "date": "2026-11-25",
+   "note": "https://njump.me/3307705dc4512001ddfd90fea293556f0f042c7868d06c552d4fd59a814e25d5",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 3.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/ec12878818f7e5dcac7be51131e0856c38b46d790f763a65a095ce5c5f9e2f05.jpg",
+   "sats": 98,
+   "zaps": [
+    {
+     "npub": "npub1n6xaj8fpapnaa3rys69g6862ylqwzy798ce090kq5lrwykkja82sv7pnh9",
+     "sats": 77,
+     "date": "2026-11-27",
+     "name": "Sondre | satoshiconsult.com"
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 21,
+     "date": "2026-11-25",
+     "name": "Benking"
+    }
+   ]
+  },
+  {
+   "id": "155",
+   "date": "2026-11-26",
+   "note": "https://njump.me/c3488987746443a603e9f03f3a0302e901f0be6b025c82299f5c12c1072f1ce2",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 2.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/1d695ea993357732a36e98a834150e4da11b3e6c4c6a783decf7ed4e411fd31e.jpg",
+   "sats": 118,
+   "zaps": [
+    {
+     "npub": "npub1n6xaj8fpapnaa3rys69g6862ylqwzy798ce090kq5lrwykkja82sv7pnh9",
+     "sats": 77,
+     "date": "2026-11-27",
+     "name": "Sondre | satoshiconsult.com"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-26",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub13kwjkaunpmj5aslyd7hhwnwaqswmknj25dddglqztzz29pkavhaq25wg2a",
+     "sats": 20,
+     "date": "2026-11-26",
+     "name": "Maria2000"
+    }
+   ]
+  },
+  {
+   "id": "156",
+   "date": "2026-11-27",
+   "note": "https://njump.me/a586faabeb78fda6e826fc1ed707a3538f982712a8b5b86711768dfbe885d615",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "11",
+   "spot_name": "Morro Francisco",
+   "bags": 2.0,
+   "minutes": 45,
+   "photo": "https://blossom.primal.net/ae23e38912f7a3f29e3ba66afe1cb8c77b78a4863580fe76ece7ae4f6968c428.jpg",
+   "sats": 330,
+   "zaps": [
+    {
+     "npub": "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv",
+     "sats": 210,
+     "date": "2026-11-27",
+     "name": "tize"
+    },
+    {
+     "npub": "npub1n6xaj8fpapnaa3rys69g6862ylqwzy798ce090kq5lrwykkja82sv7pnh9",
+     "sats": 77,
+     "date": "2026-11-27",
+     "name": "Sondre | satoshiconsult.com"
+    },
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 22,
+     "date": "2026-11-27",
+     "name": "Yorgos"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-27",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "157",
+   "date": "2026-11-28",
+   "note": "https://njump.me/83bfac68074e8c1ee4e10492e65fa90ee97befe0d4ed6ce3d3b963ad8fa46652",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/80bab1b10007ce2aab43311c0e7419492daa6179bac6c9e61bd9f783515fb928.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-28",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "158",
+   "date": "2026-11-28",
+   "note": "https://njump.me/39b1e7a7167c88d4ccf46cc5b5349d320ecab306b882b6903978a9a3ae22e781",
+   "trash_miner": "2",
+   "trash_miner_name": "Turiz",
+   "spot": "14",
+   "spot_name": "Ruiru, Kenya",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr.blossom.band/2ca42a1eba1f0b382efa1277418e956a5b32d6f6785adff801ac9c39a52b4d40.jpg",
+   "sats": 420,
+   "zaps": [
+    {
+     "npub": "npub15r3rm0jjkqyaqf8e5yrxuu5y0z2xmrypnt6nqtgerdqmahcz29js0xdaeh",
+     "sats": 420,
+     "date": "2026-11-28",
+     "name": "Bob 🌞🌍🌚 - 58oz Gang"
+    }
+   ]
+  },
+  {
+   "id": "159",
+   "date": "2026-11-29",
+   "note": "https://njump.me/ce47cb0c0fe91f96d41037ef1d934b5398c1af5b4041fe70639a00ad5c49da52",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "1",
+   "spot_name": "Playa del Mejillón",
+   "bags": 1.0,
+   "minutes": 25,
+   "photo": "https://blossom.primal.net/ac5c22b0171d9bdd3185ca8e0c358cb4be80ed54fa4536e7a09180ffe61449fd.jpg",
+   "sats": 171,
+   "zaps": [
+    {
+     "npub": "npub15dccx7yuxu6gs5ak4elylwxzgxucxy6qdm3ztlfmluwfr7n2u9hq4ug5zv",
+     "sats": 108,
+     "date": "2026-11-29",
+     "name": "Chris Krause"
+    },
+    {
+     "npub": "npub1hhyrzrgdun2x4262zlk5uwcd2skwh6ua9se9vvwkmf0y8s6e4s4qhffjw7",
+     "sats": 42,
+     "date": "2026-11-29",
+     "name": "kmclash"
+    },
+    {
+     "npub": "npub1qwx2kf9r35gk7vj7smq37044zqhn03vymnzfxa3m65fmeaazcjdqyr2wkr",
+     "sats": 21,
+     "date": "2026-11-30",
+     "name": "Hodl Ibérico ₿"
+    }
+   ]
+  },
+  {
+   "id": "160",
+   "date": "2026-11-30",
+   "note": "https://njump.me/4e93fc3b4c8781b27ca487993fe27f1fd3f48d5ff35149011728c64cb781c0a2",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/f9e1b34e7ca6838b4a891cc4efe61bc61176b5e0a7efcf79e9c2cb79265143f5.jpg",
+   "sats": 2222,
+   "zaps": [
+    {
+     "npub": "npub1fvxn0kn8ecg8vh4h9q83t9d7ga2zh0xqpxhr3t5alszqfeg3akasxkmrnu",
+     "sats": 2100,
+     "date": "2026-11-30",
+     "name": "matts "
+    },
+    {
+     "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr",
+     "sats": 100,
+     "date": "2026-11-30",
+     "name": "Turiz"
+    },
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 22,
+     "date": "2026-11-30",
+     "name": "Yorgos"
+    }
+   ]
+  },
+  {
+   "id": "161",
+   "date": "2026-12-01",
+   "note": "https://njump.me/5077536a28fd3d7df2a56760ec450a40236edcb642b960dee2560770c91e1634",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.69,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/32fe5cf69293bb0dda499258ecbdff86711a430cad0bd819d7ea8431d1053357.jpg",
+   "sats": 254,
+   "zaps": [
+    {
+     "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr",
+     "sats": 254,
+     "date": "2026-12-01",
+     "name": "Turiz"
+    }
+   ]
+  },
+  {
+   "id": "162",
+   "date": "2026-12-02",
+   "note": "https://njump.me/f6b49e0f8fb6f5a84ef879a40de1fc54be9fbf0046d69fd3dd795e9d41e6edbe",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/6884feaa2f8cd21021ef6504775b94ba638671509dffb3f62a743dd453f97b14.jpg",
+   "sats": 254,
+   "zaps": [
+    {
+     "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr",
+     "sats": 254,
+     "date": "2026-12-02",
+     "name": "Turiz"
+    }
+   ]
+  },
+  {
+   "id": "163",
+   "date": "2026-12-05",
+   "note": "https://njump.me/676a3a5fa57cacb00ffe345d77d3022b08c54dac8393ab81e89a34e4eb23ef2c",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.69,
+   "minutes": 60,
+   "photo": "https://blossom.primal.net/3f21d98e9494dbf5efee7b01d41dafcd0f385afe0557ab93ff511398b5669dbb.jpg",
+   "sats": 42,
+   "zaps": [
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 22,
+     "date": "2026-12-05",
+     "name": "Yorgos"
+    },
+    {
+     "npub": "npub13kwjkaunpmj5aslyd7hhwnwaqswmknj25dddglqztzz29pkavhaq25wg2a",
+     "sats": 20,
+     "date": "2026-12-05",
+     "name": "Maria2000"
+    }
+   ]
+  },
+  {
+   "id": "164",
+   "date": "2026-12-06",
+   "note": "https://njump.me/6efa845f41dc86ab96d57e95615e4d8b5b18222ad2f054a37b647fbecdbd8078",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 4.0,
+   "minutes": 120,
+   "photo": "https://blossom.primal.net/75e0c733807dea837d31a732cf0cd3bbd38212dff2a07b7221bf6e26a028fac9.jpg",
+   "sats": 7782,
+   "zaps": [
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 7777,
+     "date": "2026-12-06",
+     "name": "sourcenode"
+    },
+    {
+     "npub": "npub15dp079h3uday8xhptqm356mk8e25gn2sgxmaxp9eu9ymup7qewysx7q5n7",
+     "sats": 5,
+     "date": "2026-12-06",
+     "name": "Hopeful_Sat"
+    }
+   ]
+  },
+  {
+   "id": "165",
+   "date": "2026-12-07",
+   "note": "https://njump.me/08e4c5f918924ab298b8928a497af04777b83a49f772152dac71bd4b5ab91c9f",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.0,
+   "minutes": 90,
+   "photo": "https://blossom.primal.net/259dba1e028866e792c43ae121d5226881dde0c52c1445a665454661a1a94738.jpg",
+   "sats": 74,
+   "zaps": [
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-12-07",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83",
+     "sats": 21,
+     "date": "2026-12-07",
+     "name": "Balanced Linseman"
+    },
+    {
+     "npub": "npub1ulk5vvlh3l557et67q00sq0z5wf4yuqf5m7h3ygq7ums5q5trgyqrzqpmt",
+     "sats": 21,
+     "date": "2026-12-07",
+     "name": "₿𝓲𝓽00"
+    },
+    {
+     "npub": "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv",
+     "sats": 11,
+     "date": "2026-12-07",
+     "name": "tize"
+    }
+   ]
+  },
+  {
+   "id": "166",
+   "date": "2026-12-07",
+   "note": "https://njump.me/eb5ad26358bc6507093929407ffb8ce00ccc9e839f262b2d38ed56267a023fe0",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.69,
+   "minutes": 90,
+   "photo": "https://blossom.primal.net/aa81ac29c87e040f6fd92a464ac816d89e778eb790cb158447a4fe429312d554.jpg",
+   "sats": 0,
+   "zaps": []
+  },
+  {
+   "id": "167",
+   "date": "2026-12-08",
+   "note": "https://njump.me/c9a83c5dd402100e94fe949a54dbbc7fd1616ec5252099f95ba0e53ed57ac021",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/878c29fc7b3aec78ad3f1705510840adb84475dd71aed627bc72483c3f4ddf11.jpg",
+   "sats": 22,
+   "zaps": [
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 22,
+     "date": "2026-12-08",
+     "name": "Yorgos"
+    }
+   ]
+  },
+  {
+   "id": "168",
+   "date": "2026-12-08",
+   "note": "https://njump.me/71b83c0e14f26b473e689aeb8418f5786808940cd809af5a7579a7b7f21ffb41",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 3.0,
+   "minutes": 60,
+   "photo": "https://blossom.primal.net/f9e75a881943d26a145c97cf1d65fb1f7caa8ccdeef56673c12f06ce8e02ffb4.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83",
+     "sats": 21,
+     "date": "2026-12-08",
+     "name": "Balanced Linseman"
+    }
+   ]
+  },
+  {
+   "id": "169",
+   "date": "2026-12-09",
+   "note": "https://njump.me/cba1dd9dd1f476b7d871be60663b5f0b9e3fa3c72a885fdf2b569862e99a6511",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/d74f4c6f46d62d3195b74bac6caa3e6566bacf72433029ec2303faa8248006a2.jpg",
+   "sats": 10020,
+   "zaps": [
+    {
+     "npub": "npub1sjcqygrzke0eennuppyn204dx6erkmqs7c39h4wsk56j04zcgv3s4tjx9d",
+     "sats": 10000,
+     "date": "2026-12-09",
+     "name": "lemon"
+    },
+    {
+     "npub": "npub13kwjkaunpmj5aslyd7hhwnwaqswmknj25dddglqztzz29pkavhaq25wg2a",
+     "sats": 20,
+     "date": "2026-12-09",
+     "name": "Maria2000"
+    }
+   ]
+  },
+  {
+   "id": "170",
+   "date": "2026-12-10",
+   "note": "https://njump.me/3323cc6de74995218b16bbfe3f6ae5db104e3a99cf49ca526e9c98373260a6bb",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 4.0,
+   "minutes": 90,
+   "photo": "https://blossom.primal.net/efeff133aa2a5c907ab3446f91e03092519c00c486ccd737100378e96bd55a44.jpg",
+   "sats": 0,
+   "zaps": []
+  },
+  {
+   "id": "171",
+   "date": "2026-12-10",
+   "note": "https://njump.me/b8c3f38d0d208b503abce85cfc58008ec9c00890a8a9d479dc967add60f4385f",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "11",
+   "spot_name": "Morro Francisco",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/c8d2f38cd40d0950d46ab282eed8c1e734c66b04a51eaa28e496e78cebe2449e.jpg",
+   "sats": 42,
+   "zaps": [
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-12-10",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83",
+     "sats": 21,
+     "date": "2026-12-10",
+     "name": "Balanced Linseman"
+    }
+   ]
+  },
+  {
+   "id": "172",
+   "date": "2026-12-11",
+   "note": "https://njump.me/d7aae71f4b5bc994b95ebd8a782572d590a48da50705d0f6d545cdee89a5fdcf",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/cd3eb2995ac10984132e84a253a4a2d545c83244e5d97a8ce72a58e8ff6a189b.jpg",
+   "sats": 43,
+   "zaps": [
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 22,
+     "date": "2026-12-11",
+     "name": "Yorgos"
+    },
+    {
+     "npub": "npub1x3kuj0yje9a3gjcn494nkdkyq5ncul0ymvccfcyhljhqvhjpqjzqu798q8",
+     "sats": 21,
+     "date": "2026-12-11",
+     "name": "Agent 21"
+    }
+   ]
+  },
+  {
+   "id": "173",
+   "date": "2026-12-11",
+   "note": "https://njump.me/b7217312dacb1dd709d4f61895a9901c456a683f90a1e50894d156b6d634670f",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "9",
+   "spot_name": "Caletilla Negra",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/386b15ff436a466d7095060328b1ba230520474a3d66ae7f0f59d7ec64025191.jpg",
+   "sats": 0,
+   "zaps": []
+  },
+  {
+   "id": "174",
+   "date": "2026-12-12",
+   "note": "https://njump.me/c3b6add918ff39a27230a5e7086bff04c127e7c5272d9805fd65f86959415266",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.69,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/03a795544137d4d98d5ab1c8523eb3a4bbee8ce3795df12e832c36b459e3df74.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1e0f072k223nkn2x6dvknsak6g7spae5s92xwqc9f24r3kzujkytqngy34y",
+     "sats": 21,
+     "date": "2026-12-12",
+     "name": "Haleen"
+    }
+   ]
+  },
+  {
+   "id": "175",
+   "date": "2026-12-13",
+   "note": "https://njump.me/3d08d1738cbaa84d147984af87df768c09cac40b278cad083f2b3a0f56fff503",
+   "trash_miner": "3",
+   "trash_miner_name": "Bitcoin Makueni",
+   "spot": "16",
+   "spot_name": "Makueni, Kenia",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/bde497988ef4a52384f4450f1004b3a11d42831dddfc06f6b744f166c3f31491.jpg",
+   "sats": 929,
+   "zaps": [
+    {
+     "npub": "npub15r3rm0jjkqyaqf8e5yrxuu5y0z2xmrypnt6nqtgerdqmahcz29js0xdaeh",
+     "sats": 840,
+     "date": "2026-12-13",
+     "name": "Bob 🌞🌍🌚 - 58oz Gang"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-12-13",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub19jn2wst0frxhr0k9zrfynqeq7z5m4am6nxe69k70xv6t83sn290s4sdrfa",
+     "sats": 21,
+     "date": "2026-12-13",
+     "name": "marts"
+    },
+    {
+     "npub": "npub1zchj224l5xdndue84xhwl06l3d20v66u6grdenrlaw7am77ljtmsfcrxnk",
+     "sats": 21,
+     "date": "2026-12-15",
+     "name": "BitcoinSilverFox"
+    },
+    {
+     "npub": "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83",
+     "sats": 21,
+     "date": "2026-12-15",
+     "name": "Balanced Linseman"
+    },
+    {
+     "npub": "npub15dp079h3uday8xhptqm356mk8e25gn2sgxmaxp9eu9ymup7qewysx7q5n7",
+     "sats": 5,
+     "date": "2026-12-13",
+     "name": "Hopeful_Sat"
+    }
+   ]
+  },
+  {
+   "id": "176",
+   "date": "2026-12-13",
+   "note": "https://njump.me/fa48eada8d602ff30bc79084b395b43a4fc45a8dd9cec887debfa79450baa4b5",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/bd41701cd9cf00a65e95ed96f791400ba30e9a486e491f7659d9666708560c2b.jpg",
+   "sats": 0,
+   "zaps": []
+  },
+  {
+   "id": "177",
+   "date": "2026-12-14",
+   "note": "https://njump.me/ffbb6f3a527875e55bda251ce8726624b8d2025499a734b6482bf1c2739265c0",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/0ce0028ec48e4858717f3eb1d4ce994d5ddcc20f55178047e41165dce0cf4f27.jpg",
+   "sats": 63,
+   "zaps": [
+    {
+     "npub": "npub1qwx2kf9r35gk7vj7smq37044zqhn03vymnzfxa3m65fmeaazcjdqyr2wkr",
+     "sats": 21,
+     "date": "2026-12-14",
+     "name": "Hodl Ibérico ₿"
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 21,
+     "date": "2026-12-14",
+     "name": "Benking"
+    },
+    {
+     "npub": "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83",
+     "sats": 21,
+     "date": "2026-12-14",
+     "name": "Balanced Linseman"
+    }
+   ]
+  },
+  {
+   "id": "178",
+   "date": "2026-12-17",
+   "note": "https://njump.me/f56bbf0d6ca68a14407cd908a560d6bfe4d59a9340d93d2b2d1e582ccef802ff",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 1.0,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/82be037c23de7be825a9b04fcbb3c6dae77cc07410fb03f26d663f1dfb483ca3.jpg",
+   "sats": 40,
+   "zaps": [
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-12-17",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83",
+     "sats": 19,
+     "date": "2026-12-17",
+     "name": "Balanced Linseman"
+    }
+   ]
+  },
+  {
+   "id": "179",
+   "date": "2026-12-19",
+   "note": "https://njump.me/cdf925f29e007529c7214d37c298f87cefc887f41edd8edcf175922a0750bc90",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 1.0,
+   "minutes": 20,
+   "photo": "https://blossom.primal.net/da4d0f85b6d8d6e14c5f379b00f85101c05b1acf10d46a2ccce346ff18658262.jpg",
+   "sats": 40,
+   "zaps": [
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-12-19",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83",
+     "sats": 19,
+     "date": "2026-12-19",
+     "name": "Balanced Linseman"
+    }
+   ]
+  },
+  {
+   "id": "180",
+   "date": "2026-12-20",
+   "note": "https://njump.me/c748e96068baab6e7c9fe20640854601ef0ea987fa59b90c6bdf3571e43fd14b",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "3",
+   "spot_name": "Charco del Bristol",
+   "bags": 1.0,
+   "minutes": 40,
+   "photo": "https://blossom.primal.net/0c3249e1349791905c4c66e75ac3c02d2ab660944186601acb1f5798de0c9b63.jpg",
+   "sats": 718,
+   "zaps": [
+    {
+     "npub": "npub15dccx7yuxu6gs5ak4elylwxzgxucxy6qdm3ztlfmluwfr7n2u9hq4ug5zv",
+     "sats": 420,
+     "date": "2026-12-20",
+     "name": "Chris Krause"
+    },
+    {
+     "npub": "npub1lelkh3hhxw9hdwlcpk6q9t0xt9f7yze0y0nxazvzqjmre3p98x3sthkvyz",
+     "sats": 111,
+     "date": "2026-12-20",
+     "name": "Max DeMarco"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-12-20",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub1gpqqfhw2hnewvp5qg9alfdntkh0h0p8ceklgljcqrjc32maw8ewsgrucd3",
+     "sats": 21,
+     "date": "2026-12-20",
+     "name": "Bobbie"
+    },
+    {
+     "npub": "npub1fvxn0kn8ecg8vh4h9q83t9d7ga2zh0xqpxhr3t5alszqfeg3akasxkmrnu",
+     "sats": 21,
+     "date": "2026-12-20",
+     "name": "matts "
+    },
+    {
+     "npub": "npub1pvn0tyrrrv86xpydzq6ppeyyuh3zut263m82emdfmydn37qa6x5qmh8khc",
+     "sats": 21,
+     "date": "2026-12-20",
+     "name": "Mx12art"
+    },
+    {
+     "npub": "npub1z22fn5u557slxxmwwvzm4x9c9azk94ny0ly3325t584khtq5yuusxvnmzp",
+     "sats": 21,
+     "date": "2026-12-20",
+     "name": "Erik₿"
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 21,
+     "date": "2026-12-20",
+     "name": "Benking"
+    },
+    {
+     "npub": "npub13kwjkaunpmj5aslyd7hhwnwaqswmknj25dddglqztzz29pkavhaq25wg2a",
+     "sats": 20,
+     "date": "2026-12-20",
+     "name": "Maria2000"
+    },
+    {
+     "npub": "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83",
+     "sats": 19,
+     "date": "2026-12-20",
+     "name": "Balanced Linseman"
+    },
+    {
+     "npub": "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv",
+     "sats": 11,
+     "date": "2026-12-20",
+     "name": "tize"
+    },
+    {
+     "npub": "npub1e0f072k223nkn2x6dvknsak6g7spae5s92xwqc9f24r3kzujkytqngy34y",
+     "sats": 10,
+     "date": "2026-12-20",
+     "name": "Haleen"
+    },
+    {
+     "npub": "npub1rgnke0xa4jncrqfj8svuv60rk97urmmp074pjnqtjftxz4cdc09ql6sd5y",
+     "sats": 1,
+     "date": "2026-12-20",
+     "name": "Notions"
+    }
+   ]
+  },
+  {
+   "id": "181",
+   "date": "2026-12-22",
+   "note": "https://njump.me/4a82bc5897f5eaf48630a4f3a3b8325bc052b3d47051f21bda386c79715a1ae5",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "17",
+   "spot_name": "Corralejo, Centro de Salud",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/aecb77dae39bcc19d0bf16d42311db82e0cc8f36a94ef12be47b24e2ead9f230.jpg",
+   "sats": 126,
+   "zaps": [
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 77,
+     "date": "2026-12-26",
+     "name": "Benking"
+    },
+    {
+     "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr",
+     "sats": 30,
+     "date": "2026-12-22",
+     "name": "Turiz"
+    },
+    {
+     "npub": "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83",
+     "sats": 19,
+     "date": "2026-12-22",
+     "name": "Balanced Linseman"
+    }
+   ]
+  },
+  {
+   "id": "182",
+   "date": "2026-12-27",
+   "note": "https://njump.me/1fe0fc0bbe9afaa8e2254beec3829f155d459c8592bd8f8124f6c7c9e0c08fec",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "11",
+   "spot_name": "Morro Francisco",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/1842450e16e4c789cd2b2f9c1b0220b8cda4b403f20e874acb9917ec2341ca6f.jpg",
+   "sats": 1031,
+   "zaps": [
+    {
+     "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr",
+     "sats": 1000,
+     "date": "2026-12-27",
+     "name": "Turiz"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-12-27",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub1e0f072k223nkn2x6dvknsak6g7spae5s92xwqc9f24r3kzujkytqngy34y",
+     "sats": 10,
+     "date": "2026-12-27",
+     "name": "Haleen"
+    }
+   ]
+  },
+  {
+   "id": "183",
+   "date": "2026-12-29",
+   "note": "https://njump.me/e113f0191736cc2b0328f19c3d0862a4245ac067707fae5e6807324c734f0383",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "17",
+   "spot_name": "Corralejo, Centro de Salud",
+   "bags": 1.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/22f72d70bafa60cc771882b4f3777df6e02bd9f525241450d54abd6087714ed0.jpg",
+   "sats": 2778,
+   "zaps": [
+    {
+     "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr",
+     "sats": 2540,
+     "date": "2026-12-29",
+     "name": "Turiz"
+    },
+    {
+     "npub": "npub1al9wl7han3nnh4zv78qm2r8lhu3frmysps948ctxdzzkfztu06hswjuds8",
+     "sats": 121,
+     "date": "2026-12-29",
+     "name": "₿itcoin Makueni 🇰🇪"
+    },
+    {
+     "npub": "npub18ug6hvhzxhdz6nw6t4k7ktcjx9e5w6n5tg7226y458g0vv4y9aqq3r20ex",
+     "sats": 77,
+     "date": "2026-12-29",
+     "name": "徒 setto セット probably"
+    },
+    {
+     "npub": "npub1fvxn0kn8ecg8vh4h9q83t9d7ga2zh0xqpxhr3t5alszqfeg3akasxkmrnu",
+     "sats": 21,
+     "date": "2026-12-29",
+     "name": "matts "
+    },
+    {
+     "npub": "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83",
+     "sats": 19,
+     "date": "2026-12-29",
+     "name": "Balanced Linseman"
+    }
+   ]
+  },
+  {
+   "id": "184",
+   "date": "2026-12-30",
+   "note": "https://njump.me/6373cca34a3f3ef0f9847f3664519a6880f8db4eed9b3edacd4037a640f6fdc3",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "17",
+   "spot_name": "Corralejo, Centro de Salud",
+   "bags": 2.0,
+   "minutes": 15,
+   "photo": "https://blossom.primal.net/a8deaaf6a3b699d059fd9a8c5081df7455c74bd26af12fe1179e987c53857898.jpg",
+   "sats": 19,
+   "zaps": [
+    {
+     "npub": "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83",
+     "sats": 19,
+     "date": "2026-12-30",
+     "name": "Balanced Linseman"
+    }
+   ]
+  },
+  {
+   "id": "185",
+   "date": "2027-01-01",
+   "note": "https://njump.me/note167mqezd7m33drsn39rls5wv6vznfcwszu9c89d2xz2rxgh3gv02sk366lt",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "2",
+   "spot_name": "Dunas de Corralejo, \"La Tritu\"",
+   "bags": 1.0,
+   "minutes": 10,
+   "photo": "https://blossom.primal.net/b609b622cd00a84ce692a8ede02845f7b64094781e0b9220822c1f1cd3945b3d.jpg",
+   "sats": 82,
+   "zaps": [
+    {
+     "npub": "npub15dccx7yuxu6gs5ak4elylwxzgxucxy6qdm3ztlfmluwfr7n2u9hq4ug5zv",
+     "sats": 42,
+     "date": "2027-01-02",
+     "name": "Chris Krause"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2027-01-01",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83",
+     "sats": 19,
+     "date": "2027-01-01",
+     "name": "Balanced Linseman"
+    }
+   ]
+  },
+  {
+   "id": "186",
+   "date": "2027-01-02",
+   "note": "https://njump.me/note1kjsfryevxxgxrtqf0uuckt99h8pudmhtxnlqfdnccy3xjtpagyvqkem3gm",
+   "trash_miner": "1",
+   "trash_miner_name": "Bob☀️🌍🌕",
+   "spot": "4",
+   "spot_name": "Montaña de San Rafael",
+   "bags": 0.5,
+   "minutes": 30,
+   "photo": "https://blossom.primal.net/61d8bd5aef647a73c0d733c8fa87ec37e9cc41aefd11a63ebde1ef51d91e5cb5.jpg",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1fvxn0kn8ecg8vh4h9q83t9d7ga2zh0xqpxhr3t5alszqfeg3akasxkmrnu",
+     "sats": 21,
+     "date": "2027-01-02",
+     "name": "matts "
+    }
+   ]
+  }
+ ],
+ "other_notes": [
+  {
+   "id": "9001",
+   "date": "2026-05-20",
+   "note": "https://njump.me/5390f8e050926452c95e50191ba1caca66afb48e6028a771b9b954b976e31cc3",
+   "trash_miner": "1",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-05-20",
+     "name": "PoWplease"
+    }
+   ]
+  },
+  {
+   "id": "9002",
+   "date": "2026-05-23",
+   "note": "https://njump.me/63e052d41a8be7c57f6790c4bed0581e31182f6e250ebe87d563e7f655db617a",
+   "trash_miner": "1",
+   "sats": 10,
+   "zaps": [
+    {
+     "npub": "npub10eheqxxs4dp3ka0jcmqj80lveadslxznvqmuucdre5pctf4mhnjsmhpuxm",
+     "sats": 10,
+     "date": "2026-05-24",
+     "name": "Galetaire"
+    }
+   ]
+  },
+  {
+   "id": "9003",
+   "date": "2026-06-12",
+   "note": "https://njump.me/e4d614308ce7005b0b79a8fd5b789a38145ecc52b7aab15eeac5cec97faa6e0a",
+   "trash_miner": "1",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub15tdn6fh3q7990dtemwdnu3x4kp4r6dcqvntyum63ufg4tshtfnfq0s67mv",
+     "sats": 21,
+     "date": "2026-06-12",
+     "name": "forwardsteps 🧡"
+    }
+   ]
+  },
+  {
+   "id": "9004",
+   "date": "2026-09-18",
+   "note": "https://njump.me/935fa37b2996381919d2dfdf8cec6e3fcc149ee87d24d14e3daeb619c754d9da",
+   "trash_miner": "1",
+   "sats": 20,
+   "zaps": [
+    {
+     "npub": "npub1hrujuc08r4zcdtn0u6ts7u7apldcjqgftz0z7stmaaz9hwaf9jxs66f3yh",
+     "sats": 20,
+     "date": "2026-09-18",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "id": "9005",
+   "date": "2026-09-26",
+   "note": "https://njump.me/8e03406bed75aab67758de523bf2a73b666318bc35ce8e6a51936d2bacf3f6c4",
+   "trash_miner": "1",
+   "sats": 142,
+   "zaps": [
+    {
+     "npub": "npub1u53hqga9czffu7hqu5fg6sdgyycnssqwcygdh6wc52f83u3t0sfstpnzt7",
+     "sats": 100,
+     "date": "2026-09-28",
+     "name": "Helen Yrmom"
+    },
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 42,
+     "date": "2026-10-09",
+     "name": "Bitcoin Famba"
+    }
+   ]
+  },
+  {
+   "id": "9006",
+   "date": "2026-09-28",
+   "note": "https://njump.me/d9135c141f166979db1af99b5ff7496db573d5b6a72f653c800964ab5b0fdf80",
+   "trash_miner": "1",
+   "sats": 7819,
+   "zaps": [
+    {
+     "npub": "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047",
+     "sats": 7777,
+     "date": "2026-09-28",
+     "name": "sourcenode"
+    },
+    {
+     "npub": "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk",
+     "sats": 42,
+     "date": "2026-10-09",
+     "name": "Bitcoin Famba"
+    }
+   ]
+  },
+  {
+   "id": "9007",
+   "date": "2026-10-10",
+   "note": "https://njump.me/fc2d175ac350c56af2270764624d8b54e47d8ee317911ae0063f1ca40e9850d2",
+   "trash_miner": "1",
+   "sats": 1000,
+   "zaps": [
+    {
+     "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr",
+     "sats": 1000,
+     "date": "2026-10-10",
+     "name": "Turiz"
+    }
+   ]
+  },
+  {
+   "id": "9008",
+   "date": "2026-10-13",
+   "note": "https://njump.me/eed4b6d8c0145460144f40b4bd14d7de5dc9c5d4eceb3b5e4e9a64c65f718b03",
+   "trash_miner": "1",
+   "sats": 121,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 100,
+     "date": "2026-10-13",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-10-13",
+     "name": "Bitcoinash"
+    }
+   ]
+  },
+  {
+   "id": "9009",
+   "date": "2026-10-17",
+   "note": "https://njump.me/db62f93d67f526b19301a7f2ec2395355c3478b8317ff82913e43db566d23259",
+   "trash_miner": "1",
+   "sats": 163,
+   "zaps": [
+    {
+     "npub": "npub1cllf97qv29kqc493t6xj26kqw2qsxmvnf6sl7w0mpnv2plt8wumqta3zny",
+     "sats": 100,
+     "date": "2026-10-19",
+     "name": "Matt"
+    },
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 42,
+     "date": "2026-10-18",
+     "name": "Yorgos"
+    },
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-10-17",
+     "name": "Bitcoinash"
+    }
+   ]
+  },
+  {
+   "id": "9010",
+   "date": "2026-10-19",
+   "note": "https://njump.me/df2e029c7395e24d06f3116d6ee64ed37db871642135863b802594c190a9350f",
+   "trash_miner": "1",
+   "sats": 30,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-10-19",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 9,
+     "date": "",
+     "name": "Benking"
+    }
+   ]
+  },
+  {
+   "id": "9011",
+   "date": "2026-10-24",
+   "note": "https://njump.me/0fe2020089826c8489ca64308d4bfc99d4e77a847a0f84e293fedf5edf04a32b",
+   "trash_miner": "1",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1tan2cwtf8s7zxvck79qllzaa7smy03y9ftd50gk6jnag2htnslssyfhjmr",
+     "sats": 21,
+     "date": "2026-10-25",
+     "name": "Staci"
+    }
+   ]
+  },
+  {
+   "id": "9012",
+   "date": "2026-10-26",
+   "note": "https://njump.me/a9dde578c05167ad34207e33fcfebe6c3a78ee9e3a17c7b383ec7c40b790b3df",
+   "trash_miner": "1",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 21,
+     "date": "",
+     "name": "Benking"
+    }
+   ]
+  },
+  {
+   "id": "9013",
+   "date": "2026-11-10",
+   "note": "https://njump.me/841c006afa2b375f751d7c39c06c2fc76df33053ee57f4dc3b0ee6502796f034",
+   "trash_miner": "1",
+   "sats": 106,
+   "zaps": [
+    {
+     "npub": "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq",
+     "sats": 22,
+     "date": "",
+     "name": "Yorgos"
+    },
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-10",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub1ucerdfkcv9t0m5kjewtxegaapnz9n28hcgtyhrq8h6jerhf730tqpvlymj",
+     "sats": 21,
+     "date": "2026-11-11",
+     "name": "resin man (layer1.studio)"
+    },
+    {
+     "npub": "npub15dccx7yuxu6gs5ak4elylwxzgxucxy6qdm3ztlfmluwfr7n2u9hq4ug5zv",
+     "sats": 21,
+     "date": "",
+     "name": "Chris Krause"
+    },
+    {
+     "npub": "npub1hlx26mahecypqppmwqnu5xlust2uq8mz8z0h42sqt9u2qarc5ahsf68mlu",
+     "sats": 21,
+     "date": "2026-11-13",
+     "name": ""
+    }
+   ]
+  },
+  {
+   "id": "9014",
+   "date": "2026-11-12",
+   "note": "https://njump.me/16439c0d1beeaaa86321221fd35c01df0e455f5444069e2c3fe5d2693153ae85",
+   "trash_miner": "1",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 21,
+     "date": "",
+     "name": "Benking"
+    }
+   ]
+  },
+  {
+   "id": "9015",
+   "date": "2026-11-13",
+   "note": "https://njump.me/1e5b0ecdf55960952d1db4af14789f8eb4ba2aa628657646d6b52eddb73ba80f",
+   "trash_miner": "1",
+   "sats": 10,
+   "zaps": [
+    {
+     "npub": "npub1e0f072k223nkn2x6dvknsak6g7spae5s92xwqc9f24r3kzujkytqngy34y",
+     "sats": 10,
+     "date": "2026-11-13",
+     "name": "Haleen"
+    }
+   ]
+  },
+  {
+   "id": "9016",
+   "date": "2026-11-14",
+   "note": "https://njump.me/50b52f2c642e64ab57389cbf67b896910e9c19c2386c4acab825be2e45725948",
+   "trash_miner": "1",
+   "sats": 21,
+   "zaps": [
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 21,
+     "date": "",
+     "name": "Benking"
+    }
+   ]
+  },
+  {
+   "id": "9017",
+   "date": "2026-11-20",
+   "note": "https://njump.me/da8b01d504d475952b8d082dd54c168dd27dc46e7935d9a2d13116aecf13caba",
+   "trash_miner": "1",
+   "sats": 42,
+   "zaps": [
+    {
+     "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr",
+     "sats": 42,
+     "date": "2026-11-20",
+     "name": "Turiz"
+    }
+   ]
+  },
+  {
+   "id": "9018",
+   "date": "2026-11-24",
+   "note": "https://njump.me/5491d80c02d4405cbdf222d7ba3e65743b6d810aa84ba8fbbb45a3166565c31c",
+   "trash_miner": "1",
+   "sats": 74,
+   "zaps": [
+    {
+     "npub": "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum",
+     "sats": 21,
+     "date": "2026-11-24",
+     "name": "PoWplease"
+    },
+    {
+     "npub": "npub1al9wl7han3nnh4zv78qm2r8lhu3frmysps948ctxdzzkfztu06hswjuds8",
+     "sats": 21,
+     "date": "",
+     "name": "₿itcoin Makueni 🇰🇪"
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 21,
+     "date": "",
+     "name": "Benking"
+    },
+    {
+     "npub": "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv",
+     "sats": 11,
+     "date": "",
+     "name": "tize"
+    }
+   ]
+  },
+  {
+   "id": "9019",
+   "date": "2026-11-25",
+   "note": "https://njump.me/7d0deda4baf79663553a540134ec24bce8685448a535f3a8d33bcab3f9953973",
+   "trash_miner": "1",
+   "sats": 87,
+   "zaps": [
+    {
+     "npub": "npub1n6xaj8fpapnaa3rys69g6862ylqwzy798ce090kq5lrwykkja82sv7pnh9",
+     "sats": 77,
+     "date": "2026-11-27",
+     "name": "Sondre | satoshiconsult.com"
+    },
+    {
+     "npub": "npub1qspus6smkn8mcdxg5jflh50s69vdgtwsd5p74gmjpzp2qekn5duqfv5afj",
+     "sats": 10,
+     "date": "2026-11-25",
+     "name": "Global Sports Central"
+    }
+   ]
+  },
+  {
+   "id": "9020",
+   "date": "2026-12-01",
+   "note": "https://njump.me/6dfe5a9a94acdbfb1630217f848b1012ec67beeb52aec377a08e7e7983fb0e61",
+   "trash_miner": "2",
+   "sats": 420,
+   "zaps": [
+    {
+     "npub": "npub15r3rm0jjkqyaqf8e5yrxuu5y0z2xmrypnt6nqtgerdqmahcz29js0xdaeh",
+     "sats": 420,
+     "date": "2026-12-01",
+     "name": "Bob 🌞🌍🌚 - 58oz Gang"
+    }
+   ]
+  },
+  {
+   "id": "9021",
+   "date": "2026-12-13",
+   "note": "https://njump.me/393b2bd439ff2614e7d91ed2d010c2070d8655c1da07c5bfab708421a7f7424f",
+   "trash_miner": "1",
+   "sats": 5,
+   "zaps": [
+    {
+     "npub": "npub15dp079h3uday8xhptqm356mk8e25gn2sgxmaxp9eu9ymup7qewysx7q5n7",
+     "sats": 5,
+     "date": "2026-12-13",
+     "name": "Hopeful_Sat"
+    }
+   ]
+  },
+  {
+   "id": "9022",
+   "date": "2026-12-13",
+   "note": "https://njump.me/d5f18bb8ff74a896129aa1bd12018807048ec8e3ff15a6ecf958ded190ce2f20",
+   "trash_miner": "1",
+   "sats": 121,
+   "zaps": [
+    {
+     "npub": "npub1ulk5vvlh3l557et67q00sq0z5wf4yuqf5m7h3ygq7ums5q5trgyqrzqpmt",
+     "sats": 100,
+     "date": "2026-12-13",
+     "name": "₿𝓲𝓽00"
+    },
+    {
+     "npub": "npub1qwx2kf9r35gk7vj7smq37044zqhn03vymnzfxa3m65fmeaazcjdqyr2wkr",
+     "sats": 21,
+     "date": "2026-12-13",
+     "name": "Hodl Ibérico ₿"
+    }
+   ]
+  },
+  {
+   "id": "9023",
+   "date": "2026-12-14",
+   "note": "https://njump.me/c6d95e9237eb4f804a876d6e29eb0ad7b6d15db9e79ba9134294afade11b176f",
+   "trash_miner": "1",
+   "sats": 254,
+   "zaps": [
+    {
+     "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr",
+     "sats": 254,
+     "date": "",
+     "name": "Turiz"
+    }
+   ]
+  },
+  {
+   "id": "9024",
+   "date": "2026-12-15",
+   "note": "https://njump.me/dde0aa2125fa51a92338f2243650d98fb824bdb1fbde262072bd61cafb1744ea",
+   "trash_miner": "1",
+   "sats": 42,
+   "zaps": [
+    {
+     "npub": "npub152509jpylagr6srrw243cqujmzdpt26m8ccrvkckym52r8k0q7hqzjcc5j",
+     "sats": 42,
+     "date": "2026-12-15",
+     "name": "Tommy-hommy "
+    }
+   ]
+  },
+  {
+   "id": "9025",
+   "date": "2026-12-18",
+   "note": "https://njump.me/5c2dddb310c98cd67b4bfd8d9a600176797faa4e8f2a466b17829f59cfafda28",
+   "trash_miner": "1",
+   "sats": 52,
+   "zaps": [
+    {
+     "npub": "npub1ulk5vvlh3l557et67q00sq0z5wf4yuqf5m7h3ygq7ums5q5trgyqrzqpmt",
+     "sats": 21,
+     "date": "2026-12-18",
+     "name": "₿𝓲𝓽00"
+    },
+    {
+     "npub": "npub1fvxn0kn8ecg8vh4h9q83t9d7ga2zh0xqpxhr3t5alszqfeg3akasxkmrnu",
+     "sats": 21,
+     "date": "2026-12-18",
+     "name": "matts "
+    },
+    {
+     "npub": "npub1xy7fc2dgh4x5m25tcjws5feyauv0xapye45h4j7kaugvez2kufjswhn25z",
+     "sats": 10,
+     "date": "2026-12-18",
+     "name": "EnProfMo-The Normal Lad"
+    }
+   ]
+  },
+  {
+   "id": "9026",
+   "date": "2026-12-20",
+   "note": "https://njump.me/ceed52620f350f3765dbad4b39bf27b667981905e434067c91ebba4e4aed5ad2",
+   "trash_miner": "1",
+   "sats": 273,
+   "zaps": [
+    {
+     "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr",
+     "sats": 254,
+     "date": "",
+     "name": "Turiz"
+    },
+    {
+     "npub": "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83",
+     "sats": 19,
+     "date": "2026-12-20",
+     "name": "Balanced Linseman"
+    }
+   ]
+  },
+  {
+   "id": "9027",
+   "date": "2026-12-29",
+   "note": "https://njump.me/926928f9531ec69fc7b104a7a7ae066422c120c04947c76dda07f0edec7361d8",
+   "trash_miner": "1",
+   "sats": 81,
+   "zaps": [
+    {
+     "npub": "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75",
+     "sats": 21,
+     "date": "2026-12-29",
+     "name": "Bitcoinash"
+    },
+    {
+     "npub": "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr",
+     "sats": 21,
+     "date": "",
+     "name": "Turiz"
+    },
+    {
+     "npub": "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3",
+     "sats": 20,
+     "date": "",
+     "name": "Benking"
+    },
+    {
+     "npub": "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83",
+     "sats": 19,
+     "date": "2026-12-29",
+     "name": "Balanced Linseman"
+    }
+   ]
+  }
+ ],
+ "trust_me_bro": [
+  {
+   "id": "100001",
+   "date": "2026-11-30",
+   "note": "https://njump.me/f09dc28f6f3d2101c080c6ee0210e76e2ab0a78e84c8c646431acec046758f89",
+   "trash_miner": "1",
+   "sats": 8605,
+   "zaps": [
+    {
+     "npub": "npub1rsvhkyk2nnsyzkmsuaq9h9ms7rkxhn8mtxejkca2l4pvkfpwzepql3vmtf",
+     "sats": 8605,
+     "date": "",
+     "name": ""
+    }
+   ]
+  }
+ ]
+}

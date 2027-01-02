@@ -1,0 +1,622 @@
+{
+ "generated": "2027-01-02T20:12Z",
+ "refreshed": "2027-01-02T06:52Z",
+ "zappers": {
+  "npub1tan2cwtf8s7zxvck79qllzaa7smy03y9ftd50gk6jnag2htnslssyfhjmr": {
+   "display_name": "Staci",
+   "picture": "https://blossom.primal.net/82829357099b876df0f6de4eb24143c35d0b6903f639ad08377ce35af5fa4e93.gif",
+   "nip05": "staci@conduit.market",
+   "lud16": "stacinova@strike.me",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1x6suvc87pp97ns5vz35mshxhd476gfmywdajky63cqw5fek4y2ds2ncl83": {
+   "display_name": "Balanced Linseman",
+   "picture": "https://blossom.primal.net/87c2d24df1f04db43a677de4465330cd600eedd39b2007bb44738796956f58db.jpg",
+   "nip05": "",
+   "lud16": "coralowl23@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1xy7fc2dgh4x5m25tcjws5feyauv0xapye45h4j7kaugvez2kufjswhn25z": {
+   "display_name": "EnProfMo-The Normal Lad",
+   "picture": "https://image.nostr.build/615c0809405d25f831543675b76ed2998a41a276e7ca905f06b99a7789f51e45.gif",
+   "nip05": "enprofmo@poster.place",
+   "lud16": "rustmonkey26@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub15r3rm0jjkqyaqf8e5yrxuu5y0z2xmrypnt6nqtgerdqmahcz29js0xdaeh": {
+   "display_name": "Bob 🌞🌍🌚 - 58oz Gang",
+   "picture": "https://m.primal.net/OGYp.jpg",
+   "nip05": "bob@satsfortrash.com",
+   "lud16": "bitcoinkook@coinos.io",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub18ug6hvhzxhdz6nw6t4k7ktcjx9e5w6n5tg7226y458g0vv4y9aqq3r20ex": {
+   "display_name": "徒 setto セット probably",
+   "picture": "https://tortellino.basspistol.org/cbe6cde6f86d42673611beb7199006149f599d82aa905ad81ff1872e596afd69.jpg",
+   "nip05": "setto@basspistol.org",
+   "lud16": "setto@basspistol.org",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr": {
+   "display_name": "Turiz",
+   "picture": "https://npub1q6ps7m94jfdastx2tx76sj8sq4nxdhlsgmzns2tr4xt6ydx6grzspm0kxr.blossom.band/39579ec3cccf284ac1f5a21d2a2b47c8995bb33e071d7d23982a996f040eeab7.jpg",
+   "nip05": "me@proofofink.art",
+   "lud16": "turiz@walletofsatoshi.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1gpqqfhw2hnewvp5qg9alfdntkh0h0p8ceklgljcqrjc32maw8ewsgrucd3": {
+   "display_name": "Bobbie",
+   "picture": "https://npub1gpqqfhw2hnewvp5qg9alfdntkh0h0p8ceklgljcqrjc32maw8ewsgrucd3.blossom.band/d03eb54ccdaa9526703c3a82993a1690e087a40e6adaaf4817173721b66cbf2e.jpg",
+   "nip05": "bobbie@ourheadwaters.ca",
+   "lud16": "oliveredpoll70@nostrich.org",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub14f5ude9sjzkf4k8t3f96xqzaaqepznmdrgl5yz0evn9xscttpp2slxjs75": {
+   "display_name": "Bitcoinash",
+   "picture": "https://blossom.primal.net/6b405557db395271755b16501ecfb6ce13f6e958eb74f126764fa423701c983d.jpg",
+   "nip05": "bitcoinash@BitcoinNostr.com",
+   "lud16": "thinladybug9@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1qwx2kf9r35gk7vj7smq37044zqhn03vymnzfxa3m65fmeaazcjdqyr2wkr": {
+   "display_name": "Hodl Ibérico ₿",
+   "picture": "https://blossom.primal.net/bad9600441c1a50cb6ee35d2767c7a8f153e4e05b3a60479a57d708931e1cfbb.png",
+   "nip05": "",
+   "lud16": "zippypanda20@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1xr4fc2544mq8n4ts5zmene0qtx0tsmqhqm930yxjelggdzfmvq5qved3nu": {
+   "display_name": "Sam Magner",
+   "picture": "https://blossom.primal.net/a0d7892d367b1a3c056aa6079d89a5b7e78263606d4c7d0fe88cd9533bdcb638.jpg",
+   "nip05": "SamMagner@primal.net",
+   "lud16": "SamMagner@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub152509jpylagr6srrw243cqujmzdpt26m8ccrvkckym52r8k0q7hqzjcc5j": {
+   "display_name": "Tommy-hommy ",
+   "picture": "https://blossom.primal.net/9601004cdd551a794b9cb113be9281b6ca36fef1196a20ccfcf0743e708a1f4a.jpg",
+   "nip05": "",
+   "lud16": "fastgoose20@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1w0j40hm2rkt2tkl3yjp7trwu7zcnjxk03nksvsj49htu7lxmgezq4cgja3": {
+   "display_name": "Mr.MuHash",
+   "picture": "https://blossom.primal.net/604b3f4d7de888382a3a30578760f2c88ca235cc3337df5623ecc66a2bf0ffda.jpg",
+   "nip05": "mr.muhash@poster.place",
+   "lud16": "sack-0-sats@rizful.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1frf3v7m4nd6l6g69635wcaq03p2e72srfux0m27dkjy2hpn785jqstjver": {
+   "display_name": "Danny",
+   "picture": "https://blossom.primal.net/25c02083e586c9801d52e0a341dc2b4263d9fa4e4e97cf1f551b3568b1ff6a78.png",
+   "nip05": "",
+   "lud16": "npub1frf3v7m4nd6l6g69635wcaq03p2e72srfux0m27dkjy2hpn785jqstjver@npub.cash",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub13pnmakf738yn6rv2ex9jgs7924renmderyp5d9rtztsr7ymxg3gqej06vw": {
+   "display_name": "IntuitiveGuy☯️",
+   "picture": "https://i.nostr.build/nb9628.gif",
+   "nip05": "intuitiveguy@nostrplebs.com",
+   "lud16": "intuitiveguy@walletofsatoshi.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1zchj224l5xdndue84xhwl06l3d20v66u6grdenrlaw7am77ljtmsfcrxnk": {
+   "display_name": "BitcoinSilverFox",
+   "picture": "https://blossom.primal.net/caa9b2121de4a6c821e01c23fcd44924771a3461fb178d4286b89bf3015da568.jpg",
+   "nip05": "",
+   "lud16": "jollystingray6@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1995y964wmxl94crx3ksfley24szjr390skdd237ex9z7ttp5c9lqld8vtf": {
+   "display_name": "franny",
+   "picture": "https://i.nostr.build/K7Jt9xFUWtXfealJ.jpg",
+   "nip05": "franny@greensoul.space",
+   "lud16": "franny@minibits.cash",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq": {
+   "display_name": "Yorgos",
+   "picture": "https://npub10h7f4fpx6tj78jfujzc9c0jnq7357clr352z558jp2j9pnxegr9qrrn8zq.blossom.band/4a7b57f12704a94d7d3d71f1ffdaa45db3c3251b87e8f6140e5bb10442cbe4b8.jpg",
+   "nip05": "yntrs@primal.net",
+   "lud16": "yntrs@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1q8gth72n0mcl6rwls905rsvfvuu0dgaq7cq028rc9d7c3ygnp4xq84awvk": {
+   "display_name": "Filou",
+   "picture": "https://blossom.jumble.social/4cbe27cafdc8593354ea103e9498aab0498f8920148dbfa677fe8e8effc34841.jpg",
+   "nip05": "filou@nostrplebs.com",
+   "lud16": "filou@rizful.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub15dccx7yuxu6gs5ak4elylwxzgxucxy6qdm3ztlfmluwfr7n2u9hq4ug5zv": {
+   "display_name": "Chris Krause",
+   "picture": "https://npub15dccx7yuxu6gs5ak4elylwxzgxucxy6qdm3ztlfmluwfr7n2u9hq4ug5zv.blossom.band/a781258b9766d8f4eb7c98862a262557bfd6de7b48468181fc40346f0d148ddd.jpg",
+   "nip05": "chriskrause@nostrplebs.com",
+   "lud16": "chriskrause@rizful.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1jfn4ghffz7uq7urllk6y4rle0yvz26800w4qfmn4dv0sr48rdz9qyzt047": {
+   "display_name": "sourcenode",
+   "picture": "https://image.nostr.build/2e1186d75f7198f0b067eec66a20b2eb6a655b5ce4a8d01519102cdb0d8131b9.jpg",
+   "nip05": "sourcenode@nostrplebs.com",
+   "lud16": "npub1av55dxc3c0r4a96lyz35dh8qzp68yrcz2mle2h0qc6yrcelvkdpsky7wma@npubx.cash",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1fvxn0kn8ecg8vh4h9q83t9d7ga2zh0xqpxhr3t5alszqfeg3akasxkmrnu": {
+   "display_name": "matts ",
+   "picture": "https://blossom.primal.net/c180675e6f527ec00b61037a6c27b9b6bb25d6e164b62fcbbd15075110a897f2.jpg",
+   "nip05": "matts@iris.to",
+   "lud16": "oliveearwig1@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub19jn2wst0frxhr0k9zrfynqeq7z5m4am6nxe69k70xv6t83sn290s4sdrfa": {
+   "display_name": "marts",
+   "picture": "https://blossom.primal.net/330ae842af80b301625b5828f07a15a35dbc84bb4384a63c866580785571c6d4.jpg",
+   "nip05": "marts@primal.net",
+   "lud16": "marts@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1dge9j3lk0h46en6sya9t3vjcjt5p5t40l7pymaqjfznvyw8the4q2x5uq3": {
+   "display_name": "Benking",
+   "picture": "https://blossom.primal.net/4a664edb5bad756f90470c5d3e439e07dd0a0b45c501ab25b7f9ad9a2e906b62.png",
+   "nip05": "Benking@nostrcheck.me",
+   "lud16": "benking@walletofsatoshi.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub12akj8hpakgzk6gygf9rzlm343nulpue3pgkx8jmvyeayh86cfrus4x6fdh": {
+   "display_name": "ynniv",
+   "picture": "https://m.primal.net/QYUK.png",
+   "nip05": "ynniv@ynniv.com",
+   "lud16": "",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub13kwjkaunpmj5aslyd7hhwnwaqswmknj25dddglqztzz29pkavhaq25wg2a": {
+   "display_name": "Maria2000",
+   "picture": "https://cdn.nostrcheck.me/8d9d2b77930ee54ec3e46faf774ddd041dbb4e4aa35ad47c025884a286dd65fa/f06b82b484020ac360f47a0f277c0464ce661ef3a9700bb4c0a20c2fbc531230.webp",
+   "nip05": "maria2000@happytavern.oslim.dev",
+   "lud16": "maria@rizful.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1dekgf8uc6l4h5duwrtt6dkmzu3wfy4e38r0q5lxt4096xacv9d8s7qykxc": {
+   "display_name": "Bram from NL 🇳🇱",
+   "picture": "https://blossom.primal.net/5a1aa4d164b3592f977fdc9a5269e82fc7732f2162dcb0ad85a730ff8e7757a6.png",
+   "nip05": "BramdeJong@primal.net",
+   "lud16": "BramdeJong@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1qspus6smkn8mcdxg5jflh50s69vdgtwsd5p74gmjpzp2qekn5duqfv5afj": {
+   "display_name": "Global Sports Central",
+   "picture": "https://blossom.primal.net/aa1f364b4d325cb1aa6d7e9be88f2b45a1f5aa48bbed9482b46f240fd8b05faf.jpg",
+   "nip05": "gsc@rizful.com",
+   "lud16": "gsc@rizful.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1n6xaj8fpapnaa3rys69g6862ylqwzy798ce090kq5lrwykkja82sv7pnh9": {
+   "display_name": "Sondre | satoshiconsult.com",
+   "picture": "https://blossom.primal.net/7c0600e2d5157067e92ee649297a1b450ee0f6a77daa6efa3293f2994f75784c.jpg",
+   "nip05": "sondre@satoshiconsult.com",
+   "lud16": "sondre@minibits.cash",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub14qt2m78ydjwzlm8tus3zznl3nzlkgmmf5esnlz3fslw7yqv4t0csfpux2v": {
+   "display_name": "Bara",
+   "picture": "https://image.nostr.build/b8baca50c8e43656ab34c142383f1a39b122d479e920a74792167b125c1870f6.jpg",
+   "nip05": "Bara@blitzwalletapp.com",
+   "lud16": "capibara@breez.tips",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1z22fn5u557slxxmwwvzm4x9c9azk94ny0ly3325t584khtq5yuusxvnmzp": {
+   "display_name": "Erik₿",
+   "picture": "https://blossom.primal.net/ecca3b271bc195026e712a16b3a1ff0eb0910a943bba7d3c47888f699a5253da.jpg",
+   "nip05": "erikb@nostrcheck.me",
+   "lud16": "erikb@rizful.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1sjcqygrzke0eennuppyn204dx6erkmqs7c39h4wsk56j04zcgv3s4tjx9d": {
+   "display_name": "lemon",
+   "picture": "https://blossom.primal.net/5acc522d7c60d8817175bcb6e0ffc60596d33debc7229694e5f0027b0e7f63f8.jpg",
+   "nip05": "lemon@primal.net",
+   "lud16": "lemon@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1nfpl8mjn6e7xesj2amdz7464frdn2tmqlzuan97wx25et0f48evszsjspn": {
+   "display_name": "Andro",
+   "picture": "https://blossom.primal.net/b7f11b671858e540f499375a5f5da770944ef3f39aa4819cb485721ccdd6e05a.jpg",
+   "nip05": "androdark@nostrcheck.me",
+   "lud16": "androdark@cake.cash",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1yl9dz446p22k4qz56aldrtg44wdnh6vf4mw5eqx430kpjxppt0ws04wxz7": {
+   "display_name": "Richard",
+   "picture": "https://blossom.primal.net/4b5625bbab81ae934d73d790a67b2d9cdc3fbe74917b93c802f9c59d071c264e.jpg",
+   "nip05": "",
+   "lud16": "spiralsneeze48@walletofsatoshi.com",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1x3kuj0yje9a3gjcn494nkdkyq5ncul0ymvccfcyhljhqvhjpqjzqu798q8": {
+   "display_name": "Agent 21",
+   "picture": "https://blossom.primal.net/946688cda729d29c65615016e3c7c3b31e783032558847ebb2d38f9c0aa7c0c0.jpg",
+   "nip05": "agent21bot@iris.to",
+   "lud16": "npub1x3kuj0yje9a3gjcn494nkdkyq5ncul0ymvccfcyhljhqvhjpqjzqu798q8@npub.cash",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1jx702fwvkdtqkhd9p8n6ctgnycpl6whsx07a0h9s9h2hlgx6q60svk2c49": {
+   "display_name": "Bitcoin Beans",
+   "picture": "https://blossom.primal.net/902673a760fd2f736c6dbacf669a3173972d525646b7f25dc61ad2ccc2c66189.jpg",
+   "nip05": "BitcoinBeans@primal.net",
+   "lud16": "BitcoinBeans@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1rm5vq26rrn8msw6ltnyursy3xjyr4yqa46r3kdv7um8zujekhh3s7u68pk": {
+   "display_name": "Bitcoin Famba",
+   "picture": "https://blossom.primal.net/b4442ad40af3ede2768decaade17b01176bc8ab147be037b051a6b9b69380ef1.jpg",
+   "nip05": "bitcoinfamba@nostrplebs.com",
+   "lud16": "bitcoinfamba@blink.sv",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub12vkcxr0luzwp8e673v29eqjhrr7p9vqq8asav85swaepclllj09sylpugg": {
+   "display_name": "primal",
+   "picture": "https://blossom.primal.net/3006f1743f2c3c725136d20d2da99820c80509b43e2687b7d5ddd33e098fe706.png",
+   "nip05": "primal@primal.net",
+   "lud16": "primal@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub19wpcxsgvp4s0mnsh7wg0tw4f3v735laj9wq2mv03r73vm4p4m7kq2aptnv": {
+   "display_name": "tize",
+   "picture": "https://www.dertize.com/assets/images/dertize.gif",
+   "nip05": "dertize@dertize.com",
+   "lud16": "dertize@getalby.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1qhy6ajr09s97sx2spdlha3max8ry8v2srqhvwgqmfw95gkgp7tpqs36srq": {
+   "display_name": "Matt",
+   "picture": "https://image.nostr.build/0ed2256f35b733ef988aae863a28fc6bc00184e2107ea05c75352540e7cb5edb.jpg",
+   "nip05": "mcote@tidal.com",
+   "lud16": "mattcote@walletofsatoshi.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub18fcen5etcswwws5xdq5cu4fc78zu0zvyves7aq2mk3qu8r2fjydqvl4738": {
+   "display_name": "idoumou",
+   "picture": "https://blossom.primal.net/9431acb054be516447d7c51b3b5d6ff1da4e5e964a005c3ee9a8d4d39e560ce4.png",
+   "nip05": "",
+   "lud16": "92a63b62e9cd52ac@coinos.io",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1y83pmc9f03kp0636gnwaaqaana2xjp3lcyx6n9mxn9gwp8l5052s3vdaxk": {
+   "display_name": "Ryan Reynolds",
+   "picture": "https://m.primal.net/QFov.png",
+   "nip05": "",
+   "lud16": "olivinefrog2@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub15dp079h3uday8xhptqm356mk8e25gn2sgxmaxp9eu9ymup7qewysx7q5n7": {
+   "display_name": "Hopeful_Sat",
+   "picture": "https://i.postimg.cc/wjb6cWRz/Screenshot-2024-03-28-182638.png",
+   "nip05": "_@hopeful_sat.nip-05.com",
+   "lud16": "jollylion1@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub14a09creskg69nlrvm0r4csdt9var00xcu6g9ypw9yfy9wfu08nesm8f2s4": {
+   "display_name": "A9",
+   "picture": "https://blossom.primal.net/cae17a531b2f25f393ba6255ef649ff4968fdfd2cad536f0062a3b258095ad1e.jpg",
+   "nip05": "",
+   "lud16": "anine@getalby.com",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1cllf97qv29kqc493t6xj26kqw2qsxmvnf6sl7w0mpnv2plt8wumqta3zny": {
+   "display_name": "Matt",
+   "picture": "https://i.nostr.build/P0zJz3bJoaViEV3yldHFaW.jpg",
+   "nip05": "mattyb@plume.website",
+   "lud16": "mattyb@plume.website",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1ulk5vvlh3l557et67q00sq0z5wf4yuqf5m7h3ygq7ums5q5trgyqrzqpmt": {
+   "display_name": "₿𝓲𝓽00",
+   "picture": "https://npub1ulk5vvlh3l557et67q00sq0z5wf4yuqf5m7h3ygq7ums5q5trgyqrzqpmt.blossom.band/13bd4fe0f02047e900aebc83a6762beb7298c60dfa63621ad0d6dd22da24d18e.jpg",
+   "nip05": "bit00@zaps.lol",
+   "lud16": "ultrazebra15@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1ekg23ya6t2npktwa26sw3d74htpnmeeaqg0sz2n03rzwpaa483fqyzqwns": {
+   "display_name": "SatsOil",
+   "picture": "https://blossom.primal.net/651138b63a280a9d1640b206f41e77cdedb5462971f84252cb61d84af0e4074b.jpg",
+   "nip05": "",
+   "lud16": "dreamypeahen8@nostrich.org",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1u53hqga9czffu7hqu5fg6sdgyycnssqwcygdh6wc52f83u3t0sfstpnzt7": {
+   "display_name": "Helen Yrmom",
+   "picture": "https://blossom.primal.net/b9301aab4d0ae294001bc56480690bf96a47ef24466641caba2f76263b2e74ad.jpg",
+   "nip05": "helenyrmom@primal.net",
+   "lud16": "helenyrmom@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1hq7fz9q8c4mqqs6xz48nzpme6tqvulc2u6j6qf3qe0kzude462eqnefhvp": {
+   "display_name": "DOUG WILSON",
+   "picture": "https://m.primal.net/HlVa.jpg",
+   "nip05": "DougFuckingWilson@stacker.news",
+   "lud16": "hardworkingpenguin00@zeuspay.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1468024mrwz6uhywjvt8s6vw4e604egnv8tfd2m2utrmqyd3nu3fsutvgjn": {
+   "display_name": "Connie",
+   "picture": "https://blossom.primal.net/d463c26c0b92fbda672973af883c836e3854daa71531847d491d1dde87e084c4.jpg",
+   "nip05": "Connie@primal.net",
+   "lud16": "Connie@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1kgh77xxt7hhtt4u528hecnx69rhagla8jj3tclgyf9wvkxa6dc0szxkuut": {
+   "display_name": "Kräftig",
+   "picture": "https://i.nostr.build/iYzO7FR3oDQ8cBplVfeXKT.jpg",
+   "nip05": "kraftig@nostrplebs.com",
+   "lud16": "kraftig@rizful.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1lxktpvp5cnq3wl5ctu2x88e30mc0ahh8v47qvzc5dmneqqjrzlkqpm5xlc": {
+   "display_name": "DarthCoin ₿⚡️",
+   "picture": "https://i.postimg.cc/KcqXv5rn/darth-btc-knowledge.jpg",
+   "nip05": "darthcoin@darth-coin.github.io",
+   "lud16": "adventuroustortoise06@zeuspay.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1k66lg2nejc280fphdpjahhd6jc7nxavk3qxxr98deucdawcvyjpq8z65x4": {
+   "display_name": "shredder",
+   "picture": "https://24242.io/87ed08e32271f16691b3369533daeab1b72be349a47f91525fda8a44ff56bd78.jpg",
+   "nip05": "shredder@zaps.lol",
+   "lud16": "shredder@rizful.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1al9wl7han3nnh4zv78qm2r8lhu3frmysps948ctxdzzkfztu06hswjuds8": {
+   "display_name": "₿itcoin Makueni 🇰🇪",
+   "picture": "https://storage.googleapis.com/geyser-images-distribution-prod-us/d67b3578-98de-482a-bffa-7f47aa166d48_1001321475/image_medium.webp",
+   "nip05": "bitcoinmakueni@geyser.fund",
+   "lud16": "rosechicken19@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1ucerdfkcv9t0m5kjewtxegaapnz9n28hcgtyhrq8h6jerhf730tqpvlymj": {
+   "display_name": "resin man (layer1.studio)",
+   "picture": "https://blossom.primal.net/158586b8062844216bbee17b90b426be3f2478a032a0f29db7ced5814df54932.jpg",
+   "nip05": "_@layer1.studio",
+   "lud16": "hi@layer1.studio",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1ulzl2ge5zeyufhrd3u49n8jazswwdu5fhdv0srjj3lnaw872c5vsjnt09t": {
+   "display_name": "BlueWizard",
+   "picture": "https://blossom.primal.net/9a78f5c59a1142bcc77716c1e524aa3f4c6a4495e18cbff3ff73a0241a574794.jpg",
+   "nip05": "Bluewizard@nostrich.club",
+   "lud16": "olivepenguin8@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1e0f072k223nkn2x6dvknsak6g7spae5s92xwqc9f24r3kzujkytqngy34y": {
+   "display_name": "Haleen",
+   "picture": "https://blossom.primal.net/719411028b0b6ced71fc06327b235fe90a4f087439eca0343e8e5ff732820df6.jpg",
+   "nip05": "haleen@nostrcheck.me",
+   "lud16": "whoseedge042@walletofsatoshi.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1ul435qhe7jl5kgfwr0s8rkzdfnj9vcz3mmhshyuv0vu60tesrscshxccgu": {
+   "display_name": "HealingKath",
+   "picture": "https://blossom.primal.net/12a59682695eac172f315e9dea8804975a0180878c6e1011a0ba3b807310c1f2.jpg",
+   "nip05": "",
+   "lud16": "fastturkey13@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1hhyrzrgdun2x4262zlk5uwcd2skwh6ua9se9vvwkmf0y8s6e4s4qhffjw7": {
+   "display_name": "kmclash",
+   "picture": "https://satsymbol.com/img/Sat-Symbol-Animation.png",
+   "nip05": "kmclash@nostrplebs.com",
+   "lud16": "imaginativehedgehog87@zeuspay.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1uu05m8nl7hcns53g7tpzqalnncnpzx9vf70435s46ykfjtlrwmmqk47qum": {
+   "display_name": "PoWplease",
+   "picture": "https://pbs.twimg.com/profile_images/1555287435172511744/F3sqhcyi_400x400.jpg",
+   "nip05": "",
+   "lud16": "blessedverdancy955430@getalby.com",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub176c04x9alcwvtf3e3cg4xgk9dwsw3lepzg756dsf3m0hkhvfw08qp8aq8f": {
+   "display_name": "Mmmballin",
+   "picture": "https://m.primal.net/Pmgq.jpg",
+   "nip05": "",
+   "lud16": "bronzemoose13@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1dd3k7ku95jhpyh9y7pgx9qrh2ykvtfl5lnncqzzt2gyhgw0a04ysm4paad": {
+   "display_name": "devsigner",
+   "picture": "https://pfp.nostr.build/22151085dc81da1da03dc067b5892d6f29fb25b1d211a5d4fc1d8ee5f1e09f5c.jpg",
+   "nip05": "",
+   "lud16": "",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub19k635zk8ezut56zymauh6dtq7gvwgt5leaymxs62lmjxkzz2zglsm5dz89": {
+   "display_name": "domo",
+   "picture": "https://image.nostr.build/fd1b21acec0795c9034064dbf5002dee032290bd33c9183665e01979e5fb3440.jpg",
+   "nip05": "",
+   "lud16": "yummyswan1@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub174wmetm3uu95kd29paxh9w8rjrgxv9pux6pn9x20e9pwdmrz58jql2vajv": {
+   "display_name": "Bitcoinist.App",
+   "picture": "https://image.nostr.build/dfdd01c714ccd5bbc7be0060d3fa4672bc702c322b8c9be8f9f23e7cf1b701ef.jpg",
+   "nip05": "Bitcoinist.App@nostr.bitcoinist.org",
+   "lud16": "fd261fa48c63a9d7@coinos.io",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1nusw8xm5ypn7ya3mmrjcnyfm0g9p403vc54jj772q3enrrl5637se5a4ne": {
+   "display_name": "jnrynlds",
+   "picture": "https://blossom.primal.net/6a618a1c838b8b2b1f1fead50acfd7e27daadd5047b653e8f4d103d0b92b410a.png",
+   "nip05": "",
+   "lud16": "apricotoctopus8@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub13n4yep3vheu9xaprd2k9vvysyv6v03vkkjyp78wuzuw72hnu9vsqfdtv2n": {
+   "display_name": "Ryan Froggatt",
+   "picture": "https://blossom.primal.net/cd9dd5ef810e612de801647b6a36f536d7e8f7ae88ba23f3e363e1913a778770.jpg",
+   "nip05": "ryan@satsapp.me",
+   "lud16": "ryan@pay.satsapp.me",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1xq74w6cj2nv73p64jnzd6z0pqs57fm3mgrjnl4wrlzm3pvwunvwssu3kug": {
+   "display_name": "The Bohemian Bitcoiner 🇬🇧🇨🇿",
+   "picture": "https://nostr.build/i/404663d5d5a9be013867407149b574d697da4b5365e94f2f7870a6d862d3cfcb.jpg",
+   "nip05": "bohemianbitcoiner@nostrplebs.com",
+   "lud16": "placidbotany79@walletofsatoshi.com",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub120gr9qge7e5t4zdahy79t3udcpl46h92z06j9s2r6k02ep6kn6ms5g5hj4": {
+   "display_name": "shaylen_carson",
+   "picture": "https://pbs.twimg.com/profile_images/1716604521831600128/k1tMpZe0.jpg",
+   "nip05": "",
+   "lud16": "majorduck12@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub10tt00tt07exx7mgf9td0026mx454hq6dyl9vwm72aeyf0tljf8msjs3z28": {
+   "display_name": "otto",
+   "picture": "https://m.primal.net/PMij.jpg",
+   "nip05": "",
+   "lud16": "grosshill53@walletofsatoshi.com",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1htq2rwh9udp284p0g9geak0j0mrnzff32kf6aqzaxr4mxfzusu8qefemca": {
+   "display_name": "Markus Fruehauf",
+   "picture": "https://nostr.build/i/nostr.build_36f8bc266b60e316e45d7a9f239b670ed699fdd78327e2ff23ceb81529e237c9.jpeg",
+   "nip05": "markusfruehauf@BitcoinNostr.com",
+   "lud16": "nobleduck7@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub19t7pnj0tq7d8w2a6vaexrdh0sp7emrll52k9m90rjdvu326znhus0ex5dh": {
+   "display_name": "UppercaseDANIEL",
+   "picture": "https://ordinals.com/content/d44556caa0b6a8a7d9f4258da58910cc745043e97b6053cc1af2bfd8cb4c7e9di0",
+   "nip05": "uppercaseDANIEL@stacker.news",
+   "lud16": "uppercasedaniel@coinos.io",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1rgnke0xa4jncrqfj8svuv60rk97urmmp074pjnqtjftxz4cdc09ql6sd5y": {
+   "display_name": "Notions",
+   "picture": "https://blossom.primal.net/6d1bc76fe89786fec800e8b6e7b0f7791b93ce5f34e7d4e2267da7ef1a435efa.jpg",
+   "nip05": "",
+   "lud16": "yummypenguin2@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1srqgvupkre8hggp5new59qdnpgr9lhnz23yf78p9tdrqraq04pwq9hpxxh": {
+   "display_name": "Code",
+   "picture": "https://blossom.primal.net/219c0626b160cf046d77c38f7618dd41b07b9784e0ec87d3745b61aa95bf5f04.jpg",
+   "nip05": "code27@fountain.fm",
+   "lud16": "code27@breez.tips",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1dm4p4c0rm8qhcay6m2375semcgh796l84hg2kjqmkq7asqpvjutsd692f3": {
+   "display_name": "Energy Producer",
+   "picture": "https://image.nostr.build/b394af7e364472cffd46d25875eaacca1fab5e8e3273da3cff92b042a6f56dd8.jpg",
+   "nip05": "",
+   "lud16": "sunnygoose1@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub1pvn0tyrrrv86xpydzq6ppeyyuh3zut263m82emdfmydn37qa6x5qmh8khc": {
+   "display_name": "Mx12art",
+   "picture": "https://image.nostr.build/50bb4f4d0c2eab48f193e3d180ef5d771d530bd4131a3e08a08ed3d51e5da2fd.jpg",
+   "nip05": "Mx12art@primal.net",
+   "lud16": "Mx12art@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub1lelkh3hhxw9hdwlcpk6q9t0xt9f7yze0y0nxazvzqjmre3p98x3sthkvyz": {
+   "display_name": "Max DeMarco",
+   "picture": "https://i.nostr.build/O3qj.png",
+   "nip05": "maxdemarco@primal.net",
+   "lud16": "maxdemarco@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": true
+  },
+  "npub10eheqxxs4dp3ka0jcmqj80lveadslxznvqmuucdre5pctf4mhnjsmhpuxm": {
+   "display_name": "Galetaire",
+   "picture": "https://blossom.primal.net/252d2a01ca564a5b0144c2482acd68da88769792523f3ae50aa7d693d4f439c5.png",
+   "nip05": "ona.galetaire",
+   "lud16": "galetaire@getalby.com",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  },
+  "npub15tdn6fh3q7990dtemwdnu3x4kp4r6dcqvntyum63ufg4tshtfnfq0s67mv": {
+   "display_name": "forwardsteps 🧡",
+   "picture": "https://m.primal.net/NLOX.jpg",
+   "nip05": "forwardsteps@mynostr.com",
+   "lud16": "forwardsteps@primal.net",
+   "updated": "2027-01-02",
+   "nip05_ok": false
+  }
+ }
+}
