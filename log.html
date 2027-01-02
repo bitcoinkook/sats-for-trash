@@ -908,6 +908,23 @@ function mergeAutoNotes(rowsN, data) {
   rowsN.sort((a, b) => (parseInt(a[0], 10) || 0) - (parseInt(b[0], 10) || 0));
   rowsN.unshift(head);
 }
+// Other-stuff notes found on Nostr (#Sats4Trash, no outing number, at least
+// one zap) join the no_notes rows. Columns: id, date, event_id (+ outer by header).
+function addAutoOthers(rowsX, data) {
+  const others = ((data && data.others) || []).filter(o => o.id);
+  if (!rowsX || !rowsX.length || !others.length) return;
+  const head = (rowsX[0] || []).map(h => String(h || "").trim().toLowerCase());
+  const outerIdx = head.findIndex(h => h.indexOf("outer") !== -1);
+  const have = {};
+  rowsX.slice(1).forEach(r => { if (r[0]) have[String(r[0]).trim()] = true; });
+  others.forEach(o => {
+    if (have[o.id]) return;
+    const row = new Array(Math.max(head.length, 3)).fill("");
+    row[0] = o.id; row[1] = o.date; row[2] = o.event_id;
+    if (outerIdx !== -1) row[outerIdx] = o.id_outer || "";
+    rowsX.push(row);
+  });
+}
 // Purple hexagon tick for NIP-05 verified accounts.
 function verifiedSvg(size) {
   return '<svg class="kook-verified" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-label="verified">'+
@@ -1009,6 +1026,7 @@ async function loadData() {
   // no_notes — non-critical. A note with no date falls back to its earliest
   // zap date; zaps with no zap_date fall back to the note date.
   EXTRA_NOTES = [];
+  if (noNotesR.status==="fulfilled" && autoNotesR.status==="fulfilled") addAutoOthers(noNotesR.value, autoNotesR.value);
   if (noNotesR.status==="fulfilled") {
     noNotesR.value.slice(1).forEach(r => {
       if (!r[0]||!r[2]) return;
