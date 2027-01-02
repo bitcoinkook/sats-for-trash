@@ -2730,7 +2730,11 @@ function render(lang) {
   // Everyone who zapped it, by display name (biggest total first, each once)
   const zapperSums = {};
   last.zaps.forEach(z => { const k = z.npub || ""; zapperSums[k] = (zapperSums[k] || 0) + z.sats; });
-  const zapperNames = Object.keys(zapperSums).sort((a,b) => zapperSums[b]-zapperSums[a]).map(npub => npub ? escHtml(zapperDisplay(npub)) : (lang==="es" ? "anónimo" : "anonymous"));
+  const zapperKeys = Object.keys(zapperSums).sort((a,b) => zapperSums[b]-zapperSums[a]);
+  // With more than one zapper, each name carries the sats they sent: Turiz(254), matts(21)…
+  const zapperNames = zapperKeys.map(npub =>
+    (npub ? escHtml(zapperDisplay(npub)) : (lang==="es" ? "anónimo" : "anonymous")) +
+    (zapperKeys.length > 1 ? "("+fmtNum(zapperSums[npub])+")" : ""));
   const joinNames = (list, and) => list.length < 2 ? list.join("") : list.slice(0,-1).join(", ")+" "+and+" "+list[list.length-1];
   let lastText;
   if (lang === "es") {
