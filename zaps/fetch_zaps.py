@@ -203,9 +203,13 @@ async def query_all(flt_list, track=False):
                 SOURCES.setdefault(ev["id"], set()).add(relay.replace("wss://", ""))
     return list(seen.values())
 
+CACHE_ASKED = {}   # receipt id → note we asked Primal about
+CACHE_KINDS = {}   # note → {kind: count} of non-receipt events Primal returned
+
 async def primal_cache_zaps(hexes):
     """Zap receipts per note from Primal's cache (one request per note)."""
     found = {}
+    CACHE_ASKED.clear()
     try:
         async with websockets.connect(PRIMAL_CACHE, open_timeout=15, max_size=2**24) as ws:
             for n, h in enumerate(hexes):
@@ -216,8 +220,14 @@ async def primal_cache_zaps(hexes):
                     async def read():
                         while True:
                             msg = json.loads(await ws.recv())
-                            if msg[0] == "EVENT" and msg[1] == sub and msg[2].get("kind") == 9735:
-                                found[msg[2]["id"]] = msg[2]
+                            if msg[0] == "EVENT" and msg[1] == sub:
+                                k = msg[2].get("kind")
+                                if k == 9735:
+                                    found[msg[2]["id"]] = msg[2]
+                                    CACHE_ASKED[msg[2]["id"]] = h
+                                else:
+                                    CACHE_KINDS.setdefault(h, {})
+                                    CACHE_KINDS[h][k] = CACHE_KINDS[h].get(k, 0) + 1
                             elif msg[0] in ("EOSE", "CLOSED", "NOTICE") and (len(msg) < 2 or msg[1] == sub or msg[0] == "NOTICE"):
                                 return
                     try:
@@ -316,7 +326,7 @@ def parse_outing(ev, spots, outer_id):
 async def auto_notes(prev_notes, sheet_events=None):
     """Bob's outing notes from relays, merged with the ones found before.
     Returns ({id: note}, info lines for the report, {event_hex: other-stuff note}).
-    Other-stuff notes: #Sats4Trash but no "Outing #N", and not a reply."""
+    Other-stuff notes: #Sats4Trash but no "Outing #N" (replies included)."""
     info = []
     try:
         outer_id, pk = auto_miner()
@@ -360,16 +370,13 @@ async def auto_notes(prev_notes, sheet_events=None):
     return notes, info, others
 
 def parse_other(ev, outer_id):
-    """An other-stuff note: #Sats4Trash, no "Outing #N", not a reply. Else None."""
+    """An other-stuff note: #Sats4Trash and no "Outing #N" (replies count too). Else None."""
     c = ev.get("content", "")
     tags = ev.get("tags", [])
     tagged = any(len(t) > 1 and t[0] == "t" and t[1].lower() == "sats4trash" for t in tags)
     if "#sats4trash" not in c.lower() and not tagged:
         return None
     if re.search(r"outing\s*#\s*\d+", c, re.I):
-        return None
-    # A reply has an "e" tag that isn't just a mention.
-    if any(len(t) > 1 and t[0] == "e" and (len(t) < 4 or t[3] != "mention") for t in tags):
         return None
     when = datetime.fromtimestamp(ev["created_at"], tz=timezone.utc).astimezone(TZ)
     return {"event_hex": ev["id"], "event_id": bech32_encode("note", bytes.fromhex(ev["id"])),
@@ -700,9 +707,13 @@ async def main():
         print("! no trusted signers found: receipts are not filtered this run", file=sys.stderr)
     remembered = len(zaps)
     today = datetime.now(TZ).strftime("%Y-%m-%d")
+    unmatched = []   # receipts Primal gave for one of our notes that point elsewhere
     for ev in receipts:
         z = parse_receipt(ev)
         if not z or z["note_event"] not in ids:
+            asked = CACHE_ASKED.get(ev.get("id"))
+            if asked in ids:
+                unmatched.append((ids[asked], z, ev))
             continue
         if z["receipt"] in seen_receipts or (z["bolt11"] and z["bolt11"] in seen_invoices):
             continue                    # already have it (or same payment published twice)
@@ -915,6 +926,19 @@ async def main():
     if shown:
         lines += ["", "| id | date | note |", "|---|---|---|"]
         lines += [f"| {o['id']} | {o['date']} | {o['event_id'][:16]}… |" for o in shown]
+    lines += ["", "## Primal cache check", ""]
+    if unmatched:
+        lines += ["Receipts Primal returned for a note that point to another event (not counted):", "",
+                  "| asked for | from | sats | receipt points to |", "|---|---|---|---|"]
+        for note, z, ev in unmatched:
+            lines.append(f"| {note} | {who(z['npub']) if z else '?'} | {z['sats'] if z else '?'} | "
+                         f"{(z or {}).get('note_event') or '(no e tag)'} |")
+    else:
+        lines.append("- Every receipt Primal returned matched its note.")
+    odd = {ids[h]: k for h, k in CACHE_KINDS.items() if h in ids}
+    if odd:
+        lines.append("- Other event kinds Primal sent (note: kinds): " +
+                     "; ".join(f"{n}: {k}" for n, k in sorted(odd.items(), key=lambda x: sort_key(x[0]))[:40]))
     with open(os.path.join(OUT_DIR, "report.md"), "w") as f:
         f.write("\n".join(lines) + "\n")
     print(f"done: {len(zaps)} zaps, {len(zappers)} profiles, {diff} notes differ")
