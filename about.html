@@ -329,89 +329,55 @@ html, body {
 
   <h2 data-lang-es="">Qué tan verificable es esto</h2>
   <h2 data-lang-en="">How verifiable this actually is</h2>
-  <p data-lang-es="">Esto no es a prueba de trampas, y no pretende serlo. Cada nota en Nostr está firmada y con marca de tiempo — no puedo editarla ni cambiarle la fecha después sin que se note, y si esta página desaparece las notas siguen existiendo en otro sitio. Los zaps son pagos Lightning reales, registrados en la propia nota, de wallet a wallet.</p>
+  <p data-lang-es="">Esto no es a prueba de trampas, y no pretende serlo. Cada nota en Nostr está firmada y con marca de tiempo — no puedo editarla ni cambiarle la fecha después sin que se note, y si esta página desaparece las notas siguen existiendo en otro sitio. Los zaps son pagos Lightning reales, registrados en la propia nota, de wallet a wallet. La web los lee directamente de los relays de Nostr: varios zaps de la misma cuenta en la misma nota cuentan como uno, y zapear tu propia nota no cuenta.</p>
   <p data-lang-es="">Lo que nada de esto impide: podría crear una segunda cuenta de Nostr y zapearme a mí mismo para inflar los números. Podría fotografiar basura que no recogí, o generar una foto con IA. Nada aquí demuestra que eso no ocurra — solo hace que comprobarlo sea más fácil que falsificarlo bien.</p>
-  <p data-lang-en="">This isn't cheat-proof, and it doesn't claim to be. Each note on Nostr is signed and timestamped — I can't quietly edit or backdate one, and if this page disappears the notes still exist elsewhere. Zaps are real Lightning payments, recorded on the note itself, wallet to wallet.</p>
+  <p data-lang-en="">This isn't cheat-proof, and it doesn't claim to be. Each note on Nostr is signed and timestamped — I can't quietly edit or backdate one, and if this page disappears the notes still exist elsewhere. Zaps are real Lightning payments, recorded on the note itself, wallet to wallet. The site reads them straight from Nostr relays: several zaps from the same account on the same note count as one, and zapping your own note doesn't count.</p>
   <p data-lang-en="">What none of that stops: I could spin up a second Nostr account and zap myself to inflate the numbers. I could photograph trash I didn't actually collect, or generate a photo with AI. Nothing here proves that isn't happening — it just makes it easier to check than to fake well.</p>
 
   <!-- HOW TO BECOME A TRASH MINER -->
   <h2 data-lang-es="">Cómo convertirse en Minero de Basura</h2>
   <h2 data-lang-en="">How to become a Trash Miner</h2>
-  <p data-lang-es="">Un Minero de Basura es alguien que sale a limpiar un espacio natural o descuidado, lo documenta y publica una nota en Nostr. La nota es tuya — escribe lo que quieras. Lo que aparece abajo es el formato que nos permite registrar tu salida correctamente.</p>
-  <p data-lang-en="">A Trash Miner is someone who goes out to clean a natural or neglected space, documents it, and posts a note on Nostr. The note is yours — write whatever you want. What's below is the format that allows us to log your outing properly.</p>
-
+  <p data-lang-es="">Un Minero de Basura es alguien que sale a limpiar un espacio natural o descuidado, lo documenta y publica una nota en Nostr. La nota es tuya — escribe lo que quieras. El formato de abajo es lo que nos permite registrar tu salida.</p>
   <p data-lang-es=""><strong>1. Hacer la salida.</strong> Recoge basura de cualquier espacio natural o urbano descuidado. Usa bolsas transparentes de 2,5 gal / 10 litros si puedes — facilita el conteo.</p>
-  <p data-lang-en=""><strong>1. Do the outing.</strong> Pick up trash from any natural or neglected urban space. Use transparent 2.5 gal / 10 liter bags if you can — it makes counting easier.</p>
-
-  <p data-lang-es=""><strong>2. Documentarla.</strong> El formato que permite hacer un buen registro — al menos cuatro fotos:<br>
-  — Una desde arriba con la bolsa abierta<br>
-  — Una desde el lado<br>
-  — Una del antes<br>
-  — Una del después</p>
-  <p data-lang-en=""><strong>2. Document it.</strong> The format that allows a proper log — at least four photos:<br>
-  — At least one from above with the bag open<br>
-  — At least one from the side<br>
-  — At least one before<br>
-  — At least one after</p>
-
-  <p data-lang-es=""><strong>3. Publicar en Nostr.</strong> Cada nota se revisa y se registra a mano, así que para empezar basta con publicar. Este formato es lo que nos permite registrarla bien:</p>
-  <p data-lang-en=""><strong>3. Post on Nostr.</strong> Every note is checked and logged by hand, so to start, just post. This format is what allows us to log it properly:</p>
-
-  <p data-lang-es="" style="font-family:var(--font-sans);font-size:var(--text-meta);color:#888;margin:6px 0 2px 0;">Lo que hace que funcione</p>
-  <p data-lang-es="" style="font-family:var(--font-mono);font-size:var(--text-meta);background:#f4f4f4;padding:10px 14px;border-radius:4px;line-height:1.8;margin-bottom:10px;">
-    ⏱️ ~[X] min<br>
-    💰 [N] bolsa(s) de basura<br>
-    🌐 satsfortrash.com<br>
-    📬 bitcoinkook@primal.net<br>
-    @bitcoinkook #Sats4Trash #Sats4Deeds #v4V
-  </p>
-  <p data-lang-es="" style="font-family:var(--font-sans);font-size:var(--text-meta);color:#888;margin:6px 0 2px 0;">Lo que lo hace más rico</p>
-  <p data-lang-es="" style="font-family:var(--font-mono);font-size:var(--text-meta);background:#f4f4f4;padding:10px 14px;border-radius:4px;line-height:1.8;margin-bottom:20px;">
-    [Lo que quieras contar — una o dos líneas sobre el sitio, cómo fue, qué encontraste]<br>
-    📍 Ubicación general o [geohash] — ayuda a que otros encuentren el sitio. Tu privacidad es lo primero.
-  </p>
-  <p data-lang-es="" style="font-family:var(--font-sans);font-size:var(--text-meta);color:#888;margin:6px 0 2px 0;">Para el registro automático</p>
-  <p data-lang-es="" style="font-family:var(--font-mono);font-size:var(--text-meta);background:#f4f4f4;padding:10px 14px;border-radius:4px;line-height:1.8;margin-bottom:10px;">
+  <p data-lang-es=""><strong>2. Documentarla.</strong> Al menos cuatro fotos:<br>
+    — Una desde arriba con la bolsa abierta<br>
+    — Una desde el lado<br>
+    — Una del antes<br>
+    — Una del después</p>
+  <p data-lang-es=""><strong>3. Publicar en Nostr</strong> con este formato:</p>
+  <p data-lang-es="" style="font-family:var(--font-mono);font-size:var(--text-meta);background:#f4f4f4;padding:10px 14px;border-radius:4px;line-height:1.8;margin-bottom:10px;">[Lo que quieras contar — el sitio, cómo fue, qué encontraste]<br>
     ⏱️ ~[X] min<br>
     💰 [N] bolsa(s) de basura<br>
     📍 [Spot] — siempre con las mismas palabras, un spot por nota<br>
-    @bitcoinkook #Sats4Trash<br>
-    [fotos — la web usa la segunda]
-  </p>
-  <p data-lang-es="">Si sales con regularidad y mantienes este formato, tus salidas se pueden registrar automáticamente, sin esperar a que alguien las añada a mano. No hace falta numerarlas: cada salida recibe el siguiente número del proyecto.</p>
-
-  <p data-lang-en="" style="font-family:var(--font-sans);font-size:var(--text-meta);color:#888;margin:6px 0 2px 0;">What makes it work</p>
-  <p data-lang-en="" style="font-family:var(--font-mono);font-size:var(--text-meta);background:#f4f4f4;padding:10px 14px;border-radius:4px;line-height:1.8;margin-bottom:10px;">
-    ⏱️ ~[X] min<br>
-    💰 [N] bag(s) of trash<br>
     🌐 satsfortrash.com<br>
-    📬 bitcoinkook@primal.net<br>
-    @bitcoinkook #Sats4Trash #Sats4Deeds #v4V
-  </p>
-  <p data-lang-en="" style="font-family:var(--font-sans);font-size:var(--text-meta);color:#888;margin:6px 0 2px 0;">What makes it richer</p>
-  <p data-lang-en="" style="font-family:var(--font-mono);font-size:var(--text-meta);background:#f4f4f4;padding:10px 14px;border-radius:4px;line-height:1.8;margin-bottom:20px;">
-    [Anything you want to say — a line or two about the spot, how it felt, what you found]<br>
-    📍 General location or [geohash] — helps others find the spot. Your privacy comes first.
-  </p>
-  <p data-lang-en="" style="font-family:var(--font-sans);font-size:var(--text-meta);color:#888;margin:6px 0 2px 0;">For automatic logging</p>
-  <p data-lang-en="" style="font-family:var(--font-mono);font-size:var(--text-meta);background:#f4f4f4;padding:10px 14px;border-radius:4px;line-height:1.8;margin-bottom:10px;">
+    @bitcoinkook #Sats4Trash #NostrCleanUps #ProofofWork #GrowNostr<br>
+    [fotos — la web usa la segunda]</p>
+  <p data-lang-es="">⏱️ y 💰 son lo que la convierte en una salida. 📍 puede ser una zona general — tu privacidad es lo primero. Mencionar a @bitcoinkook asegura que tu nota se vea. Una nota sin 💰 (una buena acción, una reflexión) puede aparecer igualmente en Otras Notas si recibe zaps.</p>
+  <p data-lang-es=""><strong>4. Recibir zaps.</strong> Añade una dirección Lightning a tu perfil de Nostr para que los zaps te lleguen directamente.</p>
+  <p data-lang-es=""><strong>5. Quedar registrado.</strong> Al principio cada nota se revisa y se añade a mano, así que basta con publicar. Si sales con regularidad y mantienes el formato, tus salidas se pueden registrar automáticamente: no hace falta numerarlas, cada salida recibe el siguiente número del proyecto, y tu nota se registra en cuanto @bitcoinkook reacciona a ella, personalmente, con un 🤙. Seguir el formato me facilita mucho la vida 🙏</p>
+  <p data-lang-es=""><strong>6. Haz tu propia versión.</strong> Forkea el código en <a href="https://github.com/bitcoinkook/sats-for-trash" target="_blank" rel="noopener">github.com/bitcoinkook/sats-for-trash</a> y gestiona tus propias salidas sin depender de nadie.</p>
+  <p data-lang-es="" style="background:#fffbe6;border-left:3px solid #c90;padding:10px 14px;border-radius:0 4px 4px 0;font-family:var(--font-sans);font-size:var(--text-meta);color:#665500;line-height:1.6;">⚠️ <strong>Aviso de custodia.</strong> La persona que gestiona satsfortrash.com decide qué entradas aparecen aquí y podría dejar de mantener el sitio en cualquier momento. Tus notas, tus claves de Bitcoin y Nostr son siempre tuyas — nadie tiene acceso a ellas, pero la información de este sitio no está bajo tu control. Si la dependencia de un tercero es un problema, monta tu propia instancia.</p>
+
+  <p data-lang-en="">A Trash Miner is someone who goes out to clean a natural or neglected space, documents it, and posts a note on Nostr. The note is yours — write whatever you want. The format below is what lets us log your outing.</p>
+  <p data-lang-en=""><strong>1. Do the outing.</strong> Pick up trash from any natural or neglected urban space. Use transparent 2.5 gal / 10 liter bags if you can — it makes counting easier.</p>
+  <p data-lang-en=""><strong>2. Document it.</strong> At least four photos:<br>
+    — One from above with the bag open<br>
+    — One from the side<br>
+    — One before<br>
+    — One after</p>
+  <p data-lang-en=""><strong>3. Post on Nostr</strong> with this format:</p>
+  <p data-lang-en="" style="font-family:var(--font-mono);font-size:var(--text-meta);background:#f4f4f4;padding:10px 14px;border-radius:4px;line-height:1.8;margin-bottom:10px;">[Anything you want to say — the spot, how it went, what you found]<br>
     ⏱️ ~[X] min<br>
     💰 [N] bag(s) of trash<br>
     📍 [Spot] — same words every time, one spot per note<br>
-    @bitcoinkook #Sats4Trash<br>
-    [photos — the site uses the second one]
-  </p>
-  <p data-lang-en="">If you go out regularly and stick to this format, your outings can be logged automatically, with no waiting for someone to add them by hand. No need to number them: each outing gets the project's next number.</p>
-
-  <p data-lang-es=""><strong>4. Haz tu propia versión.</strong> Forkea el código en <a href="https://github.com/bitcoinkook/sats-for-trash" target="_blank" rel="noopener">github.com/bitcoinkook/sats-for-trash</a> y gestiona tus propias salidas sin depender de nadie.</p>
-  <p data-lang-en=""><strong>4. Make your own.</strong> Fork the code at <a href="https://github.com/bitcoinkook/sats-for-trash" target="_blank" rel="noopener">github.com/bitcoinkook/sats-for-trash</a> and manage your own outings without depending on anyone.</p>
-
-  <p data-lang-es="" style="background:#fffbe6;border-left:3px solid #c90;padding:10px 14px;border-radius:0 4px 4px 0;font-family:var(--font-sans);font-size:var(--text-meta);color:#665500;line-height:1.6;">
-    ⚠️ <strong>Aviso de custodia.</strong> La persona que gestiona satsfortrash.com decide qué entradas aparecen aquí y podría dejar de mantener el sitio en cualquier momento. Tus notas, tus claves de Bitcoin y Nostr son siempre tuyas — nadie tiene acceso a ellas, pero la información de este sitio no está bajo tu control. Si la dependencia de un tercero es un problema, monta tu propia instancia.
-  </p>
-  <p data-lang-en="" style="background:#fffbe6;border-left:3px solid #c90;padding:10px 14px;border-radius:0 4px 4px 0;font-family:var(--font-sans);font-size:var(--text-meta);color:#665500;line-height:1.6;">
-    ⚠️ <strong>Custody notice.</strong> The person who manages satsfortrash.com controls what entries appear here and could stop maintaining the site at any time. Your notes, and your Bitcoin and Nostr keys are always yours — no one has access to them, but the information on this site isn't under your control. If depending on a third party is a concern, run your own instance.
-  </p>
+    🌐 satsfortrash.com<br>
+    @bitcoinkook #Sats4Trash #NostrCleanUps #ProofofWork #GrowNostr<br>
+    [photos — the site uses the second one]</p>
+  <p data-lang-en="">⏱️ and 💰 are what make it an outing. 📍 can be a general area — your privacy comes first. Mentioning @bitcoinkook makes sure your note is seen. A note without 💰 (a good deed, a thought) can still show up under Other Stuff if it gets zapped.</p>
+  <p data-lang-en=""><strong>4. Get zapped.</strong> Add a Lightning address to your Nostr profile so zaps reach you directly.</p>
+  <p data-lang-en=""><strong>5. Getting logged.</strong> To start, every note is checked and added by hand, so just post. If you go out regularly and stick to the format, your outings can be logged automatically: no need to number them, each outing gets the project's next number, and your note is logged once @bitcoinkook personally reacts to it with a 🤙. Following the format makes my life a lot easier 🙏</p>
+  <p data-lang-en=""><strong>6. Make your own.</strong> Fork the code at <a href="https://github.com/bitcoinkook/sats-for-trash" target="_blank" rel="noopener">github.com/bitcoinkook/sats-for-trash</a> and manage your own outings without depending on anyone.</p>
+  <p data-lang-en="" style="background:#fffbe6;border-left:3px solid #c90;padding:10px 14px;border-radius:0 4px 4px 0;font-family:var(--font-sans);font-size:var(--text-meta);color:#665500;line-height:1.6;">⚠️ <strong>Custody notice.</strong> The person who manages satsfortrash.com controls what entries appear here and could stop maintaining the site at any time. Your notes, and your Bitcoin and Nostr keys are always yours — no one has access to them, but the information on this site isn't under your control. If depending on a third party is a concern, run your own instance.</p>
 
 
   <!-- WHY THIS MATTERS -->
